@@ -50,14 +50,14 @@ export function PhoneInput({
       <div
         className={cn(
           fieldBaseClass,
-          'relative flex w-27 shrink-0 items-center gap-1.5 px-3',
+          'relative flex w-auto min-w-27 shrink-0 items-center gap-1.5 px-3',
           'focus-within:border-line-focused focus-within:ring-1 focus-within:ring-line-focused',
         )}
         data-disabled={disabled || undefined}
       >
         <span className="text-body-2 text-fg-default">{selected.dialCode}</span>
-        {Flag && <Flag aria-hidden="true" className="h-4 w-6 rounded-2" />}
-        <ChevronDown aria-hidden="true" className="ms-auto size-4 text-icon-disabled" />
+        {Flag && <Flag aria-hidden="true" className="h-4 w-6 shrink-0" />}
+        <ChevronDown aria-hidden="true" className="ms-auto size-5 shrink-0 text-fg-muted" />
         <select
           aria-label="Country code"
           value={selected.code}
@@ -79,8 +79,9 @@ export function PhoneInput({
         autoComplete="tel-national"
         placeholder={selected.placeholder}
         value={value}
-        onChange={(event) => onChange(event.target.value)}
+        onChange={(event) => onChange(event.target.value.replace(/[^\d ]/g, ''))}
         disabled={disabled}
+        className="text-body-2"
         {...props}
       />
     </div>

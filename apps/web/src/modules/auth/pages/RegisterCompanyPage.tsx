@@ -1,10 +1,12 @@
-import { ArrowLeft } from 'lucide-react'
+﻿import { ArrowLeft } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
 import { paths } from '@/app/router/paths'
 import { Button, Checkbox, Input, Select, TextLink } from '@/shared/components/atoms'
 import { FormField, PhoneInput } from '@/shared/components/molecules'
 import { DEFAULT_PHONE_COUNTRY } from '@/shared/utils/phone'
+import { registerCompanySchema } from '../schema/auth.schema'
 import { authContent } from '../utils/auth.content'
+import { validate, type FieldErrors } from '../utils/validate'
 
 /** Register your company — source: docs/ui/00-auth/authantication 2.png (UI only). */
 export function RegisterCompanyPage() {
@@ -19,10 +21,15 @@ export function RegisterCompanyPage() {
     acceptTerms: false,
   })
 
+  const [errors, setErrors] = useState<FieldErrors>({})
+
   const set = <K extends keyof typeof values>(key: K, value: (typeof values)[K]) =>
     setValues((current) => ({ ...current, [key]: value }))
 
-  const onSubmit = (event: FormEvent) => event.preventDefault()
+  const onSubmit = (event: FormEvent) => {
+    event.preventDefault()
+    setErrors(validate(registerCompanySchema, values))
+  }
 
   return (
     <section>
@@ -38,27 +45,30 @@ export function RegisterCompanyPage() {
       </p>
 
       <form className="mt-8 flex flex-col gap-8" onSubmit={onSubmit} noValidate>
-        <FormField id="register-company" label="Company name">
+        <FormField id="register-company" label="Company name" error={errors.companyName}>
           <Input
             id="register-company"
+            aria-invalid={!!errors.companyName}
             autoComplete="organization"
             value={values.companyName}
             onChange={(event) => set('companyName', event.target.value)}
           />
         </FormField>
 
-        <FormField id="register-name" label="Your full name">
+        <FormField id="register-name" label="Your full name" error={errors.fullName}>
           <Input
             id="register-name"
+            aria-invalid={!!errors.fullName}
             autoComplete="name"
             value={values.fullName}
             onChange={(event) => set('fullName', event.target.value)}
           />
         </FormField>
 
-        <FormField id="register-phone" label="Phone number">
+        <FormField id="register-phone" label="Phone number" error={errors.phone}>
           <PhoneInput
             id="register-phone"
+            aria-invalid={!!errors.phone}
             country={values.country}
             onCountryChange={(country) => set('country', country)}
             value={values.phone}
@@ -66,9 +76,10 @@ export function RegisterCompanyPage() {
           />
         </FormField>
 
-        <FormField id="register-password" label="Password">
+        <FormField id="register-password" label="Password" error={errors.password}>
           <Input
             id="register-password"
+            aria-invalid={!!errors.password}
             type="password"
             autoComplete="new-password"
             value={values.password}
@@ -76,9 +87,10 @@ export function RegisterCompanyPage() {
           />
         </FormField>
 
-        <FormField id="register-confirm" label="Confirm Password">
+        <FormField id="register-confirm" label="Confirm Password" error={errors.confirmPassword}>
           <Input
             id="register-confirm"
+            aria-invalid={!!errors.confirmPassword}
             type="password"
             autoComplete="new-password"
             value={values.confirmPassword}
@@ -86,9 +98,10 @@ export function RegisterCompanyPage() {
           />
         </FormField>
 
-        <FormField id="register-students" label="Number of students">
+        <FormField id="register-students" label="Number of students" error={errors.studentsRange}>
           <Select
             id="register-students"
+            aria-invalid={!!errors.studentsRange}
             options={authContent.studentsRangeOptions}
             placeholder="Select"
             value={values.studentsRange}
@@ -102,7 +115,13 @@ export function RegisterCompanyPage() {
             label="I agree to the Terms and Privacy policy"
             checked={values.acceptTerms}
             onChange={(event) => set('acceptTerms', event.target.checked)}
+            aria-invalid={!!errors.acceptTerms}
           />
+          {errors.acceptTerms && (
+            <p className="-mt-6 text-body-4 text-fg-error" role="alert">
+              {errors.acceptTerms}
+            </p>
+          )}
 
           <Button type="submit" fullWidth>
             Send request

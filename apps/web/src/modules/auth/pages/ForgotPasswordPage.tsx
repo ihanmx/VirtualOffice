@@ -1,4 +1,4 @@
-import { ArrowLeft, Check } from 'lucide-react'
+﻿import { ArrowLeft, Check } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
 import { Link } from 'react-router'
 import { paths } from '@/app/router/paths'
@@ -7,7 +7,9 @@ import { FormField, PhoneInput } from '@/shared/components/molecules'
 import { useCountdown } from '@/shared/hooks/useCountdown'
 import { DEFAULT_PHONE_COUNTRY } from '@/shared/utils/phone'
 import { OtpInput } from '../components/OtpInput'
+import { resetConfirmSchema, resetRequestSchema } from '../schema/auth.schema'
 import { OTP_LENGTH, OTP_RESEND_SECONDS } from '../utils/auth.constants'
+import { validate, type FieldErrors } from '../utils/validate'
 
 type Step = 'request' | 'verify' | 'done'
 
@@ -23,10 +25,14 @@ export function ForgotPasswordPage() {
   const [phone, setPhone] = useState('')
   const [code, setCode] = useState('')
   const [password, setPassword] = useState('')
+  const [errors, setErrors] = useState<FieldErrors>({})
   const resend = useCountdown()
 
   const sendCode = (event: FormEvent) => {
     event.preventDefault()
+    const found = validate(resetRequestSchema, { country, phone })
+    setErrors(found)
+    if (Object.keys(found).length) return
     setCode('')
     setStep('verify')
     resend.start(OTP_RESEND_SECONDS)
@@ -34,6 +40,9 @@ export function ForgotPasswordPage() {
 
   const verify = (event: FormEvent) => {
     event.preventDefault()
+    const found = validate(resetConfirmSchema, { code, password })
+    setErrors(found)
+    if (Object.keys(found).length) return
     setStep('done')
   }
 
@@ -62,7 +71,10 @@ export function ForgotPasswordPage() {
       <section>
         <button
           type="button"
-          onClick={() => setStep('request')}
+          onClick={() => {
+            setErrors({})
+            setStep('request')
+          }}
           className="inline-flex cursor-pointer items-center gap-1 rounded-2 text-label-2 font-semibold text-fg-muted transition-colors hover:text-fg-default focus-visible:shadow-glow-sm focus-visible:outline-none"
         >
           <ArrowLeft aria-hidden="true" className="size-3.5" />
@@ -78,14 +90,25 @@ export function ForgotPasswordPage() {
               value={code}
               onChange={setCode}
               length={OTP_LENGTH}
-              status={code.length === OTP_LENGTH ? 'success' : 'default'}
+              status={errors.code ? 'error' : code.length === OTP_LENGTH ? 'success' : 'default'}
               autoFocus
             />
           </div>
+          {errors.code && (
+            <p className="mt-2 text-center text-body-4 text-fg-error" role="alert">
+              {errors.code}
+            </p>
+          )}
 
-          <FormField id="reset-password" label="New password" className="mt-10">
+          <FormField
+            id="reset-password"
+            label="New password"
+            className="mt-10"
+            error={errors.password}
+          >
             <Input
               id="reset-password"
+              aria-invalid={!!errors.password}
               type="password"
               autoComplete="new-password"
               placeholder="At least 8 characters"
@@ -128,13 +151,14 @@ export function ForgotPasswordPage() {
       <p className="mt-4 max-w-99 text-body-2 text-fg-muted">{subtitle}</p>
 
       <form className="mt-8 flex flex-col" onSubmit={sendCode} noValidate>
-        <FormField id="reset-phone" label="Phone number">
+        <FormField id="reset-phone" label="Phone number" error={errors.phone}>
           <PhoneInput
             id="reset-phone"
             country={country}
             onCountryChange={setCountry}
             value={phone}
             onChange={setPhone}
+            aria-invalid={!!errors.phone}
           />
         </FormField>
 

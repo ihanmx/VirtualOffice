@@ -7,7 +7,7 @@ import { cva, type VariantProps } from 'class-variance-authority'
 export const buttonVariants = cva(
   [
     'inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap select-none',
-    'font-normal transition-colors duration-150',
+    'font-brand font-normal transition-colors duration-150',
     'focus-visible:shadow-glow-sm focus-visible:outline-none',
     'disabled:cursor-not-allowed aria-busy:cursor-wait',
     '[&_svg]:shrink-0',
@@ -17,7 +17,7 @@ export const buttonVariants = cva(
       variant: {
         /** Primary CTA: brand gradient, solid primary on hover/press. */
         gradient: [
-          'bg-brand-gradient text-white',
+          'bg-brand-gradient text-fg-inverse',
           'hover:bg-action-primary-hover hover:bg-none',
           'active:bg-action-primary-pressed active:bg-none',
           'disabled:bg-action-primary-disabled disabled:bg-none',
@@ -48,8 +48,8 @@ export const buttonVariants = cva(
       },
       size: {
         sm: 'h-8 rounded-4 px-3 text-label-3 [&_svg]:size-3.5',
-        md: 'h-10 rounded-4 px-4 text-label-2 [&_svg]:size-4',
-        lg: 'h-12 rounded-4 px-5 text-label-1 [&_svg]:size-4',
+        md: 'h-10 rounded-8 px-4 text-label-2 [&_svg]:size-4',
+        lg: 'h-12 rounded-8 px-5 text-body-1 [&_svg]:size-4',
         xl: 'h-14 rounded-8 px-6 text-label-1 [&_svg]:size-5',
       },
       iconOnly: {

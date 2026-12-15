@@ -8,7 +8,7 @@ const textLinkVariants = cva(
     variants: {
       tone: {
         /** "Forgot password?" */
-        primary: 'text-label-2 font-semibold text-fg-link hover:text-fg-link-hover',
+        primary: 'text-label-2 font-semibold text-fg-primary hover:text-fg-link-hover',
         /** "← Back to sign in" */
         muted: 'text-label-2 font-semibold text-fg-muted hover:text-fg-default',
       },

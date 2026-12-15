@@ -53,7 +53,8 @@ Status legend: ⬜ not started · 🟨 in progress · ✅ done
 
 ### Sprint 2 — Auth, organizations, roles, links (SRS §3, §4)
 - ✅ `auth` UI (not connected): Sign in, Register your company, Reset password (phone → code → success), responsive
-- 🟨 `auth` API layer written but **not wired** (api, hooks, schema, types, mappers) — activate with the backend
+- ✅ `auth` client-side validation (zod schemas: phone per country/E.164, password ≥ 8, OTP 4 digits)
+- ⬜ `auth` API layer — removed during the UI stage; copy kept in `docs/recovery/auth-api-layer.md`, restore with the backend
 - ⬜ `auth` module: phone + password login (normalized E.164), logout, session revocation UX
 - ⬜ Forgot password via OTP (non-enumerating responses, rate-limit messaging)
 - ⬜ `organizations` module: org switcher, members, roles (Super Admin, Org Admin, Mentor, Student, Guest)

@@ -1,5 +1,5 @@
-import { z } from 'zod'
-import { DEFAULT_PHONE_COUNTRY, isValidPhone } from '@/shared/utils/phone'
+﻿import { z } from 'zod'
+import { isValidPhone } from '@/shared/utils/phone'
 import { OTP_LENGTH, PASSWORD_MIN_LENGTH, STUDENT_RANGES } from '../utils/auth.constants'
 
 /* ---------- Form schemas (client-side validation; the server validates again) ---------- */
@@ -58,34 +58,3 @@ export const resetConfirmSchema = z.object({
   }),
   password: newPassword,
 })
-
-/* ---------- API response schemas (validated at runtime by ApiClient) ---------- */
-
-export const authUserSchema = z.object({
-  id: z.union([z.string(), z.number()]).transform(String),
-  name: z.string(),
-  role: z.string(),
-})
-
-export const authSessionSchema = z.object({
-  token: z.string().min(1),
-  user: authUserSchema,
-})
-
-/* ---------- Form defaults ---------- */
-
-export const signInDefaults = { country: DEFAULT_PHONE_COUNTRY, phone: '', password: '' }
-
-export const registerCompanyDefaults = {
-  companyName: '',
-  fullName: '',
-  country: DEFAULT_PHONE_COUNTRY,
-  phone: '',
-  password: '',
-  confirmPassword: '',
-  studentsRange: '',
-  acceptTerms: false,
-}
-
-export const resetRequestDefaults = { country: DEFAULT_PHONE_COUNTRY, phone: '' }
-export const resetConfirmDefaults = { code: '', password: '' }

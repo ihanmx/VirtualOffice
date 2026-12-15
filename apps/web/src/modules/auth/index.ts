@@ -1,8 +1,7 @@
-/**
+﻿/**
  * Auth module public API.
  *
- * Current state: UI only. The pages are not connected to the backend.
- * The API layer (api/, hooks/, schema/, types/, utils/auth.mappers.ts, utils/applyServerErrors.ts)
- * is kept but NOT wired; it will be activated together with the Laravel backend.
+ * Current state: UI only (client-side validation, no backend calls).
+ * The API layer was removed for now; a copy is kept in docs/recovery/auth-api-layer.md.
  */
 export { authRoutes } from './routes'

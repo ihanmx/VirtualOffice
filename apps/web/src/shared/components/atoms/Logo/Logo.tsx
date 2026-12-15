@@ -7,17 +7,14 @@ export interface LogoProps {
   className?: string
 }
 
-/**
- * Brand logo. The mark is an interim crop from the auth screen;
- * TODO(design): replace with the exported SVG logo.
- */
+/** Brand logo: the C mark (cropped from the exported 3D logo) + "cirvo" wordmark in Manrope. */
 export function Logo({ tone = 'dark', className }: LogoProps) {
   return (
     <span className={cn('inline-flex items-center gap-3', className)}>
-      <img src={logoMark} alt="" aria-hidden="true" className="size-8" />
+      <img src={logoMark} alt="" aria-hidden="true" className="h-8.5 w-auto" />
       <span
         className={cn(
-          'text-h6 font-semibold tracking-wide',
+          'font-brand text-[1.625rem] leading-none font-semibold',
           tone === 'light' ? 'text-white' : 'text-fg-default',
         )}
       >
