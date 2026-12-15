@@ -1,0 +1,279 @@
+/*
+ * Semantic theme — source: docs/ui/design-system "Semantic Themes" board (Light Mode).
+ * Mapping verified by sampling every swatch against the primitives (exact matches).
+ * Dark mode is not designed yet: add a `.dark { ... }` block overriding these variables when it is.
+ * Name mapping Figma → Tailwind utility is documented in docs/DESIGN_SYSTEM.md.
+ */
+:root {
+  /* Text */
+  --vo-text-primary: var(--vo-primary-500);
+  --vo-text-secondary: var(--vo-secondary-500);
+  --vo-text-black: var(--vo-gray-950);
+  --vo-text-disabled: var(--vo-gray-400);
+  --vo-text-inverse: var(--vo-gray-50);
+  --vo-text-link: var(--vo-primary-600);
+  --vo-text-link-hover: var(--vo-primary-700);
+  --vo-text-on-success: var(--vo-success-500);
+  --vo-text-on-warning: var(--vo-warning-500);
+  --vo-text-on-error: var(--vo-error-500);
+  --vo-text-on-info: var(--vo-info-500);
+
+  /* Icon */
+  --vo-icon-primary: var(--vo-primary-500);
+  --vo-icon-secondary: var(--vo-secondary-500);
+  --vo-icon-disabled: var(--vo-gray-300);
+  --vo-icon-inverse: var(--vo-gray-50);
+
+  /* Background */
+  --vo-bg-default: var(--vo-gray-50);
+  --vo-bg-subtle: var(--vo-gray-50);
+  --vo-bg-primary: var(--vo-primary-50);
+  --vo-bg-secondary: var(--vo-secondary-50);
+
+  /* Surface */
+  --vo-surface-default: var(--vo-white);
+  --vo-surface-primary: var(--vo-primary-100);
+  --vo-surface-secondary: var(--vo-secondary-200);
+  --vo-surface-inverse: var(--vo-gray-900);
+  --vo-surface-elevated: var(--vo-gray-50);
+  --vo-surface-sunken: var(--vo-gray-200);
+
+  /* Action */
+  --vo-action-primary: var(--vo-primary-500);
+  --vo-action-primary-hover: var(--vo-primary-700);
+  --vo-action-primary-pressed: var(--vo-primary-800);
+  --vo-action-primary-disabled: var(--vo-gray-300);
+  --vo-action-secondary: var(--vo-secondary-500);
+  --vo-action-secondary-hover: var(--vo-secondary-700);
+  --vo-action-secondary-pressed: var(--vo-secondary-800);
+  --vo-action-secondary-disabled: var(--vo-gray-300);
+  --vo-action-ghost: var(--vo-gray-200);
+  --vo-action-ghost-hover: var(--vo-gray-100);
+  --vo-action-ghost-pressed: var(--vo-gray-300);
+
+  /* Border */
+  --vo-border-default: var(--vo-gray-300);
+  --vo-border-strong: var(--vo-gray-400);
+  --vo-border-subtle: var(--vo-gray-200);
+  --vo-border-focused: var(--vo-primary-500);
+  --vo-border-disabled: var(--vo-gray-200);
+
+  /* Status */
+  --vo-success: var(--vo-success-500);
+  --vo-success-hover: var(--vo-success-700);
+  --vo-success-pressed: var(--vo-success-800);
+  --vo-success-subtle: var(--vo-success-50);
+  --vo-error: var(--vo-error-600);
+  --vo-error-hover: var(--vo-error-700);
+  --vo-error-pressed: var(--vo-error-800);
+  --vo-error-subtle: var(--vo-error-50);
+  --vo-warning: var(--vo-warning-600);
+  --vo-warning-hover: var(--vo-warning-700);
+  --vo-warning-pressed: var(--vo-warning-800);
+  --vo-warning-subtle: var(--vo-warning-50);
+  --vo-info: var(--vo-info-600);
+  --vo-info-hover: var(--vo-info-700);
+  --vo-info-pressed: var(--vo-info-800);
+  --vo-info-subtle: var(--vo-info-50);
+
+  /* Domain: attendance status (SRS §5.3) — kept separate from presence (SRS §7) */
+  --vo-attendance-on-time: var(--vo-success);
+  --vo-attendance-late: var(--vo-warning);
+  --vo-attendance-absent: var(--vo-error);
+  --vo-attendance-partial: var(--vo-warning-400);
+  --vo-attendance-excused: var(--vo-info);
+  --vo-attendance-pending: var(--vo-gray-400);
+
+  /* Domain: presence */
+  --vo-presence-online: var(--vo-success-400);
+  --vo-presence-away: var(--vo-warning-400);
+  --vo-presence-busy: var(--vo-error-400);
+  --vo-presence-offline: var(--vo-gray-300);
+}
+
+@theme inline {
+  /* Disable Tailwind's default palette: only design-system colours are allowed. */
+  --color-*: initial;
+  --color-white: var(--vo-white);
+  --color-black: var(--vo-black);
+
+  /* text-fg-* */
+  --color-fg-primary: var(--vo-text-primary);
+  --color-fg-secondary: var(--vo-text-secondary);
+  --color-fg-default: var(--vo-text-black);
+  --color-fg-disabled: var(--vo-text-disabled);
+  --color-fg-inverse: var(--vo-text-inverse);
+  --color-fg-link: var(--vo-text-link);
+  --color-fg-link-hover: var(--vo-text-link-hover);
+  --color-fg-success: var(--vo-text-on-success);
+  --color-fg-warning: var(--vo-text-on-warning);
+  --color-fg-error: var(--vo-text-on-error);
+  --color-fg-info: var(--vo-text-on-info);
+
+  /* text-icon-* */
+  --color-icon-primary: var(--vo-icon-primary);
+  --color-icon-secondary: var(--vo-icon-secondary);
+  --color-icon-disabled: var(--vo-icon-disabled);
+  --color-icon-inverse: var(--vo-icon-inverse);
+
+  /* bg-background-* */
+  --color-background: var(--vo-bg-default);
+  --color-background-subtle: var(--vo-bg-subtle);
+  --color-background-primary: var(--vo-bg-primary);
+  --color-background-secondary: var(--vo-bg-secondary);
+
+  /* bg-surface-* */
+  --color-surface: var(--vo-surface-default);
+  --color-surface-primary: var(--vo-surface-primary);
+  --color-surface-secondary: var(--vo-surface-secondary);
+  --color-surface-inverse: var(--vo-surface-inverse);
+  --color-surface-elevated: var(--vo-surface-elevated);
+  --color-surface-sunken: var(--vo-surface-sunken);
+
+  /* bg-action-* */
+  --color-action-primary: var(--vo-action-primary);
+  --color-action-primary-hover: var(--vo-action-primary-hover);
+  --color-action-primary-pressed: var(--vo-action-primary-pressed);
+  --color-action-primary-disabled: var(--vo-action-primary-disabled);
+  --color-action-secondary: var(--vo-action-secondary);
+  --color-action-secondary-hover: var(--vo-action-secondary-hover);
+  --color-action-secondary-pressed: var(--vo-action-secondary-pressed);
+  --color-action-secondary-disabled: var(--vo-action-secondary-disabled);
+  --color-action-ghost: var(--vo-action-ghost);
+  --color-action-ghost-hover: var(--vo-action-ghost-hover);
+  --color-action-ghost-pressed: var(--vo-action-ghost-pressed);
+
+  /* border-line-* */
+  --color-line: var(--vo-border-default);
+  --color-line-strong: var(--vo-border-strong);
+  --color-line-subtle: var(--vo-border-subtle);
+  --color-line-focused: var(--vo-border-focused);
+  --color-line-disabled: var(--vo-border-disabled);
+
+  /* Status (bg-success, text-error, bg-warning-subtle…) */
+  --color-success: var(--vo-success);
+  --color-success-hover: var(--vo-success-hover);
+  --color-success-pressed: var(--vo-success-pressed);
+  --color-success-subtle: var(--vo-success-subtle);
+  --color-error: var(--vo-error);
+  --color-error-hover: var(--vo-error-hover);
+  --color-error-pressed: var(--vo-error-pressed);
+  --color-error-subtle: var(--vo-error-subtle);
+  --color-warning: var(--vo-warning);
+  --color-warning-hover: var(--vo-warning-hover);
+  --color-warning-pressed: var(--vo-warning-pressed);
+  --color-warning-subtle: var(--vo-warning-subtle);
+  --color-info: var(--vo-info);
+  --color-info-hover: var(--vo-info-hover);
+  --color-info-pressed: var(--vo-info-pressed);
+  --color-info-subtle: var(--vo-info-subtle);
+
+  /* Domain colours */
+  --color-attendance-on-time: var(--vo-attendance-on-time);
+  --color-attendance-late: var(--vo-attendance-late);
+  --color-attendance-absent: var(--vo-attendance-absent);
+  --color-attendance-partial: var(--vo-attendance-partial);
+  --color-attendance-excused: var(--vo-attendance-excused);
+  --color-attendance-pending: var(--vo-attendance-pending);
+  --color-presence-online: var(--vo-presence-online);
+  --color-presence-away: var(--vo-presence-away);
+  --color-presence-busy: var(--vo-presence-busy);
+  --color-presence-offline: var(--vo-presence-offline);
+
+  /* Typography — "Typography Primitives" + "Text Styles" boards */
+  --font-*: initial;
+  --font-sans:
+    'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --text-*: initial;
+  --text-title-1: 4.5rem; /* 72 / 88 */
+  --text-title-1--line-height: 5.5rem;
+  --text-title-2: 4rem; /* 64 / 76 */
+  --text-title-2--line-height: 4.75rem;
+  --text-title-3: 3.5rem; /* 56 / 68 */
+  --text-title-3--line-height: 4.25rem;
+  --text-h1: 3.5rem; /* 56 / 68 */
+  --text-h1--line-height: 4.25rem;
+  --text-h2: 3rem; /* 48 / 58 */
+  --text-h2--line-height: 3.625rem;
+  --text-h3: 2.5rem; /* 40 / 48 */
+  --text-h3--line-height: 3rem;
+  --text-h4: 2rem; /* 32 / 38 */
+  --text-h4--line-height: 2.375rem;
+  --text-h5: 1.5rem; /* 24 / 30 */
+  --text-h5--line-height: 1.875rem;
+  --text-h6: 1.25rem; /* 20 / 24 */
+  --text-h6--line-height: 1.5rem;
+  --text-body-1: 1.125rem; /* 18 / 28 */
+  --text-body-1--line-height: 1.75rem;
+  --text-body-2: 1rem; /* 16 / 24 */
+  --text-body-2--line-height: 1.5rem;
+  --text-body-3: 0.875rem; /* 14 / 20 */
+  --text-body-3--line-height: 1.25rem;
+  --text-body-4: 0.75rem; /* 12 / 16 */
+  --text-body-4--line-height: 1rem;
+  --text-label-1: 1rem; /* 16 / 22 */
+  --text-label-1--line-height: 1.375rem;
+  --text-label-2: 0.875rem; /* 14 / 20 */
+  --text-label-2--line-height: 1.25rem;
+  --text-label-3: 0.75rem; /* 12 / 16 */
+  --text-label-3--line-height: 1rem;
+  --text-caption-1: 0.625rem; /* 10 / 12 */
+  --text-caption-1--line-height: 0.75rem;
+  --text-caption-2: 0.5625rem; /* 9 / 10 */
+  --text-caption-2--line-height: 0.625rem;
+
+  /* Radius — "Radius Tokens" board (rounded-0 … rounded-24, rounded-full) */
+  --radius-*: initial;
+  --radius-0: 0px;
+  --radius-2: 2px;
+  --radius-4: 4px;
+  --radius-8: 8px;
+  --radius-16: 16px;
+  --radius-24: 24px;
+  --radius-full: 9999px;
+
+  /*
+   * Effects — "Effect Styles" board lists names only; values below are standard soft elevations.
+   * TODO(design): confirm exact offsets/blur/colours with the designer.
+   */
+  --shadow-*: initial;
+  --shadow-xs: 0 1px 2px 0 rgb(21 23 26 / 0.05);
+  --shadow-sm: 0 1px 3px 0 rgb(21 23 26 / 0.08), 0 1px 2px -1px rgb(21 23 26 / 0.06);
+  --shadow-md: 0 4px 8px -2px rgb(21 23 26 / 0.08), 0 2px 4px -2px rgb(21 23 26 / 0.05);
+  --shadow-lg: 0 12px 16px -4px rgb(21 23 26 / 0.08), 0 4px 6px -2px rgb(21 23 26 / 0.03);
+  --shadow-xl: 0 20px 24px -4px rgb(21 23 26 / 0.08), 0 8px 8px -4px rgb(21 23 26 / 0.03);
+  --shadow-2xl: 0 24px 48px -12px rgb(21 23 26 / 0.18);
+  --shadow-glow-sm: 0 0 0 4px rgb(79 63 227 / 0.16);
+  --shadow-glow-md: 0 0 16px 2px rgb(79 63 227 / 0.3);
+
+  --inset-shadow-*: initial;
+  --inset-shadow-sm: inset 0 1px 2px 0 rgb(21 23 26 / 0.06);
+  --inset-shadow-md: inset 0 2px 4px 0 rgb(21 23 26 / 0.08);
+}
+
+/* Glass effects (glassmorphism) — names from the Effect Styles board */
+@utility glass-sm {
+  background-color: rgb(255 255 255 / 0.7);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgb(255 255 255 / 0.5);
+}
+
+@utility glass-md {
+  background-color: rgb(255 255 255 / 0.6);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgb(255 255 255 / 0.45);
+}
+
+@utility glass-lg {
+  background-color: rgb(255 255 255 / 0.5);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgb(255 255 255 / 0.4);
+}
+
+@utility glass-xl {
+  background-color: rgb(255 255 255 / 0.4);
+  backdrop-filter: blur(24px);
+  border: 1px solid rgb(255 255 255 / 0.35);
+}

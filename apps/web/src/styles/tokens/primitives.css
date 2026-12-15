@@ -1,0 +1,114 @@
+/*
+ * Global primitives — source: docs/ui/design-system "Global (Primitives)" board.
+ * Raw palette only. Components must NOT use these directly; use the semantic tokens in theme.css.
+ */
+:root {
+  /* Primary */
+  --vo-primary-25: #f9f9fb;
+  --vo-primary-50: #f0eff5;
+  --vo-primary-100: #d7d5ec;
+  --vo-primary-200: #afaae4;
+  --vo-primary-300: #786dde;
+  --vo-primary-400: #4b3bde;
+  --vo-primary-500: #4f3fe3;
+  --vo-primary-600: #311fd7;
+  --vo-primary-700: #291ab1;
+  --vo-primary-800: #20148b;
+  --vo-primary-900: #170f65;
+  --vo-primary-950: #110b4c;
+  --vo-primary-1000: #0c0733;
+
+  /* Secondary */
+  --vo-secondary-25: #f9fafb;
+  --vo-secondary-50: #eff4f5;
+  --vo-secondary-100: #d4e8ed;
+  --vo-secondary-200: #a7d9e7;
+  --vo-secondary-300: #67c9e4;
+  --vo-secondary-400: #33bfe6;
+  --vo-secondary-500: #0e7490;
+  --vo-secondary-600: #0c637a;
+  --vo-secondary-700: #0a5165;
+  --vo-secondary-800: #08404f;
+  --vo-secondary-900: #062e3a;
+  --vo-secondary-950: #04232b;
+  --vo-secondary-1000: #03171d;
+
+  /* Info */
+  --vo-info-25: #f9fafb;
+  --vo-info-50: #f0f1f5;
+  --vo-info-100: #d6dcea;
+  --vo-info-200: #adbbe1;
+  --vo-info-300: #748ed8;
+  --vo-info-400: #456ad4;
+  --vo-info-500: #2952c6;
+  --vo-info-600: #2346a8;
+  --vo-info-700: #1d398b;
+  --vo-info-800: #172d6d;
+  --vo-info-900: #10214f;
+  --vo-info-950: #0c193b;
+  --vo-info-1000: #081028;
+
+  /* Gray */
+  --vo-gray-25: #fafafa;
+  --vo-gray-50: #f2f2f3;
+  --vo-gray-100: #dfe0e2;
+  --vo-gray-200: #c3c6ca;
+  --vo-gray-300: #9fa3ad;
+  --vo-gray-400: #838996;
+  --vo-gray-500: #6b7280;
+  --vo-gray-600: #5b616d;
+  --vo-gray-700: #4b505a;
+  --vo-gray-800: #3b3f46;
+  --vo-gray-900: #2b2e33;
+  --vo-gray-950: #202226;
+  --vo-gray-1000: #15171a;
+
+  /* Success */
+  --vo-success-25: #f9fbfa;
+  --vo-success-50: #eff5f3;
+  --vo-success-100: #d4ece4;
+  --vo-success-200: #a8e6cf;
+  --vo-success-300: #6ae1b6;
+  --vo-success-400: #37e2a4;
+  --vo-success-500: #0f7b54;
+  --vo-success-600: #0d6947;
+  --vo-success-700: #0b563b;
+  --vo-success-800: #08442e;
+  --vo-success-900: #063122;
+  --vo-success-950: #052519;
+  --vo-success-1000: #031911;
+
+  /* Warning */
+  --vo-warning-25: #fbfaf9;
+  --vo-warning-50: #f6f2ef;
+  --vo-warning-100: #eedfd3;
+  --vo-warning-200: #eac2a3;
+  --vo-warning-300: #ea9d61;
+  --vo-warning-400: #ef7f2a;
+  --vo-warning-500: #b45309;
+  --vo-warning-600: #994708;
+  --vo-warning-700: #7e3a06;
+  --vo-warning-800: #632e05;
+  --vo-warning-900: #482104;
+  --vo-warning-950: #361903;
+  --vo-warning-1000: #241102;
+
+  /* Error */
+  --vo-error-25: #fbf9f9;
+  --vo-error-50: #f5f0f0;
+  --vo-error-100: #ead7d7;
+  --vo-error-200: #e0aeae;
+  --vo-error-300: #d67575;
+  --vo-error-400: #d24646;
+  --vo-error-500: #c42b2b;
+  --vo-error-600: #a72525;
+  --vo-error-700: #891e1e;
+  --vo-error-800: #6c1818;
+  --vo-error-900: #4e1111;
+  --vo-error-950: #3b0d0d;
+  --vo-error-1000: #270909;
+
+  /* Base */
+  --vo-white: #ffffff;
+  --vo-black: #000000;
+}
