@@ -57,9 +57,10 @@ src/
 
 ## 4. Design system (Tailwind v4)
 
-- Tokens are defined once in `src/styles/globals.css` (`:root` for light, `.dark` for dark) and exposed through `@theme`.
-- Use **semantic** utilities only: `bg-primary`, `text-muted-foreground`, `border-border`, `rounded-md`.
-  Raw palette classes (`bg-blue-500`) and hex values in components are **not allowed**.
+- Tokens live in `src/styles/tokens/`: `primitives.css` (raw palette) and `theme.css` (semantic tokens exposed
+  through `@theme`). The full Figma → utility mapping is in [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md).
+- Use **semantic** utilities only: `bg-action-primary`, `text-fg-default`, `border-line`, `rounded-8`, `text-body-2`.
+  Tailwind's default palette is disabled; hex values in components are **not allowed**.
 - Component variants are defined with `class-variance-authority` (`cva`); merge classes with `cn()` from `@/lib/cn`.
 - Prefer logical properties (`ms-`, `me-`, `ps-`, `pe-`) over `ml-`/`mr-` so RTL stays possible.
 - Accessibility: visible focus ring (`focus-visible:ring-ring`), labels for every input, keyboard-reachable controls.

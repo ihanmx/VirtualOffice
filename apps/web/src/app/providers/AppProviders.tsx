@@ -9,7 +9,8 @@ interface AppProvidersProps {
 /** Composes every app-wide provider in one place. Order: theme (outermost) → server state. */
 export function AppProviders({ children }: AppProvidersProps) {
   return (
-    <ThemeProvider>
+    // Light only until a dark theme is designed (docs/PLAN.md FE-2).
+    <ThemeProvider defaultTheme="light">
       <ReactQueryProvider>{children}</ReactQueryProvider>
     </ThemeProvider>
   )

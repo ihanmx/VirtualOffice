@@ -34,7 +34,7 @@ Status legend: ⬜ not started · 🟨 in progress · ✅ done
 ### Sprint 0 — Foundation (web) 🟨
 - ✅ Monorepo layout (`apps/web`, `docs/`), git flow branches (`main`, `develop`, `feature/*`)
 - ✅ Vite + React + TS scaffold, path alias `@/`, typed env config
-- 🟨 Tailwind v4 design tokens (placeholders; final values come from the design-system boards)
+- ✅ Design system tokens from the Figma boards (colours, semantic light theme, typography, radius, effects) — see [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md); shadow values and dark mode pending design confirmation
 - ✅ shadcn/ui configuration (`components.json`, primitives install into `components/atoms`)
 - ✅ App providers (`AppProviders`, `ReactQueryProvider`, `ThemeProvider`)
 - ✅ API services (`ApiClient`, `AxiosConfig`, `responseService`, `tokenService`) + unit tests

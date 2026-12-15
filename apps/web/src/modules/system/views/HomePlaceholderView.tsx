@@ -4,7 +4,7 @@ import { env } from '@/config/env'
 export function HomePlaceholderView() {
   return (
     <main className="flex min-h-dvh items-center justify-center p-6">
-      <h1 className="text-2xl font-semibold text-foreground">{env.appName}</h1>
+      <h1 className="text-h5 font-semibold text-fg-default">{env.appName}</h1>
     </main>
   )
 }
