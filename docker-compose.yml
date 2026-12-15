@@ -1,0 +1,11 @@
+# Local stack. Backend services (api, world, postgres, redis, livekit) are added in their sprints (docs/PLAN.md).
+services:
+  web:
+    build:
+      context: ./apps/web
+      args:
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-http://localhost:8000/api/v1}
+        VITE_WORLD_WS_URL: ${VITE_WORLD_WS_URL:-ws://localhost:4000}
+    ports:
+      - '8080:8080'
+    restart: unless-stopped

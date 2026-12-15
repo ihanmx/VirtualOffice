@@ -34,14 +34,16 @@ Status legend: ⬜ not started · 🟨 in progress · ✅ done
 ### Sprint 0 — Foundation (web) 🟨
 - ✅ Monorepo layout (`apps/web`, `docs/`), git flow branches (`main`, `develop`, `feature/*`)
 - ✅ Vite + React + TS scaffold, path alias `@/`, typed env config
-- 🟨 Tailwind v4 design tokens (placeholders; final values after UI/UX), shadcn/ui configuration ⬜
+- 🟨 Tailwind v4 design tokens (placeholders; final values come from the design-system boards)
+- ✅ shadcn/ui configuration (`components.json`, primitives install into `components/atoms`)
 - ✅ App providers (`AppProviders`, `ReactQueryProvider`, `ThemeProvider`)
-- ✅ API services (`ApiClient`, `AxiosConfig`, `responseService`, `tokenService`)
-- ⬜ Receive UI/UX from product owner (`docs/ui/`) → map screens to modules/templates
-- ⬜ Atoms/molecules built from the UI/UX design-system sheet (Button/Spinner drafts exist)
-- ⬜ Router skeleton
-- ⬜ Vitest + Testing Library setup, oxlint, Prettier config
-- ⬜ Dockerfile (multi-stage → nginx), docker-compose, GitHub Actions CI
+- ✅ API services (`ApiClient`, `AxiosConfig`, `responseService`, `tokenService`) + unit tests
+- ✅ Router skeleton (`app/router`), `system` module (placeholder home, 404)
+- ✅ Vitest + Testing Library, oxlint, Prettier config
+- ✅ Dockerfile (multi-stage → nginx), docker-compose, GitHub Actions CI (lint, typecheck, test, build, image → GHCR)
+- ✅ UI/UX received (kept locally in `docs/ui/`, not versioned)
+- ⬜ Map screens to modules/templates
+- ⬜ Atoms/molecules built from the design-system boards
 
 ### Sprint 1 — Specs (SRS §14 week 1)
 - ⬜ UX wireframes received and mapped to routes

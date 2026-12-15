@@ -21,5 +21,8 @@ Thumbs.db
 .vscode/*
 !.vscode/extensions.json
 
+# UI/UX design exports (kept locally, not versioned)
+docs/ui/
+
 # Claude Code local settings
 .claude/settings.local.json

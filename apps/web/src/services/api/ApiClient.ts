@@ -21,7 +21,10 @@ function validate<T>(payload: unknown, schema?: z.ZodType<T>): T {
   return result.data
 }
 
-async function handle<T>(request: Promise<AxiosResponse<unknown>>, schema?: z.ZodType<T>): Promise<T> {
+async function handle<T>(
+  request: Promise<AxiosResponse<unknown>>,
+  schema?: z.ZodType<T>,
+): Promise<T> {
   const response = await request
   return validate(responseService.unwrap<unknown>(response), schema)
 }
@@ -35,15 +38,27 @@ export const ApiClient = {
     return handle(axiosInstance.get(url, config), schema)
   },
 
-  post<T, B = unknown>(url: string, body?: B, { schema, ...config }: RequestOptions<T> = {}): Promise<T> {
+  post<T, B = unknown>(
+    url: string,
+    body?: B,
+    { schema, ...config }: RequestOptions<T> = {},
+  ): Promise<T> {
     return handle(axiosInstance.post(url, body, config), schema)
   },
 
-  put<T, B = unknown>(url: string, body?: B, { schema, ...config }: RequestOptions<T> = {}): Promise<T> {
+  put<T, B = unknown>(
+    url: string,
+    body?: B,
+    { schema, ...config }: RequestOptions<T> = {},
+  ): Promise<T> {
     return handle(axiosInstance.put(url, body, config), schema)
   },
 
-  patch<T, B = unknown>(url: string, body?: B, { schema, ...config }: RequestOptions<T> = {}): Promise<T> {
+  patch<T, B = unknown>(
+    url: string,
+    body?: B,
+    { schema, ...config }: RequestOptions<T> = {},
+  ): Promise<T> {
     return handle(axiosInstance.patch(url, body, config), schema)
   },
 
