@@ -1,5 +1,6 @@
 @import 'tailwindcss';
-@import '@fontsource-variable/plus-jakarta-sans/wght.css';
+@import '@fontsource-variable/inter/wght.css';
+@import '@fontsource-variable/manrope/wght.css';
 @import './tokens/primitives.css';
 @import './tokens/theme.css';
 

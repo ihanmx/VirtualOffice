@@ -6,54 +6,53 @@
 src/
 ├── app/                      # Application shell (no business logic)
 │   ├── App.tsx
-│   ├── providers/            # AppProviders, ReactQueryProvider, ThemeProvider
-│   └── router/               # Route tree, guards, route paths
+│   ├── providers/            # AppProviders, ReactQueryProvider, ThemeProvider, queryClient
+│   └── router/               # Route tree, route paths
 ├── config/                   # Typed, validated env (env.ts)
-├── services/                 # Cross-cutting infrastructure
+├── services/
 │   └── api/                  # ApiClient, AxiosConfig, responseService, tokenService
-├── components/               # Shared, business-agnostic UI (Atomic Design)
-│   ├── atoms/                # Button, Input, Label, Spinner… (shadcn/ui primitives live here)
-│   ├── molecules/            # FormField, SearchBox… (atoms combined)
-│   ├── organisms/            # Header, Sidebar, DataTable… (molecules combined)
-│   └── templates/            # AuthLayout, AppLayout… (page skeletons with slots)
-├── modules/                  # Feature modules (MVC), one folder per domain
+├── shared/                   # Used by MORE THAN ONE module
+│   ├── components/           # Atomic Design
+│   │   ├── atoms/            # Button, Input, Select, Label, Checkbox, Logo…
+│   │   ├── molecules/        # FormField, PhoneInput, Alert…
+│   │   ├── organisms/        # Navbar, Sidebar, DataTable…
+│   │   └── templates/        # DashboardLayout…
+│   ├── hooks/                # useTheme, useCountdown…
+│   ├── utils/                # cn, phone…
+│   └── types/
+├── modules/                  # One folder per domain; everything the domain needs lives inside it
 │   └── <module>/
-│       ├── models/           # M: types, zod schemas, DTO ↔ domain mappers
-│       ├── services/         # Data access: API calls via ApiClient only
-│       ├── controllers/      # C: hooks (TanStack Query/Zustand) exposing view state + actions
-│       ├── views/            # V: pages; compose components, call ONE controller, no fetching
-│       ├── components/       # Module-specific organisms (optional)
-│       ├── store/            # Module Zustand store (optional)
+│       ├── api/              # HTTP calls via ApiClient
+│       ├── components/       # Components used only by this module (flat, no atomic levels)
+│       ├── guards/           # Route guards
+│       ├── hooks/            # Module logic hooks
+│       ├── pages/            # Full screens, one per route
+│       ├── schema/           # zod schemas, form defaults
+│       ├── types/            # Module types (forms, API DTOs)
+│       ├── utils/            # Constants, mappers, static copy
 │       ├── routes.tsx        # Module route objects
-│       └── index.ts          # Public API: only this is imported by other modules
-├── hooks/                    # Generic reusable hooks (useDebounce…)
-├── lib/                      # Pure helpers (cn, formatters)
-├── styles/                   # globals.css: Tailwind + design tokens
-├── types/                    # Global shared types
-└── test/                     # Test setup and utilities
+│       └── index.ts          # Public API: other modules import only from here
+├── assets/                   # Images (brand…)
+├── styles/                   # globals.css + tokens/
+├── mocks/                    # Dev-only API mocks
+└── test/                     # Test setup
 ```
 
-## 2. MVC rules for modules
+## 2. Module rules
 
-| Layer | May import | Must not |
-|---|---|---|
-| `models` | `zod`, other models | React, services, components |
-| `services` | `@/services/api`, own `models` | React, stores, components |
-| `controllers` | own `services`, `models`, `store`; TanStack Query; Zustand | JSX markup, axios directly |
-| `views` | `@/components/*`, own `controllers`, own `components` | `services`, `ApiClient`, axios |
-
-- Views stay thin: `const vm = useLoginController(); return <AuthLayout>…</AuthLayout>`.
-- Query keys live in the module's `models/<module>.keys.ts`.
+- A component used by one module lives in that module's `components/`. It moves to `shared/` only when a
+  second module needs it.
+- `pages/` compose shared components and module components. Data fetching is never done inline in pages.
+- `api/` is the only place in a module that calls `ApiClient`.
 - Modules talk to each other only through `modules/<other>/index.ts`.
-- Server state goes in TanStack Query. Client/UI/world state goes in Zustand. Do not copy server data into Zustand.
+- Server state goes in TanStack Query. Client/UI/world state goes in Zustand.
 
-## 3. Atomic Design rules
+## 3. Atomic Design rules (shared components)
 
-- **Atoms** cannot import molecules, organisms or templates. **Molecules** may import atoms only, and so on down the chain.
-- `components/` is business-agnostic: no module imports and no API calls.
-- Each level has an `index.ts` barrel; import via `@/components/atoms` etc.
-- shadcn/ui (`npx shadcn add <x>`) installs into `components/atoms` (configured in `components.json`).
-  If a generated component is really a molecule or organism (e.g. Dialog, DataTable), move it to that level.
+- **Atoms** cannot import molecules, organisms or templates. **Molecules** may import atoms only, and so on.
+- `shared/components/` is business-agnostic: no module imports and no API calls.
+- Each level has an `index.ts` barrel; import via `@/shared/components/atoms` etc.
+- shadcn/ui (`npx shadcn add <x>`) installs into `shared/components/atoms` (configured in `components.json`).
 
 ## 4. Design system (Tailwind v4)
 
@@ -61,21 +60,22 @@ src/
   through `@theme`). The full Figma → utility mapping is in [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md).
 - Use **semantic** utilities only: `bg-action-primary`, `text-fg-default`, `border-line`, `rounded-8`, `text-body-2`.
   Tailwind's default palette is disabled; hex values in components are **not allowed**.
-- Component variants are defined with `class-variance-authority` (`cva`); merge classes with `cn()` from `@/lib/cn`.
+- Component variants are defined with `class-variance-authority` (`cva`); merge classes with `cn()` from
+  `@/shared/utils/cn`.
 - Prefer logical properties (`ms-`, `me-`, `ps-`, `pe-`) over `ml-`/`mr-` so RTL stays possible.
-- Accessibility: visible focus ring (`focus-visible:ring-ring`), labels for every input, keyboard-reachable controls.
+- Accessibility: visible focus state, labels for every input, keyboard-reachable controls.
 
 ## 5. API layer
 
 - `AxiosConfig.ts` creates the single axios instance (base URL, headers, interceptors).
 - `tokenService.ts` is the only code that reads or writes the auth token.
 - `responseService.ts` unwraps Laravel `{ data, meta }` responses and turns errors into `ApiError`
-  (status, message, field `errors` for 422).
-- `ApiClient.ts` exposes typed `get/post/put/patch/delete<T>()` and is used **only** by module `services/`.
+  (status, message, `code`, field `errors` for 422).
+- `ApiClient.ts` exposes typed `get/post/put/patch/delete<T>()` and is used **only** by module `api/` folders.
 - On 401 the token is cleared and an `auth:unauthorized` event is emitted; the auth module decides what happens next.
 
 ## 6. Naming
 
-- Components: `PascalCase.tsx`; hooks: `useXxx.ts`; controllers: `useXxxController.ts`; views: `XxxView.tsx`;
-  services: `xxx.service.ts`; models: `xxx.model.ts`; stores: `xxx.store.ts`.
+- Components: `PascalCase.tsx`; pages: `XxxPage.tsx`; hooks: `useXxx.ts`; api: `xxx.api.ts`;
+  schemas: `xxx.schema.ts`; types: `xxx.types.ts`; utils: `xxx.constants.ts`, `xxx.mappers.ts`.
 - Tests sit next to the file: `Button.test.tsx`.

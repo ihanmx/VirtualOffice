@@ -2,7 +2,7 @@ import { QueryClientProvider, type QueryClient } from '@tanstack/react-query'
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
 import { useState, type ReactNode } from 'react'
 import { env } from '@/config/env'
-import { createQueryClient } from '@/lib/queryClient'
+import { createQueryClient } from './queryClient'
 
 interface ReactQueryProviderProps {
   children: ReactNode

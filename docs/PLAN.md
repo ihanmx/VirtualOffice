@@ -35,15 +35,15 @@ Status legend: ⬜ not started · 🟨 in progress · ✅ done
 - ✅ Monorepo layout (`apps/web`, `docs/`), git flow branches (`main`, `develop`, `feature/*`)
 - ✅ Vite + React + TS scaffold, path alias `@/`, typed env config
 - ✅ Design system tokens from the Figma boards (colours, semantic light theme, typography, radius, effects) — see [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md); shadow values and dark mode pending design confirmation
-- ✅ shadcn/ui configuration (`components.json`, primitives install into `components/atoms`)
+- ✅ shadcn/ui configuration (`components.json`, primitives install into `shared/components/atoms`)
+- ✅ Module-based structure (`shared/` for cross-module code; each module owns api, components, guards, hooks, pages, schema, types, utils)
 - ✅ App providers (`AppProviders`, `ReactQueryProvider`, `ThemeProvider`)
 - ✅ API services (`ApiClient`, `AxiosConfig`, `responseService`, `tokenService`) + unit tests
 - ✅ Router skeleton (`app/router`), `system` module (placeholder home, 404)
 - ✅ Vitest + Testing Library, oxlint, Prettier config
 - ✅ Dockerfile (multi-stage → nginx), docker-compose, GitHub Actions CI (lint, typecheck, test, build, image → GHCR)
 - ✅ UI/UX received (kept locally in `docs/ui/`, not versioned)
-- ⬜ Map screens to modules/templates
-- ⬜ Atoms/molecules built from the design-system boards
+- 🟨 Shared atoms/molecules built from the design-system boards (those needed by the auth screens done)
 
 ### Sprint 1 — Specs (SRS §14 week 1)
 - ⬜ UX wireframes received and mapped to routes
@@ -52,6 +52,9 @@ Status legend: ⬜ not started · 🟨 in progress · ✅ done
 - ⬜ Backend scaffold `apps/api` (Laravel), Postgres + Redis in compose
 
 ### Sprint 2 — Auth, organizations, roles, links (SRS §3, §4)
+- ✅ `auth` UI (not connected): Sign in, Register your company, Reset password (phone → code → success), responsive
+- ✅ `auth` client-side validation (zod schemas: phone per country/E.164, password ≥ 8, OTP 4 digits)
+- ⬜ `auth` API layer — removed during the UI stage; copy kept in `docs/recovery/auth-api-layer.md`, restore with the backend
 - ⬜ `auth` module: phone + password login (normalized E.164), logout, session revocation UX
 - ⬜ Forgot password via OTP (non-enumerating responses, rate-limit messaging)
 - ⬜ `organizations` module: org switcher, members, roles (Super Admin, Org Admin, Mentor, Student, Guest)
