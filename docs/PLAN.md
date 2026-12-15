@@ -1,0 +1,118 @@
+# Virtual Office SaaS — Delivery Plan
+
+Source of truth: `Virtual_Office_SaaS_SRS_v1.pdf` (SRS v1.0). This plan turns the SRS into ordered,
+checkable work. **Every task must be verified against this plan and [ARCHITECTURE.md](ARCHITECTURE.md)
+before it is considered done** (see the checklist at the bottom).
+
+## 1. System overview (SRS §10)
+
+| Layer | Technology | Location | Responsibility |
+|---|---|---|---|
+| Web client | React + TypeScript + Vite, React Router, TanStack Query, Zustand, Tailwind + shadcn/ui, PixiJS, LiveKit React SDK | `apps/web` | UI, 2D world, avatars, controls |
+| Core API | Laravel modular monolith | `apps/api` (later) | Auth, orgs, memberships, schedules, attendance, reports, Drive, billing |
+| World server | Node.js + WebSockets | `apps/world` (later) | Authoritative movement, presence, proximity, room events |
+| Data | PostgreSQL, Redis + queue workers | docker-compose | Durable data, cache, jobs |
+| Media | LiveKit (or equivalent) | external / container | Audio, video, screen share, recording |
+| Ops | Docker, GitHub Actions CI/CD | `.github/workflows`, `Dockerfile`s | Build, test, image publish, deploy |
+
+Hard rules carried from the SRS (never violate):
+
+- **Authorization is server-side.** UI hiding is cosmetic only (SRS §3, §12).
+- **Tenant isolation.** Every request is scoped to an organization; no cross-org data (SRS §11, §13.2).
+- **Avatar movement never goes through the Laravel API**: it goes to the world server over WebSocket (SRS §11).
+- **Presence ≠ attendance.** Separate state, separate stores, separate UI labels (SRS §5.4, §7).
+- **Client timestamps are never the source of truth** for attendance (Appendix B).
+- **UTC for storage; organization timezone for display** (SRS §5.3).
+- **Guests never inherit member identity or privileges** (SRS §4.4).
+- **Recordings are never public by default** (SRS §8.4).
+- **Labels reflect what is measured**: "confirmed connected time", not "worked time" (SRS §5.4).
+
+## 2. Phases
+
+Status legend: ⬜ not started · 🟨 in progress · ✅ done
+
+### Sprint 0 — Foundation (web) 🟨
+- ✅ Monorepo layout (`apps/web`, `docs/`), git flow branches (`main`, `develop`, `feature/*`)
+- ✅ Vite + React + TS scaffold, path alias `@/`, typed env config
+- 🟨 Tailwind v4 design tokens (placeholders; final values after UI/UX), shadcn/ui configuration ⬜
+- ✅ App providers (`AppProviders`, `ReactQueryProvider`, `ThemeProvider`)
+- ✅ API services (`ApiClient`, `AxiosConfig`, `responseService`, `tokenService`)
+- ⬜ Receive UI/UX from product owner (`docs/ui/`) → map screens to modules/templates
+- ⬜ Atoms/molecules built from the UI/UX design-system sheet (Button/Spinner drafts exist)
+- ⬜ Router skeleton
+- ⬜ Vitest + Testing Library setup, oxlint, Prettier config
+- ⬜ Dockerfile (multi-stage → nginx), docker-compose, GitHub Actions CI
+
+### Sprint 1 — Specs (SRS §14 week 1)
+- ⬜ UX wireframes received and mapped to routes
+- ⬜ API contract (OpenAPI) agreed with backend for auth/orgs
+- ⬜ Resolve open decisions in §4 below that block Sprint 2
+- ⬜ Backend scaffold `apps/api` (Laravel), Postgres + Redis in compose
+
+### Sprint 2 — Auth, organizations, roles, links (SRS §3, §4)
+- ⬜ `auth` module: phone + password login (normalized E.164), logout, session revocation UX
+- ⬜ Forgot password via OTP (non-enumerating responses, rate-limit messaging)
+- ⬜ `organizations` module: org switcher, members, roles (Super Admin, Org Admin, Mentor, Student, Guest)
+- ⬜ `invitations` / `access-links` module: private, public guest, member invite, passwordless
+- ⬜ Route guards by auth + role (UX only; server enforces)
+
+### Sprint 3 — Schedules & attendance events (SRS §5)
+- ⬜ `schedules` module: recurring rules, one-off sessions, grace, breaks, exceptions, holidays
+- ⬜ Attendance event client: join/heartbeat/leave signalling (server-confirmed)
+- ⬜ Display lateness/status computed by server: On Time, Late, Absent, Partial, Excused, Pending Review
+
+### Sprint 4 — Dashboard, reports, CSV (SRS §6)
+- ⬜ `dashboard` module: today counts, connected time, punctuality, exceptions, filters
+- ⬜ `reports` module: mentor/student reports, trends, session detail, CSV export
+- ⬜ `attendance` corrections with mandatory reason (audited server-side)
+
+### Sprint 5 — 2D world (SRS §7 FR-VO-01..03, 06)
+- ⬜ `world` module: PixiJS map, avatars, movement over WebSocket, rooms, presence list
+- ⬜ Client prediction + server reconciliation; server rejects forbidden moves
+
+### Sprint 6 — Media (SRS §7 FR-VO-04, 05, 07)
+- ⬜ `media` module: LiveKit proximity audio, meetings, video, screen share, mute/camera/leave
+- ⬜ Media tokens issued by Laravel (short-lived, scoped)
+
+### Sprint 7 — Recording & Google Drive (SRS §8)
+- ⬜ `integrations/drive` module: connect/disconnect, folder selection, connection state
+- ⬜ `recordings` module: consent notice, start/stop, history, upload status (Pending → Uploaded/Failed), manual retry
+
+### Sprint 8 — Hardening (SRS §11, §12, §14 week 8)
+- ⬜ Accessibility pass (keyboard, focus, contrast, labels)
+- ⬜ Cross-tenant and permission E2E tests, load tests, monitoring, backups
+- ⬜ Pilot checklist
+
+### Later (P1/P2)
+- DMs & channels, custom avatars/furniture/themes, Google Calendar, billing & plans, AI summaries.
+
+## 3. Git flow
+
+- `main`: production releases only; tagged `vX.Y.Z`.
+- `develop`: integration branch; all features merge here via PR.
+- `feature/<sprint>-<short-name>` off `develop` (e.g. `feature/s2-phone-login`).
+- `release/X.Y.Z` off `develop` → merged into `main` + `develop`.
+- `hotfix/X.Y.Z` off `main` → merged into `main` + `develop`.
+- Conventional commits: `feat(auth): ...`, `fix(world): ...`, `chore(ci): ...`.
+- CI must be green before merge; no direct commits to `main` or `develop`.
+
+## 4. Open decisions (SRS §16 + frontend)
+
+| ID | Decision | Current assumption | Status |
+|---|---|---|---|
+| SRS-16 | Recording trigger, attendance expectation, Drive ownership, concurrency, market, retention | See SRS §16 recommendations | Open (product owner) |
+| FE-1 | Token storage | `tokenService` abstraction, persisted in `localStorage`. Safer alternative: Laravel Sanctum httpOnly cookie sessions. Swappable without touching modules. | Open |
+| FE-2 | Brand colours / typography | Neutral placeholder tokens until UI/UX is delivered | Waiting on UI/UX |
+| FE-3 | i18n / RTL | Not in SRS. Tokens use logical CSS properties so RTL can be added | Open |
+| FE-4 | Hosting / deploy target for CD | CI builds and publishes image to GHCR; deploy step pending | Open |
+
+## 5. Definition of Done per task (SRS §17 + plan compliance)
+
+Run this checklist after **every** task:
+
+1. Does the work belong to the current sprint in §2? If not, stop and flag it.
+2. Does it break any hard rule in §1?
+3. Does it follow [ARCHITECTURE.md](ARCHITECTURE.md): module MVC layout, atomic components, design tokens only (no raw colours), imports through module `index.ts`?
+4. `npm run lint`, `npm run typecheck`, `npm test`, `npm run build` all pass.
+5. Plan status updated in §2.
+6. Work lives on a `feature/*` branch, using conventional commits.
