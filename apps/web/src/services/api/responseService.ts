@@ -43,6 +43,8 @@ export class ApiError extends Error {
   readonly kind: ApiErrorKind
   readonly errors: ValidationErrors
   readonly retryAfterSeconds: number | null
+  /** Machine-readable error code from the API body (`{ code: "company_pending" }`), if any. */
+  readonly code: string | null
 
   constructor(params: {
     message: string
@@ -50,6 +52,7 @@ export class ApiError extends Error {
     kind: ApiErrorKind
     errors?: ValidationErrors
     retryAfterSeconds?: number | null
+    code?: string | null
   }) {
     super(params.message)
     this.name = 'ApiError'
@@ -57,6 +60,7 @@ export class ApiError extends Error {
     this.kind = params.kind
     this.errors = params.errors ?? {}
     this.retryAfterSeconds = params.retryAfterSeconds ?? null
+    this.code = params.code ?? null
   }
 
   /** First validation message for a field, if any (422 responses). */
@@ -142,6 +146,7 @@ export const responseService = {
         kind,
         errors,
         retryAfterSeconds: Number.isFinite(retryAfter) ? retryAfter : null,
+        code: typeof body.code === 'string' ? body.code : null,
       })
     }
 
