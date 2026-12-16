@@ -1,10 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import {
-  ChartLegend,
-  Panel,
-  StackedBarChart,
-  type ChartSeries,
-} from '@/shared/components/molecules'
+import { ChartLegend, Panel, BarChart, type ChartSeries } from '@/shared/components/molecules'
 import { adminMock } from '../../utils/admin.mock'
 
 /** Stacked bars of on time / late / absent for the last 14 days (mock). */
@@ -33,7 +28,7 @@ export function PunctualityPanel() {
       action={<ChartLegend series={series} />}
       className="h-full"
     >
-      <StackedBarChart percent data={data} series={series} xKey="day" className="mt-6" />
+      <BarChart percent data={data} series={series} xKey="day" className="mt-6" />
     </Panel>
   )
 }

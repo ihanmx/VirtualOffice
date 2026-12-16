@@ -1,69 +1,69 @@
-import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
+import {
+  Bar,
+  BarChart as RechartsBarChart,
+  CartesianGrid,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from 'recharts'
+import { CHART_TOOLTIP_STYLE, type ChartSeries } from './chart.config'
 
-export interface ChartSeries {
-  /** Data key in each row. */
-  key: string
-  label: string
-  /** Any CSS colour, ideally a token: `var(--vo-brand-gradient-to)`. */
-  color: string
-}
-
-export interface StackedBarChartProps {
+export interface BarChartProps {
   data: Record<string, string | number>[]
   series: ChartSeries[]
   /** Data key used for the X axis labels. */
   xKey: string
+  /** `stacked` = series on top of each other; `grouped` = side by side. */
+  layout?: 'stacked' | 'grouped'
+  /** Stacked only: each bar fills 100% (shares instead of counts). */
+  percent?: boolean
   height?: number
   showXAxis?: boolean
-  /** Stack each bar to 100% (shares instead of counts). */
-  percent?: boolean
   className?: string
 }
 
-/** Stacked bar chart (Recharts) styled with design tokens. First series sits at the bottom. */
-export function StackedBarChart({
+/** Bar chart (Recharts) styled with design tokens. Stacked: first series sits at the bottom. */
+export function BarChart({
   data,
   series,
   xKey,
+  layout = 'stacked',
+  percent = false,
   height = 220,
   showXAxis = false,
-  percent = false,
   className,
-}: StackedBarChartProps) {
+}: BarChartProps) {
+  const stacked = layout === 'stacked'
+
   return (
     <div className={className} style={{ height }}>
       <ResponsiveContainer width="100%" height="100%">
-        <BarChart
+        <RechartsBarChart
           data={data}
-          barCategoryGap="22%"
-          stackOffset={percent ? 'expand' : 'none'}
+          barCategoryGap={stacked ? '22%' : '20%'}
+          barGap={4}
+          stackOffset={stacked && percent ? 'expand' : 'none'}
           margin={{ top: 8, right: 0, bottom: 0, left: 0 }}
         >
           <CartesianGrid vertical={false} stroke="var(--vo-border-subtle)" />
           <XAxis dataKey={xKey} hide={!showXAxis} tickLine={false} axisLine={false} />
           <YAxis hide />
-          <Tooltip
-            cursor={{ fill: 'var(--vo-bg-subtle)' }}
-            contentStyle={{
-              borderRadius: 8,
-              border: '1px solid var(--vo-border-subtle)',
-              fontSize: 12,
-            }}
-          />
+          <Tooltip cursor={{ fill: 'var(--vo-bg-subtle)' }} contentStyle={CHART_TOOLTIP_STYLE} />
           {series.map((s, index) => (
             <Bar
               key={s.key}
               dataKey={s.key}
               name={s.label}
-              stackId="stack"
+              stackId={stacked ? 'stack' : undefined}
               fill={s.color}
-              stroke="var(--vo-white)"
-              strokeWidth={1}
-              radius={index === series.length - 1 ? [2, 2, 0, 0] : 0}
+              stroke={stacked ? 'var(--vo-white)' : undefined}
+              strokeWidth={stacked ? 1 : 0}
+              radius={!stacked || index === series.length - 1 ? [2, 2, 0, 0] : 0}
               isAnimationActive={false}
             />
           ))}
-        </BarChart>
+        </RechartsBarChart>
       </ResponsiveContainer>
     </div>
   )

@@ -875,6 +875,41 @@
         "timezone": "اختر منطقة زمنية",
         "days": "اختر يومًا واحدًا على الأقل"
       }
+    },
+    "reports": {
+      "subtitle": "المجدول مقابل الحضور، والالتزام بالموعد، ووقت الاتصال.",
+      "period": "فترة التقرير",
+      "periods": {
+        "daily": "يومي",
+        "weekly": "أسبوعي",
+        "monthly": "شهري"
+      },
+      "hoursTitle": "الساعات المجدولة مقابل ساعات الاتصال المؤكدة",
+      "trendTitle": "اتجاه الالتزام بالموعد",
+      "scheduled": "المجدول",
+      "connected": "المتصل",
+      "byMember": "حسب العضو",
+      "minutes": "{{count}} دقيقة",
+      "columns": {
+        "sessions": "الجلسات",
+        "punctuality": "الالتزام بالموعد",
+        "avgLateness": "متوسط التأخير",
+        "connected": "المتصل / المجدول",
+        "leftEarly": "غادر مبكرًا"
+      },
+      "email": {
+        "title": "جدولة البريد",
+        "description": "أرسل هذا التقرير تلقائيًا.",
+        "frequency": "التكرار",
+        "recipients": "المستلمون",
+        "recipientsHint": "افصل العناوين بفواصل.",
+        "submit": "جدولة التقرير",
+        "errors": {
+          "frequency": "اختر عدد مرات الإرسال",
+          "recipientsRequired": "أضف بريدًا واحدًا على الأقل",
+          "recipientsInvalid": "أحد العناوين غير صحيح"
+        }
+      }
     }
   },
   "chat": {

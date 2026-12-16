@@ -885,6 +885,41 @@
         "timezone": "Choose a timezone",
         "days": "Pick at least one day"
       }
+    },
+    "reports": {
+      "subtitle": "Scheduled vs attended, punctuality and connected time.",
+      "period": "Report period",
+      "periods": {
+        "daily": "Daily",
+        "weekly": "Weekly",
+        "monthly": "Monthly"
+      },
+      "hoursTitle": "Scheduled hours vs verified connected hours",
+      "trendTitle": "Punctuality trend",
+      "scheduled": "Scheduled",
+      "connected": "Connected",
+      "byMember": "By member",
+      "minutes": "{{count}} min",
+      "columns": {
+        "sessions": "Sessions",
+        "punctuality": "Punctuality",
+        "avgLateness": "Avg. lateness",
+        "connected": "Connected / scheduled",
+        "leftEarly": "Left early"
+      },
+      "email": {
+        "title": "Email schedule",
+        "description": "Send this report automatically.",
+        "frequency": "Frequency",
+        "recipients": "Recipients",
+        "recipientsHint": "Separate addresses with commas.",
+        "submit": "Schedule report",
+        "errors": {
+          "frequency": "Choose how often",
+          "recipientsRequired": "Add at least one email",
+          "recipientsInvalid": "One of the emails is not valid"
+        }
+      }
     }
   },
   "chat": {

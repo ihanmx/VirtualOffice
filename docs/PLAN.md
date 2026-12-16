@@ -58,8 +58,11 @@ Status legend: ⬜ not started · 🟨 in progress · ✅ done
 - ✅ Overview: stats, attendance by date (date picker), punctuality chart, review queue, live office, teams
 - ✅ UI libraries instead of hand-built widgets: Radix UI, Recharts, react-day-picker + date-fns,
   input-otp, usehooks-ts; forms on react-hook-form + zod resolver
-- ⬜ Virtual office · Messages · Today’s attendance · Schedules · Reports · Members · Students · Rooms ·
-  Recordings · Access links · Audit log · Plan & Billing · Preferences (routes exist, placeholders)
+- ✅ Virtual office (shared OfficeScene, call controls, create access link) · Messages (shared ChatPanel)
+- ✅ Today’s attendance (shared DataTable on TanStack Table, CSV export, adjust with reason)
+- ✅ Schedules (shared WeekCalendar on FullCalendar, new schedule) · Reports (BarChart/TrendChart, email schedule)
+- ⬜ Members · Students · Rooms · Recordings · Access links · Audit log · Plan & Billing · Preferences
+  (routes exist, placeholders)
 
 ### Sprint 1 — Specs (SRS §14 week 1)
 - ⬜ UX wireframes received and mapped to routes

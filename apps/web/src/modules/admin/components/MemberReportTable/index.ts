@@ -1,0 +1,1 @@
+export { MemberReportTable } from './MemberReportTable'

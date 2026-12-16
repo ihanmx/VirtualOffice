@@ -79,3 +79,27 @@ export type ScheduleAudience = 'mentors' | 'students'
 export interface ScheduleSession extends WeeklySession {
   audience: ScheduleAudience
 }
+
+export type ReportPeriod = 'daily' | 'weekly' | 'monthly'
+
+/** One member's totals for the selected report period. */
+export interface MemberReport extends Person {
+  id: string
+  role: MemberRole
+  team: TeamKey
+  sessionsAttended: number
+  sessionsScheduled: number
+  punctuality: number
+  avgLatenessMin: number
+  connectedHours: number
+  scheduledHours: number
+  leftEarly: number
+}
+
+export interface ReportData {
+  /** Bars: scheduled vs verified connected hours per bucket. */
+  hours: { label: string; scheduled: number; connected: number }[]
+  /** Line: punctuality % per bucket. */
+  punctuality: { label: string; value: number }[]
+  members: MemberReport[]
+}
