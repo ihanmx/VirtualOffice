@@ -34,7 +34,7 @@ export function MessageThread({ messages }: { messages: ChatMessage[] }) {
                   className="mt-0.5 size-8"
                 />
                 <div className="min-w-0">
-                  <p className="text-body-3 text-fg-default">
+                  <p className="text-body-4 text-fg-default">
                     <time dateTime={message.sentAt.toISOString()}>
                       {format(message.sentAt, 'HH:mm')}
                     </time>

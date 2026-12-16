@@ -6,9 +6,9 @@ export function AttendanceSummary({ counts }: { counts: Record<AttendanceStatus,
   return (
     <ul className="grid grid-cols-2 gap-6 sm:grid-cols-3 xl:grid-cols-6">
       {ATTENDANCE_STATUSES.map((status) => (
-        <li key={status} className="flex flex-col gap-4 rounded-24 bg-surface p-4 pb-7">
+        <li key={status} className="flex flex-col gap-4 rounded-24 bg-surface p-4 pb-6">
           <AttendanceBadge status={status} className="self-start" />
-          <span className="text-h2 font-bold text-fg-default">{counts[status]}</span>
+          <span className="text-h3 font-bold text-fg-default">{counts[status]}</span>
         </li>
       ))}
     </ul>
