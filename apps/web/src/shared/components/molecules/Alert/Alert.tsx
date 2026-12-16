@@ -9,6 +9,8 @@ const alertVariants = cva('rounded-8 px-4 py-3.5 text-body-3 font-medium', {
       success: 'bg-success-subtle text-success',
       warning: 'bg-warning-subtle text-warning',
       error: 'bg-error-subtle text-error',
+      /** Calm explanatory note (dashboard footers, e.g. Access links). */
+      note: 'rounded-16 border border-brand-to/15 bg-brand-to/8 px-4 py-5 font-normal text-fg-slate',
     },
   },
   defaultVariants: { tone: 'info' },

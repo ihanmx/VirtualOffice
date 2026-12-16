@@ -1073,6 +1073,46 @@
         "description": "New recordings will wait as Pending until you reconnect. Files already in Drive stay there.",
         "keep": "Keep connected"
       }
+    },
+    "accessLinks": {
+      "title": "Access links",
+      "subtitle": "Every link is scoped, can expire and can be revoked.",
+      "create": "Create link",
+      "empty": "No access links yet.",
+      "never": "Never expires",
+      "minutesAfterIssue_one": "{{count}} minute",
+      "minutesAfterIssue_other": "{{count}} minutes",
+      "noCap": "No cap",
+      "revoke": "Revoke",
+      "note": "A private link still requires sign-in and membership. A guest link has an expiry, a participant cap and host approval. A passwordless link works once, for one person.",
+      "stats": {
+        "active": "Active links",
+        "guests": "Guests this month",
+        "revoked": "Revoked links"
+      },
+      "columns": {
+        "link": "Link",
+        "type": "Type",
+        "destination": "Destination",
+        "expires": "Expires",
+        "usage": "Usage"
+      },
+      "types": {
+        "private": "Private space",
+        "guest": "Public guest",
+        "invitation": "Member invite",
+        "passwordless": "Passwordless"
+      },
+      "status": {
+        "active": "Active",
+        "used": "Used",
+        "expired": "Expired",
+        "revoked": "Revoked"
+      },
+      "revokeDialog": {
+        "title": "Revoke this link?",
+        "description": "{{url}} stops working right away. People already inside are not removed."
+      }
     }
   },
   "presence": {

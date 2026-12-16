@@ -1067,6 +1067,50 @@
         "description": "ستنتظر التسجيلات الجديدة كمعلّقة حتى تعيد الربط. الملفات الموجودة في Drive تبقى كما هي.",
         "keep": "إبقاء الاتصال"
       }
+    },
+    "accessLinks": {
+      "title": "روابط الدخول",
+      "subtitle": "كل رابط محدد النطاق، وله مدة صلاحية، ويمكن إلغاؤه.",
+      "create": "إنشاء رابط",
+      "empty": "لا توجد روابط دخول بعد.",
+      "never": "لا تنتهي صلاحيته",
+      "minutesAfterIssue_zero": "{{count}} دقيقة",
+      "minutesAfterIssue_one": "دقيقة واحدة",
+      "minutesAfterIssue_two": "دقيقتان",
+      "minutesAfterIssue_few": "{{count}} دقائق",
+      "minutesAfterIssue_many": "{{count}} دقيقة",
+      "minutesAfterIssue_other": "{{count}} دقيقة",
+      "noCap": "بلا حد",
+      "revoke": "إلغاء",
+      "note": "الرابط الخاص يتطلب تسجيل الدخول والعضوية. رابط الضيف له مدة صلاحية وحد للمشاركين وموافقة المضيف. الرابط بدون كلمة مرور يعمل مرة واحدة لشخص واحد.",
+      "stats": {
+        "active": "الروابط النشطة",
+        "guests": "الضيوف هذا الشهر",
+        "revoked": "الروابط الملغاة"
+      },
+      "columns": {
+        "link": "الرابط",
+        "type": "النوع",
+        "destination": "الوجهة",
+        "expires": "تنتهي",
+        "usage": "الاستخدام"
+      },
+      "types": {
+        "private": "مساحة خاصة",
+        "guest": "ضيف عام",
+        "invitation": "دعوة عضو",
+        "passwordless": "بدون كلمة مرور"
+      },
+      "status": {
+        "active": "نشط",
+        "used": "مستخدم",
+        "expired": "منتهي",
+        "revoked": "ملغى"
+      },
+      "revokeDialog": {
+        "title": "إلغاء هذا الرابط؟",
+        "description": "سيتوقف {{url}} عن العمل فورًا. من هم بالداخل لن يُخرَجوا."
+      }
     }
   },
   "presence": {

@@ -19,3 +19,6 @@ export const accessLinkSchema = z.object({
 })
 
 export type AccessLinkForm = z.input<typeof accessLinkSchema>
+export type AccessLinkValues = Omit<z.output<typeof accessLinkSchema>, 'type'> & {
+  type: (typeof ACCESS_LINK_TYPES)[number]
+}

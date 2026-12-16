@@ -16,6 +16,7 @@ import {
   accessLinkSchema,
   PARTICIPANT_CAP,
   type AccessLinkForm,
+  type AccessLinkValues,
 } from '../../schema/accessLink.schema'
 import { adminMock } from '../../utils/admin.mock'
 
@@ -24,10 +25,16 @@ const PERMISSIONS = ['hostApproval', 'microphone', 'camera', 'screenShare', 'cha
 export interface CreateAccessLinkDialogProps {
   open: boolean
   onOpenChange: (open: boolean) => void
+  /** Called with the validated form (UI only: the server creates the real link). */
+  onCreate?: (link: AccessLinkValues) => void
 }
 
-/** "Create access link" dialog — UI only (the link is not created yet). */
-export function CreateAccessLinkDialog({ open, onOpenChange }: CreateAccessLinkDialogProps) {
+/** "Create access link" dialog — scoped link with expiry, cap and permissions. */
+export function CreateAccessLinkDialog({
+  open,
+  onOpenChange,
+  onCreate,
+}: CreateAccessLinkDialogProps) {
   const { t } = useTranslation()
   const today = useToday()
   const {
@@ -61,7 +68,11 @@ export function CreateAccessLinkDialog({ open, onOpenChange }: CreateAccessLinkD
   }
 
   // TODO(api): create the link when the backend is connected.
-  const onSubmit = handleSubmit(close)
+  const onSubmit = handleSubmit((values) => {
+    // The resolver already validated the values, so `type` is one of ACCESS_LINK_TYPES.
+    onCreate?.(values as AccessLinkValues)
+    close()
+  })
 
   return (
     <Modal

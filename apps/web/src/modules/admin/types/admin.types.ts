@@ -194,6 +194,30 @@ export interface DriveConnection {
   folder: string
 }
 
+export type AccessLinkStatus = 'active' | 'used' | 'expired' | 'revoked'
+
+/** Scoped access link (SRS §4.4): guests never inherit member identity. */
+export interface AccessLink {
+  id: string
+  /** Shown shortened, e.g. "cirvo.app/g/open-day". */
+  url: string
+  type: AccessLinkType
+  destination: string
+  /** ISO date; absent = never expires (unless `expiresInMin`). */
+  expiresAt?: string
+  /** Passwordless links expire minutes after issue. */
+  expiresInMin?: number
+  uses: number
+  /** Participant cap; absent = no cap. */
+  cap?: number
+  status: AccessLinkStatus
+}
+
+export interface AccessLinkStats {
+  guestsThisMonth: number
+  revoked: number
+}
+
 export interface ReportData {
   /** Bars: scheduled vs verified connected hours per bucket. */
   hours: { label: string; scheduled: number; connected: number }[]
