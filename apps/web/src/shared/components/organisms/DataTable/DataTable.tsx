@@ -63,7 +63,7 @@ export function DataTable<T>({
                     scope="col"
                     aria-sort={sorted ? (sorted === 'asc' ? 'ascending' : 'descending') : undefined}
                     className={cn(
-                      'bg-background-primary px-3 py-3 text-start text-body-4 font-normal text-fg-slate',
+                      'bg-surface-tint px-3 py-3 text-start text-body-4 font-normal text-fg-slate',
                       index === 0 && 'rounded-s-12 ps-5',
                       index === group.headers.length - 1 && 'rounded-e-12',
                     )}
@@ -94,7 +94,7 @@ export function DataTable<T>({
                 <td
                   key={cell.id}
                   className={cn(
-                    'bg-background-primary/50 px-3 py-3 text-body-3 whitespace-nowrap text-fg-default',
+                    'bg-surface-tint px-3 py-3 text-body-3 whitespace-nowrap text-fg-default',
                     index === 0 && 'rounded-s-12 ps-5',
                     index === cells.length - 1 && 'rounded-e-12',
                   )}

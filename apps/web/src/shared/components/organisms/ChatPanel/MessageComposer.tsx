@@ -26,10 +26,10 @@ export function MessageComposer({ onSend }: { onSend: (body: string) => void }) 
         aria-label={t('chat.placeholder')}
         placeholder={t('chat.placeholder')}
         autoComplete="off"
-        className="border-line-soft bg-background-primary/50 placeholder:text-fg-slate"
+        className="border-line-soft bg-surface-tint text-body-2 placeholder:text-fg-slate"
         {...register('body')}
       />
-      <Button type="submit" size="md" className="h-12 px-4">
+      <Button type="submit" size="md" className="h-12 px-4 text-body-1">
         {t('chat.send')}
       </Button>
     </form>

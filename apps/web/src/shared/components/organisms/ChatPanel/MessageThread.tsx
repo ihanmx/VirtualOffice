@@ -34,13 +34,13 @@ export function MessageThread({ messages }: { messages: ChatMessage[] }) {
                   className="mt-0.5 size-8"
                 />
                 <div className="min-w-0">
-                  <p className="text-body-4 text-fg-default">
+                  <p className="text-body-3 text-fg-default">
                     <time dateTime={message.sentAt.toISOString()}>
                       {format(message.sentAt, 'HH:mm')}
                     </time>
                     <span className="ms-1.5 font-semibold">{message.author}</span>
                   </p>
-                  <p className="mt-2 inline-block rounded-12 border border-line-soft bg-background-primary/50 px-3.5 py-2.5 text-body-2 text-fg-default">
+                  <p className="mt-2 inline-block rounded-12 border border-line-soft bg-surface-tint px-3.5 py-2.5 text-body-2 text-fg-default">
                     {message.body}
                   </p>
                 </div>

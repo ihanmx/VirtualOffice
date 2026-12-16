@@ -112,6 +112,8 @@
   --vo-event-pink: #e86fd0;
   --vo-event-amber: #f2a93b;
   --vo-web-night-card: #1b1f4a;
+  /* Pale blue fill: table header/rows, chat bubbles and composer (dashboard designs) */
+  --vo-surface-tint: #f7f9fe;
 }
 
 @theme inline {
@@ -217,6 +219,7 @@
   --color-fg-accent: var(--vo-web-link-active);
   --color-line-soft: var(--vo-web-line);
   --color-night-card: var(--vo-web-night-card);
+  --color-surface-tint: var(--vo-surface-tint);
 
   /*
    * Typography — sizes from the "Typography Primitives" + "Text Styles" boards.

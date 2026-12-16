@@ -37,7 +37,9 @@ export function ConversationList({ conversations, activeId, onSelect }: Conversa
                         'flex w-full cursor-pointer items-center gap-2.5 rounded-8 px-2.5 py-2 text-start text-body-3 transition-colors',
                         active
                           ? 'bg-background-primary font-semibold text-fg-default'
-                          : 'text-fg-slate hover:bg-background',
+                          : conversation.kind === 'direct'
+                            ? 'font-semibold text-fg-default hover:bg-background'
+                            : 'text-fg-slate hover:bg-background',
                       )}
                     >
                       {conversation.kind === 'direct' ? (

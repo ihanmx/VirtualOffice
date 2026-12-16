@@ -1,8 +1,9 @@
 import arLocale from '@fullcalendar/core/locales/ar'
 import FullCalendar from '@fullcalendar/react'
 import timeGridPlugin from '@fullcalendar/timegrid'
-import { useMemo } from 'react'
+import { useMemo, useRef, type RefObject } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useResizeObserver } from 'usehooks-ts'
 import type { CalendarClosure, SessionColor, WeeklySession } from '@/shared/types/schedule'
 import './week-calendar.css'
 
@@ -36,6 +37,14 @@ export function WeekCalendar({
 }: WeekCalendarProps) {
   const { t, i18n } = useTranslation()
   const arabic = i18n.language === 'ar'
+  const containerRef = useRef<HTMLDivElement>(null)
+  const calendarRef = useRef<FullCalendar>(null)
+  // FullCalendar only re-measures on window resize; follow the container (sidebar, scrollbar, fonts).
+  useResizeObserver({
+    // usehooks-ts types predate React 19's nullable RefObject.
+    ref: containerRef as RefObject<HTMLDivElement>,
+    onResize: () => calendarRef.current?.getApi().updateSize(),
+  })
   const fmt = useMemo(
     () => ({
       weekday: new Intl.DateTimeFormat(i18n.language, { weekday: 'short' }),
@@ -70,8 +79,12 @@ export function WeekCalendar({
   )
 
   return (
-    <div className="vo-week-calendar rounded-24 border border-line-subtle bg-surface">
+    <div
+      ref={containerRef}
+      className="vo-week-calendar rounded-24 border border-line-subtle bg-surface"
+    >
       <FullCalendar
+        ref={calendarRef}
         plugins={[timeGridPlugin]}
         initialView="timeGridWeek"
         headerToolbar={false}

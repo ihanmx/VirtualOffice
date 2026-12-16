@@ -105,7 +105,7 @@ export function AttendanceTable({ records, onAdjust }: AttendanceTableProps) {
           <Button
             variant="neutral"
             size="md"
-            className="border-line-strong px-4 text-fg-slate"
+            className="border-line-strong px-3 text-body-1 text-fg-slate"
             onClick={() => onAdjust(row.original)}
           >
             {t('admin.attendance.adjust')}

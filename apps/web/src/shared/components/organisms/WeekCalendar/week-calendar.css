@@ -37,6 +37,12 @@
   margin: 0 4px;
 }
 
+/* Inset each event vertically so back-to-back sessions keep a visible gap. */
+.vo-week-calendar .fc .fc-timegrid-event-harness > .fc-timegrid-event {
+  top: 2px;
+  bottom: 2px;
+}
+
 .vo-week-calendar .fc .fc-bg-event {
   display: flex;
   align-items: center;
