@@ -1,8 +1,9 @@
-﻿import { useTranslation } from 'react-i18next'
+import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { paths } from '@/app/router/paths'
 import { buttonVariants } from '@/shared/components/atoms'
-import { OfficeIllustration } from './OfficeIllustration'
+import { OfficeScene } from '@/shared/components/organisms'
+import { LiveToast } from './LiveToast'
 import '../../styles/motion.css'
 
 /** Home hero — source: docs/ui/01-web/Home page.png (first section) + motion spec. */
@@ -38,7 +39,20 @@ export function HeroSection() {
           </div>
         </div>
 
-        <OfficeIllustration />
+        <OfficeScene alt={t('home.hero.illustrationAlt')} className="hero-card">
+          <LiveToast
+            tone="success"
+            title={t('home.hero.toastJoinTitle')}
+            body={t('home.hero.toastJoinBody')}
+            className="hero-toast-1 start-[2.7%] top-[3.4%]"
+          />
+          <LiveToast
+            tone="info"
+            title={t('home.hero.toastRecordingTitle')}
+            body={t('home.hero.toastRecordingBody')}
+            className="hero-toast-2 end-[2.7%] bottom-[3.4%]"
+          />
+        </OfficeScene>
       </div>
     </section>
   )

@@ -4,12 +4,12 @@ import { ComingSoon } from '@/shared/components/molecules'
 import type { DashboardRouteHandle } from '@/shared/components/templates'
 import { AdminLayout } from './components/AdminLayout'
 import { AdminOverviewPage } from './pages/AdminOverviewPage'
+import { VirtualOfficePage } from './pages/VirtualOfficePage'
 
 const page = (titleKey: string): DashboardRouteHandle => ({ titleKey })
 
 /** Admin pages not built yet: route exists, shows the placeholder. */
 const PLANNED: [string, string][] = [
-  [paths.admin.office, 'admin.nav.office'],
   [paths.admin.messages, 'admin.nav.messages'],
   [paths.admin.attendanceToday, 'admin.nav.attendanceToday'],
   [paths.admin.schedules, 'admin.nav.schedules'],
@@ -30,6 +30,7 @@ export const adminRoutes: RouteObject[] = [
     element: <AdminLayout />,
     children: [
       { path: paths.admin.overview, element: <AdminOverviewPage />, handle: page('admin.title') },
+      { path: paths.admin.office, element: <VirtualOfficePage />, handle: page('admin.title') },
       ...PLANNED.map(([path, titleKey]) => ({
         path,
         element: <ComingSoon />,

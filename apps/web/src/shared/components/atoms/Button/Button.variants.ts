@@ -40,6 +40,11 @@ export const buttonVariants = cva(
           'hover:bg-action-ghost-hover hover:text-fg-default active:bg-action-ghost',
           'disabled:border-line-disabled disabled:text-fg-disabled',
         ],
+        /** Destructive action (Leave call, Delete…). */
+        danger: [
+          'bg-error text-white hover:bg-error-hover active:bg-error-pressed',
+          'disabled:bg-action-primary-disabled',
+        ],
         link: [
           'bg-transparent text-fg-primary',
           'hover:text-action-primary-hover active:text-action-primary-pressed',
