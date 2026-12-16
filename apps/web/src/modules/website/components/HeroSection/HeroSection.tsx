@@ -11,7 +11,7 @@ export function HeroSection() {
 
   return (
     <section className="bg-web-hero">
-      <div className="mx-auto grid max-w-320 items-center gap-12 px-6 py-14 lg:grid-cols-2 lg:gap-10 lg:pt-18 lg:pb-22 xl:px-0">
+      <div className="web-container grid items-center gap-12 py-14 lg:grid-cols-2 lg:gap-10 lg:pt-18 lg:pb-22">
         <div>
           <h1 className="hero-title max-w-155 text-h2 font-bold text-fg-default sm:text-title-3 lg:text-title-2">
             {t('home.hero.title')}

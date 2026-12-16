@@ -64,7 +64,7 @@ export function SiteHeader() {
 
   return (
     <header className="relative z-20 bg-surface">
-      <div className="mx-auto flex h-21 max-w-320 items-center justify-between gap-6 px-6 xl:px-0">
+      <div className="web-container flex h-21 items-center justify-between gap-6">
         <Link to={paths.home} className="ps-2.5">
           <Logo size="sm" />
         </Link>

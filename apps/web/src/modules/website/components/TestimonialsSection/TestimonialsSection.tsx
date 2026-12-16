@@ -21,7 +21,7 @@ export function TestimonialsSection() {
 
   return (
     <section className="overflow-hidden bg-background py-20 lg:py-24">
-      <div className="mx-auto max-w-320 px-6 xl:px-0">
+      <div className="web-container">
         <SectionHeading
           title={t('home.testimonials.title')}
           subtitle={t('home.testimonials.subtitle')}

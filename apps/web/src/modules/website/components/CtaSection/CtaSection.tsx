@@ -9,8 +9,8 @@ export function CtaSection() {
   const { t } = useTranslation()
 
   return (
-    <section className="bg-surface px-6 py-20 xl:px-0">
-      <div className="relative mx-auto flex max-w-320 items-center justify-between gap-10 overflow-hidden rounded-[32px] bg-brand-night px-8 py-14 sm:px-14">
+    <section className="web-container bg-surface py-20">
+      <div className="relative flex items-center justify-between gap-10 overflow-hidden rounded-[32px] bg-brand-night px-8 py-14 sm:px-14">
         <span
           aria-hidden="true"
           className="pointer-events-none absolute start-1/3 top-1/2 h-60 w-3/5 -translate-y-1/4 rounded-full bg-brand-night-glow blur-3xl"

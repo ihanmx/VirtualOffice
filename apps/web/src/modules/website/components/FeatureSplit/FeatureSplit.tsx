@@ -39,7 +39,7 @@ export function FeatureSplit({
 }: FeatureSplitProps) {
   return (
     <section className={cn('bg-surface py-20 lg:py-24', className)}>
-      <div className="mx-auto grid max-w-320 items-center gap-12 px-6 lg:grid-cols-2 lg:gap-18 xl:px-0">
+      <div className="web-container grid items-center gap-12 lg:grid-cols-2 lg:gap-18">
         <div className={cn(reverse && 'lg:order-2')}>
           <h2 className="max-w-135 text-h5 font-bold text-fg-default sm:text-h4">{title}</h2>
           <p className="mt-4 max-w-135 text-body-1 text-fg-slate">{subtitle}</p>

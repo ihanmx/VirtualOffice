@@ -36,7 +36,7 @@ export function ValuesSection() {
 
   return (
     <section className="bg-background py-20 lg:py-24">
-      <div className="mx-auto max-w-320 px-6 xl:px-0">
+      <div className="web-container">
         <SectionHeading title={t('about.values.title')} />
         <div className="mt-12 grid items-start gap-8 lg:grid-cols-[514px_1fr]">
           <div role="tablist" aria-orientation="vertical" className="flex flex-col gap-6">

@@ -8,7 +8,7 @@ export function PricingSection() {
 
   return (
     <section className="bg-background py-20 lg:py-24">
-      <div className="mx-auto max-w-320 px-6 xl:px-0">
+      <div className="web-container">
         <SectionHeading title={t('home.pricing.title')} subtitle={t('home.pricing.subtitle')} />
         <div className="mt-10">
           <PlanCards />

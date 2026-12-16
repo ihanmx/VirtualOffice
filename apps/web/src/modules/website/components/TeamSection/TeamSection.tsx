@@ -21,7 +21,7 @@ export function TeamSection() {
 
   return (
     <section className="bg-surface py-20 lg:py-24">
-      <div className="mx-auto max-w-320 px-6 xl:px-0">
+      <div className="web-container">
         <SectionHeading title={t('about.team.title')} />
         <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {members.map((member, index) => (

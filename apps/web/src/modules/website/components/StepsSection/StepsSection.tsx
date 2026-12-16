@@ -14,7 +14,7 @@ export function StepsSection() {
 
   return (
     <section className="bg-surface py-20 lg:pt-24 lg:pb-44">
-      <div className="mx-auto max-w-320 px-6 xl:px-0">
+      <div className="web-container">
         <SectionHeading title={t('home.steps.title')} subtitle={t('home.steps.subtitle')} />
         <ol className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {steps.map((step, index) => (

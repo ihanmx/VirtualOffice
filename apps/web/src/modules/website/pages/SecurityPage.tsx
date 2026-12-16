@@ -65,7 +65,7 @@ export function SecurityPage() {
       </PageIntro>
 
       <section className="bg-surface py-20 lg:py-24">
-        <div className="mx-auto max-w-320 px-6 xl:px-0">
+        <div className="web-container">
           <SectionHeading title={t('security.protect.title')} />
           <div className="mt-8 grid gap-6 lg:grid-cols-2">
             {columns.map((items, column) => (

@@ -303,6 +303,17 @@
   );
 }
 
+/* Website page container: 80px side margins as in the 1440 design, grows with the screen (max 1920). */
+@utility web-container {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 120rem;
+  padding-inline: 1.5rem;
+  @media (width >= 64rem) {
+    padding-inline: 5rem;
+  }
+}
+
 /* Website hero background (light lavender → sky, left to right) */
 @utility bg-web-hero {
   background-image: linear-gradient(

@@ -19,7 +19,7 @@ export function DetailsSection() {
 
   return (
     <section className="bg-background py-20 lg:py-24">
-      <div className="mx-auto max-w-320 px-6 xl:px-0">
+      <div className="web-container">
         <SectionHeading
           title={t('features.details.title')}
           subtitle={t('features.details.subtitle')}

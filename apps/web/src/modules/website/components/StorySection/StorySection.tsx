@@ -9,7 +9,7 @@ export function StorySection() {
 
   return (
     <section className="bg-surface py-20 lg:py-24">
-      <div className="mx-auto grid max-w-320 items-center gap-12 px-6 lg:grid-cols-2 lg:gap-14 xl:px-0">
+      <div className="web-container grid items-center gap-12 lg:grid-cols-2 lg:gap-14">
         <div>
           <h2 className="text-h5 font-bold text-fg-default sm:text-h4">{t('about.story.title')}</h2>
           {paragraphs.map((paragraph) => (

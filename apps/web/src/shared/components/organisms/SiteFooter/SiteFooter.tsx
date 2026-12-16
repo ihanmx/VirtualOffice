@@ -37,7 +37,7 @@ export function SiteFooter() {
 
   return (
     <footer className="bg-surface">
-      <div className="mx-auto grid max-w-320 gap-10 px-6 pt-10 pb-16 sm:grid-cols-2 lg:grid-cols-[1fr_auto_auto_auto] lg:gap-x-64 xl:px-0">
+      <div className="web-container grid gap-10 pt-10 pb-16 sm:grid-cols-2 lg:grid-cols-[1fr_auto_auto_auto] lg:gap-x-64">
         <div>
           <Link to={paths.home} className="ps-2.5">
             <Logo size="sm" />

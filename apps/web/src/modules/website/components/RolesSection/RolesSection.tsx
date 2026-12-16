@@ -14,7 +14,7 @@ export function RolesSection() {
 
   return (
     <section className="bg-brand-night py-20 lg:py-24">
-      <div className="mx-auto max-w-320 px-6 xl:px-0">
+      <div className="web-container">
         <SectionHeading
           tone="dark"
           title={t('home.roles.title')}

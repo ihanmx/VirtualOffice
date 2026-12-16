@@ -13,7 +13,7 @@ export interface PageIntroProps {
 export function PageIntro({ badge, title, subtitle, children }: PageIntroProps) {
   return (
     <section className="bg-web-hero">
-      <div className="mx-auto flex max-w-320 flex-col items-center px-6 pt-16 pb-20 text-center xl:px-0">
+      <div className="web-container flex flex-col items-center pt-16 pb-20 text-center">
         {badge && (
           <span className="hero-rise-1 mb-4 rounded-full bg-surface-primary px-8 py-2.5 text-body-2 font-semibold text-fg-primary">
             {badge}

@@ -81,7 +81,7 @@ export function FeaturePartsSection() {
 
   return (
     <section className="bg-surface py-20 lg:py-24">
-      <div className="mx-auto max-w-320 px-6 xl:px-0">
+      <div className="web-container">
         <SectionHeading title={t('features.parts.title')} subtitle={t('features.parts.subtitle')} />
 
         <div className="mt-12 grid gap-6 lg:grid-cols-3">

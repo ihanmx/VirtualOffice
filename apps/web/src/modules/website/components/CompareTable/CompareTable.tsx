@@ -59,7 +59,7 @@ export function CompareTable() {
 
   return (
     <section className="bg-surface py-20 lg:py-24">
-      <div className="mx-auto max-w-320 px-6 xl:px-0">
+      <div className="web-container">
         <SectionHeading
           title={t('pricing.compare.title')}
           subtitle={t('pricing.compare.subtitle')}

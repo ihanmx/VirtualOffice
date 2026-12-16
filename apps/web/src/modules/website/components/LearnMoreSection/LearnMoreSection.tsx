@@ -32,7 +32,7 @@ export function LearnMoreSection() {
           aria-hidden="true"
           className="absolute inset-x-0 top-18 hidden h-3.5 bg-brand-gradient lg:block"
         />
-        <ul className="relative mx-auto grid max-w-320 gap-6 px-6 lg:grid-cols-3 xl:px-0">
+        <ul className="relative web-container grid gap-6 lg:grid-cols-3">
           {items.map((item, index) => {
             const card = CARDS[index] ?? CARDS[0]!
             const Icon = card.icon
