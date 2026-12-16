@@ -855,6 +855,36 @@
         "reason": "Reason",
         "reasonError": "Write a reason (at least 5 characters)"
       }
+    },
+    "schedules": {
+      "subtitle": "Recurring weekly sessions in {{timezone}}. Changes apply forward; past reports keep their original policy.",
+      "audience": "Audience",
+      "everyone": "Everyone",
+      "students": "Students",
+      "new": "New schedule",
+      "create": "Create schedule",
+      "dialogDescription": "Repeats every week until you change it.",
+      "target": "Members or team",
+      "start": "Start",
+      "end": "End",
+      "grace": "Grace period (min)",
+      "lessGrace": "Shorter grace period",
+      "moreGrace": "Longer grace period",
+      "timezone": "Timezone",
+      "days": "Days",
+      "targets": {
+        "frontend": "Frontend cohort",
+        "backend": "Backend cohort",
+        "uiux": "UI/UX studio",
+        "mentors": "Mentors"
+      },
+      "errors": {
+        "target": "Choose members or a team",
+        "time": "Enter a time",
+        "endAfterStart": "End must be after start",
+        "timezone": "Choose a timezone",
+        "days": "Pick at least one day"
+      }
     }
   },
   "chat": {
@@ -883,5 +913,8 @@
     "description": "Copy it into a spreadsheet. Respects your role and timezone.",
     "copy": "Copy CSV",
     "copied": "Copied"
+  },
+  "schedule": {
+    "grace": "{{count}} min grace"
   }
 }

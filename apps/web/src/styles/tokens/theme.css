@@ -108,6 +108,9 @@
   --vo-web-hero-from: #fcfcfe;
   --vo-web-hero-to: #d7e8fd;
   --vo-web-line: #dde3f2;
+  /* Calendar session colours (schedules design) */
+  --vo-event-pink: #e86fd0;
+  --vo-event-amber: #f2a93b;
   --vo-web-night-card: #1b1f4a;
 }
 

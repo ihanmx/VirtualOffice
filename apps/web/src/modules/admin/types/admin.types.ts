@@ -1,4 +1,5 @@
 import type { AvatarTone } from '@/shared/components/atoms'
+import type { WeeklySession } from '@/shared/types/schedule'
 import type { AttendanceStatus } from '@/shared/utils/attendance'
 
 export type TeamFilter = 'all' | 'frontend' | 'backend' | 'uiux'
@@ -71,4 +72,10 @@ export interface AttendanceRecord extends Person {
   scheduledMin: number
   disconnects: number
   status: AttendanceStatus
+}
+
+export type ScheduleAudience = 'mentors' | 'students'
+
+export interface ScheduleSession extends WeeklySession {
+  audience: ScheduleAudience
 }

@@ -1,10 +1,9 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { addDays } from 'date-fns'
-import { Minus, Plus } from 'lucide-react'
 import { Controller, useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { Button, Select, Switch } from '@/shared/components/atoms'
-import { DatePicker, FormField, Modal } from '@/shared/components/molecules'
+import { DatePicker, FormField, Modal, NumberStepper } from '@/shared/components/molecules'
 import { useToday } from '@/shared/hooks/useToday'
 import {
   ACCESS_LINK_TYPES,
@@ -137,33 +136,15 @@ export function CreateAccessLinkDialog({ open, onOpenChange }: CreateAccessLinkD
               control={control}
               name="participantCap"
               render={({ field }) => (
-                <div className="flex h-12 items-center justify-center gap-6 rounded-12 border border-line-strong">
-                  <button
-                    type="button"
-                    aria-label={t('admin.office.link.decrease')}
-                    disabled={field.value <= PARTICIPANT_CAP.min}
-                    onClick={() => field.onChange(field.value - 1)}
-                    className="cursor-pointer rounded-8 p-1 text-fg-slate hover:text-fg-default disabled:opacity-40"
-                  >
-                    <Minus aria-hidden="true" className="size-5" />
-                  </button>
-                  <output
-                    id="link-cap"
-                    aria-live="polite"
-                    className="min-w-8 text-center text-body-3"
-                  >
-                    {field.value}
-                  </output>
-                  <button
-                    type="button"
-                    aria-label={t('admin.office.link.increase')}
-                    disabled={field.value >= PARTICIPANT_CAP.max}
-                    onClick={() => field.onChange(field.value + 1)}
-                    className="cursor-pointer rounded-8 p-1 text-fg-slate hover:text-fg-default disabled:opacity-40"
-                  >
-                    <Plus aria-hidden="true" className="size-5" />
-                  </button>
-                </div>
+                <NumberStepper
+                  id="link-cap"
+                  value={field.value}
+                  onChange={field.onChange}
+                  min={PARTICIPANT_CAP.min}
+                  max={PARTICIPANT_CAP.max}
+                  decreaseLabel={t('admin.office.link.decrease')}
+                  increaseLabel={t('admin.office.link.increase')}
+                />
               )}
             />
           </FormField>
