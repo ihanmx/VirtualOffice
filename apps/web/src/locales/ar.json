@@ -684,7 +684,9 @@
       "evening": "مساء الخير، {{name}}"
     },
     "countryCode": "رمز الدولة",
-    "cancel": "إلغاء"
+    "cancel": "إلغاء",
+    "close": "إغلاق",
+    "save": "حفظ"
   },
   "dashboard": {
     "navLabel": "تنقل لوحة التحكم"
@@ -724,12 +726,6 @@
       "frontend": "الواجهة الأمامية",
       "backend": "الواجهة الخلفية",
       "uiux": "UI/UX"
-    },
-    "status": {
-      "pending": "قيد المراجعة",
-      "partial": "جزئي",
-      "late": "متأخر",
-      "absent": "غائب"
     },
     "overview": {
       "teamFilter": "الفريق",
@@ -820,6 +816,35 @@
           "expires": "اختر تاريخ الانتهاء"
         }
       }
+    },
+    "roles": {
+      "mentor": "مرشد",
+      "student": "طالب"
+    },
+    "attendance": {
+      "subtitle": "تصبح الحالات نهائية فقط بعد انتهاء كل جلسة ونافذة التحقق الخاصة بها.",
+      "date": "التاريخ",
+      "role": "الدور",
+      "allRoles": "كل الأدوار",
+      "allStatuses": "كل الحالات",
+      "adjust": "تعديل",
+      "empty": "لا أحد يطابق هذه الفلاتر.",
+      "columns": {
+        "member": "العضو",
+        "team": "الفريق",
+        "scheduled": "المجدول",
+        "firstJoin": "أول انضمام",
+        "lateness": "التأخير المحتسب",
+        "connected": "متصل",
+        "disconnects": "الانقطاعات",
+        "status": "الحالة"
+      },
+      "adjustDialog": {
+        "title": "تعديل الحضور — {{name}}",
+        "description": "كل تعديل يحتاج إلى سبب ويُسجَّل في سجل التدقيق.",
+        "reason": "السبب",
+        "reasonError": "اكتب سببًا (5 أحرف على الأقل)"
+      }
     }
   },
   "chat": {
@@ -831,5 +856,22 @@
     "messages": "الرسائل",
     "placeholder": "اكتب رسالة",
     "send": "إرسال"
+  },
+  "attendance": {
+    "status": {
+      "onTime": "في الموعد",
+      "late": "متأخر",
+      "absent": "غائب",
+      "partial": "جزئي",
+      "excused": "معذور",
+      "pending": "قيد المراجعة"
+    }
+  },
+  "csv": {
+    "export": "تصدير CSV",
+    "title": "ملف CSV جاهز",
+    "description": "انسخه إلى جدول بيانات. يراعي دورك ومنطقتك الزمنية.",
+    "copy": "نسخ CSV",
+    "copied": "تم النسخ"
   }
 }

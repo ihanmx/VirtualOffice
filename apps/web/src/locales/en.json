@@ -694,7 +694,9 @@
       "evening": "Good evening, {{name}}"
     },
     "countryCode": "Country code",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "close": "Close",
+    "save": "Save"
   },
   "dashboard": {
     "navLabel": "Dashboard navigation"
@@ -734,12 +736,6 @@
       "frontend": "Frontend",
       "backend": "Backend",
       "uiux": "UI/UX"
-    },
-    "status": {
-      "pending": "Pending review",
-      "partial": "Partial",
-      "late": "Late",
-      "absent": "Absent"
     },
     "overview": {
       "teamFilter": "Team",
@@ -830,6 +826,35 @@
           "expires": "Choose an expiry date"
         }
       }
+    },
+    "roles": {
+      "mentor": "Mentor",
+      "student": "Student"
+    },
+    "attendance": {
+      "subtitle": "Statuses are final only after each session and its verification window end.",
+      "date": "Date",
+      "role": "Role",
+      "allRoles": "All roles",
+      "allStatuses": "All status",
+      "adjust": "Adjust",
+      "empty": "No one matches these filters.",
+      "columns": {
+        "member": "Member",
+        "team": "Team",
+        "scheduled": "Scheduled",
+        "firstJoin": "First join",
+        "lateness": "Counted lateness",
+        "connected": "Connected",
+        "disconnects": "Disconnects",
+        "status": "Status"
+      },
+      "adjustDialog": {
+        "title": "Adjust attendance — {{name}}",
+        "description": "Every correction needs a reason and is recorded in the audit log.",
+        "reason": "Reason",
+        "reasonError": "Write a reason (at least 5 characters)"
+      }
     }
   },
   "chat": {
@@ -841,5 +866,22 @@
     "messages": "Messages",
     "placeholder": "Write a message",
     "send": "Send"
+  },
+  "attendance": {
+    "status": {
+      "onTime": "On time",
+      "late": "Late",
+      "absent": "Absent",
+      "partial": "Partial",
+      "excused": "Excused",
+      "pending": "Pending review"
+    }
+  },
+  "csv": {
+    "export": "Export CSV",
+    "title": "CSV ready",
+    "description": "Copy it into a spreadsheet. Respects your role and timezone.",
+    "copy": "Copy CSV",
+    "copied": "Copied"
   }
 }

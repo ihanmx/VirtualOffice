@@ -1,4 +1,5 @@
 import type { AvatarTone } from '@/shared/components/atoms'
+import type { AttendanceStatus } from '@/shared/utils/attendance'
 
 export type TeamFilter = 'all' | 'frontend' | 'backend' | 'uiux'
 export type DayFilter = 'today' | 'yesterday'
@@ -23,10 +24,8 @@ export interface ContactRow extends Person {
   phone: string
 }
 
-export type ReviewStatus = 'pending' | 'partial' | 'late' | 'absent'
-
 export interface ReviewItem extends Person {
-  status: ReviewStatus
+  status: AttendanceStatus
   detail: string
 }
 
@@ -54,3 +53,22 @@ export interface CallParticipant extends Person {
 }
 
 export type AccessLinkType = 'private' | 'guest' | 'invitation' | 'passwordless'
+
+export type MemberRole = 'mentor' | 'student'
+export type TeamKey = Exclude<TeamFilter, 'all'>
+
+/** One person's attendance for a day (Today's attendance table). */
+export interface AttendanceRecord extends Person {
+  id: string
+  role: MemberRole
+  team: TeamKey
+  /** Display times in the organization timezone, e.g. "9:00 AM". */
+  scheduledStart: string
+  scheduledEnd: string
+  firstJoin?: string
+  latenessMin: number
+  connectedMin: number
+  scheduledMin: number
+  disconnects: number
+  status: AttendanceStatus
+}
