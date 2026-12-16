@@ -162,6 +162,38 @@ export interface Room {
   inside: Person[]
 }
 
+/** Upload of a finished recording to the organization's Drive (SRS §8). */
+export type UploadState = 'uploaded' | 'uploading' | 'retrying' | 'failed' | 'queued'
+
+export interface RecordingUpload {
+  state: UploadState
+  /** 0–100 while uploading / retrying. */
+  progress?: number
+  attempt?: number
+  maxAttempts?: number
+  retryInSec?: number
+  /** i18n key of the failure reason. */
+  errorKey?: string
+}
+
+export interface Recording {
+  id: string
+  title: string
+  /** ISO date of the session. */
+  date: string
+  host: string
+  durationMin: number
+  sizeBytes: number
+  upload: RecordingUpload
+  driveUrl?: string
+}
+
+export interface DriveConnection {
+  connected: boolean
+  account: string
+  folder: string
+}
+
 export interface ReportData {
   /** Bars: scheduled vs verified connected hours per bucket. */
   hours: { label: string; scheduled: number; connected: number }[]

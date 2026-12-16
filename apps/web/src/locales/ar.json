@@ -686,7 +686,8 @@
     "countryCode": "رمز الدولة",
     "cancel": "إلغاء",
     "close": "إغلاق",
-    "save": "حفظ"
+    "save": "حفظ",
+    "minutes": "{{count}} دقيقة"
   },
   "dashboard": {
     "navLabel": "تنقل لوحة التحكم"
@@ -889,7 +890,6 @@
       "scheduled": "المجدول",
       "connected": "المتصل",
       "byMember": "حسب العضو",
-      "minutes": "{{count}} دقيقة",
       "columns": {
         "sessions": "الجلسات",
         "punctuality": "الالتزام بالموعد",
@@ -1025,6 +1025,47 @@
         "name": "سمِّ الغرفة (حرفان على الأقل)",
         "nameLong": "اجعل الاسم أقل من 40 حرفًا",
         "access": "اختر من يمكنه الدخول"
+      }
+    },
+    "recordings": {
+      "title": "التسجيلات",
+      "empty": "لا توجد تسجيلات بعد.",
+      "openInDrive": "فتح في Drive",
+      "retry": "إعادة الرفع",
+      "columns": {
+        "session": "الجلسة",
+        "host": "المضيف",
+        "duration": "المدة",
+        "size": "الحجم",
+        "upload": "الرفع",
+        "actions": "الإجراءات"
+      },
+      "upload": {
+        "uploaded": "تم الرفع",
+        "uploading": "جارٍ الرفع",
+        "retrying": "إعادة المحاولة",
+        "failed": "فشل",
+        "queued": "في الانتظار",
+        "attempt": "المحاولة {{attempt}} من {{max}}، التالية بعد {{seconds}} ث"
+      },
+      "errors": {
+        "driveFull": "مساحة Drive ممتلئة. أفرغ مساحة ثم أعد المحاولة."
+      },
+      "drive": {
+        "title": "Google Drive",
+        "connectedTitle": "Google Drive متصل",
+        "into": "يُرفع إلى",
+        "pendingHint": "تنتظر التسجيلات الجديدة كمعلّقة حتى تربط مجلد Drive.",
+        "connected": "متصل",
+        "notConnected": "غير متصل",
+        "changeFolder": "تغيير المجلد",
+        "disconnect": "فصل",
+        "connect": "ربط Google Drive"
+      },
+      "disconnectDialog": {
+        "title": "فصل Google Drive؟",
+        "description": "ستنتظر التسجيلات الجديدة كمعلّقة حتى تعيد الربط. الملفات الموجودة في Drive تبقى كما هي.",
+        "keep": "إبقاء الاتصال"
       }
     }
   },

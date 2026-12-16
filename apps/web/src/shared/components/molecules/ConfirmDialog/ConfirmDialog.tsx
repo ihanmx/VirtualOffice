@@ -8,6 +8,8 @@ export interface ConfirmDialogProps {
   title: string
   description?: string
   confirmLabel: string
+  /** Defaults to "Cancel". */
+  cancelLabel?: string
   /** `danger` for destructive actions (revoke, delete). */
   tone?: 'default' | 'danger'
   onConfirm: () => void
@@ -20,6 +22,7 @@ export function ConfirmDialog({
   title,
   description,
   confirmLabel,
+  cancelLabel,
   tone = 'default',
   onConfirm,
 }: ConfirmDialogProps) {
@@ -39,7 +42,7 @@ export function ConfirmDialog({
             className="border-line-strong px-4"
             onClick={() => onOpenChange(false)}
           >
-            {t('common.cancel')}
+            {cancelLabel ?? t('common.cancel')}
           </Button>
           <Button
             variant={tone === 'danger' ? 'danger' : 'gradient'}

@@ -696,7 +696,8 @@
     "countryCode": "Country code",
     "cancel": "Cancel",
     "close": "Close",
-    "save": "Save"
+    "save": "Save",
+    "minutes": "{{count}} min"
   },
   "dashboard": {
     "navLabel": "Dashboard navigation"
@@ -899,7 +900,6 @@
       "scheduled": "Scheduled",
       "connected": "Connected",
       "byMember": "By member",
-      "minutes": "{{count}} min",
       "columns": {
         "sessions": "Sessions",
         "punctuality": "Punctuality",
@@ -1031,6 +1031,47 @@
         "name": "Name the room (at least 2 characters)",
         "nameLong": "Keep the name under 40 characters",
         "access": "Choose who can enter"
+      }
+    },
+    "recordings": {
+      "title": "Recordings",
+      "empty": "No recordings yet.",
+      "openInDrive": "Open in Drive",
+      "retry": "Retry upload",
+      "columns": {
+        "session": "Session",
+        "host": "Host",
+        "duration": "Duration",
+        "size": "Size",
+        "upload": "Upload",
+        "actions": "Actions"
+      },
+      "upload": {
+        "uploaded": "Uploaded",
+        "uploading": "Uploading",
+        "retrying": "Retrying",
+        "failed": "Failed",
+        "queued": "Queued",
+        "attempt": "Attempt {{attempt}} of {{max}}, next in {{seconds}}s"
+      },
+      "errors": {
+        "driveFull": "Drive storage is full. Free up space, then retry."
+      },
+      "drive": {
+        "title": "Google Drive",
+        "connectedTitle": "Google Drive, connected",
+        "into": "uploads into",
+        "pendingHint": "New recordings wait as Pending until you connect a Drive folder.",
+        "connected": "Connected",
+        "notConnected": "Not connected",
+        "changeFolder": "Change folder",
+        "disconnect": "Disconnect",
+        "connect": "Connect Google Drive"
+      },
+      "disconnectDialog": {
+        "title": "Disconnect Google Drive?",
+        "description": "New recordings will wait as Pending until you reconnect. Files already in Drive stay there.",
+        "keep": "Keep connected"
       }
     }
   },

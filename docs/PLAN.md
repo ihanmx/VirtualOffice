@@ -64,7 +64,8 @@ Status legend: ⬜ not started · 🟨 in progress · ✅ done
 - ✅ Members (inline role change, presence, revoke sessions, SMS invite dialog)
 - ✅ Students (stats, cohort filter + search, detail card with 4-week heatmap, CSV export)
 - ✅ Rooms (six card colours repeat in order for new rooms, new room, access rules)
-- ⬜ Recordings · Access links · Audit log · Plan & Billing · Preferences
+- ✅ Recordings (Drive connection card, upload states with retry, disconnect confirm)
+- ⬜ Access links · Audit log · Plan & Billing · Preferences
   (routes exist, placeholders)
 
 ### Sprint 1 — Specs (SRS §14 week 1)

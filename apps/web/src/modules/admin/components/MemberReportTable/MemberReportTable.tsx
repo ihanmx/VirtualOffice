@@ -56,7 +56,7 @@ export function MemberReportTable({ members }: { members: MemberReport[] }) {
         header: t('admin.reports.columns.avgLateness'),
         accessorKey: 'avgLatenessMin',
         enableSorting: true,
-        cell: ({ row }) => t('admin.reports.minutes', { count: row.original.avgLatenessMin }),
+        cell: ({ row }) => t('common.minutes', { count: row.original.avgLatenessMin }),
       },
       {
         id: 'connected',

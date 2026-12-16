@@ -1,4 +1,4 @@
-import { isToday } from 'date-fns'
+import { isToday, parseISO } from 'date-fns'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { paths } from '@/app/router/paths'
@@ -24,12 +24,12 @@ export function StudentDetailCard({
   const { t, i18n } = useTranslation()
   const date = new Intl.DateTimeFormat(i18n.language, { dateStyle: 'medium' })
   const time = new Intl.DateTimeFormat(i18n.language, { timeStyle: 'short' })
-  const lastSeen = new Date(student.lastSeenAt)
+  const lastSeen = parseISO(student.lastSeenAt)
 
   const details = [
     { label: t('admin.students.columns.mentor'), value: student.mentor },
     { label: t('admin.members.columns.mobile'), value: <span dir="ltr">{student.phone}</span> },
-    { label: t('admin.students.joined'), value: date.format(new Date(student.joinedAt)) },
+    { label: t('admin.students.joined'), value: date.format(parseISO(student.joinedAt)) },
     {
       label: t('admin.students.lastSeen'),
       value: isToday(lastSeen)
