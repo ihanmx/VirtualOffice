@@ -1,23 +1,29 @@
-import { useState, type FormEvent } from 'react'
+import { zodResolver } from '@hookform/resolvers/zod'
+import { useForm } from 'react-hook-form'
 import { Link } from 'react-router'
+import type { z } from 'zod'
 import { paths } from '@/app/router/paths'
 import { Button, buttonVariants, Divider, Input, TextLink } from '@/shared/components/atoms'
-import { FormField, PhoneInput } from '@/shared/components/molecules'
+import { FormField, PhoneInputField } from '@/shared/components/molecules'
 import { DEFAULT_PHONE_COUNTRY } from '@/shared/utils/phone'
 import { signInSchema } from '../schema/auth.schema'
-import { validate, type FieldErrors } from '@/shared/utils/validate'
+
+type SignInForm = z.infer<typeof signInSchema>
 
 /** Sign in — source: docs/ui/00-auth/authantication 1.png (UI only, not connected to the API). */
 export function SignInPage() {
-  const [country, setCountry] = useState<string>(DEFAULT_PHONE_COUNTRY)
-  const [phone, setPhone] = useState('')
-  const [password, setPassword] = useState('')
-  const [errors, setErrors] = useState<FieldErrors>({})
+  const {
+    register,
+    control,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<SignInForm>({
+    resolver: zodResolver(signInSchema),
+    defaultValues: { country: DEFAULT_PHONE_COUNTRY, phone: '', password: '' },
+  })
 
-  const onSubmit = (event: FormEvent) => {
-    event.preventDefault()
-    setErrors(validate(signInSchema, { country, phone, password }))
-  }
+  // TODO(api): call the sign-in endpoint when the backend is connected.
+  const onSubmit = handleSubmit(() => {})
 
   return (
     <section>
@@ -28,18 +34,16 @@ export function SignInPage() {
 
       <form className="mt-6 flex flex-col" onSubmit={onSubmit} noValidate>
         <div className="flex flex-col gap-6">
-          <FormField id="sign-in-phone" label="Phone number" error={errors.phone}>
-            <PhoneInput
+          <FormField id="sign-in-phone" label="Phone number" error={errors.phone?.message}>
+            <PhoneInputField
+              control={control}
+              name="phone"
+              countryName="country"
               id="sign-in-phone"
-              country={country}
-              onCountryChange={setCountry}
-              value={phone}
-              onChange={setPhone}
-              aria-invalid={!!errors.phone}
             />
           </FormField>
 
-          <FormField id="sign-in-password" label="Password" error={errors.password}>
+          <FormField id="sign-in-password" label="Password" error={errors.password?.message}>
             <Input
               id="sign-in-password"
               type="password"
@@ -47,8 +51,7 @@ export function SignInPage() {
               placeholder="password"
               className="placeholder:font-semibold"
               aria-invalid={!!errors.password}
-              value={password}
-              onChange={(event) => setPassword(event.target.value)}
+              {...register('password')}
             />
           </FormField>
         </div>

@@ -668,5 +668,502 @@
         "value": "القاهرة، مصر"
       }
     }
+  },
+  "common": {
+    "switchLanguage": "تغيير اللغة",
+    "toggleTheme": "تبديل الوضع الداكن",
+    "openMenu": "فتح القائمة",
+    "closeMenu": "إغلاق القائمة",
+    "notifications": "الإشعارات، {{count}} غير مقروءة",
+    "signOut": "تسجيل الخروج",
+    "comingSoon": "قريبًا",
+    "comingSoonBody": "هذه الصفحة مصممة وسيتم بناؤها في الخطوات القادمة.",
+    "greeting": {
+      "morning": "صباح الخير، {{name}}",
+      "afternoon": "مساء الخير، {{name}}",
+      "evening": "مساء الخير، {{name}}"
+    },
+    "countryCode": "رمز الدولة",
+    "cancel": "إلغاء",
+    "close": "إغلاق",
+    "save": "حفظ",
+    "minutes": "{{count}} دقيقة"
+  },
+  "dashboard": {
+    "navLabel": "تنقل لوحة التحكم"
+  },
+  "admin": {
+    "title": "لوحة التحكم",
+    "search": "ابحث عن الأعضاء والجلسات…",
+    "enterOffice": "ادخل المكتب",
+    "switchOrganization": "تبديل المؤسسة",
+    "drive": {
+      "connected": "Google Drive متصل",
+      "body": "تُرفع التسجيلات تلقائيًا إلى {{folder}}."
+    },
+    "nav": {
+      "overview": "نظرة عامة",
+      "office": "المكتب الافتراضي",
+      "messages": "الرسائل",
+      "attendanceToday": "حضور اليوم",
+      "schedules": "الجداول",
+      "reports": "التقارير",
+      "members": "الأعضاء",
+      "students": "الطلاب",
+      "rooms": "الغرف",
+      "recordings": "التسجيلات",
+      "accessLinks": "روابط الوصول",
+      "auditLog": "سجل التدقيق",
+      "billing": "الخطة والفوترة",
+      "preferences": "التفضيلات",
+      "groups": {
+        "attendance": "الحضور",
+        "workspace": "مساحة العمل",
+        "organization": "المؤسسة"
+      }
+    },
+    "teams": {
+      "all": "كل الفرق",
+      "frontend": "الواجهة الأمامية",
+      "backend": "الواجهة الخلفية",
+      "uiux": "UI/UX"
+    },
+    "overview": {
+      "teamFilter": "الفريق",
+      "expected": "{{count}} عضوًا متوقعًا اليوم",
+      "stats": {
+        "present": "الحاضرون الآن",
+        "ofExpected": "من {{count}} متوقعين",
+        "onTime": "في الموعد",
+        "late": "متأخر",
+        "absent": "غائب",
+        "pending": "قيد المراجعة",
+        "finalAfterWindow": "نهائي بعد انتهاء النافذة",
+        "needsDecision": "يحتاج إلى قرار"
+      },
+      "byDate": {
+        "title": "الحضور حسب التاريخ",
+        "today": "اليوم",
+        "yesterday": "أمس",
+        "pick": "اختر تاريخًا",
+        "mobile": "الجوال",
+        "none": "لا أحد",
+        "sample": "أرقام هواتف تجريبية."
+      },
+      "punctuality": {
+        "title": "الالتزام بالموعد، آخر 14 يومًا",
+        "day": "قبل {{count}} يوم"
+      },
+      "review": {
+        "title": "بانتظار مراجعتك",
+        "openAll": "فتح الكل"
+      },
+      "live": {
+        "title": "الموجودون في المكتب الآن",
+        "conversation": "في محادثة",
+        "available": "متاح"
+      },
+      "teams": {
+        "title": "مقارنة الفرق",
+        "thisWeek": "هذا الأسبوع",
+        "punctual": "ملتزم",
+        "note": "وقت الاتصال يعرض الوقت المتصل بالمكتب، وليس العمل المنتج."
+      }
+    },
+    "office": {
+      "subtitle": "{{name}} · اقترب من أحدهم لبدء الحديث",
+      "resetView": "إعادة ضبط العرض",
+      "invite": "دعوة",
+      "online": "متصل · {{count}}",
+      "youAreIn": "أنت في",
+      "you": "أنت",
+      "call": "الأشخاص في محادثتك",
+      "hint": "تحرك بـ WASD أو انقر على الأرض. اسحب للتدوير، ومرّر للتكبير.",
+      "controls": {
+        "label": "أدوات المكالمة",
+        "leave": "مغادرة",
+        "camera": "الكاميرا",
+        "hand": "رفع اليد",
+        "screen": "مشاركة الشاشة",
+        "record": "تسجيل",
+        "mic": "الميكروفون"
+      },
+      "link": {
+        "title": "إنشاء رابط وصول",
+        "description": "لا يحصل الضيوف أبدًا على هوية طالب أو مرشد.",
+        "type": "النوع",
+        "room": "الغرفة",
+        "expires": "ينتهي في",
+        "cap": "الحد الأقصى للمشاركين",
+        "decrease": "تقليل المشاركين",
+        "increase": "زيادة المشاركين",
+        "create": "إنشاء الرابط",
+        "types": {
+          "private": "رابط مساحة عمل خاص",
+          "guest": "رابط ضيف عام",
+          "invitation": "دعوة عضو",
+          "passwordless": "رابط بدون كلمة مرور"
+        },
+        "permissions": {
+          "hostApproval": "موافقة المضيف",
+          "microphone": "الميكروفون",
+          "camera": "الكاميرا",
+          "screenShare": "مشاركة الشاشة",
+          "chat": "الدردشة"
+        },
+        "errors": {
+          "type": "اختر نوع الرابط",
+          "room": "اختر غرفة",
+          "expires": "اختر تاريخ الانتهاء"
+        }
+      }
+    },
+    "roles": {
+      "mentor": "مرشد",
+      "student": "طالب"
+    },
+    "attendance": {
+      "subtitle": "تصبح الحالات نهائية فقط بعد انتهاء كل جلسة ونافذة التحقق الخاصة بها.",
+      "date": "التاريخ",
+      "role": "الدور",
+      "allRoles": "كل الأدوار",
+      "allStatuses": "كل الحالات",
+      "adjust": "تعديل",
+      "empty": "لا أحد يطابق هذه الفلاتر.",
+      "columns": {
+        "member": "العضو",
+        "team": "الفريق",
+        "scheduled": "المجدول",
+        "firstJoin": "أول انضمام",
+        "lateness": "التأخير المحتسب",
+        "connected": "متصل",
+        "disconnects": "الانقطاعات",
+        "status": "الحالة"
+      },
+      "adjustDialog": {
+        "title": "تعديل الحضور — {{name}}",
+        "description": "كل تعديل يحتاج إلى سبب ويُسجَّل في سجل التدقيق.",
+        "reason": "السبب",
+        "reasonError": "اكتب سببًا (5 أحرف على الأقل)"
+      }
+    },
+    "schedules": {
+      "subtitle": "جلسات أسبوعية متكررة بتوقيت {{timezone}}. التغييرات تسري من الآن؛ والتقارير السابقة تحتفظ بسياستها الأصلية.",
+      "audience": "الفئة",
+      "everyone": "الجميع",
+      "students": "الطلاب",
+      "new": "جدول جديد",
+      "create": "إنشاء الجدول",
+      "dialogDescription": "يتكرر كل أسبوع حتى تغيّره.",
+      "target": "الأعضاء أو الفريق",
+      "start": "البداية",
+      "end": "النهاية",
+      "grace": "مهلة السماح (دقيقة)",
+      "lessGrace": "مهلة أقصر",
+      "moreGrace": "مهلة أطول",
+      "timezone": "المنطقة الزمنية",
+      "days": "الأيام",
+      "targets": {
+        "frontend": "دفعة الواجهة الأمامية",
+        "backend": "دفعة الواجهة الخلفية",
+        "uiux": "استوديو UI/UX",
+        "mentors": "المرشدون"
+      },
+      "errors": {
+        "target": "اختر الأعضاء أو فريقًا",
+        "time": "أدخل وقتًا",
+        "endAfterStart": "يجب أن تكون النهاية بعد البداية",
+        "timezone": "اختر منطقة زمنية",
+        "days": "اختر يومًا واحدًا على الأقل"
+      }
+    },
+    "reports": {
+      "subtitle": "المجدول مقابل الحضور، والالتزام بالموعد، ووقت الاتصال.",
+      "period": "فترة التقرير",
+      "periods": {
+        "daily": "يومي",
+        "weekly": "أسبوعي",
+        "monthly": "شهري"
+      },
+      "hoursTitle": "الساعات المجدولة مقابل ساعات الاتصال المؤكدة",
+      "trendTitle": "اتجاه الالتزام بالموعد",
+      "scheduled": "المجدول",
+      "connected": "المتصل",
+      "byMember": "حسب العضو",
+      "columns": {
+        "sessions": "الجلسات",
+        "punctuality": "الالتزام بالموعد",
+        "avgLateness": "متوسط التأخير",
+        "connected": "المتصل / المجدول",
+        "leftEarly": "غادر مبكرًا"
+      },
+      "email": {
+        "title": "جدولة البريد",
+        "description": "أرسل هذا التقرير تلقائيًا.",
+        "frequency": "التكرار",
+        "recipients": "المستلمون",
+        "recipientsHint": "افصل العناوين بفواصل.",
+        "submit": "جدولة التقرير",
+        "errors": {
+          "frequency": "اختر عدد مرات الإرسال",
+          "recipientsRequired": "أضف بريدًا واحدًا على الأقل",
+          "recipientsInvalid": "أحد العناوين غير صحيح"
+        }
+      }
+    },
+    "members": {
+      "subtitle": "{{count}} عضوًا في {{teams}} فرق",
+      "invite": "دعوة عضو",
+      "filter": "عرض",
+      "filters": {
+        "all": "الكل",
+        "mentors": "المرشدون",
+        "students": "الطلاب",
+        "invited": "دعوات معلّقة"
+      },
+      "columns": {
+        "mobile": "الجوال",
+        "role": "الدور",
+        "team": "الفريق",
+        "presence": "الحضور",
+        "membership": "العضوية"
+      },
+      "membership": {
+        "active": "نشط",
+        "invited": "دعوة معلّقة"
+      },
+      "changeRole": "دور {{name}}",
+      "revoke": "إلغاء الجلسات",
+      "revokeDialog": {
+        "title": "إلغاء جلسات {{name}}؟",
+        "description": "سيُسجَّل خروجه من كل الأجهزة وعليه تسجيل الدخول من جديد."
+      },
+      "inviteDialog": {
+        "title": "دعوة أعضاء",
+        "description": "ستصلهم دعوة برسالة SMS للانضمام إلى {{organization}}.",
+        "phones": "أرقام الجوال، رقم في كل سطر",
+        "team": "الفريق",
+        "role": "الدور",
+        "submit": "إرسال الدعوة",
+        "errors": {
+          "phonesRequired": "أضف رقم جوال واحدًا على الأقل",
+          "phonesInvalid": "اكتب كل رقم مع رمز الدولة، مثل ‎+20 10 5555 0101",
+          "team": "اختر فريقًا",
+          "role": "اختر دورًا"
+        }
+      }
+    },
+    "students": {
+      "subtitle": "تُرفع التسجيلات المكتملة إلى Google Drive تلقائيًا.",
+      "invite": "دعوة طلاب",
+      "csv": "تصدير CSV",
+      "search": "ابحث عن طالب",
+      "stats": {
+        "total": "إجمالي الطلاب",
+        "newThisMonth": "{{count}} هذا الشهر",
+        "average": "متوسط الحضور",
+        "minimum": "الحد الأدنى {{value}}٪",
+        "belowMinimum": "تحت الحد الأدنى",
+        "followUp": "يحتاجون متابعة",
+        "lateThisWeek": "حالات التأخر هذا الأسبوع",
+        "vsLastWeek": "{{count}} مقارنة بالأسبوع الماضي"
+      },
+      "columns": {
+        "student": "الطالب",
+        "cohort": "الدفعة",
+        "mentor": "المرشد",
+        "attendance": "الحضور",
+        "late": "التأخر"
+      },
+      "standing": {
+        "onTrack": "على المسار",
+        "watching": "تحت الملاحظة",
+        "belowMin": "تحت الحد",
+        "underReview": "قيد المراجعة"
+      },
+      "cohortOf": "طالب، دفعة {{team}}",
+      "joined": "تاريخ الانضمام",
+      "lastSeen": "آخر ظهور",
+      "todayAt": "اليوم، {{time}}",
+      "connected": "متصل",
+      "lastWeeks": "آخر 4 أسابيع",
+      "openReport": "فتح تقرير الطالب",
+      "sendMessage": "إرسال رسالة"
+    },
+    "rooms": {
+      "subtitle": "مساحة عمل {{name}} · الخادم يفرض صلاحيات دخول الغرف",
+      "new": "غرفة جديدة",
+      "newDescription": "ارسمها على الخريطة بعد إنشائها.",
+      "name": "اسم الغرفة",
+      "privacy": "الخصوصية",
+      "create": "إنشاء الغرفة",
+      "inside_zero": "لا أحد بالداخل",
+      "inside_one": "شخص واحد بالداخل",
+      "inside_two": "شخصان بالداخل",
+      "inside_few": "{{count}} أشخاص بالداخل",
+      "inside_many": "{{count}} شخصًا بالداخل",
+      "inside_other": "{{count}} شخص بالداخل",
+      "goTo": "الذهاب إلى الغرفة",
+      "rules": "صلاحيات الدخول",
+      "rulesDescription": "من يمكنه الدخول وما الذي يمكنه استخدامه.",
+      "saveRules": "حفظ الصلاحيات",
+      "access": {
+        "public": "عامة",
+        "members": "للأعضاء فقط",
+        "private": "خاصة، بدعوة فقط",
+        "guests": "يُسمح بالضيوف"
+      },
+      "ruleLabels": {
+        "private": "غرفة خاصة",
+        "allowGuests": "السماح بالضيوف",
+        "microphone": "الميكروفون",
+        "camera": "الكاميرا",
+        "screenShare": "مشاركة الشاشة",
+        "recording": "السماح بالتسجيل"
+      },
+      "errors": {
+        "name": "سمِّ الغرفة (حرفان على الأقل)",
+        "nameLong": "اجعل الاسم أقل من 40 حرفًا",
+        "access": "اختر من يمكنه الدخول"
+      }
+    },
+    "recordings": {
+      "title": "التسجيلات",
+      "empty": "لا توجد تسجيلات بعد.",
+      "openInDrive": "فتح في Drive",
+      "retry": "إعادة الرفع",
+      "columns": {
+        "session": "الجلسة",
+        "host": "المضيف",
+        "duration": "المدة",
+        "size": "الحجم",
+        "upload": "الرفع",
+        "actions": "الإجراءات"
+      },
+      "upload": {
+        "uploaded": "تم الرفع",
+        "uploading": "جارٍ الرفع",
+        "retrying": "إعادة المحاولة",
+        "failed": "فشل",
+        "queued": "في الانتظار",
+        "attempt": "المحاولة {{attempt}} من {{max}}، التالية بعد {{seconds}} ث"
+      },
+      "errors": {
+        "driveFull": "مساحة Drive ممتلئة. أفرغ مساحة ثم أعد المحاولة."
+      },
+      "drive": {
+        "title": "Google Drive",
+        "connectedTitle": "Google Drive متصل",
+        "into": "يُرفع إلى",
+        "pendingHint": "تنتظر التسجيلات الجديدة كمعلّقة حتى تربط مجلد Drive.",
+        "connected": "متصل",
+        "notConnected": "غير متصل",
+        "changeFolder": "تغيير المجلد",
+        "disconnect": "فصل",
+        "connect": "ربط Google Drive"
+      },
+      "disconnectDialog": {
+        "title": "فصل Google Drive؟",
+        "description": "ستنتظر التسجيلات الجديدة كمعلّقة حتى تعيد الربط. الملفات الموجودة في Drive تبقى كما هي.",
+        "keep": "إبقاء الاتصال"
+      }
+    },
+    "accessLinks": {
+      "title": "روابط الدخول",
+      "subtitle": "كل رابط محدد النطاق، وله مدة صلاحية، ويمكن إلغاؤه.",
+      "create": "إنشاء رابط",
+      "empty": "لا توجد روابط دخول بعد.",
+      "never": "لا تنتهي صلاحيته",
+      "minutesAfterIssue_zero": "{{count}} دقيقة",
+      "minutesAfterIssue_one": "دقيقة واحدة",
+      "minutesAfterIssue_two": "دقيقتان",
+      "minutesAfterIssue_few": "{{count}} دقائق",
+      "minutesAfterIssue_many": "{{count}} دقيقة",
+      "minutesAfterIssue_other": "{{count}} دقيقة",
+      "noCap": "بلا حد",
+      "revoke": "إلغاء",
+      "note": "الرابط الخاص يتطلب تسجيل الدخول والعضوية. رابط الضيف له مدة صلاحية وحد للمشاركين وموافقة المضيف. الرابط بدون كلمة مرور يعمل مرة واحدة لشخص واحد.",
+      "stats": {
+        "active": "الروابط النشطة",
+        "guests": "الضيوف هذا الشهر",
+        "revoked": "الروابط الملغاة"
+      },
+      "columns": {
+        "link": "الرابط",
+        "type": "النوع",
+        "destination": "الوجهة",
+        "expires": "تنتهي",
+        "usage": "الاستخدام"
+      },
+      "types": {
+        "private": "مساحة خاصة",
+        "guest": "ضيف عام",
+        "invitation": "دعوة عضو",
+        "passwordless": "بدون كلمة مرور"
+      },
+      "status": {
+        "active": "نشط",
+        "used": "مستخدم",
+        "expired": "منتهي",
+        "revoked": "ملغى"
+      },
+      "revokeDialog": {
+        "title": "إلغاء هذا الرابط؟",
+        "description": "سيتوقف {{url}} عن العمل فورًا. من هم بالداخل لن يُخرَجوا."
+      }
+    },
+    "audit": {
+      "subtitle": "سجل للإضافة فقط. يوضح من غيّر ماذا، ومتى، ولماذا.",
+      "yesterday": "أمس",
+      "reason": "السبب: {{reason}}",
+      "changedFrom": "تغيّر من",
+      "changedTo": "إلى",
+      "actions": {
+        "attendanceEdited": "عدّل {{actor}} حضور {{target}}",
+        "recordingStarted": "بدأ {{actor}} تسجيلًا في {{room}}",
+        "scheduleChanged": "غيّر {{actor}} جدول {{schedule}}",
+        "driveReconnected": "أعاد {{actor}} ربط Google Drive",
+        "promoted": "تمت ترقية {{target}} إلى مرشد",
+        "linkExpired": "انتهت صلاحية رابط الضيف {{url}}",
+        "sessionsRevoked": "ألغى {{actor}} جلسات {{target}} على كل الأجهزة"
+      }
+    }
+  },
+  "presence": {
+    "online": "متصل",
+    "away": "بعيد",
+    "busy": "في اجتماع",
+    "offline": "غير متصل"
+  },
+  "chat": {
+    "title": "الرسائل",
+    "subtitle": "القنوات والرسائل المباشرة",
+    "channels": "القنوات",
+    "direct": "الرسائل المباشرة",
+    "conversations": "المحادثات",
+    "messages": "الرسائل",
+    "placeholder": "اكتب رسالة",
+    "send": "إرسال"
+  },
+  "attendance": {
+    "status": {
+      "onTime": "في الموعد",
+      "late": "متأخر",
+      "absent": "غائب",
+      "partial": "جزئي",
+      "excused": "معذور",
+      "pending": "قيد المراجعة"
+    },
+    "noSession": "لا توجد جلسة"
+  },
+  "csv": {
+    "export": "تصدير CSV",
+    "title": "ملف CSV جاهز",
+    "description": "انسخه إلى جدول بيانات. يراعي دورك ومنطقتك الزمنية.",
+    "copy": "نسخ CSV",
+    "copied": "تم النسخ"
+  },
+  "schedule": {
+    "grace": "مهلة {{count}} دقيقة"
   }
 }

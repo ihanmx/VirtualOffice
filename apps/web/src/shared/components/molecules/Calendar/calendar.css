@@ -1,0 +1,11 @@
+/* react-day-picker themed with design tokens (https://daypicker.dev/docs/styling). */
+.vo-calendar {
+  --rdp-accent-color: var(--vo-primary-500);
+  --rdp-accent-background-color: var(--vo-primary-50);
+  --rdp-today-color: var(--vo-primary-500);
+  --rdp-day-height: 2.5rem;
+  --rdp-day-width: 2.5rem;
+  --rdp-selected-border: 2px solid var(--vo-primary-500);
+  color: var(--vo-text-black);
+  font-size: 0.875rem;
+}

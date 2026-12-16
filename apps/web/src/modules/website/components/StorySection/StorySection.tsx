@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { useTranslatedList } from '@/shared/hooks/useTranslatedList'
-import { OfficeIllustration } from '../HeroSection'
+import { OfficeScene } from '@/shared/components/organisms'
 
 /** About → "Our story": text + the live office illustration (slides up on first render). */
 export function StorySection() {
@@ -18,7 +18,7 @@ export function StorySection() {
             </p>
           ))}
         </div>
-        <OfficeIllustration toasts={false} className="hero-rise-5" />
+        <OfficeScene alt={t('home.hero.illustrationAlt')} className="hero-rise-5" />
       </div>
     </section>
   )

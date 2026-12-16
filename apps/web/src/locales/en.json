@@ -678,5 +678,494 @@
         "value": "Cairo, Egypt"
       }
     }
+  },
+  "common": {
+    "switchLanguage": "Switch language",
+    "toggleTheme": "Toggle dark mode",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "notifications": "Notifications, {{count}} unread",
+    "signOut": "Sign out",
+    "comingSoon": "Coming soon",
+    "comingSoonBody": "This page is designed and will be built in the next steps.",
+    "greeting": {
+      "morning": "Good morning, {{name}}",
+      "afternoon": "Good afternoon, {{name}}",
+      "evening": "Good evening, {{name}}"
+    },
+    "countryCode": "Country code",
+    "cancel": "Cancel",
+    "close": "Close",
+    "save": "Save",
+    "minutes": "{{count}} min"
+  },
+  "dashboard": {
+    "navLabel": "Dashboard navigation"
+  },
+  "admin": {
+    "title": "Dashboard",
+    "search": "Search members, sessions…",
+    "enterOffice": "Enter office",
+    "switchOrganization": "Switch organization",
+    "drive": {
+      "connected": "Google Drive connected",
+      "body": "Recordings upload automatically to {{folder}}."
+    },
+    "nav": {
+      "overview": "Overview",
+      "office": "Virtual office",
+      "messages": "Message",
+      "attendanceToday": "Today’s attendance",
+      "schedules": "Schedules",
+      "reports": "Reports",
+      "members": "Members",
+      "students": "Students",
+      "rooms": "Rooms",
+      "recordings": "Recording",
+      "accessLinks": "Access Link",
+      "auditLog": "Audit log",
+      "billing": "Plan & Billing",
+      "preferences": "Preferences",
+      "groups": {
+        "attendance": "Attendance",
+        "workspace": "Workspace",
+        "organization": "Organization"
+      }
+    },
+    "teams": {
+      "all": "All teams",
+      "frontend": "Frontend",
+      "backend": "Backend",
+      "uiux": "UI/UX"
+    },
+    "overview": {
+      "teamFilter": "Team",
+      "expected": "{{count}} members expected today",
+      "stats": {
+        "present": "Present now",
+        "ofExpected": "of {{count}} expected",
+        "onTime": "On time",
+        "late": "Late",
+        "absent": "Absent",
+        "pending": "Pending review",
+        "finalAfterWindow": "final after window",
+        "needsDecision": "needs a decision"
+      },
+      "byDate": {
+        "title": "Attendance by date",
+        "today": "Today",
+        "yesterday": "Yesterday",
+        "pick": "Pick a date",
+        "mobile": "Mobile",
+        "none": "Nobody",
+        "sample": "Sample phone numbers shown."
+      },
+      "punctuality": {
+        "title": "Punctuality, last 14 days",
+        "day": "{{count}} days ago"
+      },
+      "review": {
+        "title": "Needs your review",
+        "openAll": "Open all"
+      },
+      "live": {
+        "title": "Live in the office now",
+        "conversation": "In a conversation",
+        "available": "Available"
+      },
+      "teams": {
+        "title": "Teams compared",
+        "thisWeek": "this week",
+        "punctual": "punctual",
+        "note": "Connected time shows time connected to the office, not productive work."
+      }
+    },
+    "office": {
+      "subtitle": "{{name}} · walk close to someone to start talking",
+      "resetView": "Reset view",
+      "invite": "Invite",
+      "online": "Online · {{count}}",
+      "youAreIn": "You are in",
+      "you": "You",
+      "call": "People in your conversation",
+      "hint": "Move with WASD or click the floor. Drag to rotate, scroll to zoom.",
+      "controls": {
+        "label": "Call controls",
+        "leave": "Leave",
+        "camera": "Camera",
+        "hand": "Raise hand",
+        "screen": "Share screen",
+        "record": "Record",
+        "mic": "Microphone"
+      },
+      "link": {
+        "title": "Create access link",
+        "description": "Guests never get a student or mentor identity.",
+        "type": "Type",
+        "room": "Room",
+        "expires": "Expires",
+        "cap": "Participant cap",
+        "decrease": "Fewer participants",
+        "increase": "More participants",
+        "create": "Create link",
+        "types": {
+          "private": "Private workspace link",
+          "guest": "Public guest link",
+          "invitation": "Member invitation",
+          "passwordless": "Passwordless link"
+        },
+        "permissions": {
+          "hostApproval": "Host approval",
+          "microphone": "Microphone",
+          "camera": "Camera",
+          "screenShare": "Screen share",
+          "chat": "Chat"
+        },
+        "errors": {
+          "type": "Choose a link type",
+          "room": "Choose a room",
+          "expires": "Choose an expiry date"
+        }
+      }
+    },
+    "roles": {
+      "mentor": "Mentor",
+      "student": "Student"
+    },
+    "attendance": {
+      "subtitle": "Statuses are final only after each session and its verification window end.",
+      "date": "Date",
+      "role": "Role",
+      "allRoles": "All roles",
+      "allStatuses": "All status",
+      "adjust": "Adjust",
+      "empty": "No one matches these filters.",
+      "columns": {
+        "member": "Member",
+        "team": "Team",
+        "scheduled": "Scheduled",
+        "firstJoin": "First join",
+        "lateness": "Counted lateness",
+        "connected": "Connected",
+        "disconnects": "Disconnects",
+        "status": "Status"
+      },
+      "adjustDialog": {
+        "title": "Adjust attendance — {{name}}",
+        "description": "Every correction needs a reason and is recorded in the audit log.",
+        "reason": "Reason",
+        "reasonError": "Write a reason (at least 5 characters)"
+      }
+    },
+    "schedules": {
+      "subtitle": "Recurring weekly sessions in {{timezone}}. Changes apply forward; past reports keep their original policy.",
+      "audience": "Audience",
+      "everyone": "Everyone",
+      "students": "Students",
+      "new": "New schedule",
+      "create": "Create schedule",
+      "dialogDescription": "Repeats every week until you change it.",
+      "target": "Members or team",
+      "start": "Start",
+      "end": "End",
+      "grace": "Grace period (min)",
+      "lessGrace": "Shorter grace period",
+      "moreGrace": "Longer grace period",
+      "timezone": "Timezone",
+      "days": "Days",
+      "targets": {
+        "frontend": "Frontend cohort",
+        "backend": "Backend cohort",
+        "uiux": "UI/UX studio",
+        "mentors": "Mentors"
+      },
+      "errors": {
+        "target": "Choose members or a team",
+        "time": "Enter a time",
+        "endAfterStart": "End must be after start",
+        "timezone": "Choose a timezone",
+        "days": "Pick at least one day"
+      }
+    },
+    "reports": {
+      "subtitle": "Scheduled vs attended, punctuality and connected time.",
+      "period": "Report period",
+      "periods": {
+        "daily": "Daily",
+        "weekly": "Weekly",
+        "monthly": "Monthly"
+      },
+      "hoursTitle": "Scheduled hours vs verified connected hours",
+      "trendTitle": "Punctuality trend",
+      "scheduled": "Scheduled",
+      "connected": "Connected",
+      "byMember": "By member",
+      "columns": {
+        "sessions": "Sessions",
+        "punctuality": "Punctuality",
+        "avgLateness": "Avg. lateness",
+        "connected": "Connected / scheduled",
+        "leftEarly": "Left early"
+      },
+      "email": {
+        "title": "Email schedule",
+        "description": "Send this report automatically.",
+        "frequency": "Frequency",
+        "recipients": "Recipients",
+        "recipientsHint": "Separate addresses with commas.",
+        "submit": "Schedule report",
+        "errors": {
+          "frequency": "Choose how often",
+          "recipientsRequired": "Add at least one email",
+          "recipientsInvalid": "One of the emails is not valid"
+        }
+      }
+    },
+    "members": {
+      "subtitle": "{{count}} members across {{teams}} teams",
+      "invite": "Invite member",
+      "filter": "Show",
+      "filters": {
+        "all": "All",
+        "mentors": "Mentors",
+        "students": "Students",
+        "invited": "Pending invites"
+      },
+      "columns": {
+        "mobile": "Mobile",
+        "role": "Role",
+        "team": "The team",
+        "presence": "Presence",
+        "membership": "Membership"
+      },
+      "membership": {
+        "active": "Active",
+        "invited": "Invite pending"
+      },
+      "changeRole": "Role for {{name}}",
+      "revoke": "Revoke sessions",
+      "revokeDialog": {
+        "title": "Revoke {{name}}’s sessions?",
+        "description": "They are signed out on every device and need to sign in again."
+      },
+      "inviteDialog": {
+        "title": "Invite members",
+        "description": "They’ll get an SMS invite to join {{organization}}.",
+        "phones": "Phone numbers, one per line",
+        "team": "Team",
+        "role": "Role",
+        "submit": "Send invitation",
+        "errors": {
+          "phonesRequired": "Add at least one phone number",
+          "phonesInvalid": "Write each number with its country code, e.g. +20 10 5555 0101",
+          "team": "Choose a team",
+          "role": "Choose a role"
+        }
+      }
+    },
+    "students": {
+      "subtitle": "Finished recordings upload to Google Drive automatically.",
+      "invite": "Invite students",
+      "csv": "CSV export",
+      "search": "Search students",
+      "stats": {
+        "total": "Total students",
+        "newThisMonth": "{{count}} this month",
+        "average": "Avg. attendance",
+        "minimum": "Minimum {{value}}%",
+        "belowMinimum": "Below minimum",
+        "followUp": "Need follow-up",
+        "lateThisWeek": "Late arrivals this week",
+        "vsLastWeek": "{{count}} vs last week"
+      },
+      "columns": {
+        "student": "Student",
+        "cohort": "Cohort",
+        "mentor": "Mentor",
+        "attendance": "Attendance",
+        "late": "Late"
+      },
+      "standing": {
+        "onTrack": "On track",
+        "watching": "Watching",
+        "belowMin": "Below min.",
+        "underReview": "Under review"
+      },
+      "cohortOf": "Student, {{team}} cohort",
+      "joined": "Joined",
+      "lastSeen": "Last seen",
+      "todayAt": "Today, {{time}}",
+      "connected": "Connected",
+      "lastWeeks": "Last 4 weeks",
+      "openReport": "Open student report",
+      "sendMessage": "Send message"
+    },
+    "rooms": {
+      "subtitle": "{{name}} workspace · room access is enforced by the server",
+      "new": "New room",
+      "newDescription": "Draw it on the map after creating.",
+      "name": "Room name",
+      "privacy": "Privacy",
+      "create": "Create room",
+      "inside_one": "{{count}} inside",
+      "inside_other": "{{count}} inside",
+      "goTo": "Go to room",
+      "rules": "Access rules",
+      "rulesDescription": "Who can enter and what they can use.",
+      "saveRules": "Save rules",
+      "access": {
+        "public": "Public",
+        "members": "Members only",
+        "private": "Private, invite only",
+        "guests": "Guests allowed"
+      },
+      "ruleLabels": {
+        "private": "Private room",
+        "allowGuests": "Allow guests",
+        "microphone": "Microphone",
+        "camera": "Camera",
+        "screenShare": "Screen share",
+        "recording": "Recording allowed"
+      },
+      "errors": {
+        "name": "Name the room (at least 2 characters)",
+        "nameLong": "Keep the name under 40 characters",
+        "access": "Choose who can enter"
+      }
+    },
+    "recordings": {
+      "title": "Recordings",
+      "empty": "No recordings yet.",
+      "openInDrive": "Open in Drive",
+      "retry": "Retry upload",
+      "columns": {
+        "session": "Session",
+        "host": "Host",
+        "duration": "Duration",
+        "size": "Size",
+        "upload": "Upload",
+        "actions": "Actions"
+      },
+      "upload": {
+        "uploaded": "Uploaded",
+        "uploading": "Uploading",
+        "retrying": "Retrying",
+        "failed": "Failed",
+        "queued": "Queued",
+        "attempt": "Attempt {{attempt}} of {{max}}, next in {{seconds}}s"
+      },
+      "errors": {
+        "driveFull": "Drive storage is full. Free up space, then retry."
+      },
+      "drive": {
+        "title": "Google Drive",
+        "connectedTitle": "Google Drive, connected",
+        "into": "uploads into",
+        "pendingHint": "New recordings wait as Pending until you connect a Drive folder.",
+        "connected": "Connected",
+        "notConnected": "Not connected",
+        "changeFolder": "Change folder",
+        "disconnect": "Disconnect",
+        "connect": "Connect Google Drive"
+      },
+      "disconnectDialog": {
+        "title": "Disconnect Google Drive?",
+        "description": "New recordings will wait as Pending until you reconnect. Files already in Drive stay there.",
+        "keep": "Keep connected"
+      }
+    },
+    "accessLinks": {
+      "title": "Access links",
+      "subtitle": "Every link is scoped, can expire and can be revoked.",
+      "create": "Create link",
+      "empty": "No access links yet.",
+      "never": "Never expires",
+      "minutesAfterIssue_one": "{{count}} minute",
+      "minutesAfterIssue_other": "{{count}} minutes",
+      "noCap": "No cap",
+      "revoke": "Revoke",
+      "note": "A private link still requires sign-in and membership. A guest link has an expiry, a participant cap and host approval. A passwordless link works once, for one person.",
+      "stats": {
+        "active": "Active links",
+        "guests": "Guests this month",
+        "revoked": "Revoked links"
+      },
+      "columns": {
+        "link": "Link",
+        "type": "Type",
+        "destination": "Destination",
+        "expires": "Expires",
+        "usage": "Usage"
+      },
+      "types": {
+        "private": "Private space",
+        "guest": "Public guest",
+        "invitation": "Member invite",
+        "passwordless": "Passwordless"
+      },
+      "status": {
+        "active": "Active",
+        "used": "Used",
+        "expired": "Expired",
+        "revoked": "Revoked"
+      },
+      "revokeDialog": {
+        "title": "Revoke this link?",
+        "description": "{{url}} stops working right away. People already inside are not removed."
+      }
+    },
+    "audit": {
+      "subtitle": "Append-only. Shows who changed what, when, and why.",
+      "yesterday": "Yesterday",
+      "reason": "Reason: {{reason}}",
+      "changedFrom": "Changed from",
+      "changedTo": "to",
+      "actions": {
+        "attendanceEdited": "{{actor}} edited {{target}}’s attendance",
+        "recordingStarted": "{{actor}} started a recording in {{room}}",
+        "scheduleChanged": "{{actor}} changed the {{schedule}} schedule",
+        "driveReconnected": "{{actor}} reconnected Google Drive",
+        "promoted": "{{target}} was promoted to mentor",
+        "linkExpired": "Guest link {{url}} expired",
+        "sessionsRevoked": "{{actor}} revoked {{target}}’s sessions on all devices"
+      }
+    }
+  },
+  "presence": {
+    "online": "Online",
+    "away": "Away",
+    "busy": "In a meeting",
+    "offline": "Offline"
+  },
+  "chat": {
+    "title": "Messages",
+    "subtitle": "Channels and direct messages",
+    "channels": "Channels",
+    "direct": "Direct messages",
+    "conversations": "Conversations",
+    "messages": "Messages",
+    "placeholder": "Write a message",
+    "send": "Send"
+  },
+  "attendance": {
+    "status": {
+      "onTime": "On time",
+      "late": "Late",
+      "absent": "Absent",
+      "partial": "Partial",
+      "excused": "Excused",
+      "pending": "Pending review"
+    },
+    "noSession": "No session"
+  },
+  "csv": {
+    "export": "Export CSV",
+    "title": "CSV ready",
+    "description": "Copy it into a spreadsheet. Respects your role and timezone.",
+    "copy": "Copy CSV",
+    "copied": "Copied"
+  },
+  "schedule": {
+    "grace": "{{count}} min grace"
   }
 }

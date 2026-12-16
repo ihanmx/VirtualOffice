@@ -1,6 +1,7 @@
 import { ShieldCheck, Star, UserLock, type LucideIcon } from 'lucide-react'
-import { useState } from 'react'
+import { Tabs } from 'radix-ui'
 import { useTranslation } from 'react-i18next'
+import { ProgressBar } from '@/shared/components/atoms'
 import { useTranslatedList } from '@/shared/hooks/useTranslatedList'
 import { cn } from '@/shared/utils/cn'
 import { SectionHeading } from '../SectionHeading'
@@ -27,33 +28,28 @@ const COLUMNS = [
   { key: 'audioVideo', value: 52, color: 'bg-brand-via' },
 ]
 
-/** About → "What we believe": pick a value on the left, read how it shows in the product. */
+/** About → "What we believe": Radix Tabs — pick a value, read how it shows in the product. */
 export function ValuesSection() {
   const { t } = useTranslation()
   const values = useTranslatedList<Value>('about.values.items')
-  const [active, setActive] = useState(0)
-  const current = values[active]
 
   return (
     <section className="bg-background py-20 lg:py-24">
       <div className="web-container">
         <SectionHeading title={t('about.values.title')} />
-        <div className="mt-12 grid items-start gap-8 lg:grid-cols-[514px_1fr]">
-          <div role="tablist" aria-orientation="vertical" className="flex flex-col gap-6">
+        <Tabs.Root
+          defaultValue="0"
+          orientation="vertical"
+          className="mt-12 grid items-start gap-8 lg:grid-cols-[514px_1fr]"
+        >
+          <Tabs.List aria-label={t('about.values.title')} className="flex flex-col gap-6">
             {values.map((value, index) => {
               const { icon: Icon, tile } = ICONS[index] ?? ICONS[0]!
-              const selected = index === active
               return (
-                <button
+                <Tabs.Trigger
                   key={value.title}
-                  type="button"
-                  role="tab"
-                  aria-selected={selected}
-                  onClick={() => setActive(index)}
-                  className={cn(
-                    'flex cursor-pointer items-center gap-5 rounded-12 border-2 bg-surface px-4 py-4 text-start transition-colors',
-                    selected ? 'border-brand-to' : 'border-transparent hover:border-line-soft',
-                  )}
+                  value={String(index)}
+                  className="flex cursor-pointer items-center gap-5 rounded-12 border-2 border-transparent bg-surface px-4 py-4 text-start transition-colors hover:border-line-soft data-[state=active]:border-brand-to"
                 >
                   <span
                     className={cn(
@@ -67,49 +63,53 @@ export function ValuesSection() {
                     <span className="block text-h6 font-bold text-fg-default">{value.title}</span>
                     <span className="mt-1 block text-body-3 text-fg-slate">{value.short}</span>
                   </span>
-                </button>
+                </Tabs.Trigger>
               )
             })}
-          </div>
+          </Tabs.List>
 
-          {current && (
-            <div role="tabpanel" className="relative overflow-hidden rounded-24 bg-brand-night p-6">
+          {values.map((value, index) => (
+            <Tabs.Content
+              key={value.title}
+              value={String(index)}
+              className="relative overflow-hidden rounded-24 bg-brand-night p-6 focus:outline-none"
+            >
               <span
                 aria-hidden="true"
                 className="pointer-events-none absolute -end-10 -top-16 size-72 rounded-full bg-fg-slate opacity-60 blur-3xl"
               />
-              <p className="relative text-body-3 font-semibold text-fg-inverse">{current.title}</p>
+              <p className="relative text-body-3 font-semibold text-fg-inverse">{value.title}</p>
               <p className="relative mt-6 text-h5 font-bold text-fg-inverse">
-                {current.headline} <span className="text-line-subtle">{current.headlineMuted}</span>
+                {value.headline} <span className="text-line-subtle">{value.headlineMuted}</span>
               </p>
               <div className="relative mt-6 grid gap-6 rounded-16 bg-night-card p-4 sm:grid-cols-2 sm:items-center">
                 <div>
                   <p className="text-body-3 font-semibold text-fg-inverse">
                     {t('about.values.inProduct')}
                   </p>
-                  <p className="mt-3 text-body-3 text-fg-inverse">{current.product}</p>
+                  <p className="mt-3 text-body-3 text-fg-inverse">{value.product}</p>
                 </div>
-                {active === 0 && (
+                {index === 0 && (
                   <ul className="flex flex-col gap-3">
                     {COLUMNS.map((column) => (
                       <li key={column.key}>
                         <span className="text-body-4 text-fg-inverse">
                           {t(`about.values.columns.${column.key}`)}
                         </span>
-                        <span className="mt-1.5 block h-1 rounded-full bg-line-subtle">
-                          <span
-                            className={cn('block h-full rounded-full', column.color)}
-                            style={{ width: `${column.value}%` }}
-                          />
-                        </span>
+                        <ProgressBar
+                          value={column.value}
+                          fillClassName={column.color}
+                          label={t(`about.values.columns.${column.key}`)}
+                          className="mt-1.5 h-1"
+                        />
                       </li>
                     ))}
                   </ul>
                 )}
               </div>
-            </div>
-          )}
-        </div>
+            </Tabs.Content>
+          ))}
+        </Tabs.Root>
       </div>
     </section>
   )

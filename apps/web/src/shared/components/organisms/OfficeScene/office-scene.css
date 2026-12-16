@@ -1,0 +1,145 @@
+/*
+ * OfficeScene ambient loops (moved from the website hero): glow, radar ping, floor ring,
+ * door glow and avatars walking between rooms. Respects prefers-reduced-motion.
+ */
+
+@keyframes scene-breathe {
+  from {
+    opacity: 0.6;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes scene-ping {
+  from {
+    opacity: 0.6;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.4);
+  }
+}
+@keyframes scene-brightness {
+  from {
+    filter: brightness(1);
+  }
+  to {
+    filter: brightness(1.6);
+  }
+}
+@keyframes scene-door {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+.scene-glow {
+  animation: scene-breathe 1.25s ease-in-out infinite alternate;
+} /* 2.5s full cycle */
+.scene-ping {
+  animation: scene-ping 2.5s ease-out infinite;
+}
+.scene-floor {
+  animation: scene-brightness 2s ease-in-out infinite alternate;
+}
+.scene-door {
+  animation: scene-door 3s ease-in-out infinite;
+}
+
+/* Avatar dots walk between rooms; positions are % of the 620×500 illustration. */
+@keyframes scene-walk-1 {
+  0%,
+  100% {
+    left: 22.5%;
+    top: 47%;
+  }
+  50% {
+    left: 33%;
+    top: 56%;
+  }
+}
+@keyframes scene-walk-2 {
+  0%,
+  100% {
+    left: 32.5%;
+    top: 62%;
+  }
+  50% {
+    left: 39%;
+    top: 52%;
+  }
+}
+@keyframes scene-walk-3 {
+  0%,
+  100% {
+    left: 66.5%;
+    top: 46.5%;
+  }
+  50% {
+    left: 58%;
+    top: 52%;
+  }
+}
+@keyframes scene-walk-4 {
+  0%,
+  100% {
+    left: 62%;
+    top: 64%;
+  }
+  50% {
+    left: 70%;
+    top: 58%;
+  }
+}
+@keyframes scene-walk-5 {
+  0%,
+  100% {
+    left: 27%;
+    top: 38%;
+  }
+  50% {
+    left: 35%;
+    top: 42%;
+  }
+}
+
+.scene-walk {
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+.scene-walk-1 {
+  animation-name: scene-walk-1;
+  animation-duration: 8s;
+}
+.scene-walk-2 {
+  animation-name: scene-walk-2;
+  animation-duration: 10s;
+  animation-delay: -3s;
+}
+.scene-walk-3 {
+  animation-name: scene-walk-3;
+  animation-duration: 7s;
+  animation-delay: -1s;
+}
+.scene-walk-4 {
+  animation-name: scene-walk-4;
+  animation-duration: 9s;
+  animation-delay: -5s;
+}
+.scene-walk-5 {
+  animation-name: scene-walk-5;
+  animation-duration: 6s;
+  animation-delay: -2s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [class*='scene-'] {
+    animation: none !important;
+  }
+}

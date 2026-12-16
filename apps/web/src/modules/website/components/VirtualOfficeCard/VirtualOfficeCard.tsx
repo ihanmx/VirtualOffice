@@ -1,7 +1,8 @@
 import { Lock } from 'lucide-react'
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
+import { useInterval, useIntersectionObserver, useMediaQuery } from 'usehooks-ts'
 import { paths } from '@/app/router/paths'
 import { cn } from '@/shared/utils/cn'
 import './virtual-office.css'
@@ -66,26 +67,15 @@ function Room({
 
 /** Pauses the loops while the card is off-screen; switches the active speaker every 2.8s. */
 function useLiveOffice() {
-  const ref = useRef<HTMLDivElement>(null)
-  const [inView, setInView] = useState(false)
+  const { ref, isIntersecting: inView } = useIntersectionObserver({ threshold: 0 })
+  const reducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)')
   const [speaker, setSpeaker] = useState<0 | 1>(0)
 
-  useEffect(() => {
-    const node = ref.current
-    if (!node) return
-    const observer = new IntersectionObserver(([entry]) =>
-      setInView(entry?.isIntersecting ?? false),
-    )
-    observer.observe(node)
-    return () => observer.disconnect()
-  }, [])
-
-  useEffect(() => {
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (!inView || reduced) return
-    const id = window.setInterval(() => setSpeaker((s) => (s === 0 ? 1 : 0)), SPEAKER_INTERVAL_MS)
-    return () => window.clearInterval(id)
-  }, [inView])
+  // A null delay stops the interval (off-screen or reduced motion → Yusuf stays the speaker).
+  useInterval(
+    () => setSpeaker((s) => (s === 0 ? 1 : 0)),
+    inView && !reducedMotion ? SPEAKER_INTERVAL_MS : null,
+  )
 
   return { ref, inView, speaker }
 }

@@ -1,0 +1,1 @@
+export { AccessLinksTable } from './AccessLinksTable'

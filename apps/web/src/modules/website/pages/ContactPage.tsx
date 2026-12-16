@@ -1,10 +1,10 @@
+import { zodResolver } from '@hookform/resolvers/zod'
 import { Clock, Globe, Mail, Phone, type LucideIcon } from 'lucide-react'
-import { useState, type FormEvent } from 'react'
+import { Controller, useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { Button, Input, Select, Textarea } from '@/shared/components/atoms'
-import { Alert, FormField, PhoneInput } from '@/shared/components/molecules'
+import { Alert, FormField, PhoneInputField } from '@/shared/components/molecules'
 import { DEFAULT_PHONE_COUNTRY } from '@/shared/utils/phone'
-import { validate, type FieldErrors } from '@/shared/utils/validate'
 import { PageIntro } from '../components/PageIntro'
 import { contactSchema, TEAM_SIZES, type ContactForm } from '../schema/contact.schema'
 
@@ -28,21 +28,22 @@ const EMPTY: ContactForm = {
 /** Contact page — source: docs/ui/01-web/Contact.png. UI only: the form validates but sends nothing. */
 export function ContactPage() {
   const { t } = useTranslation()
-  const [values, setValues] = useState<ContactForm>(EMPTY)
-  const [errors, setErrors] = useState<FieldErrors>({})
-  const [sent, setSent] = useState(false)
+  const {
+    register,
+    control,
+    handleSubmit,
+    reset,
+    formState: { errors, isSubmitSuccessful },
+  } = useForm<ContactForm>({ resolver: zodResolver(contactSchema), defaultValues: EMPTY })
 
-  const set = <K extends keyof ContactForm>(key: K, value: ContactForm[K]) =>
-    setValues((current) => ({ ...current, [key]: value }))
-  const error = (key: keyof ContactForm) => (errors[key] ? t(errors[key]) : undefined)
-
-  const onSubmit = (event: FormEvent) => {
-    event.preventDefault()
-    const found = validate(contactSchema, values)
-    setErrors(found)
-    setSent(Object.keys(found).length === 0)
-    if (Object.keys(found).length === 0) setValues(EMPTY)
+  /** Schema messages are i18n keys. */
+  const error = (key: keyof ContactForm) => {
+    const message = errors[key]?.message
+    return message ? t(message) : undefined
   }
+
+  // TODO(api): send the message when the backend is connected.
+  const onSubmit = handleSubmit(() => reset(EMPTY, { keepIsSubmitSuccessful: true }))
 
   return (
     <PageIntro
@@ -57,7 +58,7 @@ export function ContactPage() {
           className="rounded-24 border border-line-strong bg-surface p-4"
         >
           <h2 className="text-h5 font-bold text-fg-default">{t('contact.form.title')}</h2>
-          {sent && (
+          {isSubmitSuccessful && (
             <Alert tone="success" className="mt-4">
               {t('contact.form.sent')}
             </Alert>
@@ -68,8 +69,7 @@ export function ContactPage() {
                 id="contact-name"
                 autoComplete="name"
                 aria-invalid={!!errors.name}
-                value={values.name}
-                onChange={(event) => set('name', event.target.value)}
+                {...register('name')}
               />
             </FormField>
             <FormField
@@ -81,18 +81,15 @@ export function ContactPage() {
                 id="contact-org"
                 autoComplete="organization"
                 aria-invalid={!!errors.organization}
-                value={values.organization}
-                onChange={(event) => set('organization', event.target.value)}
+                {...register('organization')}
               />
             </FormField>
             <FormField id="contact-phone" label={t('contact.form.phone')} error={error('phone')}>
-              <PhoneInput
+              <PhoneInputField
+                control={control}
+                name="phone"
+                countryName="country"
                 id="contact-phone"
-                country={values.country}
-                onCountryChange={(country) => set('country', country)}
-                value={values.phone}
-                onChange={(phone) => set('phone', phone)}
-                aria-invalid={!!errors.phone}
               />
             </FormField>
             <FormField id="contact-email" label={t('contact.form.email')} error={error('email')}>
@@ -101,8 +98,7 @@ export function ContactPage() {
                 type="email"
                 autoComplete="email"
                 aria-invalid={!!errors.email}
-                value={values.email}
-                onChange={(event) => set('email', event.target.value)}
+                {...register('email')}
               />
             </FormField>
             <FormField
@@ -111,13 +107,19 @@ export function ContactPage() {
               error={error('teamSize')}
               className="sm:col-span-2"
             >
-              <Select
-                id="contact-size"
-                placeholder={t('contact.form.teamSizePlaceholder')}
-                options={TEAM_SIZES.map((size) => ({ value: size, label: size }))}
-                aria-invalid={!!errors.teamSize}
-                value={values.teamSize}
-                onChange={(event) => set('teamSize', event.target.value)}
+              <Controller
+                control={control}
+                name="teamSize"
+                render={({ field }) => (
+                  <Select
+                    id="contact-size"
+                    placeholder={t('contact.form.teamSizePlaceholder')}
+                    options={TEAM_SIZES.map((size) => ({ value: size, label: size }))}
+                    aria-invalid={!!errors.teamSize}
+                    value={field.value}
+                    onValueChange={field.onChange}
+                  />
+                )}
               />
             </FormField>
             <FormField
@@ -129,8 +131,7 @@ export function ContactPage() {
               <Textarea
                 id="contact-message"
                 aria-invalid={!!errors.message}
-                value={values.message}
-                onChange={(event) => set('message', event.target.value)}
+                {...register('message')}
               />
             </FormField>
           </div>

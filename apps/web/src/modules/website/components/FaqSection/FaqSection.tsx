@@ -1,4 +1,5 @@
 import { Minus, Plus } from 'lucide-react'
+import { Accordion } from 'radix-ui'
 import { useTranslation } from 'react-i18next'
 import { useTranslatedList } from '@/shared/hooks/useTranslatedList'
 import { SectionHeading } from '../SectionHeading'
@@ -8,7 +9,7 @@ interface Faq {
   answer: string
 }
 
-/** "Questions teams ask" — native <details> accordion, one open at a time, first open by default. */
+/** "Questions teams ask" — Radix Accordion, one open at a time, first open by default. */
 export function FaqSection() {
   const { t } = useTranslation()
   const items = useTranslatedList<Faq>('home.faq.items')
@@ -17,29 +18,37 @@ export function FaqSection() {
     <section className="bg-surface py-20 lg:py-24">
       <div className="mx-auto max-w-211 px-6">
         <SectionHeading title={t('home.faq.title')} />
-        <div className="mt-10 flex flex-col gap-3">
+        <Accordion.Root
+          type="single"
+          collapsible
+          defaultValue="0"
+          className="mt-10 flex flex-col gap-3"
+        >
           {items.map((item, index) => (
-            <details
+            <Accordion.Item
               key={item.question}
-              name="home-faq"
-              open={index === 0}
+              value={String(index)}
               className="group rounded-16 bg-background-primary px-6 py-5"
             >
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-body-2 text-fg-default [&::-webkit-details-marker]:hidden">
-                {item.question}
-                <Plus
-                  aria-hidden="true"
-                  className="size-4 shrink-0 text-fg-slate group-open:hidden"
-                />
-                <Minus
-                  aria-hidden="true"
-                  className="hidden size-4 shrink-0 text-fg-slate group-open:block"
-                />
-              </summary>
-              <p className="mt-3 text-body-2 text-fg-slate">{item.answer}</p>
-            </details>
+              <Accordion.Header>
+                <Accordion.Trigger className="flex w-full cursor-pointer items-center justify-between gap-4 text-start text-body-2 text-fg-default">
+                  {item.question}
+                  <Plus
+                    aria-hidden="true"
+                    className="size-4 shrink-0 text-fg-slate group-data-[state=open]:hidden"
+                  />
+                  <Minus
+                    aria-hidden="true"
+                    className="hidden size-4 shrink-0 text-fg-slate group-data-[state=open]:block"
+                  />
+                </Accordion.Trigger>
+              </Accordion.Header>
+              <Accordion.Content className="mt-3 text-body-2 text-fg-slate">
+                {item.answer}
+              </Accordion.Content>
+            </Accordion.Item>
           ))}
-        </div>
+        </Accordion.Root>
       </div>
     </section>
   )

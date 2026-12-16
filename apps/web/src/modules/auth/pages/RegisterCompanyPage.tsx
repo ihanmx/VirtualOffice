@@ -1,35 +1,39 @@
+import { zodResolver } from '@hookform/resolvers/zod'
 import { ArrowLeft } from 'lucide-react'
-import { useState, type FormEvent } from 'react'
+import { Controller, useForm } from 'react-hook-form'
+import type { z } from 'zod'
 import { paths } from '@/app/router/paths'
 import { Button, Checkbox, Input, Select, TextLink } from '@/shared/components/atoms'
-import { FormField, PhoneInput } from '@/shared/components/molecules'
+import { FormField, PhoneInputField } from '@/shared/components/molecules'
 import { DEFAULT_PHONE_COUNTRY } from '@/shared/utils/phone'
 import { registerCompanySchema } from '../schema/auth.schema'
 import { authContent } from '../utils/auth.content'
-import { validate, type FieldErrors } from '@/shared/utils/validate'
+
+type RegisterForm = z.infer<typeof registerCompanySchema>
 
 /** Register your company — source: docs/ui/00-auth/authantication 2.png (UI only). */
 export function RegisterCompanyPage() {
-  const [values, setValues] = useState({
-    companyName: '',
-    fullName: '',
-    country: DEFAULT_PHONE_COUNTRY as string,
-    phone: '',
-    password: '',
-    confirmPassword: '',
-    studentsRange: '',
-    acceptTerms: false,
+  const {
+    register,
+    control,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<RegisterForm>({
+    resolver: zodResolver(registerCompanySchema),
+    defaultValues: {
+      companyName: '',
+      fullName: '',
+      country: DEFAULT_PHONE_COUNTRY,
+      phone: '',
+      password: '',
+      confirmPassword: '',
+      studentsRange: '',
+      acceptTerms: false,
+    },
   })
 
-  const [errors, setErrors] = useState<FieldErrors>({})
-
-  const set = <K extends keyof typeof values>(key: K, value: (typeof values)[K]) =>
-    setValues((current) => ({ ...current, [key]: value }))
-
-  const onSubmit = (event: FormEvent) => {
-    event.preventDefault()
-    setErrors(validate(registerCompanySchema, values))
-  }
+  // TODO(api): send the registration request when the backend is connected.
+  const onSubmit = handleSubmit(() => {})
 
   return (
     <section>
@@ -45,83 +49,99 @@ export function RegisterCompanyPage() {
       </p>
 
       <form className="mt-8 flex flex-col gap-8" onSubmit={onSubmit} noValidate>
-        <FormField id="register-company" label="Company name" error={errors.companyName}>
+        <FormField id="register-company" label="Company name" error={errors.companyName?.message}>
           <Input
             id="register-company"
-            aria-invalid={!!errors.companyName}
             autoComplete="organization"
-            value={values.companyName}
-            onChange={(event) => set('companyName', event.target.value)}
+            aria-invalid={!!errors.companyName}
+            {...register('companyName')}
           />
         </FormField>
 
-        <FormField id="register-name" label="Your full name" error={errors.fullName}>
+        <FormField id="register-name" label="Your full name" error={errors.fullName?.message}>
           <Input
             id="register-name"
-            aria-invalid={!!errors.fullName}
             autoComplete="name"
-            value={values.fullName}
-            onChange={(event) => set('fullName', event.target.value)}
+            aria-invalid={!!errors.fullName}
+            {...register('fullName')}
           />
         </FormField>
 
-        <FormField id="register-phone" label="Phone number" error={errors.phone}>
-          <PhoneInput
+        <FormField id="register-phone" label="Phone number" error={errors.phone?.message}>
+          <PhoneInputField
+            control={control}
+            name="phone"
+            countryName="country"
             id="register-phone"
-            aria-invalid={!!errors.phone}
-            country={values.country}
-            onCountryChange={(country) => set('country', country)}
-            value={values.phone}
-            onChange={(phone) => set('phone', phone)}
           />
         </FormField>
 
-        <FormField id="register-password" label="Password" error={errors.password}>
+        <FormField id="register-password" label="Password" error={errors.password?.message}>
           <Input
             id="register-password"
-            aria-invalid={!!errors.password}
             type="password"
             autoComplete="new-password"
-            value={values.password}
-            onChange={(event) => set('password', event.target.value)}
+            aria-invalid={!!errors.password}
+            {...register('password')}
           />
         </FormField>
 
-        <FormField id="register-confirm" label="Confirm Password" error={errors.confirmPassword}>
+        <FormField
+          id="register-confirm"
+          label="Confirm Password"
+          error={errors.confirmPassword?.message}
+        >
           <Input
             id="register-confirm"
-            aria-invalid={!!errors.confirmPassword}
             type="password"
             autoComplete="new-password"
-            value={values.confirmPassword}
-            onChange={(event) => set('confirmPassword', event.target.value)}
+            aria-invalid={!!errors.confirmPassword}
+            {...register('confirmPassword')}
           />
         </FormField>
 
-        <FormField id="register-students" label="Number of students" error={errors.studentsRange}>
-          <Select
-            id="register-students"
-            aria-invalid={!!errors.studentsRange}
-            options={authContent.studentsRangeOptions}
-            placeholder="Select"
-            value={values.studentsRange}
-            onChange={(event) => set('studentsRange', event.target.value)}
+        <FormField
+          id="register-students"
+          label="Number of students"
+          error={errors.studentsRange?.message}
+        >
+          <Controller
+            control={control}
+            name="studentsRange"
+            render={({ field }) => (
+              <Select
+                id="register-students"
+                aria-invalid={!!errors.studentsRange}
+                options={authContent.studentsRangeOptions}
+                placeholder="Select"
+                value={field.value}
+                onValueChange={field.onChange}
+              />
+            )}
           />
         </FormField>
 
         <div className="-mt-2 flex flex-col gap-8">
-          <Checkbox
-            id="register-terms"
-            label="I agree to the Terms and Privacy policy"
-            checked={values.acceptTerms}
-            onChange={(event) => set('acceptTerms', event.target.checked)}
-            aria-invalid={!!errors.acceptTerms}
-          />
-          {errors.acceptTerms && (
-            <p className="-mt-6 text-body-4 text-fg-error" role="alert">
-              {errors.acceptTerms}
-            </p>
-          )}
+          <div className="flex flex-col gap-2">
+            <Controller
+              control={control}
+              name="acceptTerms"
+              render={({ field }) => (
+                <Checkbox
+                  id="register-terms"
+                  label="I agree to the Terms and Privacy policy"
+                  checked={field.value}
+                  onCheckedChange={field.onChange}
+                  aria-invalid={!!errors.acceptTerms}
+                />
+              )}
+            />
+            {errors.acceptTerms && (
+              <p className="text-body-4 text-fg-error" role="alert">
+                {errors.acceptTerms.message}
+              </p>
+            )}
+          </div>
 
           <Button type="submit" fullWidth>
             Send request

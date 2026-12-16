@@ -1,0 +1,50 @@
+/* FullCalendar time grid themed with design tokens (https://fullcalendar.io/docs/css-customization). */
+.vo-week-calendar .fc {
+  --fc-border-color: var(--vo-border-subtle);
+  --fc-page-bg-color: var(--vo-surface-default);
+  --fc-today-bg-color: transparent;
+  --fc-event-border-color: transparent;
+  --fc-bg-event-color: var(--vo-bg-subtle);
+  --fc-bg-event-opacity: 1;
+  font-family: inherit;
+  font-size: 0.875rem;
+  color: var(--vo-text-black);
+}
+
+.vo-week-calendar .fc .fc-scrollgrid {
+  border-radius: 1.5rem;
+  overflow: hidden;
+}
+
+.vo-week-calendar .fc .fc-col-header-cell-cushion {
+  padding: 0.75rem 0;
+  font-weight: 400;
+  color: var(--vo-text-black);
+}
+
+.vo-week-calendar .fc .fc-timegrid-slot {
+  height: 3rem;
+}
+
+.vo-week-calendar .fc .fc-timegrid-slot-label-cushion {
+  font-size: 0.75rem;
+  color: var(--vo-text-muted);
+}
+
+.vo-week-calendar .fc .fc-timegrid-event {
+  border-radius: 0.5rem;
+  box-shadow: none;
+  margin: 0 4px;
+}
+
+/* Inset each event vertically so back-to-back sessions keep a visible gap. */
+.vo-week-calendar .fc .fc-timegrid-event-harness > .fc-timegrid-event {
+  top: 2px;
+  bottom: 2px;
+}
+
+.vo-week-calendar .fc .fc-bg-event {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
