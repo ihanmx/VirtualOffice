@@ -531,5 +531,54 @@
       "daily": "Daily",
       "weeklyMonthly": "Weekly & monthly"
     }
+  },
+  "security": {
+    "badge": "Security & privacy",
+    "title": "Your data stays yours",
+    "subtitle": "Built from day one on organization isolation, server-side permissions and an audit log nobody can edit.",
+    "pillars": [
+      {
+        "title": "Full organization isolation",
+        "body": "Every request checks the organization on the server. Guessing a record ID shows nothing."
+      },
+      {
+        "title": "Server-side permissions",
+        "body": "Hiding a button is not security. Every action is checked by role."
+      },
+      {
+        "title": "Immutable audit log",
+        "body": "Changes to attendance, roles and links are logged with who, when and why."
+      },
+      {
+        "title": "Recordings in your Drive",
+        "body": "Files go to your organization’s folder, private links by default."
+      },
+      {
+        "title": "Phone sign-in",
+        "body": "12+ character passwords and one-time SMS reset codes that expire in 5 minutes."
+      },
+      {
+        "title": "Retention policies",
+        "body": "Choose how long data stays; it is deleted automatically and logged."
+      }
+    ],
+    "protect": {
+      "title": "How we protect data",
+      "left": [
+        "Encryption in transit (TLS 1.2+) and at rest",
+        "Passwords stored with a strong hash, never as text",
+        "Sessions revoked on every device when a password changes"
+      ],
+      "right": [
+        "One sign-in error for a wrong number or wrong password",
+        "Attempt limits per number and per device",
+        "Any staff access to customer data is logged"
+      ]
+    },
+    "report": {
+      "title": "Found a vulnerability?",
+      "body": "Send it to {{email}} and we will respond within 48 hours.",
+      "cta": "Report an issue"
+    }
   }
 }

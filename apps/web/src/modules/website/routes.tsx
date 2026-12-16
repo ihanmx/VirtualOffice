@@ -5,6 +5,7 @@ import { AboutPage } from './pages/AboutPage'
 import { FeaturesPage } from './pages/FeaturesPage'
 import { HomePage } from './pages/HomePage'
 import { PricingPage } from './pages/PricingPage'
+import { SecurityPage } from './pages/SecurityPage'
 
 export const websiteRoutes: RouteObject[] = [
   {
@@ -22,6 +23,7 @@ export const websiteRoutes: RouteObject[] = [
       { path: paths.web.features, element: <FeaturesPage /> },
       { path: paths.web.about, element: <AboutPage /> },
       { path: paths.web.pricing, element: <PricingPage /> },
+      { path: paths.web.security, element: <SecurityPage /> },
     ],
   },
 ]
