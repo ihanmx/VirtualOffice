@@ -2,6 +2,7 @@ import { Outlet, type RouteObject } from 'react-router'
 import { paths } from '@/app/router/paths'
 import { SiteFooter, SiteHeader } from '@/shared/components/organisms'
 import { AboutPage } from './pages/AboutPage'
+import { ContactPage } from './pages/ContactPage'
 import { FeaturesPage } from './pages/FeaturesPage'
 import { HelpPage } from './pages/HelpPage'
 import { HomePage } from './pages/HomePage'
@@ -26,6 +27,7 @@ export const websiteRoutes: RouteObject[] = [
       { path: paths.web.pricing, element: <PricingPage /> },
       { path: paths.web.security, element: <SecurityPage /> },
       { path: paths.web.help, element: <HelpPage /> },
+      { path: paths.web.contact, element: <ContactPage /> },
     ],
   },
 ]

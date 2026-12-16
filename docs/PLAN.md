@@ -50,7 +50,8 @@ Status legend: ⬜ not started · 🟨 in progress · ✅ done
 - ✅ Home: hero section with entrance + ambient motion (respects reduced motion)
 - ✅ Home: all sections (clients, steps, lateness, recordings, links, roles, pricing, FAQ, testimonials, learn more, CTA) + shared `SiteFooter`
 - ✅ Features page: intro motion, large live office, "Six parts" bento (animated virtual office), details comparison
-- ⬜ About · Pricing · Security · Help · Contact pages
+- ✅ About · Pricing (monthly/yearly toggle, compare table) · Security · Help (search) · Contact (validated form, UI only)
+- ⬜ Careers · Privacy · Terms — linked from the footer, no designs yet
 
 ### Sprint 1 — Specs (SRS §14 week 1)
 - ⬜ UX wireframes received and mapped to routes

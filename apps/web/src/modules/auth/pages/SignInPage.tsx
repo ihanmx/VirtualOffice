@@ -1,11 +1,11 @@
-﻿import { useState, type FormEvent } from 'react'
+import { useState, type FormEvent } from 'react'
 import { Link } from 'react-router'
 import { paths } from '@/app/router/paths'
 import { Button, buttonVariants, Divider, Input, TextLink } from '@/shared/components/atoms'
 import { FormField, PhoneInput } from '@/shared/components/molecules'
 import { DEFAULT_PHONE_COUNTRY } from '@/shared/utils/phone'
 import { signInSchema } from '../schema/auth.schema'
-import { validate, type FieldErrors } from '../utils/validate'
+import { validate, type FieldErrors } from '@/shared/utils/validate'
 
 /** Sign in — source: docs/ui/00-auth/authantication 1.png (UI only, not connected to the API). */
 export function SignInPage() {

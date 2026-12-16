@@ -635,5 +635,48 @@
       "body": "Support replies during business hours.",
       "cta": "Contact support"
     }
+  },
+  "contact": {
+    "badge": "Contact",
+    "title": "Want to try Cirvo with your team? Talk to us",
+    "subtitle": "We reply within one business day. Need a live demo? We will book a time with you.",
+    "form": {
+      "title": "Send us a message",
+      "name": "Name",
+      "organization": "Organization",
+      "phone": "Phone number",
+      "email": "Email",
+      "teamSize": "Team size",
+      "teamSizePlaceholder": "Select team size",
+      "message": "Your message",
+      "submit": "Send message",
+      "sent": "Thanks! We’ll reply within one business day."
+    },
+    "errors": {
+      "name": "Enter your name",
+      "organization": "Enter your organization",
+      "phone": "Enter a valid phone number",
+      "email": "Enter a valid email",
+      "teamSize": "Select your team size",
+      "message": "Write at least 10 characters"
+    },
+    "channels": {
+      "email": {
+        "label": "Email",
+        "value": "hello@cirvo.app"
+      },
+      "phone": {
+        "label": "Phone & WhatsApp",
+        "value": "+20 10 0000 1234"
+      },
+      "hours": {
+        "label": "Reply hours",
+        "value": "Sun – Thu, 9 AM – 6 PM"
+      },
+      "office": {
+        "label": "Office",
+        "value": "Cairo, Egypt"
+      }
+    }
   }
 }
