@@ -141,6 +141,27 @@ export interface StudentStats {
   lateTrend: number
 }
 
+/** Who may enter a room (badge on the room card). */
+export type RoomAccess = 'public' | 'members' | 'private' | 'guests'
+
+export interface RoomRules {
+  private: boolean
+  allowGuests: boolean
+  microphone: boolean
+  camera: boolean
+  screenShare: boolean
+  recording: boolean
+}
+
+export interface Room {
+  id: string
+  name: string
+  access: RoomAccess
+  rules: RoomRules
+  /** People in the room right now. */
+  inside: Person[]
+}
+
 export interface ReportData {
   /** Bars: scheduled vs verified connected hours per bucket. */
   hours: { label: string; scheduled: number; connected: number }[]

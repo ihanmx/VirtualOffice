@@ -999,6 +999,39 @@
       "lastWeeks": "Last 4 weeks",
       "openReport": "Open student report",
       "sendMessage": "Send message"
+    },
+    "rooms": {
+      "subtitle": "{{name}} workspace · room access is enforced by the server",
+      "new": "New room",
+      "newDescription": "Draw it on the map after creating.",
+      "name": "Room name",
+      "privacy": "Privacy",
+      "create": "Create room",
+      "inside_one": "{{count}} inside",
+      "inside_other": "{{count}} inside",
+      "goTo": "Go to room",
+      "rules": "Access rules",
+      "rulesDescription": "Who can enter and what they can use.",
+      "saveRules": "Save rules",
+      "access": {
+        "public": "Public",
+        "members": "Members only",
+        "private": "Private, invite only",
+        "guests": "Guests allowed"
+      },
+      "ruleLabels": {
+        "private": "Private room",
+        "allowGuests": "Allow guests",
+        "microphone": "Microphone",
+        "camera": "Camera",
+        "screenShare": "Screen share",
+        "recording": "Recording allowed"
+      },
+      "errors": {
+        "name": "Name the room (at least 2 characters)",
+        "nameLong": "Keep the name under 40 characters",
+        "access": "Choose who can enter"
+      }
     }
   },
   "presence": {

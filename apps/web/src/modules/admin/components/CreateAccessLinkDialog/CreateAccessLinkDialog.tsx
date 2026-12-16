@@ -2,8 +2,14 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { addDays } from 'date-fns'
 import { Controller, useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
-import { Button, Select, Switch } from '@/shared/components/atoms'
-import { DatePicker, FormField, Modal, NumberStepper } from '@/shared/components/molecules'
+import { Button, Select } from '@/shared/components/atoms'
+import {
+  DatePicker,
+  FormField,
+  Modal,
+  NumberStepper,
+  SwitchRow,
+} from '@/shared/components/molecules'
 import { useToday } from '@/shared/hooks/useToday'
 import {
   ACCESS_LINK_TYPES,
@@ -152,25 +158,19 @@ export function CreateAccessLinkDialog({ open, onOpenChange }: CreateAccessLinkD
 
         <ul className="flex flex-col">
           {PERMISSIONS.map((permission) => (
-            <li
+            <Controller
               key={permission}
-              className="flex items-center justify-between border-b border-line-subtle py-5"
-            >
-              <label htmlFor={`link-${permission}`} className="text-body-2 text-fg-default">
-                {t(`admin.office.link.permissions.${permission}`)}
-              </label>
-              <Controller
-                control={control}
-                name={permission}
-                render={({ field }) => (
-                  <Switch
-                    id={`link-${permission}`}
-                    checked={field.value}
-                    onCheckedChange={field.onChange}
-                  />
-                )}
-              />
-            </li>
+              control={control}
+              name={permission}
+              render={({ field }) => (
+                <SwitchRow
+                  id={`link-${permission}`}
+                  label={t(`admin.office.link.permissions.${permission}`)}
+                  checked={field.value}
+                  onCheckedChange={field.onChange}
+                />
+              )}
+            />
           ))}
         </ul>
       </form>

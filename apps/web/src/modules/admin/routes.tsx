@@ -7,6 +7,7 @@ import { AdminOverviewPage } from './pages/AdminOverviewPage'
 import { MembersPage } from './pages/MembersPage'
 import { MessagesPage } from './pages/MessagesPage'
 import { ReportsPage } from './pages/ReportsPage'
+import { RoomsPage } from './pages/RoomsPage'
 import { SchedulesPage } from './pages/SchedulesPage'
 import { StudentsPage } from './pages/StudentsPage'
 import { TodayAttendancePage } from './pages/TodayAttendancePage'
@@ -16,7 +17,6 @@ const page = (titleKey: string): DashboardRouteHandle => ({ titleKey })
 
 /** Admin pages not built yet: route exists, shows the placeholder. */
 const PLANNED: [string, string][] = [
-  [paths.admin.rooms, 'admin.nav.rooms'],
   [paths.admin.recordings, 'admin.nav.recordings'],
   [paths.admin.accessLinks, 'admin.nav.accessLinks'],
   [paths.admin.auditLog, 'admin.nav.auditLog'],
@@ -41,6 +41,7 @@ export const adminRoutes: RouteObject[] = [
       { path: paths.admin.reports, element: <ReportsPage />, handle: page('admin.title') },
       { path: paths.admin.members, element: <MembersPage />, handle: page('admin.title') },
       { path: paths.admin.students, element: <StudentsPage />, handle: page('admin.title') },
+      { path: paths.admin.rooms, element: <RoomsPage />, handle: page('admin.title') },
       ...PLANNED.map(([path, titleKey]) => ({
         path,
         element: <ComingSoon />,
