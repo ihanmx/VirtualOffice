@@ -174,7 +174,8 @@
             "1 workspace, 4 rooms",
             "Daily attendance report",
             "CSV export"
-          ]
+          ],
+          "yearlyPrice": "$0"
         },
         {
           "name": "Academy",
@@ -187,7 +188,8 @@
             "Weekly & monthly reports",
             "Google Drive recordings",
             "Guest & passwordless links"
-          ]
+          ],
+          "yearlyPrice": "$6.5"
         },
         {
           "name": "Institution",
@@ -199,7 +201,8 @@
             "Custom retention policies",
             "Advanced analytics",
             "Dedicated support"
-          ]
+          ],
+          "yearlyPrice": "$11.5"
         }
       ]
     },
@@ -482,6 +485,51 @@
           "status": "In a call, Lobby"
         }
       ]
+    }
+  },
+  "pricing": {
+    "title": "Priced per seat, billed simply",
+    "subtitle": "Every plan includes the virtual office, attendance and audit log.",
+    "billingLabel": "Billing period",
+    "monthly": "Monthly",
+    "yearly": "Yearly · 2 months free",
+    "included": "Included",
+    "notListed": "Not listed",
+    "compare": {
+      "title": "Compare plans in detail",
+      "subtitle": "Compare limits and included features. Prices shown are for monthly billing.",
+      "planFeatures": "Plan features",
+      "monthlyBilling": "Monthly billing",
+      "note": "Institution includes everything in Academy. “Not listed” means the current plan description does not specify that feature."
+    },
+    "groups": {
+      "workspace": "Workspace & members",
+      "reporting": "Reporting & recordings",
+      "access": "Access, governance & support"
+    },
+    "rows": {
+      "members": "Members",
+      "workspaces": "Workspaces",
+      "rooms": "Rooms",
+      "virtualOffice": "Virtual office",
+      "attendance": "Attendance tracking",
+      "auditLog": "Audit log",
+      "reports": "Attendance reports",
+      "csv": "CSV export",
+      "drive": "Google Drive recordings",
+      "links": "Guest & passwordless links",
+      "retention": "Custom retention policies",
+      "analytics": "Advanced analytics",
+      "support": "Dedicated support"
+    },
+    "values": {
+      "upTo15": "Up to 15",
+      "unlimited": "Unlimited",
+      "one": "1",
+      "four": "4",
+      "five": "5",
+      "daily": "Daily",
+      "weeklyMonthly": "Weekly & monthly"
     }
   }
 }
