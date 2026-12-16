@@ -117,7 +117,7 @@ export function ContactPage() {
                 options={TEAM_SIZES.map((size) => ({ value: size, label: size }))}
                 aria-invalid={!!errors.teamSize}
                 value={values.teamSize}
-                onChange={(event) => set('teamSize', event.target.value)}
+                onValueChange={(value) => set('teamSize', value)}
               />
             </FormField>
             <FormField

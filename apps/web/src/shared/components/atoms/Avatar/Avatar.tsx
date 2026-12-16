@@ -1,3 +1,4 @@
+import { Avatar as RadixAvatar } from 'radix-ui'
 import { cn } from '@/shared/utils/cn'
 import { avatarToneFor, initialsOf, type AvatarTone } from './avatar.utils'
 
@@ -21,25 +22,30 @@ const sizes = {
 
 export interface AvatarProps {
   name: string
+  /** Profile photo; initials show while it loads or if it fails. */
+  src?: string
   /** Defaults to a stable colour derived from the name. */
   tone?: AvatarTone
   size?: keyof typeof sizes
   className?: string
 }
 
-/** Round initials avatar. No photos yet. */
-export function Avatar({ name, tone, size = 'lg', className }: AvatarProps) {
+/** Round avatar (Radix Avatar): photo with initials fallback. */
+export function Avatar({ name, src, tone, size = 'lg', className }: AvatarProps) {
   return (
-    <span
+    <RadixAvatar.Root
       aria-hidden="true"
-      className={cn(
-        'flex shrink-0 items-center justify-center rounded-full font-semibold',
-        sizes[size],
-        tones[tone ?? avatarToneFor(name)],
-        className,
-      )}
+      className={cn('inline-flex shrink-0 overflow-hidden rounded-full', sizes[size], className)}
     >
-      {initialsOf(name)}
-    </span>
+      {src && <RadixAvatar.Image src={src} alt="" className="size-full object-cover" />}
+      <RadixAvatar.Fallback
+        className={cn(
+          'flex size-full items-center justify-center font-semibold',
+          tones[tone ?? avatarToneFor(name)],
+        )}
+      >
+        {initialsOf(name)}
+      </RadixAvatar.Fallback>
+    </RadixAvatar.Root>
   )
 }

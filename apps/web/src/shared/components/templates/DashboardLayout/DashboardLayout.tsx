@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Outlet, useMatches } from 'react-router'
 import { useToday } from '@/shared/hooks/useToday'
 import type { NavGroup } from '@/shared/types/navigation'
-import { cn } from '@/shared/utils/cn'
+import { Sheet } from '../../molecules'
 import { Sidebar, Topbar } from '../../organisms'
 
 /** Put `handle: { titleKey }` on a route to set the top bar title. */
@@ -55,18 +55,14 @@ export function DashboardLayout({
     <div className="flex min-h-dvh bg-background">
       <div className="sticky top-0 hidden h-dvh shrink-0 lg:block">{sidebar}</div>
 
-      <div
-        className={cn('fixed inset-0 z-40 lg:hidden', drawerOpen ? 'block' : 'hidden')}
-        aria-hidden={!drawerOpen}
+      <Sheet
+        open={drawerOpen}
+        onOpenChange={setDrawerOpen}
+        title={t('dashboard.navLabel')}
+        className="lg:hidden"
       >
-        <button
-          type="button"
-          aria-label={t('common.closeMenu')}
-          className="absolute inset-0 bg-fg-default/40"
-          onClick={() => setDrawerOpen(false)}
-        />
-        <div className="relative h-full w-fit">{sidebar}</div>
-      </div>
+        {sidebar}
+      </Sheet>
 
       <div className="flex min-w-0 flex-1 flex-col">
         <Topbar

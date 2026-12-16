@@ -682,7 +682,8 @@
       "morning": "صباح الخير، {{name}}",
       "afternoon": "مساء الخير، {{name}}",
       "evening": "مساء الخير، {{name}}"
-    }
+    },
+    "countryCode": "رمز الدولة"
   },
   "dashboard": {
     "navLabel": "تنقل لوحة التحكم"

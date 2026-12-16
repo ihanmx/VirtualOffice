@@ -692,7 +692,8 @@
       "morning": "Good morning, {{name}}",
       "afternoon": "Good afternoon, {{name}}",
       "evening": "Good evening, {{name}}"
-    }
+    },
+    "countryCode": "Country code"
   },
   "dashboard": {
     "navLabel": "Dashboard navigation"

@@ -1,19 +1,30 @@
 import { useTranslation } from 'react-i18next'
-import { ChartLegend, Panel, StackedBars, type BarSeries } from '@/shared/components/molecules'
+import {
+  ChartLegend,
+  Panel,
+  StackedBarChart,
+  type ChartSeries,
+} from '@/shared/components/molecules'
 import { adminMock } from '../../utils/admin.mock'
 
 /** Stacked bars of on time / late / absent for the last 14 days (mock). */
 export function PunctualityPanel() {
   const { t } = useTranslation()
 
-  const series: BarSeries[] = [
-    { key: 'onTime', label: t('admin.overview.stats.onTime'), color: 'bg-brand-to' },
-    { key: 'late', label: t('admin.overview.stats.late'), color: 'bg-warning-hover' },
-    { key: 'absent', label: t('admin.overview.stats.absent'), color: 'bg-error' },
+  const series: ChartSeries[] = [
+    {
+      key: 'onTime',
+      label: t('admin.overview.stats.onTime'),
+      color: 'var(--vo-brand-gradient-to)',
+    },
+    { key: 'late', label: t('admin.overview.stats.late'), color: 'var(--vo-warning-hover)' },
+    { key: 'absent', label: t('admin.overview.stats.absent'), color: 'var(--vo-error)' },
   ]
-  const data = adminMock.punctuality.map((values, index) => ({
-    label: t('admin.overview.punctuality.day', { count: 14 - index }),
-    values,
+  const data = adminMock.punctuality.map(([onTime, late, absent], index) => ({
+    day: t('admin.overview.punctuality.day', { count: 14 - index }),
+    onTime: onTime ?? 0,
+    late: late ?? 0,
+    absent: absent ?? 0,
   }))
 
   return (
@@ -22,7 +33,7 @@ export function PunctualityPanel() {
       action={<ChartLegend series={series} />}
       className="h-full"
     >
-      <StackedBars series={series} data={data} className="mt-6" />
+      <StackedBarChart percent data={data} series={series} xKey="day" className="mt-6" />
     </Panel>
   )
 }

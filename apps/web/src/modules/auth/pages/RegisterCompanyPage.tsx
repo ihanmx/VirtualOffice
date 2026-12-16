@@ -105,7 +105,7 @@ export function RegisterCompanyPage() {
             options={authContent.studentsRangeOptions}
             placeholder="Select"
             value={values.studentsRange}
-            onChange={(event) => set('studentsRange', event.target.value)}
+            onValueChange={(value) => set('studentsRange', value)}
           />
         </FormField>
 
@@ -114,7 +114,7 @@ export function RegisterCompanyPage() {
             id="register-terms"
             label="I agree to the Terms and Privacy policy"
             checked={values.acceptTerms}
-            onChange={(event) => set('acceptTerms', event.target.checked)}
+            onCheckedChange={(checked) => set('acceptTerms', checked)}
             aria-invalid={!!errors.acceptTerms}
           />
           {errors.acceptTerms && (

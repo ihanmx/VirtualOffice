@@ -1,8 +1,10 @@
-import { CalendarDays, Phone } from 'lucide-react'
-import { useRef, useState } from 'react'
+import { isToday, isYesterday, subDays } from 'date-fns'
+import { Phone } from 'lucide-react'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Avatar, Button } from '@/shared/components/atoms'
-import { Panel, SegmentedControl } from '@/shared/components/molecules'
+import { Avatar } from '@/shared/components/atoms'
+import { DatePicker, Panel, SegmentedControl } from '@/shared/components/molecules'
+import { useToday } from '@/shared/hooks/useToday'
 import { formatLongDate } from '@/shared/utils/greeting'
 import type { ContactRow, DayFilter } from '../../types/admin.types'
 import { adminMock } from '../../utils/admin.mock'
@@ -45,18 +47,19 @@ function ContactList({ title, rows }: { title: string; rows: ContactRow[] }) {
 /** Late / absent people for a day, with their phone numbers. Mock data per day. */
 export function AttendanceByDate() {
   const { t, i18n } = useTranslation()
-  const [day, setDay] = useState<DayFilter>('today')
-  const [date, setDate] = useState(() => new Date())
-  const picker = useRef<HTMLInputElement>(null)
+  const today = useToday()
+  const [date, setDate] = useState(today)
 
-  const selectDay = (value: DayFilter) => {
-    setDay(value)
-    const next = new Date()
-    if (value === 'yesterday') next.setDate(next.getDate() - 1)
-    setDate(next)
-  }
+  // Today / Yesterday follow the selected date; any other picked date highlights neither.
+  const day: DayFilter | undefined = isToday(date)
+    ? 'today'
+    : isYesterday(date)
+      ? 'yesterday'
+      : undefined
+  const selectDay = (value: DayFilter) => setDate(value === 'today' ? today : subDays(today, 1))
 
-  const data = adminMock.attendanceByDate[day]
+  // Mock: any past date shows the "yesterday" sample.
+  const data = adminMock.attendanceByDate[day ?? 'yesterday']
 
   return (
     <Panel
@@ -74,21 +77,11 @@ export function AttendanceByDate() {
               { value: 'yesterday', label: t('admin.overview.byDate.yesterday') },
             ]}
           />
-          <Button variant="outline" size="md" onClick={() => picker.current?.showPicker()}>
-            <CalendarDays aria-hidden="true" />
-            {t('admin.overview.byDate.pick')}
-          </Button>
-          <input
-            ref={picker}
-            type="date"
-            tabIndex={-1}
-            aria-hidden="true"
-            className="sr-only"
-            onChange={(event) => {
-              if (!event.target.valueAsDate) return
-              setDate(event.target.valueAsDate)
-              setDay('yesterday') // mock: any past date shows the "yesterday" sample
-            }}
+          <DatePicker
+            label={t('admin.overview.byDate.pick')}
+            value={date}
+            onChange={setDate}
+            maxDate={today}
           />
         </div>
       }

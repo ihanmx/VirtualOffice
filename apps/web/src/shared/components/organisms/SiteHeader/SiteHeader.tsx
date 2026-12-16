@@ -5,7 +5,7 @@ import { Link, NavLink } from 'react-router'
 import { paths } from '@/app/router/paths'
 import { cn } from '@/shared/utils/cn'
 import { buttonVariants, IconButton, Logo } from '../../atoms'
-import { LanguageToggle, ThemeToggle } from '../../molecules'
+import { LanguageToggle, Sheet, ThemeToggle } from '../../molecules'
 
 const NAV_ITEMS = [
   { to: paths.home, key: 'nav.home' },
@@ -62,16 +62,21 @@ export function SiteHeader() {
 
         <IconButton
           className="lg:hidden"
-          aria-label={t(open ? 'common.closeMenu' : 'common.openMenu')}
-          aria-expanded={open}
-          onClick={() => setOpen((value) => !value)}
+          aria-label={t('common.openMenu')}
+          onClick={() => setOpen(true)}
         >
-          {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+          <Menu aria-hidden="true" />
         </IconButton>
       </div>
 
-      {open && (
-        <div className="absolute inset-x-0 top-full flex flex-col gap-6 bg-surface px-6 pb-6 shadow-lg lg:hidden">
+      <Sheet open={open} onOpenChange={setOpen} title={t('common.openMenu')} side="top">
+        <div className="flex flex-col gap-6 px-6 pt-6 pb-8">
+          <div className="flex items-center justify-between">
+            <Logo size="sm" />
+            <IconButton aria-label={t('common.closeMenu')} onClick={() => setOpen(false)}>
+              <X aria-hidden="true" />
+            </IconButton>
+          </div>
           <nav className="flex flex-col gap-4">
             {NAV_ITEMS.map((item) => (
               <NavLink
@@ -87,7 +92,7 @@ export function SiteHeader() {
           </nav>
           <div className="flex flex-wrap items-center gap-2.5">{actions}</div>
         </div>
-      )}
+      </Sheet>
     </header>
   )
 }
