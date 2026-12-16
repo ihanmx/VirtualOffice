@@ -580,5 +580,60 @@
       "body": "Send it to {{email}} and we will respond within 48 hours.",
       "cta": "Report an issue"
     }
+  },
+  "help": {
+    "badge": "Help center",
+    "title": "How can we help?",
+    "subtitle": "Search the guides or pick a topic below.",
+    "searchLabel": "Search the guides",
+    "searchPlaceholder": "How do I change the grace period?",
+    "topics": [
+      {
+        "title": "Getting started",
+        "body": "Create your organization and invite your team",
+        "articles": "8 articles"
+      },
+      {
+        "title": "Virtual office",
+        "body": "Rooms, audio, video and screen sharing",
+        "articles": "12 articles"
+      },
+      {
+        "title": "Attendance & lateness",
+        "body": "Statuses, grace period and corrections",
+        "articles": "10 articles"
+      },
+      {
+        "title": "Reports",
+        "body": "Reading reports and exporting",
+        "articles": "6 articles"
+      },
+      {
+        "title": "Recordings & Drive",
+        "body": "Connecting and fixing uploads",
+        "articles": "7 articles"
+      },
+      {
+        "title": "Account & billing",
+        "body": "Plans, payment and seats",
+        "articles": "9 articles"
+      }
+    ],
+    "mostRead": {
+      "title": "Most read",
+      "empty": "No guides match your search.",
+      "items": [
+        "How is counted lateness calculated?",
+        "Why does a student show “Pending review”?",
+        "Connecting Google Drive and picking a folder",
+        "Creating a guest link for an outside speaker",
+        "A student forgot their password"
+      ]
+    },
+    "support": {
+      "title": "Still need help?",
+      "body": "Support replies during business hours.",
+      "cta": "Contact support"
+    }
   }
 }
