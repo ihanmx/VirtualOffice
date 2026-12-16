@@ -1113,6 +1113,22 @@
         "title": "Revoke this link?",
         "description": "{{url}} stops working right away. People already inside are not removed."
       }
+    },
+    "audit": {
+      "subtitle": "Append-only. Shows who changed what, when, and why.",
+      "yesterday": "Yesterday",
+      "reason": "Reason: {{reason}}",
+      "changedFrom": "Changed from",
+      "changedTo": "to",
+      "actions": {
+        "attendanceEdited": "{{actor}} edited {{target}}’s attendance",
+        "recordingStarted": "{{actor}} started a recording in {{room}}",
+        "scheduleChanged": "{{actor}} changed the {{schedule}} schedule",
+        "driveReconnected": "{{actor}} reconnected Google Drive",
+        "promoted": "{{target}} was promoted to mentor",
+        "linkExpired": "Guest link {{url}} expired",
+        "sessionsRevoked": "{{actor}} revoked {{target}}’s sessions on all devices"
+      }
     }
   },
   "presence": {

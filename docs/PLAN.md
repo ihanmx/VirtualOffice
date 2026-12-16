@@ -66,7 +66,8 @@ Status legend: ⬜ not started · 🟨 in progress · ✅ done
 - ✅ Rooms (six card colours repeat in order for new rooms, new room, access rules)
 - ✅ Recordings (Drive connection card, upload states with retry, disconnect confirm)
 - ✅ Access links (stats, links table, create link reuses the office dialog, revoke confirm)
-- ⬜ Audit log · Plan & Billing · Preferences
+- ✅ Audit log (shared Timeline, before → after chips, reasons)
+- ⬜ Plan & Billing · Preferences
   (routes exist, placeholders)
 
 ### Sprint 1 — Specs (SRS §14 week 1)

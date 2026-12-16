@@ -1111,6 +1111,22 @@
         "title": "إلغاء هذا الرابط؟",
         "description": "سيتوقف {{url}} عن العمل فورًا. من هم بالداخل لن يُخرَجوا."
       }
+    },
+    "audit": {
+      "subtitle": "سجل للإضافة فقط. يوضح من غيّر ماذا، ومتى، ولماذا.",
+      "yesterday": "أمس",
+      "reason": "السبب: {{reason}}",
+      "changedFrom": "تغيّر من",
+      "changedTo": "إلى",
+      "actions": {
+        "attendanceEdited": "عدّل {{actor}} حضور {{target}}",
+        "recordingStarted": "بدأ {{actor}} تسجيلًا في {{room}}",
+        "scheduleChanged": "غيّر {{actor}} جدول {{schedule}}",
+        "driveReconnected": "أعاد {{actor}} ربط Google Drive",
+        "promoted": "تمت ترقية {{target}} إلى مرشد",
+        "linkExpired": "انتهت صلاحية رابط الضيف {{url}}",
+        "sessionsRevoked": "ألغى {{actor}} جلسات {{target}} على كل الأجهزة"
+      }
     }
   },
   "presence": {

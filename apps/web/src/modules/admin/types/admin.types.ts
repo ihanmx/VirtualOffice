@@ -218,6 +218,27 @@ export interface AccessLinkStats {
   revoked: number
 }
 
+export type AuditAction =
+  | 'attendanceEdited'
+  | 'recordingStarted'
+  | 'scheduleChanged'
+  | 'driveReconnected'
+  | 'promoted'
+  | 'linkExpired'
+  | 'sessionsRevoked'
+
+/** One append-only audit entry: who changed what, when, and why. */
+export interface AuditEntry {
+  id: string
+  action: AuditAction
+  /** Values for the action's sentence (actor, target, room…). */
+  params: Record<string, string>
+  at: Date
+  reason?: string
+  /** Before → after. `labelPrefix` translates both as `${labelPrefix}.${value}`. */
+  change?: { from: string; to: string; labelPrefix?: string }
+}
+
 export interface ReportData {
   /** Bars: scheduled vs verified connected hours per bucket. */
   hours: { label: string; scheduled: number; connected: number }[]
