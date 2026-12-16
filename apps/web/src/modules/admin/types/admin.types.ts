@@ -1,4 +1,5 @@
 import type { AvatarTone } from '@/shared/components/atoms'
+import type { PresenceState } from '@/shared/types/presence'
 import type { WeeklySession } from '@/shared/types/schedule'
 import type { AttendanceStatus } from '@/shared/utils/attendance'
 
@@ -94,6 +95,20 @@ export interface MemberReport extends Person {
   connectedHours: number
   scheduledHours: number
   leftEarly: number
+}
+
+export type Membership = 'active' | 'invited'
+export type MemberFilter = 'all' | 'mentors' | 'students' | 'invited'
+
+/** Workspace member (Members page). */
+export interface Member extends Person {
+  id: string
+  /** Display format, e.g. "+20 10 1000 2000". */
+  phone: string
+  role: MemberRole
+  team: TeamKey
+  presence: PresenceState
+  membership: Membership
 }
 
 export interface ReportData {

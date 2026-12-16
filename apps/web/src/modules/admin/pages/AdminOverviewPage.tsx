@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { SegmentedControl } from '@/shared/components/molecules'
+import { PageHeader, SegmentedControl } from '@/shared/components/molecules'
 import { useToday } from '@/shared/hooks/useToday'
 import { formatLongDate, greetingKey } from '@/shared/utils/greeting'
 import { AttendanceByDate } from '../components/AttendanceByDate'
@@ -22,24 +22,20 @@ export function AdminOverviewPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h2 className="text-h4 font-bold text-fg-default lg:text-h3">
-            {t(greetingKey(today), { name: adminMock.greetingName })}
-          </h2>
-          <p className="mt-2 text-body-1 text-fg-slate">
-            {formatLongDate(today, i18n.language)} ·{' '}
-            {t('admin.overview.expected', { count: stats.expected })}
-          </p>
-        </div>
-        <SegmentedControl
-          label={t('admin.overview.teamFilter')}
-          value={team}
-          onChange={setTeam}
-          options={TEAM_FILTERS.map((value) => ({ value, label: t(`admin.teams.${value}`) }))}
-          className="w-full p-2 sm:w-auto"
-        />
-      </div>
+      <PageHeader
+        className="items-center"
+        title={t(greetingKey(today), { name: adminMock.greetingName })}
+        subtitle={`${formatLongDate(today, i18n.language)} · ${t('admin.overview.expected', { count: stats.expected })}`}
+        actions={
+          <SegmentedControl
+            label={t('admin.overview.teamFilter')}
+            value={team}
+            onChange={setTeam}
+            options={TEAM_FILTERS.map((value) => ({ value, label: t(`admin.teams.${value}`) }))}
+            className="w-full p-2 sm:w-auto"
+          />
+        }
+      />
 
       <OverviewStats stats={stats} />
       <AttendanceByDate />

@@ -34,6 +34,11 @@ export function isValidPhone(country: string, nationalNumber: string): boolean {
   return isValidPhoneNumber(nationalNumber, country as CountryCode)
 }
 
+/** Valid full number written with its country code, e.g. "+20 10 5555 0101". */
+export function isValidInternationalPhone(value: string): boolean {
+  return value.trim().startsWith('+') && isValidPhoneNumber(value.trim())
+}
+
 /** Normalize to E.164 (e.g. +201112223334) as required by SRS §4.1. Returns null when invalid. */
 export function toE164(country: string, nationalNumber: string): string | null {
   const parsed = parsePhoneNumberFromString(nationalNumber, country as CountryCode)

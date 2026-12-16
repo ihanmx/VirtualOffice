@@ -2,7 +2,7 @@ import { Download } from 'lucide-react'
 import { useCallback, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button, Select } from '@/shared/components/atoms'
-import { CsvPreviewDialog, DatePicker } from '@/shared/components/molecules'
+import { CsvPreviewDialog, DatePicker, PageHeader } from '@/shared/components/molecules'
 import { useToday } from '@/shared/hooks/useToday'
 import {
   ATTENDANCE_STATUSES,
@@ -14,11 +14,10 @@ import { AdjustAttendanceDialog } from '../components/AdjustAttendanceDialog'
 import { AttendanceSummary } from '../components/AttendanceSummary'
 import { AttendanceTable } from '../components/AttendanceTable'
 import type { AttendanceRecord, MemberRole, TeamFilter } from '../types/admin.types'
-import { TEAM_FILTERS } from '../utils/admin.constants'
+import { ROLES, TEAM_FILTERS } from '../utils/admin.constants'
 import { attendanceRecords } from '../utils/attendance.mock'
 
 const ALL = 'all'
-const ROLES: MemberRole[] = ['mentor', 'student']
 
 /** Today's attendance — source: docs/ui/02-admin-dashboard/Today’s attendance.png (mock data). */
 export function TodayAttendancePage() {
@@ -72,22 +71,20 @@ export function TodayAttendancePage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <h2 className="text-h4 font-bold text-fg-default lg:text-h3">
-            {t('admin.nav.attendanceToday')}
-          </h2>
-          <p className="mt-2 text-body-1 text-fg-slate">{t('admin.attendance.subtitle')}</p>
-        </div>
-        <Button
-          variant="neutral"
-          className="border-line-strong px-4 text-fg-slate"
-          onClick={() => setCsvOpen(true)}
-        >
-          <Download aria-hidden="true" />
-          {t('csv.export')}
-        </Button>
-      </div>
+      <PageHeader
+        title={t('admin.nav.attendanceToday')}
+        subtitle={t('admin.attendance.subtitle')}
+        actions={
+          <Button
+            variant="neutral"
+            className="border-line-strong px-4 text-fg-slate"
+            onClick={() => setCsvOpen(true)}
+          >
+            <Download aria-hidden="true" />
+            {t('csv.export')}
+          </Button>
+        }
+      />
 
       <AttendanceSummary counts={counts} />
 

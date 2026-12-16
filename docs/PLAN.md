@@ -61,7 +61,8 @@ Status legend: ⬜ not started · 🟨 in progress · ✅ done
 - ✅ Virtual office (shared OfficeScene, call controls, create access link) · Messages (shared ChatPanel)
 - ✅ Today’s attendance (shared DataTable on TanStack Table, CSV export, adjust with reason)
 - ✅ Schedules (shared WeekCalendar on FullCalendar, new schedule) · Reports (BarChart/TrendChart, email schedule)
-- ⬜ Members · Students · Rooms · Recordings · Access links · Audit log · Plan & Billing · Preferences
+- ✅ Members (inline role change, presence, revoke sessions, SMS invite dialog)
+- ⬜ Students · Rooms · Recordings · Access links · Audit log · Plan & Billing · Preferences
   (routes exist, placeholders)
 
 ### Sprint 1 — Specs (SRS §14 week 1)

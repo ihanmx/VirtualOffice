@@ -18,6 +18,12 @@ export interface DataTableProps<T> {
   empty?: ReactNode
   /** Accessible table name. */
   label: string
+  /** `cards` = tinted rows with gaps (attendance), `lines` = white rows with dividers (members). */
+  variant?: 'cards' | 'lines'
+  /** Makes rows clickable (mouse + Enter/Space). */
+  onRowClick?: (row: T) => void
+  /** Highlighted row (e.g. the one shown in a side panel). */
+  selectedRowId?: string
   className?: string
 }
 
@@ -31,6 +37,9 @@ export function DataTable<T>({
   getRowId,
   empty,
   label,
+  variant = 'cards',
+  onRowClick,
+  selectedRowId,
   className,
 }: DataTableProps<T>) {
   const [sorting, setSorting] = useState<SortingState>([])
@@ -45,12 +54,16 @@ export function DataTable<T>({
     getCoreRowModel: getCoreRowModel(),
     getSortedRowModel: getSortedRowModel(),
   })
+  const cards = variant === 'cards'
 
   return (
     <div className={cn('overflow-x-auto', className)}>
       <table
         aria-label={label}
-        className="w-full min-w-240 border-separate border-spacing-y-2 text-start"
+        className={cn(
+          'w-full min-w-240 border-separate text-start',
+          cards ? 'border-spacing-y-2' : 'border-spacing-0',
+        )}
       >
         <thead>
           {table.getHeaderGroups().map((group) => (
@@ -64,7 +77,7 @@ export function DataTable<T>({
                     aria-sort={sorted ? (sorted === 'asc' ? 'ascending' : 'descending') : undefined}
                     className={cn(
                       'bg-surface-tint px-3 py-3 text-start text-body-4 font-normal text-fg-slate',
-                      index === 0 && 'rounded-s-12 ps-5',
+                      index === 0 && cn('rounded-s-12', cards ? 'ps-5' : 'ps-4'),
                       index === group.headers.length - 1 && 'rounded-e-12',
                     )}
                   >
@@ -88,22 +101,51 @@ export function DataTable<T>({
           ))}
         </thead>
         <tbody>
-          {table.getRowModel().rows.map((row) => (
-            <tr key={row.id}>
-              {row.getVisibleCells().map((cell, index, cells) => (
-                <td
-                  key={cell.id}
-                  className={cn(
-                    'bg-surface-tint px-3 py-3 text-body-3 whitespace-nowrap text-fg-default',
-                    index === 0 && 'rounded-s-12 ps-5',
-                    index === cells.length - 1 && 'rounded-e-12',
-                  )}
-                >
-                  {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                </td>
-              ))}
-            </tr>
-          ))}
+          {table.getRowModel().rows.map((row) => {
+            const selected = row.id === selectedRowId
+            return (
+              <tr
+                key={row.id}
+                aria-selected={onRowClick ? selected : undefined}
+                tabIndex={onRowClick ? 0 : undefined}
+                onClick={onRowClick && (() => onRowClick(row.original))}
+                onKeyDown={
+                  onRowClick &&
+                  ((event) => {
+                    if (event.target !== event.currentTarget) return
+                    if (event.key === 'Enter' || event.key === ' ') {
+                      event.preventDefault()
+                      onRowClick(row.original)
+                    }
+                  })
+                }
+                className={cn(
+                  onRowClick &&
+                    'cursor-pointer focus-visible:outline-2 focus-visible:outline-line-focused',
+                )}
+              >
+                {row.getVisibleCells().map((cell, index, cells) => (
+                  <td
+                    key={cell.id}
+                    className={cn(
+                      'px-3 text-body-3 whitespace-nowrap text-fg-default',
+                      cards ? 'py-3' : 'py-3.5',
+                      selected
+                        ? 'bg-surface-primary'
+                        : cards
+                          ? 'bg-surface-tint'
+                          : 'border-b border-line-subtle',
+                      (cards || selected) && index === 0 && 'rounded-s-12',
+                      (cards || selected) && index === cells.length - 1 && 'rounded-e-12',
+                      index === 0 && (cards ? 'ps-5' : 'ps-4'),
+                    )}
+                  >
+                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                  </td>
+                ))}
+              </tr>
+            )
+          })}
           {table.getRowModel().rows.length === 0 && (
             <tr>
               <td colSpan={columns.length} className="py-10 text-center text-body-2 text-fg-slate">

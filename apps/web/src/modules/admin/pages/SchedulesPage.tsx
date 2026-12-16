@@ -2,7 +2,7 @@ import { Plus } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/shared/components/atoms'
-import { SegmentedControl } from '@/shared/components/molecules'
+import { PageHeader, SegmentedControl } from '@/shared/components/molecules'
 import { WeekCalendar } from '@/shared/components/organisms'
 import type { SessionColor } from '@/shared/types/schedule'
 import { NewScheduleDialog } from '../components/NewScheduleDialog'
@@ -48,12 +48,10 @@ export function SchedulesPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <div>
-        <h2 className="text-h4 font-bold text-fg-default lg:text-h3">{t('admin.nav.schedules')}</h2>
-        <p className="mt-2 text-body-1 text-fg-slate">
-          {t('admin.schedules.subtitle', { timezone: ORGANIZATION_TIMEZONE })}
-        </p>
-      </div>
+      <PageHeader
+        title={t('admin.nav.schedules')}
+        subtitle={t('admin.schedules.subtitle', { timezone: ORGANIZATION_TIMEZONE })}
+      />
 
       <div className="flex flex-wrap items-center gap-6">
         <SegmentedControl

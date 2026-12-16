@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { PageHeader } from '@/shared/components/molecules'
 import { ChatPanel } from '@/shared/components/organisms'
 import type { ChatMessage } from '@/shared/types/chat'
 import { adminMock } from '../utils/admin.mock'
@@ -30,10 +31,7 @@ export function MessagesPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <div>
-        <h2 className="text-h4 font-bold text-fg-default lg:text-h3">{t('chat.title')}</h2>
-        <p className="mt-2 text-body-1 text-fg-slate">{t('chat.subtitle')}</p>
-      </div>
+      <PageHeader title={t('chat.title')} subtitle={t('chat.subtitle')} />
       <ChatPanel
         conversations={chatConversations}
         activeId={activeId}

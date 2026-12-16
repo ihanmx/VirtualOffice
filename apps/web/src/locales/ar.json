@@ -910,7 +910,58 @@
           "recipientsInvalid": "أحد العناوين غير صحيح"
         }
       }
+    },
+    "members": {
+      "subtitle": "{{count}} عضوًا في {{teams}} فرق",
+      "invite": "دعوة عضو",
+      "filter": "عرض",
+      "filters": {
+        "all": "الكل",
+        "mentors": "المرشدون",
+        "students": "الطلاب",
+        "invited": "دعوات معلّقة"
+      },
+      "columns": {
+        "mobile": "الجوال",
+        "role": "الدور",
+        "team": "الفريق",
+        "presence": "الحضور",
+        "membership": "العضوية"
+      },
+      "membership": {
+        "active": "نشط",
+        "invited": "دعوة معلّقة"
+      },
+      "changeRole": "دور {{name}}",
+      "revoke": "إلغاء الجلسات",
+      "revokeDialog": {
+        "title": "إلغاء جلسات {{name}}؟",
+        "description": "سيُسجَّل خروجه من كل الأجهزة وعليه تسجيل الدخول من جديد."
+      },
+      "inviteDialog": {
+        "title": "دعوة أعضاء",
+        "description": "ستصلهم دعوة برسالة SMS للانضمام إلى {{organization}}.",
+        "phones": "أرقام الجوال، رقم في كل سطر",
+        "team": "الفريق",
+        "role": "الدور",
+        "submit": "إرسال الدعوة",
+        "errors": {
+          "phonesRequired": "أضف رقم جوال واحدًا على الأقل",
+          "phonesInvalid": "اكتب كل رقم مع رمز الدولة، مثل ‎+20 10 5555 0101",
+          "team": "اختر فريقًا",
+          "role": "اختر دورًا"
+        }
+      }
+    },
+    "students": {
+      "invite": "دعوة طلاب"
     }
+  },
+  "presence": {
+    "online": "متصل",
+    "away": "بعيد",
+    "busy": "في اجتماع",
+    "offline": "غير متصل"
   },
   "chat": {
     "title": "الرسائل",

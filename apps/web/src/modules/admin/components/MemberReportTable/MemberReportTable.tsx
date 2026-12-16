@@ -1,7 +1,8 @@
 import type { ColumnDef } from '@tanstack/react-table'
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Avatar, ProgressBar } from '@/shared/components/atoms'
+import { ProgressBar } from '@/shared/components/atoms'
+import { PersonCell } from '@/shared/components/molecules'
 import { DataTable } from '@/shared/components/organisms'
 import type { MemberReport } from '../../types/admin.types'
 
@@ -17,20 +18,11 @@ export function MemberReportTable({ members }: { members: MemberReport[] }) {
         accessorKey: 'name',
         enableSorting: true,
         cell: ({ row }) => (
-          <span className="flex items-center gap-2.5">
-            <Avatar
-              name={row.original.name}
-              tone={row.original.tone}
-              size="sm"
-              className="size-8"
-            />
-            <span>
-              <span className="block">{row.original.name}</span>
-              <span className="block text-body-4 text-fg-slate">
-                {t(`admin.teams.${row.original.team}`)}
-              </span>
-            </span>
-          </span>
+          <PersonCell
+            name={row.original.name}
+            tone={row.original.tone}
+            subtitle={t(`admin.teams.${row.original.team}`)}
+          />
         ),
       },
       {
@@ -83,6 +75,7 @@ export function MemberReportTable({ members }: { members: MemberReport[] }) {
   return (
     <DataTable
       label={t('admin.reports.byMember')}
+      variant="lines"
       data={members}
       columns={columns}
       getRowId={(member) => member.id}

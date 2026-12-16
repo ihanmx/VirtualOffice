@@ -920,7 +920,58 @@
           "recipientsInvalid": "One of the emails is not valid"
         }
       }
+    },
+    "members": {
+      "subtitle": "{{count}} members across {{teams}} teams",
+      "invite": "Invite member",
+      "filter": "Show",
+      "filters": {
+        "all": "All",
+        "mentors": "Mentors",
+        "students": "Students",
+        "invited": "Pending invites"
+      },
+      "columns": {
+        "mobile": "Mobile",
+        "role": "Role",
+        "team": "The team",
+        "presence": "Presence",
+        "membership": "Membership"
+      },
+      "membership": {
+        "active": "Active",
+        "invited": "Invite pending"
+      },
+      "changeRole": "Role for {{name}}",
+      "revoke": "Revoke sessions",
+      "revokeDialog": {
+        "title": "Revoke {{name}}’s sessions?",
+        "description": "They are signed out on every device and need to sign in again."
+      },
+      "inviteDialog": {
+        "title": "Invite members",
+        "description": "They’ll get an SMS invite to join {{organization}}.",
+        "phones": "Phone numbers, one per line",
+        "team": "Team",
+        "role": "Role",
+        "submit": "Send invitation",
+        "errors": {
+          "phonesRequired": "Add at least one phone number",
+          "phonesInvalid": "Write each number with its country code, e.g. +20 10 5555 0101",
+          "team": "Choose a team",
+          "role": "Choose a role"
+        }
+      }
+    },
+    "students": {
+      "invite": "Invite students"
     }
+  },
+  "presence": {
+    "online": "Online",
+    "away": "Away",
+    "busy": "In a meeting",
+    "offline": "Offline"
   },
   "chat": {
     "title": "Messages",

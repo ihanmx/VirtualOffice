@@ -5,6 +5,7 @@ import { Button } from '@/shared/components/atoms'
 import {
   BarChart,
   ChartLegend,
+  PageHeader,
   Panel,
   SegmentedControl,
   TrendChart,
@@ -31,10 +32,7 @@ export function ReportsPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <div>
-        <h2 className="text-h4 font-bold text-fg-default lg:text-h3">{t('admin.nav.reports')}</h2>
-        <p className="mt-2 text-body-1 text-fg-slate">{t('admin.reports.subtitle')}</p>
-      </div>
+      <PageHeader title={t('admin.nav.reports')} subtitle={t('admin.reports.subtitle')} />
 
       <div className="flex flex-wrap items-center gap-6">
         <SegmentedControl

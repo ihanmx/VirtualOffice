@@ -7,7 +7,7 @@ export interface ModalProps {
   onOpenChange: (open: boolean) => void
   title: string
   description?: string
-  children: ReactNode
+  children?: ReactNode
   /** Buttons row at the bottom (right-aligned). */
   footer?: ReactNode
   className?: string
@@ -40,7 +40,7 @@ export function Modal({
               {description}
             </Dialog.Description>
           )}
-          <div className="mt-6">{children}</div>
+          {children && <div className="mt-6">{children}</div>}
           {footer && <div className="mt-6 flex justify-end gap-3">{footer}</div>}
         </Dialog.Content>
       </Dialog.Portal>

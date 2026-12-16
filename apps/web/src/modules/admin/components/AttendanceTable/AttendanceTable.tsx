@@ -1,8 +1,8 @@
 import type { ColumnDef } from '@tanstack/react-table'
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Avatar, Button, ProgressBar } from '@/shared/components/atoms'
-import { AttendanceBadge } from '@/shared/components/molecules'
+import { Button, ProgressBar } from '@/shared/components/atoms'
+import { AttendanceBadge, PersonCell } from '@/shared/components/molecules'
 import { DataTable } from '@/shared/components/organisms'
 import { cn } from '@/shared/utils/cn'
 import { formatMinutes } from '@/shared/utils/duration'
@@ -25,15 +25,12 @@ export function AttendanceTable({ records, onAdjust }: AttendanceTableProps) {
         accessorKey: 'name',
         enableSorting: true,
         cell: ({ row }) => (
-          <span className="flex items-center gap-2.5">
-            <Avatar name={row.original.name} tone={row.original.tone} size="md" />
-            <span>
-              <span className="block text-body-2">{row.original.name}</span>
-              <span className="block text-body-4 text-fg-slate">
-                {t(`admin.roles.${row.original.role}`)}
-              </span>
-            </span>
-          </span>
+          <PersonCell
+            size="md"
+            name={row.original.name}
+            tone={row.original.tone}
+            subtitle={t(`admin.roles.${row.original.role}`)}
+          />
         ),
       },
       {

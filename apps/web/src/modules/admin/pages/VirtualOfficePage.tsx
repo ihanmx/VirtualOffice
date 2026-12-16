@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router'
 import { paths } from '@/app/router/paths'
 import { Button } from '@/shared/components/atoms'
+import { PageHeader } from '@/shared/components/molecules'
 import { OfficeScene } from '@/shared/components/organisms'
 import { CallControls } from '../components/CallControls'
 import { CallTiles } from '../components/CallTiles'
@@ -24,24 +25,23 @@ export function VirtualOfficePage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h2 className="text-h4 font-bold text-fg-default lg:text-h3">{t('admin.nav.office')}</h2>
-          <p className="mt-2 text-body-1 text-fg-slate">
-            {t('admin.office.subtitle', { name: office.name })}
-          </p>
-        </div>
-        <div className="flex gap-3">
-          <Button variant="neutral" className="border-line-strong px-4 text-fg-slate">
-            <RotateCcw aria-hidden="true" />
-            {t('admin.office.resetView')}
-          </Button>
-          <Button className="px-4" onClick={() => setInviteOpen(true)}>
-            <UserPlus aria-hidden="true" />
-            {t('admin.office.invite')}
-          </Button>
-        </div>
-      </div>
+      <PageHeader
+        className="items-center"
+        title={t('admin.nav.office')}
+        subtitle={t('admin.office.subtitle', { name: office.name })}
+        actions={
+          <>
+            <Button variant="neutral" className="border-line-strong px-4 text-fg-slate">
+              <RotateCcw aria-hidden="true" />
+              {t('admin.office.resetView')}
+            </Button>
+            <Button className="px-4" onClick={() => setInviteOpen(true)}>
+              <UserPlus aria-hidden="true" />
+              {t('admin.office.invite')}
+            </Button>
+          </>
+        }
+      />
 
       <OfficeScene alt={t('home.hero.illustrationAlt')} className="rounded-24 shadow-none">
         <OnlinePanel
