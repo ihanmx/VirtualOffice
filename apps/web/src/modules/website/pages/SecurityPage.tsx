@@ -1,0 +1,106 @@
+import {
+  Check,
+  HardDriveUpload,
+  MonitorCog,
+  Phone,
+  ShieldCheck,
+  TimerReset,
+  UserLock,
+  type LucideIcon,
+} from 'lucide-react'
+import { useTranslation } from 'react-i18next'
+import { buttonVariants } from '@/shared/components/atoms'
+import { useTranslatedList } from '@/shared/hooks/useTranslatedList'
+import { cn } from '@/shared/utils/cn'
+import { PageIntro } from '../components/PageIntro'
+import { SectionHeading } from '../components/SectionHeading'
+
+interface Pillar {
+  title: string
+  body: string
+}
+
+/** Icon + tile colours per pillar (same order as the locale items). */
+const PILLARS: { icon: LucideIcon; tile: string }[] = [
+  { icon: UserLock, tile: 'bg-background-primary text-fg-primary' },
+  { icon: ShieldCheck, tile: 'bg-background-primary text-fg-primary' },
+  { icon: MonitorCog, tile: 'bg-background-primary text-fg-primary' },
+  { icon: HardDriveUpload, tile: 'bg-success-subtle text-fg-success' },
+  { icon: Phone, tile: 'bg-warning-subtle text-fg-warning' },
+  { icon: TimerReset, tile: 'bg-error-subtle text-fg-error' },
+]
+
+const SECURITY_EMAIL = 'security@cirvo.app'
+
+/** Security page — source: docs/ui/01-web/Secuirty.png. Only the intro text slides up. */
+export function SecurityPage() {
+  const { t } = useTranslation()
+  const pillars = useTranslatedList<Pillar>('security.pillars')
+  const columns = [
+    useTranslatedList('security.protect.left'),
+    useTranslatedList('security.protect.right'),
+  ]
+
+  return (
+    <>
+      <PageIntro
+        badge={t('security.badge')}
+        title={t('security.title')}
+        subtitle={t('security.subtitle')}
+      >
+        <ul className="mt-8 grid w-full gap-6 text-start sm:grid-cols-2 lg:grid-cols-3">
+          {pillars.map((pillar, index) => {
+            const { icon: Icon, tile } = PILLARS[index] ?? PILLARS[0]!
+            return (
+              <li key={pillar.title} className="rounded-24 bg-surface px-4 pt-11 pb-12">
+                <span className={cn('flex size-12 items-center justify-center rounded-8', tile)}>
+                  <Icon aria-hidden="true" className="size-5" />
+                </span>
+                <h2 className="mt-8 text-h6 font-bold text-fg-default">{pillar.title}</h2>
+                <p className="mt-3 text-body-2 text-fg-slate">{pillar.body}</p>
+              </li>
+            )
+          })}
+        </ul>
+      </PageIntro>
+
+      <section className="bg-surface py-20 lg:py-24">
+        <div className="web-container">
+          <SectionHeading title={t('security.protect.title')} />
+          <div className="mt-8 grid gap-6 lg:grid-cols-2">
+            {columns.map((items, column) => (
+              <ul key={column} className="flex flex-col gap-14 rounded-24 bg-background p-6 py-14">
+                {items.map((item) => (
+                  <li key={item} className="flex items-center gap-4 text-body-1 text-fg-default">
+                    <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-brand-gradient text-white">
+                      <Check aria-hidden="true" className="size-5" />
+                    </span>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            ))}
+          </div>
+
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-6 rounded-24 bg-background px-6 py-8 sm:px-20">
+            <div>
+              <h2 className="text-h6 font-bold text-fg-default">{t('security.report.title')}</h2>
+              <p className="mt-4 text-body-2 text-fg-muted">
+                {t('security.report.body', { email: SECURITY_EMAIL })}
+              </p>
+            </div>
+            <a
+              href={`mailto:${SECURITY_EMAIL}`}
+              className={buttonVariants({
+                variant: 'neutral',
+                className: 'border-line-strong px-4 text-fg-slate',
+              })}
+            >
+              {t('security.report.cta')}
+            </a>
+          </div>
+        </div>
+      </section>
+    </>
+  )
+}

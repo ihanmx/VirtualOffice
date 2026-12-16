@@ -2,3 +2,4 @@
 export * from './Alert'
 export * from './FormField'
 export * from './PhoneInput'
+export * from './StatusBadge'

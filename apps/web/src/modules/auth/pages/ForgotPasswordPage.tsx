@@ -1,4 +1,4 @@
-﻿import { ArrowLeft, Check } from 'lucide-react'
+import { ArrowLeft, Check } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
 import { Link } from 'react-router'
 import { paths } from '@/app/router/paths'
@@ -9,7 +9,7 @@ import { DEFAULT_PHONE_COUNTRY } from '@/shared/utils/phone'
 import { OtpInput } from '../components/OtpInput'
 import { resetConfirmSchema, resetRequestSchema } from '../schema/auth.schema'
 import { OTP_LENGTH, OTP_RESEND_SECONDS } from '../utils/auth.constants'
-import { validate, type FieldErrors } from '../utils/validate'
+import { validate, type FieldErrors } from '@/shared/utils/validate'
 
 type Step = 'request' | 'verify' | 'done'
 

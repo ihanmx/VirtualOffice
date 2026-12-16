@@ -1,4 +1,4 @@
-﻿import { ArrowLeft } from 'lucide-react'
+import { ArrowLeft } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
 import { paths } from '@/app/router/paths'
 import { Button, Checkbox, Input, Select, TextLink } from '@/shared/components/atoms'
@@ -6,7 +6,7 @@ import { FormField, PhoneInput } from '@/shared/components/molecules'
 import { DEFAULT_PHONE_COUNTRY } from '@/shared/utils/phone'
 import { registerCompanySchema } from '../schema/auth.schema'
 import { authContent } from '../utils/auth.content'
-import { validate, type FieldErrors } from '../utils/validate'
+import { validate, type FieldErrors } from '@/shared/utils/validate'
 
 /** Register your company — source: docs/ui/00-auth/authantication 2.png (UI only). */
 export function RegisterCompanyPage() {
