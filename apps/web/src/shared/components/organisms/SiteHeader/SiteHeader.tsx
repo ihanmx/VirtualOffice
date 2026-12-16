@@ -1,11 +1,11 @@
-﻿import { Menu, Moon, X } from 'lucide-react'
+﻿import { Menu, X } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, NavLink } from 'react-router'
 import { paths } from '@/app/router/paths'
-import { useTheme } from '@/shared/hooks/useTheme'
 import { cn } from '@/shared/utils/cn'
-import { buttonVariants, Logo } from '../../atoms'
+import { buttonVariants, IconButton, Logo } from '../../atoms'
+import { LanguageToggle, ThemeToggle } from '../../molecules'
 
 const NAV_ITEMS = [
   { to: paths.home, key: 'nav.home' },
@@ -16,16 +16,11 @@ const NAV_ITEMS = [
   { to: paths.web.help, key: 'nav.help' },
 ] as const
 
-const iconButton =
-  'flex size-10 cursor-pointer items-center justify-center rounded-8 border border-line-subtle bg-background text-fg-default transition-colors hover:bg-action-ghost-hover'
-
 /** Public website navbar — source: docs/ui/01-web (top bar). Collapses into a menu below lg. */
 export function SiteHeader() {
-  const { t, i18n } = useTranslation()
-  const { resolvedTheme, setTheme } = useTheme()
+  const { t } = useTranslation()
   const [open, setOpen] = useState(false)
 
-  const isArabic = i18n.language === 'ar'
   const navLinkClass = ({ isActive }: { isActive: boolean }) =>
     cn(
       'text-body-1 transition-colors',
@@ -34,22 +29,8 @@ export function SiteHeader() {
 
   const actions = (
     <>
-      <button
-        type="button"
-        className={iconButton}
-        aria-label={t('nav.switchLanguage')}
-        onClick={() => void i18n.changeLanguage(isArabic ? 'en' : 'ar')}
-      >
-        {isArabic ? 'EN' : 'ع'}
-      </button>
-      <button
-        type="button"
-        className={iconButton}
-        aria-label={t('nav.toggleTheme')}
-        onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}
-      >
-        <Moon aria-hidden="true" className="size-5" />
-      </button>
+      <LanguageToggle />
+      <ThemeToggle />
       <Link
         to={paths.auth.signIn}
         className={buttonVariants({ variant: 'neutral', className: 'border-line-strong px-4' })}
@@ -79,19 +60,14 @@ export function SiteHeader() {
 
         <div className="hidden items-center gap-2.5 lg:flex">{actions}</div>
 
-        <button
-          type="button"
-          className={cn(iconButton, 'lg:hidden')}
-          aria-label={t(open ? 'nav.closeMenu' : 'nav.openMenu')}
+        <IconButton
+          className="lg:hidden"
+          aria-label={t(open ? 'common.closeMenu' : 'common.openMenu')}
           aria-expanded={open}
           onClick={() => setOpen((value) => !value)}
         >
-          {open ? (
-            <X aria-hidden="true" className="size-5" />
-          ) : (
-            <Menu aria-hidden="true" className="size-5" />
-          )}
-        </button>
+          {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+        </IconButton>
       </div>
 
       {open && (

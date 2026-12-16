@@ -668,5 +668,108 @@
         "value": "القاهرة، مصر"
       }
     }
+  },
+  "common": {
+    "switchLanguage": "تغيير اللغة",
+    "toggleTheme": "تبديل الوضع الداكن",
+    "openMenu": "فتح القائمة",
+    "closeMenu": "إغلاق القائمة",
+    "notifications": "الإشعارات، {{count}} غير مقروءة",
+    "signOut": "تسجيل الخروج",
+    "comingSoon": "قريبًا",
+    "comingSoonBody": "هذه الصفحة مصممة وسيتم بناؤها في الخطوات القادمة.",
+    "greeting": {
+      "morning": "صباح الخير، {{name}}",
+      "afternoon": "مساء الخير، {{name}}",
+      "evening": "مساء الخير، {{name}}"
+    }
+  },
+  "dashboard": {
+    "navLabel": "تنقل لوحة التحكم"
+  },
+  "admin": {
+    "title": "لوحة التحكم",
+    "search": "ابحث عن الأعضاء والجلسات…",
+    "enterOffice": "ادخل المكتب",
+    "switchOrganization": "تبديل المؤسسة",
+    "drive": {
+      "connected": "Google Drive متصل",
+      "body": "تُرفع التسجيلات تلقائيًا إلى {{folder}}."
+    },
+    "nav": {
+      "overview": "نظرة عامة",
+      "office": "المكتب الافتراضي",
+      "messages": "الرسائل",
+      "attendanceToday": "حضور اليوم",
+      "schedules": "الجداول",
+      "reports": "التقارير",
+      "members": "الأعضاء",
+      "students": "الطلاب",
+      "rooms": "الغرف",
+      "recordings": "التسجيلات",
+      "accessLinks": "روابط الوصول",
+      "auditLog": "سجل التدقيق",
+      "billing": "الخطة والفوترة",
+      "preferences": "التفضيلات",
+      "groups": {
+        "attendance": "الحضور",
+        "workspace": "مساحة العمل",
+        "organization": "المؤسسة"
+      }
+    },
+    "teams": {
+      "all": "كل الفرق",
+      "frontend": "الواجهة الأمامية",
+      "backend": "الواجهة الخلفية",
+      "uiux": "UI/UX"
+    },
+    "status": {
+      "pending": "قيد المراجعة",
+      "partial": "جزئي",
+      "late": "متأخر",
+      "absent": "غائب"
+    },
+    "overview": {
+      "teamFilter": "الفريق",
+      "expected": "{{count}} عضوًا متوقعًا اليوم",
+      "stats": {
+        "present": "الحاضرون الآن",
+        "ofExpected": "من {{count}} متوقعين",
+        "onTime": "في الموعد",
+        "late": "متأخر",
+        "absent": "غائب",
+        "pending": "قيد المراجعة",
+        "finalAfterWindow": "نهائي بعد انتهاء النافذة",
+        "needsDecision": "يحتاج إلى قرار"
+      },
+      "byDate": {
+        "title": "الحضور حسب التاريخ",
+        "today": "اليوم",
+        "yesterday": "أمس",
+        "pick": "اختر تاريخًا",
+        "mobile": "الجوال",
+        "none": "لا أحد",
+        "sample": "أرقام هواتف تجريبية."
+      },
+      "punctuality": {
+        "title": "الالتزام بالموعد، آخر 14 يومًا",
+        "day": "قبل {{count}} يوم"
+      },
+      "review": {
+        "title": "بانتظار مراجعتك",
+        "openAll": "فتح الكل"
+      },
+      "live": {
+        "title": "الموجودون في المكتب الآن",
+        "conversation": "في محادثة",
+        "available": "متاح"
+      },
+      "teams": {
+        "title": "مقارنة الفرق",
+        "thisWeek": "هذا الأسبوع",
+        "punctual": "ملتزم",
+        "note": "وقت الاتصال يعرض الوقت المتصل بالمكتب، وليس العمل المنتج."
+      }
+    }
   }
 }

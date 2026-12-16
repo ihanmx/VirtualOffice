@@ -1,0 +1,40 @@
+import type { RouteObject } from 'react-router'
+import { paths } from '@/app/router/paths'
+import { ComingSoon } from '@/shared/components/molecules'
+import type { DashboardRouteHandle } from '@/shared/components/templates'
+import { AdminLayout } from './components/AdminLayout'
+import { AdminOverviewPage } from './pages/AdminOverviewPage'
+
+const page = (titleKey: string): DashboardRouteHandle => ({ titleKey })
+
+/** Admin pages not built yet: route exists, shows the placeholder. */
+const PLANNED: [string, string][] = [
+  [paths.admin.office, 'admin.nav.office'],
+  [paths.admin.messages, 'admin.nav.messages'],
+  [paths.admin.attendanceToday, 'admin.nav.attendanceToday'],
+  [paths.admin.schedules, 'admin.nav.schedules'],
+  [paths.admin.reports, 'admin.nav.reports'],
+  [paths.admin.members, 'admin.nav.members'],
+  [paths.admin.students, 'admin.nav.students'],
+  [paths.admin.rooms, 'admin.nav.rooms'],
+  [paths.admin.recordings, 'admin.nav.recordings'],
+  [paths.admin.accessLinks, 'admin.nav.accessLinks'],
+  [paths.admin.auditLog, 'admin.nav.auditLog'],
+  [paths.admin.billing, 'admin.nav.billing'],
+  [paths.admin.preferences, 'admin.nav.preferences'],
+]
+
+// TODO(auth): wrap in a role guard (Org Admin) when the API is connected.
+export const adminRoutes: RouteObject[] = [
+  {
+    element: <AdminLayout />,
+    children: [
+      { path: paths.admin.overview, element: <AdminOverviewPage />, handle: page('admin.title') },
+      ...PLANNED.map(([path, titleKey]) => ({
+        path,
+        element: <ComingSoon />,
+        handle: page(titleKey),
+      })),
+    ],
+  },
+]

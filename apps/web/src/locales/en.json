@@ -678,5 +678,108 @@
         "value": "Cairo, Egypt"
       }
     }
+  },
+  "common": {
+    "switchLanguage": "Switch language",
+    "toggleTheme": "Toggle dark mode",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "notifications": "Notifications, {{count}} unread",
+    "signOut": "Sign out",
+    "comingSoon": "Coming soon",
+    "comingSoonBody": "This page is designed and will be built in the next steps.",
+    "greeting": {
+      "morning": "Good morning, {{name}}",
+      "afternoon": "Good afternoon, {{name}}",
+      "evening": "Good evening, {{name}}"
+    }
+  },
+  "dashboard": {
+    "navLabel": "Dashboard navigation"
+  },
+  "admin": {
+    "title": "Dashboard",
+    "search": "Search members, sessions…",
+    "enterOffice": "Enter office",
+    "switchOrganization": "Switch organization",
+    "drive": {
+      "connected": "Google Drive connected",
+      "body": "Recordings upload automatically to {{folder}}."
+    },
+    "nav": {
+      "overview": "Overview",
+      "office": "Virtual office",
+      "messages": "Message",
+      "attendanceToday": "Today’s attendance",
+      "schedules": "Schedules",
+      "reports": "Reports",
+      "members": "Members",
+      "students": "Students",
+      "rooms": "Rooms",
+      "recordings": "Recording",
+      "accessLinks": "Access Link",
+      "auditLog": "Audit log",
+      "billing": "Plan & Billing",
+      "preferences": "Preferences",
+      "groups": {
+        "attendance": "Attendance",
+        "workspace": "Workspace",
+        "organization": "Organization"
+      }
+    },
+    "teams": {
+      "all": "All teams",
+      "frontend": "Frontend",
+      "backend": "Backend",
+      "uiux": "UI/UX"
+    },
+    "status": {
+      "pending": "Pending review",
+      "partial": "Partial",
+      "late": "Late",
+      "absent": "Absent"
+    },
+    "overview": {
+      "teamFilter": "Team",
+      "expected": "{{count}} members expected today",
+      "stats": {
+        "present": "Present now",
+        "ofExpected": "of {{count}} expected",
+        "onTime": "On time",
+        "late": "Late",
+        "absent": "Absent",
+        "pending": "Pending review",
+        "finalAfterWindow": "final after window",
+        "needsDecision": "needs a decision"
+      },
+      "byDate": {
+        "title": "Attendance by date",
+        "today": "Today",
+        "yesterday": "Yesterday",
+        "pick": "Pick a date",
+        "mobile": "Mobile",
+        "none": "Nobody",
+        "sample": "Sample phone numbers shown."
+      },
+      "punctuality": {
+        "title": "Punctuality, last 14 days",
+        "day": "{{count}} days ago"
+      },
+      "review": {
+        "title": "Needs your review",
+        "openAll": "Open all"
+      },
+      "live": {
+        "title": "Live in the office now",
+        "conversation": "In a conversation",
+        "available": "Available"
+      },
+      "teams": {
+        "title": "Teams compared",
+        "thisWeek": "this week",
+        "punctual": "punctual",
+        "note": "Connected time shows time connected to the office, not productive work."
+      }
+    }
   }
 }
