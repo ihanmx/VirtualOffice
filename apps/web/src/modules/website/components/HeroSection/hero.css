@@ -1,0 +1,209 @@
+﻿/*
+ * Home hero motion — spec from the design video (see docs/ui/01-web).
+ * Entrance: one-shot, cubic-bezier(0.22, 1, 0.36, 1), no overshoot.
+ * Ambient: subtle infinite loops inside the illustration.
+ * prefers-reduced-motion: every animation is removed, elements show their final state.
+ */
+
+:root {
+  --hero-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- Entrance ---------- */
+
+@keyframes hero-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes hero-rise-10 {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+@keyframes hero-rise-14 {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+@keyframes hero-card {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+    filter: saturate(0.3) brightness(1.25);
+  }
+}
+@keyframes hero-toast {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translate(-6px, -6px);
+  }
+}
+
+.hero-title {
+  animation: hero-fade 600ms var(--hero-ease) 0ms both;
+}
+.hero-card {
+  animation: hero-card 700ms var(--hero-ease) 150ms both;
+}
+.hero-text {
+  animation: hero-rise-10 500ms var(--hero-ease) 250ms both;
+}
+.hero-cta-1 {
+  animation: hero-rise-14 500ms var(--hero-ease) 350ms both;
+}
+.hero-cta-2 {
+  animation: hero-rise-14 500ms var(--hero-ease) 410ms both;
+}
+.hero-toast-1 {
+  animation: hero-toast 500ms var(--hero-ease) 650ms both;
+} /* card delay 150ms + 0.5s */
+.hero-toast-2 {
+  animation: hero-toast 500ms var(--hero-ease) 1050ms both;
+} /* card delay 150ms + 0.9s */
+
+/* ---------- Ambient loops ---------- */
+
+@keyframes hero-breathe {
+  from {
+    opacity: 0.6;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes hero-ping {
+  from {
+    opacity: 0.6;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.4);
+  }
+}
+@keyframes hero-brightness {
+  from {
+    filter: brightness(1);
+  }
+  to {
+    filter: brightness(1.6);
+  }
+}
+@keyframes hero-door {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+.hero-glow {
+  animation: hero-breathe 1.25s ease-in-out infinite alternate;
+} /* 2.5s full cycle */
+.hero-ping {
+  animation: hero-ping 2.5s ease-out infinite;
+}
+.hero-floor {
+  animation: hero-brightness 2s ease-in-out infinite alternate;
+}
+.hero-door {
+  animation: hero-door 3s ease-in-out infinite;
+}
+
+/* Avatar dots walk between rooms; positions are % of the 620×500 illustration. */
+@keyframes hero-walk-1 {
+  0%,
+  100% {
+    left: 22.5%;
+    top: 47%;
+  }
+  50% {
+    left: 33%;
+    top: 56%;
+  }
+}
+@keyframes hero-walk-2 {
+  0%,
+  100% {
+    left: 32.5%;
+    top: 62%;
+  }
+  50% {
+    left: 39%;
+    top: 52%;
+  }
+}
+@keyframes hero-walk-3 {
+  0%,
+  100% {
+    left: 66.5%;
+    top: 46.5%;
+  }
+  50% {
+    left: 58%;
+    top: 52%;
+  }
+}
+@keyframes hero-walk-4 {
+  0%,
+  100% {
+    left: 62%;
+    top: 64%;
+  }
+  50% {
+    left: 70%;
+    top: 58%;
+  }
+}
+@keyframes hero-walk-5 {
+  0%,
+  100% {
+    left: 27%;
+    top: 38%;
+  }
+  50% {
+    left: 35%;
+    top: 42%;
+  }
+}
+
+.hero-walk {
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+.hero-walk-1 {
+  animation-name: hero-walk-1;
+  animation-duration: 8s;
+}
+.hero-walk-2 {
+  animation-name: hero-walk-2;
+  animation-duration: 10s;
+  animation-delay: -3s;
+}
+.hero-walk-3 {
+  animation-name: hero-walk-3;
+  animation-duration: 7s;
+  animation-delay: -1s;
+}
+.hero-walk-4 {
+  animation-name: hero-walk-4;
+  animation-duration: 9s;
+  animation-delay: -5s;
+}
+.hero-walk-5 {
+  animation-name: hero-walk-5;
+  animation-duration: 6s;
+  animation-delay: -2s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [class*='hero-'] {
+    animation: none !important;
+  }
+}

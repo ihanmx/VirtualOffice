@@ -100,6 +100,15 @@
   --vo-brand-gradient-from: #7b69fe;
   --vo-brand-gradient-via: #1aa4d3;
   --vo-brand-gradient-to: #2f8bff;
+
+  /* Website extensions — sampled from docs/ui/01-web (not on the token boards). */
+  --vo-web-text: #5e678a;
+  --vo-web-heading: #0c1233;
+  --vo-web-link-active: #1da2d4;
+  --vo-web-hero-from: #fcfcfe;
+  --vo-web-hero-to: #d7e8fd;
+  --vo-web-line: #dde3f2;
+  --vo-web-night-card: #1b1f4a;
 }
 
 @theme inline {
@@ -199,6 +208,13 @@
   --color-brand-via: var(--vo-brand-gradient-via);
   --color-brand-to: var(--vo-brand-gradient-to);
 
+  /* Website (from docs/ui/01-web) */
+  --color-fg-slate: var(--vo-web-text);
+  --color-fg-navy: var(--vo-web-heading);
+  --color-fg-accent: var(--vo-web-link-active);
+  --color-line-soft: var(--vo-web-line);
+  --color-night-card: var(--vo-web-night-card);
+
   /*
    * Typography — sizes from the "Typography Primitives" + "Text Styles" boards.
    * Families follow the rendered screens (docs/ui/00-auth): Inter for UI text,
@@ -285,6 +301,26 @@
     var(--vo-brand-gradient-via) 50%,
     var(--vo-brand-gradient-to) 100%
   );
+}
+
+/* Website hero background (light lavender → sky, left to right) */
+@utility bg-web-hero {
+  background-image: linear-gradient(
+    100deg,
+    var(--vo-web-hero-from) 20%,
+    var(--vo-web-hero-to) 100%
+  );
+}
+
+/* Website feature panels (soft gradients behind the product cards) */
+@utility bg-web-panel-lavender {
+  background-image: linear-gradient(135deg, #e6e1ff 0%, #f4f4ff 100%);
+}
+@utility bg-web-panel-sky {
+  background-image: linear-gradient(135deg, #d8f2fa 0%, #eef7fe 100%);
+}
+@utility bg-web-panel-violet {
+  background-image: linear-gradient(135deg, #e6e8fe 0%, #f7edff 100%);
 }
 
 /* Dark brand panel with purple glow (auth hero) — fitted to the design pixels. */

@@ -45,6 +45,12 @@ Status legend: ⬜ not started · 🟨 in progress · ✅ done
 - ✅ UI/UX received (kept locally in `docs/ui/`, not versioned)
 - 🟨 Shared atoms/molecules built from the design-system boards (those needed by the auth screens done)
 
+### Website (public pages, docs/ui/01-web) — branch `feature/web-ui`
+- ✅ i18n setup (en/ar, RTL) + shared `SiteHeader` (nav, language, theme, sign in / start free)
+- ✅ Home: hero section with entrance + ambient motion (respects reduced motion)
+- ✅ Home: all sections (clients, steps, lateness, recordings, links, roles, pricing, FAQ, testimonials, learn more, CTA) + shared `SiteFooter`
+- ⬜ Features · About · Pricing · Security · Help · Contact pages
+
 ### Sprint 1 — Specs (SRS §14 week 1)
 - ⬜ UX wireframes received and mapped to routes
 - ⬜ API contract (OpenAPI) agreed with backend for auth/orgs
@@ -108,7 +114,7 @@ Status legend: ⬜ not started · 🟨 in progress · ✅ done
 | SRS-16 | Recording trigger, attendance expectation, Drive ownership, concurrency, market, retention | See SRS §16 recommendations | Open (product owner) |
 | FE-1 | Token storage | `tokenService` abstraction, persisted in `localStorage`. Safer alternative: Laravel Sanctum httpOnly cookie sessions. Swappable without touching modules. | Open |
 | FE-2 | Brand colours / typography | Neutral placeholder tokens until UI/UX is delivered | Waiting on UI/UX |
-| FE-3 | i18n / RTL | Not in SRS. Tokens use logical CSS properties so RTL can be added | Open |
+| FE-3 | i18n / RTL | i18next + react-i18next, English + Arabic, `<html dir>` switches to RTL (`src/config/i18n.ts`, `src/locales/`) | Decided |
 | FE-4 | Hosting / deploy target for CD | CI builds and publishes image to GHCR; deploy step pending | Open |
 
 ## 5. Definition of Done per task (SRS §17 + plan compliance)
