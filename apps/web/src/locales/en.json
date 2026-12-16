@@ -831,5 +831,15 @@
         }
       }
     }
+  },
+  "chat": {
+    "title": "Messages",
+    "subtitle": "Channels and direct messages",
+    "channels": "Channels",
+    "direct": "Direct messages",
+    "conversations": "Conversations",
+    "messages": "Messages",
+    "placeholder": "Write a message",
+    "send": "Send"
   }
 }
