@@ -7,7 +7,7 @@ interface Stat {
   label: string
 }
 
-/** About intro: badge, title, subtitle and the 4 stat cards all slide up on first render. */
+/** About intro: badge, title, subtitle and the stat labels slide up; cards and numbers stay fixed. */
 export function AboutIntro() {
   const { t } = useTranslation()
   const stats = useTranslatedList<Stat>('about.stats')
@@ -18,11 +18,11 @@ export function AboutIntro() {
       title={t('about.hero.title')}
       subtitle={t('about.hero.subtitle')}
     >
-      <ul className="hero-rise-4 mt-12 grid w-full gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <ul className="mt-12 grid w-full gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {stats.map((stat) => (
           <li key={stat.label} className="rounded-16 border border-line-soft bg-surface px-6 py-8">
             <p className="text-h2 font-bold text-fg-primary">{stat.value}</p>
-            <p className="mt-2 text-body-2 font-semibold text-fg-slate">{stat.label}</p>
+            <p className="hero-rise-4 mt-2 text-body-2 font-semibold text-fg-slate">{stat.label}</p>
           </li>
         ))}
       </ul>
