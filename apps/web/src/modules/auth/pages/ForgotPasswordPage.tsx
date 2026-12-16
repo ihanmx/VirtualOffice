@@ -1,50 +1,53 @@
+import { zodResolver } from '@hookform/resolvers/zod'
 import { ArrowLeft, Check } from 'lucide-react'
-import { useState, type FormEvent } from 'react'
+import { useState } from 'react'
+import { Controller, useForm } from 'react-hook-form'
 import { Link } from 'react-router'
+import { useCountdown } from 'usehooks-ts'
+import type { z } from 'zod'
 import { paths } from '@/app/router/paths'
 import { Button, buttonVariants, Input, TextLink } from '@/shared/components/atoms'
-import { FormField, PhoneInput } from '@/shared/components/molecules'
-import { useCountdown } from '@/shared/hooks/useCountdown'
+import { FormField, PhoneInputField } from '@/shared/components/molecules'
 import { DEFAULT_PHONE_COUNTRY } from '@/shared/utils/phone'
 import { OtpInput } from '../components/OtpInput'
 import { resetConfirmSchema, resetRequestSchema } from '../schema/auth.schema'
 import { OTP_LENGTH, OTP_RESEND_SECONDS } from '../utils/auth.constants'
-import { validate, type FieldErrors } from '@/shared/utils/validate'
 
 type Step = 'request' | 'verify' | 'done'
+type RequestForm = z.infer<typeof resetRequestSchema>
+type ConfirmForm = z.infer<typeof resetConfirmSchema>
 
 const subtitle = 'Enter the phone number on your account. We’ll text you a 4-digit code.'
 
 /**
  * Reset password — source: docs/ui/00-auth/authantication 6–9.png (UI only).
- * Steps move on button clicks; no request is sent.
+ * Steps move on submit; no request is sent yet.
  */
 export function ForgotPasswordPage() {
   const [step, setStep] = useState<Step>('request')
-  const [country, setCountry] = useState<string>(DEFAULT_PHONE_COUNTRY)
-  const [phone, setPhone] = useState('')
-  const [code, setCode] = useState('')
-  const [password, setPassword] = useState('')
-  const [errors, setErrors] = useState<FieldErrors>({})
-  const resend = useCountdown()
+  const [resendIn, resend] = useCountdown({ countStart: OTP_RESEND_SECONDS, intervalMs: 1000 })
 
-  const sendCode = (event: FormEvent) => {
-    event.preventDefault()
-    const found = validate(resetRequestSchema, { country, phone })
-    setErrors(found)
-    if (Object.keys(found).length) return
-    setCode('')
+  const requestForm = useForm<RequestForm>({
+    resolver: zodResolver(resetRequestSchema),
+    defaultValues: { country: DEFAULT_PHONE_COUNTRY, phone: '' },
+  })
+  const confirmForm = useForm<ConfirmForm>({
+    resolver: zodResolver(resetConfirmSchema),
+    defaultValues: { code: '', password: '' },
+  })
+
+  const restartTimer = () => {
+    resend.resetCountdown()
+    resend.startCountdown()
+  }
+
+  // TODO(api): request the SMS code / confirm the reset when the backend is connected.
+  const sendCode = requestForm.handleSubmit(() => {
+    confirmForm.reset()
     setStep('verify')
-    resend.start(OTP_RESEND_SECONDS)
-  }
-
-  const verify = (event: FormEvent) => {
-    event.preventDefault()
-    const found = validate(resetConfirmSchema, { code, password })
-    setErrors(found)
-    if (Object.keys(found).length) return
-    setStep('done')
-  }
+    restartTimer()
+  })
+  const verify = confirmForm.handleSubmit(() => setStep('done'))
 
   if (step === 'done') {
     return (
@@ -67,14 +70,12 @@ export function ForgotPasswordPage() {
   }
 
   if (step === 'verify') {
+    const { errors } = confirmForm.formState
     return (
       <section>
         <button
           type="button"
-          onClick={() => {
-            setErrors({})
-            setStep('request')
-          }}
+          onClick={() => setStep('request')}
           className="inline-flex cursor-pointer items-center gap-1 rounded-2 text-label-2 font-semibold text-fg-muted transition-colors hover:text-fg-default focus-visible:shadow-glow-sm focus-visible:outline-none"
         >
           <ArrowLeft aria-hidden="true" className="size-3.5" />
@@ -86,17 +87,29 @@ export function ForgotPasswordPage() {
 
         <form className="mt-6 flex flex-col" onSubmit={verify} noValidate>
           <div className="flex justify-center">
-            <OtpInput
-              value={code}
-              onChange={setCode}
-              length={OTP_LENGTH}
-              status={errors.code ? 'error' : code.length === OTP_LENGTH ? 'success' : 'default'}
-              autoFocus
+            <Controller
+              control={confirmForm.control}
+              name="code"
+              render={({ field }) => (
+                <OtpInput
+                  value={field.value}
+                  onChange={field.onChange}
+                  length={OTP_LENGTH}
+                  status={
+                    errors.code
+                      ? 'error'
+                      : field.value.length === OTP_LENGTH
+                        ? 'success'
+                        : 'default'
+                  }
+                  autoFocus
+                />
+              )}
             />
           </div>
           {errors.code && (
             <p className="mt-2 text-center text-body-4 text-fg-error" role="alert">
-              {errors.code}
+              {errors.code.message}
             </p>
           )}
 
@@ -104,7 +117,7 @@ export function ForgotPasswordPage() {
             id="reset-password"
             label="New password"
             className="mt-10"
-            error={errors.password}
+            error={errors.password?.message}
           >
             <Input
               id="reset-password"
@@ -112,8 +125,7 @@ export function ForgotPasswordPage() {
               type="password"
               autoComplete="new-password"
               placeholder="At least 8 characters"
-              value={password}
-              onChange={(event) => setPassword(event.target.value)}
+              {...confirmForm.register('password')}
             />
           </FormField>
 
@@ -123,12 +135,12 @@ export function ForgotPasswordPage() {
 
           <p className="mt-8 text-body-3 text-fg-muted">
             Didn’t get it?{' '}
-            {resend.isRunning ? (
-              <span>Resend in {resend.remaining}s</span>
+            {resendIn > 0 ? (
+              <span>Resend in {resendIn}s</span>
             ) : (
               <button
                 type="button"
-                onClick={() => resend.start(OTP_RESEND_SECONDS)}
+                onClick={restartTimer}
                 className="cursor-pointer font-semibold text-fg-link hover:text-fg-link-hover"
               >
                 Resend code
@@ -151,14 +163,16 @@ export function ForgotPasswordPage() {
       <p className="mt-4 max-w-99 text-body-2 text-fg-muted">{subtitle}</p>
 
       <form className="mt-8 flex flex-col" onSubmit={sendCode} noValidate>
-        <FormField id="reset-phone" label="Phone number" error={errors.phone}>
-          <PhoneInput
+        <FormField
+          id="reset-phone"
+          label="Phone number"
+          error={requestForm.formState.errors.phone?.message}
+        >
+          <PhoneInputField
+            control={requestForm.control}
+            name="phone"
+            countryName="country"
             id="reset-phone"
-            country={country}
-            onCountryChange={setCountry}
-            value={phone}
-            onChange={setPhone}
-            aria-invalid={!!errors.phone}
           />
         </FormField>
 

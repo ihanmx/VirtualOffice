@@ -53,6 +53,14 @@ Status legend: ⬜ not started · 🟨 in progress · ✅ done
 - ✅ About · Pricing (monthly/yearly toggle, compare table) · Security · Help (search) · Contact (validated form, UI only)
 - ⬜ Careers · Privacy · Terms — linked from the footer, no designs yet
 
+### Admin dashboard (docs/ui/02-admin-dashboard) — branch `feature/adminDashboard-ui`, UI only (mock data)
+- ✅ Shared `DashboardLayout` (config-driven Sidebar, Topbar, mobile Sheet) reusable by mentor/student
+- ✅ Overview: stats, attendance by date (date picker), punctuality chart, review queue, live office, teams
+- ✅ UI libraries instead of hand-built widgets: Radix UI, Recharts, react-day-picker + date-fns,
+  input-otp, usehooks-ts; forms on react-hook-form + zod resolver
+- ⬜ Virtual office · Messages · Today’s attendance · Schedules · Reports · Members · Students · Rooms ·
+  Recordings · Access links · Audit log · Plan & Billing · Preferences (routes exist, placeholders)
+
 ### Sprint 1 — Specs (SRS §14 week 1)
 - ⬜ UX wireframes received and mapped to routes
 - ⬜ API contract (OpenAPI) agreed with backend for auth/orgs
