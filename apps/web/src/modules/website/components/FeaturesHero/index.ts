@@ -1,0 +1,1 @@
+export { FeaturesHero } from './FeaturesHero'

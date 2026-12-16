@@ -94,9 +94,18 @@
       "uploading": "Uploading",
       "retrying": "Retrying",
       "items": [
-        { "title": "Frontend standup · Dec 1", "meta": "48 min · 612 MB" },
-        { "title": "Design critique · Dec 1", "meta": "1h 12m · 1.1 GB" },
-        { "title": "Backend office hours", "meta": "Attempt 2 of 5" }
+        {
+          "title": "Frontend standup · Dec 1",
+          "meta": "48 min · 612 MB"
+        },
+        {
+          "title": "Design critique · Dec 1",
+          "meta": "1h 12m · 1.1 GB"
+        },
+        {
+          "title": "Backend office hours",
+          "meta": "Attempt 2 of 5"
+        }
       ]
     },
     "links": {
@@ -105,10 +114,22 @@
       "cta": "See access links",
       "active": "Active",
       "items": [
-        { "title": "Private workspace link", "meta": "Still needs sign-in and membership" },
-        { "title": "Public guest link", "meta": "Expires Dec 8 · max 20 guests · host approval" },
-        { "title": "Member invitation", "meta": "For a pending, approved member" },
-        { "title": "Passwordless link", "meta": "Single use · bound to one person · 15 min" }
+        {
+          "title": "Private workspace link",
+          "meta": "Still needs sign-in and membership"
+        },
+        {
+          "title": "Public guest link",
+          "meta": "Expires Dec 8 · max 20 guests · host approval"
+        },
+        {
+          "title": "Member invitation",
+          "meta": "For a pending, approved member"
+        },
+        {
+          "title": "Passwordless link",
+          "meta": "Single use · bound to one person · 15 min"
+        }
       ]
     },
     "roles": {
@@ -252,6 +273,118 @@
       "subtitle": "14 days free. No card. Bring your team in with a link.",
       "primary": "Start free",
       "secondary": "Compare plans"
+    }
+  },
+  "features": {
+    "hero": {
+      "badge": "Features",
+      "title": "Everything your team needs to work together, in one place",
+      "subtitle": "A virtual office you move around in, attendance that counts itself, and recordings saved to Drive without anyone remembering."
+    },
+    "parts": {
+      "title": "Six parts that work together",
+      "subtitle": "Each part feeds the next, so attendance and reports come from what really happened.",
+      "attendance": {
+        "title": "Smart attendance",
+        "subtitle": "Every event becomes one clear status.",
+        "status": "On time",
+        "events": [
+          {
+            "label": "Joined",
+            "time": "6:07 PM"
+          },
+          {
+            "label": "Heartbeat confirmed",
+            "time": "7:00 PM"
+          },
+          {
+            "label": "Disconnected",
+            "time": "7:20 PM"
+          },
+          {
+            "label": "Reconnected, not double counted",
+            "time": "7:22 PM"
+          }
+        ]
+      },
+      "reports": {
+        "title": "Reports",
+        "subtitle": "Daily, weekly and monthly, exportable to CSV.",
+        "caption": "Punctuality, last 8 weeks"
+      },
+      "schedules": {
+        "title": "Schedules",
+        "subtitle": "Days, hours, time zone and grace period.",
+        "days": ["S", "S", "M", "T", "W", "T", "F"]
+      },
+      "recordings": {
+        "title": "Recordings to Drive",
+        "subtitle": "Uploads to your folder, with retries.",
+        "first": "Frontend standup",
+        "second": "Design critique"
+      },
+      "links": {
+        "title": "Access links",
+        "subtitle": "The right door, and only that door.",
+        "items": [
+          {
+            "label": "Private",
+            "meta": "sign-in required"
+          },
+          {
+            "label": "Guest",
+            "meta": "expires Dec 8"
+          },
+          {
+            "label": "Passwordless",
+            "meta": "single use"
+          }
+        ]
+      }
+    },
+    "office": {
+      "title": "Virtual office",
+      "subtitle": "Rooms, desks and a lounge. Walk up to someone and audio and video start on their own; private rooms stay locked.",
+      "lobby": "Lobby",
+      "public": "Public",
+      "mentorRoom": "Mentor Room A",
+      "private": "Private",
+      "mentorTile": "Yusuf, mentor",
+      "studentTile": "Nour, student",
+      "lounge": "Lounge",
+      "proximity": "Proximity audio",
+      "focusRoom": "Focus room",
+      "quiet": "Quiet",
+      "online": "14 online now, 2 talking in the Lobby",
+      "demo": "Walk around the demo"
+    },
+    "details": {
+      "title": "The details that make a difference",
+      "subtitle": "Small things that make the numbers in your reports worth trusting.",
+      "sheetTitle": "The usual attendance sheet",
+      "cirvoTitle": "With Cirvo",
+      "items": [
+        {
+          "label": "Reconnects",
+          "sheet": "Two tabs or a dropped connection get counted twice.",
+          "cirvo": "Counted once across tabs and devices, with disconnected time kept separate."
+        },
+        {
+          "label": "Verification window",
+          "sheet": "Marked absent at 6:01 PM, before anyone had a chance to join.",
+          "cirvo": "Absent only after the session and its verification window end."
+        },
+        {
+          "label": "Corrections",
+          "sheet": "Cells edited quietly, with no record of who or why.",
+          "cirvo": "Every change needs a reason and lands in the audit log with the actor and time."
+        },
+        {
+          "label": "What gets measured",
+          "sheet": "One number labelled “hours worked”.",
+          "cirvo": "Connected time, idle time and audio/video participation, each shown honestly on its own."
+        }
+      ]
     }
   }
 }

@@ -49,7 +49,8 @@ Status legend: ⬜ not started · 🟨 in progress · ✅ done
 - ✅ i18n setup (en/ar, RTL) + shared `SiteHeader` (nav, language, theme, sign in / start free)
 - ✅ Home: hero section with entrance + ambient motion (respects reduced motion)
 - ✅ Home: all sections (clients, steps, lateness, recordings, links, roles, pricing, FAQ, testimonials, learn more, CTA) + shared `SiteFooter`
-- ⬜ Features · About · Pricing · Security · Help · Contact pages
+- ✅ Features page: intro motion, large live office, "Six parts" bento (animated virtual office), details comparison
+- ⬜ About · Pricing · Security · Help · Contact pages
 
 ### Sprint 1 — Specs (SRS §14 week 1)
 - ⬜ UX wireframes received and mapped to routes

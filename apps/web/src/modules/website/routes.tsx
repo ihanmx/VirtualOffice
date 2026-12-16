@@ -1,6 +1,7 @@
 import { Outlet, type RouteObject } from 'react-router'
 import { paths } from '@/app/router/paths'
 import { SiteFooter, SiteHeader } from '@/shared/components/organisms'
+import { FeaturesPage } from './pages/FeaturesPage'
 import { HomePage } from './pages/HomePage'
 
 export const websiteRoutes: RouteObject[] = [
@@ -14,6 +15,9 @@ export const websiteRoutes: RouteObject[] = [
         <SiteFooter />
       </>
     ),
-    children: [{ path: paths.home, element: <HomePage /> }],
+    children: [
+      { path: paths.home, element: <HomePage /> },
+      { path: paths.web.features, element: <FeaturesPage /> },
+    ],
   },
 ]

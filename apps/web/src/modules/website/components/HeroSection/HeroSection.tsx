@@ -3,7 +3,7 @@ import { Link } from 'react-router'
 import { paths } from '@/app/router/paths'
 import { buttonVariants } from '@/shared/components/atoms'
 import { OfficeIllustration } from './OfficeIllustration'
-import './hero.css'
+import '../../styles/motion.css'
 
 /** Home hero — source: docs/ui/01-web/Home page.png (first section) + motion spec. */
 export function HeroSection() {

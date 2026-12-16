@@ -207,3 +207,14 @@
     animation: none !important;
   }
 }
+
+/* Page intro (Features…): badge, title and subtitle slide up like the home CTAs, staggered. */
+.hero-rise-1 {
+  animation: hero-rise-14 500ms var(--hero-ease) 0ms both;
+}
+.hero-rise-2 {
+  animation: hero-rise-14 500ms var(--hero-ease) 80ms both;
+}
+.hero-rise-3 {
+  animation: hero-rise-14 500ms var(--hero-ease) 160ms both;
+}

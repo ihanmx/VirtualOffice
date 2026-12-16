@@ -1,0 +1,184 @@
+/*
+ * Features → "Virtual office" card motion (spec from the design video).
+ * Only transform/opacity animate (plus the speaker border). Loops pause off-screen
+ * (.vo-paused, set by IntersectionObserver) and stop under prefers-reduced-motion.
+ */
+
+/* ---------- Lobby: avatars cluster and drift apart (6s, translate only) ---------- */
+@keyframes vo-sa {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(14px, 6px);
+  }
+}
+@keyframes vo-om {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(-6px, 2px);
+  }
+  85% {
+    transform: translate(16px, 8px);
+  }
+}
+@keyframes vo-lk {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  33% {
+    transform: translate(-14px, -4px);
+  }
+  66% {
+    transform: translate(6px, 10px);
+  }
+}
+.vo-sa {
+  animation: vo-sa 6s ease-in-out infinite;
+}
+.vo-om {
+  animation: vo-om 6s ease-in-out -2s infinite;
+}
+.vo-lk {
+  animation: vo-lk 6s ease-in-out -4s infinite;
+}
+
+/* ---------- Mentor room: active speaker ---------- */
+.vo-tile {
+  border: 2px solid transparent;
+  transition:
+    border-color 300ms ease,
+    box-shadow 300ms ease;
+}
+.vo-tile.speaking {
+  border-color: var(--vo-primary-500);
+  box-shadow: 0 0 0 4px rgb(91 63 224 / 0.12);
+}
+.vo-tile .vo-meter,
+.vo-tile .vo-idle {
+  transition: opacity 300ms ease;
+}
+.vo-tile .vo-meter {
+  opacity: 0;
+}
+.vo-tile .vo-idle {
+  opacity: 0.4;
+}
+.vo-tile.speaking .vo-meter {
+  opacity: 1;
+}
+.vo-tile.speaking .vo-idle {
+  opacity: 0;
+}
+
+@keyframes vo-bar {
+  from {
+    transform: scaleY(0.3);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+.vo-bar {
+  transform-origin: bottom;
+  animation: vo-bar 700ms ease-in-out infinite alternate;
+}
+.vo-bar:nth-child(1) {
+  animation-duration: 600ms;
+}
+.vo-bar:nth-child(2) {
+  animation-duration: 900ms;
+  animation-delay: -300ms;
+}
+.vo-bar:nth-child(3) {
+  animation-duration: 750ms;
+  animation-delay: -150ms;
+}
+
+/* ---------- Lounge: proximity pill breathes, AD leans in (3s, in sync) ---------- */
+@keyframes vo-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    border-color: rgb(139 92 246 / 1);
+  }
+  50% {
+    transform: scale(0.96);
+    border-color: rgb(139 92 246 / 0.45);
+  }
+}
+@keyframes vo-lean {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(-4px);
+  }
+}
+.vo-pill {
+  animation: vo-breathe 3s ease-in-out infinite;
+}
+.vo-ad {
+  animation: vo-lean 3s ease-in-out infinite;
+}
+[dir='rtl'] .vo-ad {
+  animation-direction: reverse;
+}
+
+/* ---------- Focus room: ambient drift ---------- */
+@keyframes vo-drift-a {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(3px, -3px);
+  }
+}
+@keyframes vo-drift-b {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(-3px, 3px);
+  }
+}
+.vo-tz {
+  animation: vo-drift-a 7s ease-in-out infinite;
+}
+.vo-mb {
+  animation: vo-drift-b 8s ease-in-out infinite;
+}
+
+/* ---------- Video tile backgrounds ---------- */
+.vo-tile-violet {
+  background-image: linear-gradient(135deg, #e6e1ff, #dce8ff);
+}
+.vo-tile-teal {
+  background-image: linear-gradient(135deg, #ddf5f2, #e3eeff);
+}
+
+/* Off-screen: pause everything. */
+.vo-paused * {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vo-sa,
+  .vo-om,
+  .vo-lk,
+  .vo-pill,
+  .vo-ad,
+  .vo-tz,
+  .vo-mb,
+  .vo-bar {
+    animation: none !important;
+  }
+}
