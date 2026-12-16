@@ -964,7 +964,41 @@
       }
     },
     "students": {
-      "invite": "Invite students"
+      "subtitle": "Finished recordings upload to Google Drive automatically.",
+      "invite": "Invite students",
+      "csv": "CSV export",
+      "search": "Search students",
+      "stats": {
+        "total": "Total students",
+        "newThisMonth": "{{count}} this month",
+        "average": "Avg. attendance",
+        "minimum": "Minimum {{value}}%",
+        "belowMinimum": "Below minimum",
+        "followUp": "Need follow-up",
+        "lateThisWeek": "Late arrivals this week",
+        "vsLastWeek": "{{count}} vs last week"
+      },
+      "columns": {
+        "student": "Student",
+        "cohort": "Cohort",
+        "mentor": "Mentor",
+        "attendance": "Attendance",
+        "late": "Late"
+      },
+      "standing": {
+        "onTrack": "On track",
+        "watching": "Watching",
+        "belowMin": "Below min.",
+        "underReview": "Under review"
+      },
+      "cohortOf": "Student, {{team}} cohort",
+      "joined": "Joined",
+      "lastSeen": "Last seen",
+      "todayAt": "Today, {{time}}",
+      "connected": "Connected",
+      "lastWeeks": "Last 4 weeks",
+      "openReport": "Open student report",
+      "sendMessage": "Send message"
     }
   },
   "presence": {
@@ -991,7 +1025,8 @@
       "partial": "Partial",
       "excused": "Excused",
       "pending": "Pending review"
-    }
+    },
+    "noSession": "No session"
   },
   "csv": {
     "export": "Export CSV",

@@ -25,6 +25,8 @@ export interface DataTableProps<T> {
   /** Highlighted row (e.g. the one shown in a side panel). */
   selectedRowId?: string
   className?: string
+  /** Classes for the <table> (e.g. a smaller `min-w-*` in a narrow column). */
+  tableClassName?: string
 }
 
 /**
@@ -41,6 +43,7 @@ export function DataTable<T>({
   onRowClick,
   selectedRowId,
   className,
+  tableClassName,
 }: DataTableProps<T>) {
   const [sorting, setSorting] = useState<SortingState>([])
   // eslint-disable-next-line react-hooks/incompatible-library -- TanStack Table returns non-memoizable functions by design.
@@ -63,6 +66,7 @@ export function DataTable<T>({
         className={cn(
           'w-full min-w-240 border-separate text-start',
           cards ? 'border-spacing-y-2' : 'border-spacing-0',
+          tableClassName,
         )}
       >
         <thead>

@@ -1,4 +1,5 @@
 import type { AvatarTone } from '@/shared/components/atoms'
+import type { HeatmapDay } from '@/shared/components/molecules'
 import type { PresenceState } from '@/shared/types/presence'
 import type { WeeklySession } from '@/shared/types/schedule'
 import type { AttendanceStatus } from '@/shared/utils/attendance'
@@ -109,6 +110,35 @@ export interface Member extends Person {
   team: TeamKey
   presence: PresenceState
   membership: Membership
+}
+
+export type StudentStanding = 'onTrack' | 'watching' | 'belowMin' | 'underReview'
+
+/** Student with attendance summary (Students page). */
+export interface Student extends Person {
+  id: string
+  phone: string
+  team: TeamKey
+  mentor: string
+  /** Attendance % over the current period. */
+  attendance: number
+  late: number
+  connectedHours: number
+  standing: StudentStanding
+  /** ISO date. */
+  joinedAt: string
+  /** ISO date-time. */
+  lastSeenAt: string
+  /** Last 4 weeks, 5 session days per week, oldest first. */
+  recent: HeatmapDay[]
+}
+
+export interface StudentStats {
+  newThisMonth: number
+  minimumAttendance: number
+  lateThisWeek: number
+  /** Change vs last week (negative = fewer late arrivals). */
+  lateTrend: number
 }
 
 export interface ReportData {

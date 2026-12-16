@@ -350,6 +350,16 @@
   );
 }
 
+/* Night → teal — Students "Total students" card */
+@utility bg-brand-gradient-night {
+  background-image: linear-gradient(
+    90deg,
+    var(--vo-brand-night) 0%,
+    var(--vo-web-night-card) 45%,
+    var(--vo-secondary-500) 100%
+  );
+}
+
 /* Dark brand panel with purple glow (auth hero) — fitted to the design pixels. */
 @utility bg-brand-panel {
   background-color: var(--vo-brand-night);

@@ -954,7 +954,41 @@
       }
     },
     "students": {
-      "invite": "دعوة طلاب"
+      "subtitle": "تُرفع التسجيلات المكتملة إلى Google Drive تلقائيًا.",
+      "invite": "دعوة طلاب",
+      "csv": "تصدير CSV",
+      "search": "ابحث عن طالب",
+      "stats": {
+        "total": "إجمالي الطلاب",
+        "newThisMonth": "{{count}} هذا الشهر",
+        "average": "متوسط الحضور",
+        "minimum": "الحد الأدنى {{value}}٪",
+        "belowMinimum": "تحت الحد الأدنى",
+        "followUp": "يحتاجون متابعة",
+        "lateThisWeek": "حالات التأخر هذا الأسبوع",
+        "vsLastWeek": "{{count}} مقارنة بالأسبوع الماضي"
+      },
+      "columns": {
+        "student": "الطالب",
+        "cohort": "الدفعة",
+        "mentor": "المرشد",
+        "attendance": "الحضور",
+        "late": "التأخر"
+      },
+      "standing": {
+        "onTrack": "على المسار",
+        "watching": "تحت الملاحظة",
+        "belowMin": "تحت الحد",
+        "underReview": "قيد المراجعة"
+      },
+      "cohortOf": "طالب، دفعة {{team}}",
+      "joined": "تاريخ الانضمام",
+      "lastSeen": "آخر ظهور",
+      "todayAt": "اليوم، {{time}}",
+      "connected": "متصل",
+      "lastWeeks": "آخر 4 أسابيع",
+      "openReport": "فتح تقرير الطالب",
+      "sendMessage": "إرسال رسالة"
     }
   },
   "presence": {
@@ -981,7 +1015,8 @@
       "partial": "جزئي",
       "excused": "معذور",
       "pending": "قيد المراجعة"
-    }
+    },
+    "noSession": "لا توجد جلسة"
   },
   "csv": {
     "export": "تصدير CSV",
