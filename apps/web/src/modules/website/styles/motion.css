@@ -218,3 +218,10 @@
 .hero-rise-3 {
   animation: hero-rise-14 500ms var(--hero-ease) 160ms both;
 }
+
+.hero-rise-4 {
+  animation: hero-rise-14 500ms var(--hero-ease) 240ms both;
+}
+.hero-rise-5 {
+  animation: hero-rise-14 500ms var(--hero-ease) 320ms both;
+}
