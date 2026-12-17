@@ -39,13 +39,13 @@ export function MyAttendancePage() {
           size="sm"
           className="min-h-27"
           label={t('mentor.myAttendance.stats.avgLateness')}
-          value={t('mentor.myAttendance.stats.minutes', { count: stats.avgLatenessMin })}
+          value={t('common.minutes', { count: stats.avgLatenessMin })}
         />
         <StatCard
           size="sm"
           className="min-h-27"
           label={t('mentor.myAttendance.stats.connected')}
-          value={t('mentor.myAttendance.stats.hours', { count: stats.connectedHours })}
+          value={t('common.hours', { count: stats.connectedHours })}
         />
       </div>
 

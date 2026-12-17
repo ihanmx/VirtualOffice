@@ -26,7 +26,7 @@ export function SessionLabel({ title, start, end, place, color, className }: Ses
       <div className="min-w-0">
         <p className="text-body-2 text-fg-default">{title}</p>
         <p className="mt-0.5 text-body-2 text-fg-slate">
-          {t('mentor.sessionWhen', {
+          {t('session.when', {
             time: formatClockRange(start, end, i18n.language),
             place,
           })}

@@ -1,5 +1,19 @@
 export type SessionColor = 'purple' | 'blue' | 'teal' | 'pink' | 'amber'
 
+/** Where a session stands today: drives its badge (labels: `session.state.<state>`). */
+export type SessionState = 'done' | 'next' | 'today' | 'upcoming'
+
+/** One session on a day. Times are "HH:mm" in the organization time zone. */
+export interface DaySession {
+  id: string
+  title: string
+  start: string
+  end: string
+  place: string
+  color: SessionColor
+  state: SessionState
+}
+
 /** A weekly recurring session (FullCalendar recurring event fields). */
 export interface WeeklySession {
   id: string

@@ -1,13 +1,14 @@
 import { useTranslation } from 'react-i18next'
-import { useNavigate } from 'react-router'
+import { Link, useNavigate } from 'react-router'
 import { paths } from '@/app/router/paths'
+import { Button, buttonVariants } from '@/shared/components/atoms'
 import { PageHeader, StatCard } from '@/shared/components/molecules'
+import { NextSessionCard, TodaySessionsPanel } from '@/shared/components/organisms'
 import { useToday } from '@/shared/hooks/useToday'
 import { SCORE_TEXT, scoreTone } from '@/shared/utils/attendance'
+import { cn } from '@/shared/utils/cn'
 import { greetingKey } from '@/shared/utils/greeting'
 import { FollowUpPanel } from '../components/FollowUpPanel'
-import { NextSessionCard } from '../components/NextSessionCard'
-import { TodaySessionsPanel } from '../components/TodaySessionsPanel'
 import { cohort, followUps, mentorStats, nextSession, todaySessions } from '../utils/home.mock'
 import { mentorMock } from '../utils/mentor.mock'
 
@@ -30,9 +31,30 @@ export function MentorHomePage() {
       />
 
       <NextSessionCard
-        session={nextSession}
-        // TODO(realtime): join the session's room once the office world is live.
-        onJoin={() => void navigate(paths.mentor.office)}
+        {...nextSession}
+        detail={t('mentor.home.nextDetail', {
+          place: nextSession.place,
+          count: nextSession.expected,
+          grace: nextSession.graceMin,
+        })}
+        actions={
+          <>
+            <Button
+              size="md"
+              className="px-4 text-body-1"
+              // TODO(realtime): join the session's room once the office world is live.
+              onClick={() => void navigate(paths.mentor.office)}
+            >
+              {t('mentor.home.join')}
+            </Button>
+            <Link
+              to={paths.mentor.studentAttendance}
+              className={cn(buttonVariants({ variant: 'inverse', size: 'md' }), 'px-4 text-body-1')}
+            >
+              {t('mentor.home.viewStudents')}
+            </Link>
+          </>
+        }
       />
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -71,7 +93,7 @@ export function MentorHomePage() {
       </div>
 
       <div className="grid items-start gap-6 lg:grid-cols-2">
-        <TodaySessionsPanel sessions={todaySessions} />
+        <TodaySessionsPanel title={t('mentor.home.todaySessions')} sessions={todaySessions} />
         <FollowUpPanel students={followUps} />
       </div>
     </div>

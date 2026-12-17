@@ -108,7 +108,8 @@ Built on the mentor and admin pieces in `shared/`; the student module only holds
   This week / Next week
 - ✅ My attendance: calendar card and recent sessions moved to shared (mentor uses them too), status
   counts, This month / Last month, "Request review" dialog (session + reason; no design)
-- ⬜ Home (route exists, placeholder)
+- ✅ Home: next-session banner, session label and today's sessions panel moved to shared (mentor
+  uses them too), KPIs, note from your mentor, new recordings
 
 ### Sprint 1 — Specs (SRS §14 week 1)
 

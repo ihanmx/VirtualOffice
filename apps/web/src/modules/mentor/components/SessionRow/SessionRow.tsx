@@ -1,10 +1,9 @@
 import { parseISO } from 'date-fns'
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/shared/components/atoms'
-import { StatusBadge } from '@/shared/components/molecules'
+import { SessionLabel, StatusBadge } from '@/shared/components/molecules'
+import { SESSION_STATE_TONES } from '@/shared/utils/sessions'
 import type { MentorSession, SessionTurnout } from '../../types/mentor.types'
-import { SESSION_STATE_TONES } from '../../utils/sessions'
-import { SessionLabel } from '../SessionLabel'
 
 export interface SessionRowProps {
   session: MentorSession
@@ -41,7 +40,7 @@ export function SessionRow({ session, onJoin, onRecording, onDetails }: SessionR
       <span className="text-body-2 text-fg-slate">{turnout(session.turnout)}</span>
       <div className="ms-auto flex items-center gap-2">
         <StatusBadge tone={SESSION_STATE_TONES[session.state]} className="text-body-3">
-          {t(`mentor.sessionState.${session.state}`)}
+          {t(`session.state.${session.state}`)}
         </StatusBadge>
         {live ? (
           <Button size="md" className="px-4 text-body-1" onClick={() => onJoin(session)}>

@@ -697,7 +697,8 @@
     "cancel": "Cancel",
     "close": "Close",
     "save": "Save",
-    "minutes": "{{count}} min"
+    "minutes": "{{count}} min",
+    "hours": "{{count}}h"
   },
   "dashboard": {
     "navLabel": "Dashboard navigation",
@@ -1143,22 +1144,12 @@
         "work": "My work"
       }
     },
-    "sessionWhen": "{{time}}, {{place}}",
-    "sessionState": {
-      "done": "Done",
-      "next": "Next",
-      "today": "Today",
-      "upcoming": "Upcoming"
-    },
     "home": {
       "subtitle": "You have {{sessions}} today and {{students}} in the {{cohort}} cohort.",
       "sessionsCount_one": "{{count}} session",
       "sessionsCount_other": "{{count}} sessions",
       "studentsCount_one": "{{count}} student",
       "studentsCount_other": "{{count}} students",
-      "nextIn_one": "Your next session, in {{count}} min",
-      "nextIn_other": "Your next session, in {{count}} min",
-      "nextTitle": "{{title}}, {{time}}",
       "nextDetail_one": "{{place}}, {{count}} student expected, {{grace}} min grace",
       "nextDetail_other": "{{place}}, {{count}} students expected, {{grace}} min grace",
       "join": "Join session",
@@ -1174,7 +1165,6 @@
         "uploaded": "Uploaded to Drive"
       },
       "todaySessions": "Today’s sessions",
-      "noSessions": "No sessions today.",
       "viewAll": "View all",
       "followUp": {
         "title": "Students needing follow-up",
@@ -1219,9 +1209,7 @@
         "punctuality": "Punctuality rate",
         "attended": "Sessions attended",
         "avgLateness": "Avg. lateness",
-        "connected": "Connected hours",
-        "minutes": "{{count}} min",
-        "hours": "{{count}}h"
+        "connected": "Connected hours"
       }
     }
   },
@@ -1388,6 +1376,44 @@
         "sessionError": "Choose a session",
         "send": "Send request"
       }
+    },
+    "home": {
+      "greeting": "Hi {{name}}",
+      "subtitle": "{{cohort}} cohort. Your mentor is {{mentor}}.",
+      "nextDetail": "{{place}} with {{mentor}}, {{grace}} min grace",
+      "enterOffice": "Enter the office",
+      "stats": {
+        "attendance": "My attendance rate",
+        "aboveMinimum": "Above the {{percent}}% minimum",
+        "belowMinimum": "Below the {{percent}}% minimum",
+        "timesLate": "Times late",
+        "thisMonth": "This month",
+        "connected": "Connected hours",
+        "ofScheduled": "of {{count}}h scheduled",
+        "sessionsLeft": "Sessions left this week"
+      },
+      "todaySchedule": "My schedule today",
+      "fullSchedule": "Full schedule",
+      "attendanceNote": "Attendance counts from your first verified join. If your connection drops, just rejoin — time won’t be counted twice.",
+      "fromMentor": "From your mentor",
+      "newRecordings": "New recordings",
+      "allRecordings": "All recordings",
+      "noRecordings": "No new recordings.",
+      "recordingTitle": "{{title}}, {{date}}",
+      "watch": "Watch"
     }
+  },
+  "session": {
+    "when": "{{time}}, {{place}}",
+    "state": {
+      "done": "Done",
+      "next": "Next",
+      "today": "Today",
+      "upcoming": "Upcoming"
+    },
+    "noneToday": "No sessions today.",
+    "nextTitle": "{{title}}, {{time}}",
+    "nextIn_one": "Your next session, in {{count}} min",
+    "nextIn_other": "Your next session, in {{count}} min"
   }
 }

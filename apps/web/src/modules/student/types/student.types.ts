@@ -1,4 +1,33 @@
+import type { AvatarTone } from '@/shared/components/atoms'
 import type { DayAttendance } from '@/shared/types/attendance'
+
+export interface StudentNextSession {
+  title: string
+  /** "HH:mm", organization time zone. */
+  start: string
+  end: string
+  place: string
+  mentor: string
+  startsInMin: number
+  graceMin: number
+}
+
+export interface StudentHomeStats {
+  attendanceRate: number
+  minimum: number
+  timesLateThisMonth: number
+  connectedHours: number
+  scheduledHours: number
+  sessionsLeftThisWeek: number
+}
+
+/** The latest note from the cohort's mentor. */
+export interface MentorNote {
+  author: string
+  tone: AvatarTone
+  postedHoursAgo: number
+  body: string
+}
 
 /** Week shown on My schedules. */
 export type ScheduleWeek = 'thisWeek' | 'nextWeek'
