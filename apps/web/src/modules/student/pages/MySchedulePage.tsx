@@ -1,3 +1,4 @@
+import { useSession } from '@/modules/auth'
 import { addWeeks } from 'date-fns'
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -6,18 +7,18 @@ import { WeekCalendar } from '@/shared/components/organisms'
 import { useToday } from '@/shared/hooks/useToday'
 import type { ScheduleWeek } from '../types/student.types'
 import { scheduleByWeek } from '../utils/schedule.mock'
-import { studentMock } from '../utils/student.mock'
 
 const WEEKS: ScheduleWeek[] = ['thisWeek', 'nextWeek']
 
 /** My schedule — source: docs/ui/04-student-dashboard/My schedules.png (mock data). */
 export function MySchedulePage() {
+  const { organization } = useSession()
   const { t } = useTranslation()
   const today = useToday()
   const [week, setWeek] = useState<ScheduleWeek>('thisWeek')
   const date = useMemo(() => (week === 'thisWeek' ? today : addWeeks(today, 1)), [week, today])
   // "Asia/Riyadh" → "Riyadh"
-  const city = studentMock.organization.timezone.split('/').at(-1)?.replaceAll('_', ' ')
+  const city = (organization?.timezone ?? '').split('/').at(-1)?.replaceAll('_', ' ')
 
   return (
     <div className="flex flex-col gap-6">

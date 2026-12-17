@@ -13,7 +13,7 @@ import { StudentRecordingsPage } from './pages/StudentRecordingsPage'
 const page = (titleKey: string): DashboardRouteHandle => ({ titleKey })
 const dashboard = page('dashboard.title')
 
-// TODO(auth): wrap in a role guard (Student) when the API is connected.
+// Guarded in app/router/router.tsx: signed in + Student role in the active organization.
 export const studentRoutes: RouteObject[] = [
   {
     element: <StudentLayout />,

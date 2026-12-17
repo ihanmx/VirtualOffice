@@ -721,7 +721,8 @@
         "account": "My account"
       }
     },
-    "myDay": "My day"
+    "myDay": "My day",
+    "organizations": "Your organizations"
   },
   "admin": {
     "nav": {
@@ -1263,7 +1264,10 @@
   },
   "roles": {
     "mentor": "Mentor",
-    "student": "Student"
+    "student": "Student",
+    "super_admin": "Super admin",
+    "org_admin": "Admin",
+    "guest": "Guest"
   },
   "recordings": {
     "title": "Recordings",

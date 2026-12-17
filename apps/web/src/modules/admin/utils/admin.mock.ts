@@ -56,9 +56,7 @@ const stats: Record<TeamFilter, OverviewStats> = {
 }
 
 export const adminMock = {
-  user: { name: 'Sara Al-Amri', role: 'Admin' },
-  greetingName: 'Mona',
-  organization: { name: 'Mentorship HQ', timezone: 'Asia/Riyadh' },
+  // User and organization come from the session (useSession in @/modules/auth).
   driveFolder: 'Cirvo Recordings / Mentorship HQ',
   unreadMessages: 3,
   pendingReviews: 4,

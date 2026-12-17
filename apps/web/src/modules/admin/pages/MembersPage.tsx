@@ -1,3 +1,4 @@
+import { useSession } from '@/modules/auth'
 import { Plus } from 'lucide-react'
 import { useCallback, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -7,7 +8,6 @@ import { InviteMembersDialog, type InviteRequest } from '../components/InviteMem
 import { MembersTable } from '../components/MembersTable'
 import type { Member, MemberFilter, MemberRole, TeamFilter } from '../types/admin.types'
 import { TEAM_FILTERS } from '../utils/admin.constants'
-import { adminMock } from '../utils/admin.mock'
 import { members as memberMock } from '../utils/members.mock'
 
 const FILTERS: MemberFilter[] = ['all', 'mentors', 'students', 'invited']
@@ -20,6 +20,7 @@ const matchesFilter = (member: Member, filter: MemberFilter) =>
 
 /** Members — source: docs/ui/02-admin-dashboard/Members(-1).png (mock data). */
 export function MembersPage() {
+  const { organization } = useSession()
   const { t } = useTranslation()
   const [members, setMembers] = useState(memberMock)
   const [filter, setFilter] = useState<MemberFilter>('all')
@@ -97,7 +98,7 @@ export function MembersPage() {
       <InviteMembersDialog
         open={inviteOpen}
         onOpenChange={setInviteOpen}
-        organization={adminMock.organization.name}
+        organization={organization?.name ?? ''}
         onInvite={invite}
       />
       <ConfirmDialog

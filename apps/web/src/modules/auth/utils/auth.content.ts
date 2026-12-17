@@ -16,5 +16,14 @@ export const authContent = {
       'Your company is still waiting for admin approval. You can sign in as soon as it’s approved.',
     companyRejected:
       'Your company’s registration wasn’t approved. Contact support if you think this is a mistake.',
+    wrongCredentials: 'The phone number or password is incorrect.',
+    tooManyAttempts: (seconds: number) => `Too many attempts. Try again in ${seconds} seconds.`,
+    unexpected: 'An unexpected error occurred. Please try again.',
+    noOrganization: 'Your account is not part of any organization yet.',
+  },
+  session: {
+    loading: 'Checking your session…',
+    failed: 'We couldn’t reach the server to check your session.',
+    retry: 'Try again',
   },
 }

@@ -711,7 +711,8 @@
         "account": "حسابي"
       }
     },
-    "myDay": "يومي"
+    "myDay": "يومي",
+    "organizations": "مؤسساتك"
   },
   "admin": {
     "nav": {
@@ -1285,7 +1286,10 @@
   },
   "roles": {
     "mentor": "مرشد",
-    "student": "طالب"
+    "student": "طالب",
+    "super_admin": "مدير المنصة",
+    "org_admin": "مسؤول",
+    "guest": "ضيف"
   },
   "recordings": {
     "title": "التسجيلات",

@@ -1,1 +1,5 @@
-export { MemberDashboardLayout, type MemberDashboardLayoutProps } from './MemberDashboardLayout'
+export {
+  MemberDashboardLayout,
+  type DashboardAccount,
+  type MemberDashboardLayoutProps,
+} from './MemberDashboardLayout'

@@ -1,7 +1,16 @@
 ﻿/**
- * Auth module public API.
+ * Auth module public API: sign in, the session (who / which organization / which role),
+ * route guards and organization switching. Other modules import only from here.
  *
- * Current state: UI only (client-side validation, no backend calls).
- * The API layer was removed for now; a copy is kept in docs/recovery/auth-api-layer.md.
+ * Sign in is connected (cookie or token mode, see services/api/sessionStrategy.ts).
+ * Register company and reset password are still UI only; their API code is kept in
+ * docs/recovery/auth-api-layer.md.
  */
 export { authRoutes } from './routes'
+export { RedirectIfAuthenticated, RequireAuth, RequireRole } from './guards'
+export { useDashboardAccount } from './hooks/useDashboardAccount'
+export { useSession } from './hooks/useSession'
+export { useSignOut } from './hooks/useSignOut'
+export { useSwitchOrganization } from './hooks/useSwitchOrganization'
+export { DASHBOARD_ROLES, homeForRole } from './utils/roles'
+export type { Membership, Organization, Role, SessionUser } from './types/auth.types'

@@ -2,6 +2,7 @@ import { LogIn } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { paths } from '@/app/router/paths'
+import { useDashboardAccount } from '@/modules/auth'
 import { buttonVariants } from '@/shared/components/atoms'
 import {
   DriveStatusCard,
@@ -19,18 +20,23 @@ import { adminNavigation } from '../../utils/admin.navigation'
 /** Admin dashboard shell: shared DashboardLayout configured with the admin menu and actions. */
 export function AdminLayout() {
   const { t } = useTranslation()
-  const { user, organization } = adminMock
+  const account = useDashboardAccount()
+  const { user } = account
 
   return (
     <DashboardLayout
       navGroups={adminNavigation}
       sidebarHeader={
-        <OrgSwitcher name={organization.name} role={user.role} timezone={organization.timezone} />
+        <OrgSwitcher
+          organizations={account.organizations}
+          activeId={account.activeOrganizationId}
+          onSwitch={account.onSwitchOrganization}
+        />
       }
       sidebarFooter={
         <>
           <DriveStatusCard folder={adminMock.driveFolder} />
-          <SidebarAccount name={user.name} caption={user.role} />
+          <SidebarAccount name={user.name} caption={user.role} onSignOut={account.onSignOut} />
         </>
       }
       topbarActions={

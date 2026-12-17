@@ -1,3 +1,4 @@
+import { useSession } from '@/modules/auth'
 import { useTranslation } from 'react-i18next'
 import { Link, useNavigate } from 'react-router'
 import { paths } from '@/app/router/paths'
@@ -10,10 +11,10 @@ import { cn } from '@/shared/utils/cn'
 import { greetingKey } from '@/shared/utils/greeting'
 import { FollowUpPanel } from '../components/FollowUpPanel'
 import { cohort, followUps, mentorStats, nextSession, todaySessions } from '../utils/home.mock'
-import { mentorMock } from '../utils/mentor.mock'
 
 /** Mentor home ("My day") — source: docs/ui/03-mentor-dashboard/Home.png (mock data). */
 export function MentorHomePage() {
+  const { firstName } = useSession()
   const { t } = useTranslation()
   const navigate = useNavigate()
   const today = useToday()
@@ -22,7 +23,7 @@ export function MentorHomePage() {
   return (
     <div className="flex flex-col gap-6">
       <PageHeader
-        title={t(greetingKey(today), { name: mentorMock.user.firstName })}
+        title={t(greetingKey(today), { name: firstName })}
         subtitle={t('mentor.home.subtitle', {
           sessions: t('mentor.home.sessionsCount', { count: todaySessions.length }),
           students: t('mentor.home.studentsCount', { count: cohort.students }),

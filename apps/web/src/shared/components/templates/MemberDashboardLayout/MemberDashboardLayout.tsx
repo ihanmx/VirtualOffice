@@ -11,13 +11,22 @@ import {
   SidebarAccount,
   ThemeToggle,
   UserChip,
+  type OrgOption,
 } from '../../molecules'
 import { DashboardLayout } from '../DashboardLayout'
 
+/** The signed-in account shown in a dashboard shell (built by useDashboardAccount). */
+export interface DashboardAccount {
+  user: { name: string; role: string }
+  organizations: OrgOption[]
+  activeOrganizationId: string
+  onSwitchOrganization: (organizationId: string) => void
+  onSignOut: () => void
+}
+
 export interface MemberDashboardLayoutProps {
   navGroups: NavGroup[]
-  user: { name: string; role: string }
-  organization: { name: string; timezone: string }
+  account: DashboardAccount
   /** Drive folder recordings upload to (sidebar card). */
   driveFolder: string
   /** Where "Enter office" goes. */
@@ -30,25 +39,29 @@ export interface MemberDashboardLayoutProps {
 /** Mentor and student shell: DashboardLayout with org switcher, Drive card and "Enter office". */
 export function MemberDashboardLayout({
   navGroups,
-  user,
-  organization,
+  account,
   driveFolder,
   officePath,
   notifications,
   status,
 }: MemberDashboardLayoutProps) {
   const { t } = useTranslation()
+  const { user } = account
 
   return (
     <DashboardLayout
       navGroups={navGroups}
       sidebarHeader={
-        <OrgSwitcher name={organization.name} role={user.role} timezone={organization.timezone} />
+        <OrgSwitcher
+          organizations={account.organizations}
+          activeId={account.activeOrganizationId}
+          onSwitch={account.onSwitchOrganization}
+        />
       }
       sidebarFooter={
         <>
           <DriveStatusCard folder={driveFolder} />
-          <SidebarAccount name={user.name} caption={user.role} />
+          <SidebarAccount name={user.name} caption={user.role} onSignOut={account.onSignOut} />
         </>
       }
       topbarActions={
