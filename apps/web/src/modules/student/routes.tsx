@@ -3,6 +3,7 @@ import { paths } from '@/app/router/paths'
 import { ComingSoon } from '@/shared/components/molecules'
 import type { DashboardRouteHandle } from '@/shared/components/templates'
 import { StudentLayout } from './components/StudentLayout'
+import { StudentOfficePage } from './pages/StudentOfficePage'
 
 const page = (titleKey: string): DashboardRouteHandle => ({ titleKey })
 const dashboard = page('dashboard.title')
@@ -10,7 +11,6 @@ const dashboard = page('dashboard.title')
 /** Student pages not built yet: route exists, shows the placeholder. */
 const PLANNED: [string, DashboardRouteHandle][] = [
   [paths.student.home, page('dashboard.myDay')],
-  [paths.student.office, dashboard],
   [paths.student.messages, dashboard],
   [paths.student.schedule, dashboard],
   [paths.student.attendance, dashboard],
@@ -22,6 +22,9 @@ const PLANNED: [string, DashboardRouteHandle][] = [
 export const studentRoutes: RouteObject[] = [
   {
     element: <StudentLayout />,
-    children: PLANNED.map(([path, handle]) => ({ path, element: <ComingSoon />, handle })),
+    children: [
+      { path: paths.student.office, element: <StudentOfficePage />, handle: dashboard },
+      ...PLANNED.map(([path, handle]) => ({ path, element: <ComingSoon />, handle })),
+    ],
   },
 ]
