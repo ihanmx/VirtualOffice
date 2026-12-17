@@ -5,6 +5,7 @@ import type { DashboardRouteHandle } from '@/shared/components/templates'
 import { StudentLayout } from './components/StudentLayout'
 import { StudentMessagesPage } from './pages/StudentMessagesPage'
 import { StudentOfficePage } from './pages/StudentOfficePage'
+import { StudentPreferencesPage } from './pages/StudentPreferencesPage'
 import { StudentRecordingsPage } from './pages/StudentRecordingsPage'
 
 const page = (titleKey: string): DashboardRouteHandle => ({ titleKey })
@@ -15,7 +16,6 @@ const PLANNED: [string, DashboardRouteHandle][] = [
   [paths.student.home, page('dashboard.myDay')],
   [paths.student.schedule, dashboard],
   [paths.student.attendance, dashboard],
-  [paths.student.preferences, dashboard],
 ]
 
 // TODO(auth): wrap in a role guard (Student) when the API is connected.
@@ -26,6 +26,7 @@ export const studentRoutes: RouteObject[] = [
       { path: paths.student.office, element: <StudentOfficePage />, handle: dashboard },
       { path: paths.student.messages, element: <StudentMessagesPage />, handle: dashboard },
       { path: paths.student.recordings, element: <StudentRecordingsPage />, handle: dashboard },
+      { path: paths.student.preferences, element: <StudentPreferencesPage />, handle: dashboard },
       ...PLANNED.map(([path, handle]) => ({ path, element: <ComingSoon />, handle })),
     ],
   },
