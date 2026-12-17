@@ -71,8 +71,8 @@ Status legend: ⬜ not started · 🟨 in progress · ✅ done
 - ✅ Access links (stats, links table, create link reuses the office dialog, revoke confirm)
 - ✅ Audit log (shared Timeline, before → after chips, reasons)
 - ✅ Plan & Billing (usage meters, current-plan card, invoices table; payment & PDF are TODO(api))
-- ⬜ Preferences
-  (route exists, placeholder)
+- ✅ Preferences (attendance policy form with zod, time-zone select, appearance switches bound to
+  theme/language, danger-zone delete confirm; save & delete are TODO(api))
 
 ### Sprint 1 — Specs (SRS §14 week 1)
 

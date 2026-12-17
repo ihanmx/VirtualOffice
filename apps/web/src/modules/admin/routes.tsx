@@ -1,6 +1,5 @@
 import type { RouteObject } from 'react-router'
 import { paths } from '@/app/router/paths'
-import { ComingSoon } from '@/shared/components/molecules'
 import type { DashboardRouteHandle } from '@/shared/components/templates'
 import { AdminLayout } from './components/AdminLayout'
 import { AccessLinksPage } from './pages/AccessLinksPage'
@@ -9,6 +8,7 @@ import { AuditLogPage } from './pages/AuditLogPage'
 import { BillingPage } from './pages/BillingPage'
 import { MembersPage } from './pages/MembersPage'
 import { MessagesPage } from './pages/MessagesPage'
+import { PreferencesPage } from './pages/PreferencesPage'
 import { ReportsPage } from './pages/ReportsPage'
 import { RecordingsPage } from './pages/RecordingsPage'
 import { RoomsPage } from './pages/RoomsPage'
@@ -18,9 +18,6 @@ import { TodayAttendancePage } from './pages/TodayAttendancePage'
 import { VirtualOfficePage } from './pages/VirtualOfficePage'
 
 const page = (titleKey: string): DashboardRouteHandle => ({ titleKey })
-
-/** Admin pages not built yet: route exists, shows the placeholder. */
-const PLANNED: [string, string][] = [[paths.admin.preferences, 'admin.nav.preferences']]
 
 // TODO(auth): wrap in a role guard (Org Admin) when the API is connected.
 export const adminRoutes: RouteObject[] = [
@@ -44,11 +41,7 @@ export const adminRoutes: RouteObject[] = [
       { path: paths.admin.accessLinks, element: <AccessLinksPage />, handle: page('admin.title') },
       { path: paths.admin.auditLog, element: <AuditLogPage />, handle: page('admin.title') },
       { path: paths.admin.billing, element: <BillingPage />, handle: page('admin.title') },
-      ...PLANNED.map(([path, titleKey]) => ({
-        path,
-        element: <ComingSoon />,
-        handle: page(titleKey),
-      })),
+      { path: paths.admin.preferences, element: <PreferencesPage />, handle: page('admin.title') },
     ],
   },
 ]
