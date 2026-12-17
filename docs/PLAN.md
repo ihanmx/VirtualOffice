@@ -74,6 +74,29 @@ Status legend: ⬜ not started · 🟨 in progress · ✅ done
 - ✅ Preferences (attendance policy form with zod, time-zone select, appearance switches bound to
   theme/language, danger-zone delete confirm; save & delete are TODO(api))
 
+### Mentor dashboard (docs/ui/03-mentor-dashboard) — branch `feature/mentor-ui`, UI only (mock data)
+
+Parts repeated from the admin dashboard move to `shared/` (ARCHITECTURE §2) and their text to neutral
+i18n namespaces, so both roles render the same components.
+
+- ✅ Shell: shared DashboardLayout with the mentor menu, next-session pill; OrgSwitcher and
+  DriveStatusCard moved to shared
+- ✅ Home: next-session banner, KPIs, today’s sessions, students needing follow-up (shared clock
+  formatting, session colours and an `inverse` button variant)
+- ✅ Virtual office: one shared `VirtualOfficeView` (scene, online list, call tiles/controls, create
+  access link) renders both roles; office mock shared in `src/mocks`
+- ✅ Messages: shared `MessagesView` (ChatPanel + local send) for both roles; chat mock in `src/mocks`
+- ✅ My sessions: This week / Next week / Past, session rows (reuse Home’s SessionLabel and state
+  badges) with Join, Recording or Details; Details is a TODO (no design)
+- ✅ Student attendance: shared `AttendanceTable` (columns per role) and `AttendanceCorrectionDialog`
+  (admin saves a correction, mentor sends a request with a reason), KPIs, CSV export
+- ✅ Recording: shared `RecordingsView` (Drive card, upload states, disconnect confirm) for both roles;
+  recordings mock in `src/mocks`
+- ✅ My attendance: punctuality stats, month calendar (react-day-picker, a coloured tile + dot per
+  status) and recent sessions with final statuses
+- ✅ Preferences: shared `PreferencesView` (policy, appearance & security, danger zone) for both
+  roles; preferences schema in `shared/schema`, mock in `src/mocks`
+
 ### Sprint 1 — Specs (SRS §14 week 1)
 
 - ⬜ UX wireframes received and mapped to routes

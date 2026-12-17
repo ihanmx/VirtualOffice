@@ -3,16 +3,16 @@ import { useCallback, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button, Select } from '@/shared/components/atoms'
 import { CsvPreviewDialog, DatePicker, PageHeader } from '@/shared/components/molecules'
+import { AttendanceCorrectionDialog, AttendanceTable } from '@/shared/components/organisms'
 import { useToday } from '@/shared/hooks/useToday'
 import {
   ATTENDANCE_STATUSES,
+  attendanceCsvRow,
   attendanceLabelKey,
   type AttendanceStatus,
 } from '@/shared/utils/attendance'
 import { toCsv } from '@/shared/utils/csv'
-import { AdjustAttendanceDialog } from '../components/AdjustAttendanceDialog'
 import { AttendanceSummary } from '../components/AttendanceSummary'
-import { AttendanceTable } from '../components/AttendanceTable'
 import type { AttendanceRecord, MemberRole, TeamFilter } from '../types/admin.types'
 import { ROLES, TEAM_FILTERS } from '../utils/admin.constants'
 import { attendanceRecords } from '../utils/attendance.mock'
@@ -54,20 +54,22 @@ export function TodayAttendancePage() {
     () =>
       toCsv(
         visible.map((record) => ({
-          member: record.name,
+          ...attendanceCsvRow(record),
           team: t(`admin.teams.${record.team}`),
-          scheduled_start: record.scheduledStart,
-          first_join: record.firstJoin ?? '',
-          counted_lateness_min: record.latenessMin,
-          connected_min: record.connectedMin,
           disconnects: record.disconnects,
-          status: record.status,
         })),
       ),
     [visible, t],
   )
 
-  const onAdjust = useCallback((record: AttendanceRecord) => setAdjusting(record), [])
+  const teamLabel = useCallback((record: AttendanceRecord) => t(`admin.teams.${record.team}`), [t])
+  const adjust = useMemo(
+    () => ({
+      label: t('admin.attendance.adjust'),
+      onClick: (record: AttendanceRecord) => setAdjusting(record),
+    }),
+    [t],
+  )
 
   return (
     <div className="flex flex-col gap-6">
@@ -100,7 +102,7 @@ export function TodayAttendancePage() {
             />
           </div>
           <Select
-            aria-label={t('admin.attendance.columns.team')}
+            aria-label={t('attendance.columns.team')}
             className="w-auto min-w-30"
             value={team}
             onValueChange={(value) => setTeam(value as TeamFilter)}
@@ -113,11 +115,11 @@ export function TodayAttendancePage() {
             onValueChange={(value) => setRole(value as MemberRole | typeof ALL)}
             options={[
               { value: ALL, label: t('admin.attendance.allRoles') },
-              ...ROLES.map((value) => ({ value, label: t(`admin.roles.${value}`) })),
+              ...ROLES.map((value) => ({ value, label: t(`roles.${value}`) })),
             ]}
           />
           <Select
-            aria-label={t('admin.attendance.columns.status')}
+            aria-label={t('attendance.columns.status')}
             className="w-auto min-w-30"
             value={status}
             onValueChange={(value) => setStatus(value as AttendanceStatus | typeof ALL)}
@@ -131,15 +133,24 @@ export function TodayAttendancePage() {
           />
         </div>
 
-        <AttendanceTable records={visible} onAdjust={onAdjust} />
+        <AttendanceTable
+          label={t('admin.nav.attendanceToday')}
+          records={visible}
+          teamLabel={teamLabel}
+          detailed
+          action={adjust}
+        />
       </section>
 
       <CsvPreviewDialog open={csvOpen} onOpenChange={setCsvOpen} csv={csv} />
       {adjusting && (
-        <AdjustAttendanceDialog
-          record={adjusting}
+        <AttendanceCorrectionDialog
+          status={adjusting.status}
+          title={t('admin.attendance.adjustDialog.title', { name: adjusting.name })}
+          description={t('admin.attendance.adjustDialog.description')}
+          submitLabel={t('common.save')}
           onClose={() => setAdjusting(null)}
-          onSave={({ status: next }) => {
+          onSubmit={({ status: next }) => {
             // TODO(api): send the correction + reason (audit log) when the backend exists.
             setRecords((current) =>
               current.map((r) => (r.id === adjusting.id ? { ...r, status: next } : r)),

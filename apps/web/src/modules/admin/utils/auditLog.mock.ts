@@ -36,7 +36,7 @@ export const auditLog: AuditEntry[] = [
     action: 'promoted',
     params: { target: 'Laila Mansour' },
     at: at('09:01'),
-    change: { from: 'student', to: 'mentor', labelPrefix: 'admin.roles' },
+    change: { from: 'student', to: 'mentor', labelPrefix: 'roles' },
   },
   {
     id: 'au6',

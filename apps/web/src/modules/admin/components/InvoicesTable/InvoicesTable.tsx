@@ -52,7 +52,7 @@ export function InvoicesTable({ invoices, onDownload }: InvoicesTableProps) {
       },
       {
         id: 'status',
-        header: t('admin.attendance.columns.status'),
+        header: t('attendance.columns.status'),
         cell: ({ row }) => (
           <StatusBadge tone={STATUS_TONES[row.original.status]}>
             {t(`admin.billing.status.${row.original.status}`)}

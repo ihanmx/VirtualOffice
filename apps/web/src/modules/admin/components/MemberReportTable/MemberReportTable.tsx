@@ -14,7 +14,7 @@ export function MemberReportTable({ members }: { members: MemberReport[] }) {
     () => [
       {
         id: 'member',
-        header: t('admin.attendance.columns.member'),
+        header: t('attendance.columns.member'),
         accessorKey: 'name',
         enableSorting: true,
         cell: ({ row }) => (
@@ -28,7 +28,7 @@ export function MemberReportTable({ members }: { members: MemberReport[] }) {
       {
         id: 'role',
         header: t('admin.attendance.role'),
-        cell: ({ row }) => t(`admin.roles.${row.original.role}`),
+        cell: ({ row }) => t(`roles.${row.original.role}`),
       },
       {
         id: 'sessions',
@@ -79,7 +79,7 @@ export function MemberReportTable({ members }: { members: MemberReport[] }) {
       data={members}
       columns={columns}
       getRowId={(member) => member.id}
-      empty={t('admin.attendance.empty')}
+      empty={t('attendance.empty')}
     />
   )
 }

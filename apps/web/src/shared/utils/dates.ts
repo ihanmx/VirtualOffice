@@ -1,3 +1,5 @@
+import { parse } from 'date-fns'
+
 /** Weekday order of the work week starting Saturday (0 = Sunday … 6 = Saturday). */
 export const WEEK_FROM_SATURDAY = [6, 0, 1, 2, 3, 4, 5] as const
 
@@ -7,4 +9,19 @@ export function weekdayShort(dayOfWeek: number, locale: string): string {
   return new Intl.DateTimeFormat(locale, { weekday: 'short' }).format(
     new Date(2026, 0, 4 + dayOfWeek),
   )
+}
+
+/** Any fixed day: a clock time only needs a date to be formatted. */
+const CLOCK_DAY = new Date(2000, 0, 1)
+
+/** "18:00" → "6:00 PM" (localized). */
+export function formatClock(hhmm: string, locale: string): string {
+  return new Intl.DateTimeFormat(locale, { hour: 'numeric', minute: '2-digit' }).format(
+    parse(hhmm, 'HH:mm', CLOCK_DAY),
+  )
+}
+
+/** "18:00", "22:00" → "6:00 PM – 10:00 PM" (localized). */
+export function formatClockRange(start: string, end: string, locale: string): string {
+  return `${formatClock(start, locale)} – ${formatClock(end, locale)}`
 }

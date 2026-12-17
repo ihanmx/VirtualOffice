@@ -18,7 +18,7 @@ export function LiveOfficePanel() {
           to={paths.admin.office}
           className="text-body-4 text-brand-to hover:text-fg-link-hover"
         >
-          {t('admin.enterOffice')}
+          {t('dashboard.enterOffice')}
         </Link>
       }
       className="h-full"

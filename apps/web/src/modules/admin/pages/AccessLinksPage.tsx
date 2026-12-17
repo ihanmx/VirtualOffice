@@ -3,10 +3,11 @@ import { Plus } from 'lucide-react'
 import { useCallback, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/shared/components/atoms'
+import { officeMock } from '@/mocks/office.mock'
 import { Alert, ConfirmDialog, PageHeader, StatCard } from '@/shared/components/molecules'
+import { CreateAccessLinkDialog } from '@/shared/components/organisms'
+import type { AccessLinkValues } from '@/shared/schema/accessLink.schema'
 import { AccessLinksTable } from '../components/AccessLinksTable'
-import { CreateAccessLinkDialog } from '../components/CreateAccessLinkDialog'
-import type { AccessLinkValues } from '../schema/accessLink.schema'
 import type { AccessLink, AccessLinkType } from '../types/admin.types'
 import { accessLinkStats, accessLinks as linkMock } from '../utils/accessLinks.mock'
 
@@ -83,7 +84,12 @@ export function AccessLinksPage() {
 
       <Alert tone="note">{t('admin.accessLinks.note')}</Alert>
 
-      <CreateAccessLinkDialog open={creating} onOpenChange={setCreating} onCreate={create} />
+      <CreateAccessLinkDialog
+        open={creating}
+        onOpenChange={setCreating}
+        rooms={officeMock.rooms}
+        onCreate={create}
+      />
       <ConfirmDialog
         open={revoking !== null}
         onOpenChange={(open) => !open && setRevoking(null)}

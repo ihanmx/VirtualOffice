@@ -4,16 +4,9 @@ import timeGridPlugin from '@fullcalendar/timegrid'
 import { useMemo, useRef, type RefObject } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useResizeObserver } from 'usehooks-ts'
-import type { CalendarClosure, SessionColor, WeeklySession } from '@/shared/types/schedule'
+import type { CalendarClosure, WeeklySession } from '@/shared/types/schedule'
+import { SESSION_COLORS } from '@/shared/utils/sessionColors'
 import './week-calendar.css'
-
-const COLORS: Record<SessionColor, string> = {
-  purple: 'var(--vo-brand-gradient-from)',
-  blue: 'var(--vo-brand-gradient-to)',
-  teal: 'var(--vo-secondary-500)',
-  pink: 'var(--vo-event-pink)',
-  amber: 'var(--vo-event-amber)',
-}
 
 export interface WeekCalendarProps {
   sessions: WeeklySession[]
@@ -62,7 +55,7 @@ export function WeekCalendar({
         daysOfWeek: session.daysOfWeek,
         startTime: session.startTime,
         endTime: session.endTime,
-        backgroundColor: COLORS[session.color],
+        backgroundColor: SESSION_COLORS[session.color],
         textColor: 'var(--vo-white)',
         extendedProps: { graceMin: session.graceMin },
       })),

@@ -35,10 +35,7 @@ export function CurrentPlanCard({ plan, onAddPayment }: CurrentPlanCardProps) {
         </Button>
         <Link
           to={paths.web.pricing}
-          className={cn(
-            buttonVariants({ variant: 'neutral', size: 'md' }),
-            'border-fg-inverse/40 bg-transparent px-4 text-body-1 text-fg-inverse/80 hover:bg-fg-inverse/10',
-          )}
+          className={cn(buttonVariants({ variant: 'inverse', size: 'md' }), 'px-4 text-body-1')}
         >
           {t('admin.billing.comparePlans')}
         </Link>

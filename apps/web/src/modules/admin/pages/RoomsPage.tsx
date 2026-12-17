@@ -8,7 +8,7 @@ import { NewRoomDialog } from '../components/NewRoomDialog'
 import { RoomCard } from '../components/RoomCard'
 import { RoomRulesDialog } from '../components/RoomRulesDialog'
 import type { Room, RoomAccess } from '../types/admin.types'
-import { adminMock } from '../utils/admin.mock'
+import { officeMock } from '@/mocks/office.mock'
 import { accessFromRules, rulesFor } from '../utils/rooms'
 import { rooms as roomMock } from '../utils/rooms.mock'
 
@@ -32,7 +32,7 @@ export function RoomsPage() {
     <div className="flex flex-col gap-6">
       <PageHeader
         title={t('admin.nav.rooms')}
-        subtitle={t('admin.rooms.subtitle', { name: adminMock.office.name })}
+        subtitle={t('admin.rooms.subtitle', { name: officeMock.name })}
         actions={
           <Button className="px-4" onClick={() => setCreating(true)}>
             <Plus aria-hidden="true" />

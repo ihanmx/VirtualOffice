@@ -1,5 +1,9 @@
 import type { AvatarTone } from '@/shared/components/atoms'
 import type { HeatmapDay } from '@/shared/components/molecules'
+import type {
+  AttendanceRecord as SharedAttendanceRecord,
+  MemberRole,
+} from '@/shared/types/attendance'
 import type { PresenceState } from '@/shared/types/presence'
 import type { WeeklySession } from '@/shared/types/schedule'
 import type { AttendanceStatus } from '@/shared/utils/attendance'
@@ -44,37 +48,13 @@ export interface TeamScore {
   color: string
 }
 
-export interface OnlineMember extends Person {
-  place: string
-}
-
-export interface CallParticipant extends Person {
-  /** Shown on the tile instead of the name (e.g. "You"). */
-  isYou?: boolean
-  /** Tile gradient class. */
-  gradient: string
-}
-
 export type AccessLinkType = 'private' | 'guest' | 'invitation' | 'passwordless'
 
-export type MemberRole = 'mentor' | 'student'
+export type { MemberRole } from '@/shared/types/attendance'
 export type TeamKey = Exclude<TeamFilter, 'all'>
 
 /** One person's attendance for a day (Today's attendance table). */
-export interface AttendanceRecord extends Person {
-  id: string
-  role: MemberRole
-  team: TeamKey
-  /** Display times in the organization timezone, e.g. "9:00 AM". */
-  scheduledStart: string
-  scheduledEnd: string
-  firstJoin?: string
-  latenessMin: number
-  connectedMin: number
-  scheduledMin: number
-  disconnects: number
-  status: AttendanceStatus
-}
+export type AttendanceRecord = SharedAttendanceRecord<TeamKey>
 
 export type ScheduleAudience = 'mentors' | 'students'
 
@@ -160,38 +140,6 @@ export interface Room {
   rules: RoomRules
   /** People in the room right now. */
   inside: Person[]
-}
-
-/** Upload of a finished recording to the organization's Drive (SRS §8). */
-export type UploadState = 'uploaded' | 'uploading' | 'retrying' | 'failed' | 'queued'
-
-export interface RecordingUpload {
-  state: UploadState
-  /** 0–100 while uploading / retrying. */
-  progress?: number
-  attempt?: number
-  maxAttempts?: number
-  retryInSec?: number
-  /** i18n key of the failure reason. */
-  errorKey?: string
-}
-
-export interface Recording {
-  id: string
-  title: string
-  /** ISO date of the session. */
-  date: string
-  host: string
-  durationMin: number
-  sizeBytes: number
-  upload: RecordingUpload
-  driveUrl?: string
-}
-
-export interface DriveConnection {
-  connected: boolean
-  account: string
-  folder: string
 }
 
 export type AccessLinkStatus = 'active' | 'used' | 'expired' | 'revoked'

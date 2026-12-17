@@ -28,6 +28,16 @@ export const paths = {
     billing: '/admin/billing',
     preferences: '/admin/preferences',
   },
+  mentor: {
+    home: '/mentor',
+    office: '/mentor/office',
+    messages: '/mentor/messages',
+    sessions: '/mentor/sessions',
+    studentAttendance: '/mentor/attendance',
+    recordings: '/mentor/recordings',
+    myAttendance: '/mentor/my-attendance',
+    preferences: '/mentor/preferences',
+  },
   auth: {
     signIn: '/sign-in',
     registerCompany: '/register',

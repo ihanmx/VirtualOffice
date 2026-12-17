@@ -1,0 +1,28 @@
+import type { AvatarTone } from '@/shared/components/atoms'
+
+/** Someone online in the virtual office and the room they are in. */
+export interface OnlineMember {
+  name: string
+  tone?: AvatarTone
+  place: string
+}
+
+/** A video tile in your proximity call. */
+export interface CallParticipant {
+  name: string
+  /** Shown on the tile instead of the name (e.g. "You"). */
+  isYou?: boolean
+  /** Tile gradient class. */
+  gradient: string
+}
+
+/** What the virtual office page shows (until the PixiJS world and LiveKit are connected). */
+export interface OfficeSnapshot {
+  name: string
+  currentRoom: string
+  onlineCount: number
+  online: OnlineMember[]
+  call: CallParticipant[]
+  /** Rooms an access link can open. */
+  rooms: string[]
+}

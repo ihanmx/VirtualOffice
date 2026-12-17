@@ -690,9 +690,7 @@
     "minutes": "{{count}} دقيقة"
   },
   "dashboard": {
-    "navLabel": "تنقل لوحة التحكم"
-  },
-  "admin": {
+    "navLabel": "تنقل لوحة التحكم",
     "title": "لوحة التحكم",
     "search": "ابحث عن الأعضاء والجلسات…",
     "enterOffice": "ادخل المكتب",
@@ -702,20 +700,24 @@
       "body": "تُرفع التسجيلات تلقائيًا إلى {{folder}}."
     },
     "nav": {
-      "overview": "نظرة عامة",
       "office": "المكتب الافتراضي",
       "messages": "الرسائل",
+      "recordings": "التسجيلات",
+      "preferences": "التفضيلات"
+    }
+  },
+  "admin": {
+    "nav": {
+      "overview": "نظرة عامة",
       "attendanceToday": "حضور اليوم",
       "schedules": "الجداول",
       "reports": "التقارير",
       "members": "الأعضاء",
       "students": "الطلاب",
       "rooms": "الغرف",
-      "recordings": "التسجيلات",
       "accessLinks": "روابط الوصول",
       "auditLog": "سجل التدقيق",
       "billing": "الخطة والفوترة",
-      "preferences": "التفضيلات",
       "groups": {
         "attendance": "الحضور",
         "workspace": "مساحة العمل",
@@ -770,58 +772,6 @@
         "note": "وقت الاتصال يعرض الوقت المتصل بالمكتب، وليس العمل المنتج."
       }
     },
-    "office": {
-      "subtitle": "{{name}} · اقترب من أحدهم لبدء الحديث",
-      "resetView": "إعادة ضبط العرض",
-      "invite": "دعوة",
-      "online": "متصل · {{count}}",
-      "youAreIn": "أنت في",
-      "you": "أنت",
-      "call": "الأشخاص في محادثتك",
-      "hint": "تحرك بـ WASD أو انقر على الأرض. اسحب للتدوير، ومرّر للتكبير.",
-      "controls": {
-        "label": "أدوات المكالمة",
-        "leave": "مغادرة",
-        "camera": "الكاميرا",
-        "hand": "رفع اليد",
-        "screen": "مشاركة الشاشة",
-        "record": "تسجيل",
-        "mic": "الميكروفون"
-      },
-      "link": {
-        "title": "إنشاء رابط وصول",
-        "description": "لا يحصل الضيوف أبدًا على هوية طالب أو مرشد.",
-        "type": "النوع",
-        "room": "الغرفة",
-        "expires": "ينتهي في",
-        "cap": "الحد الأقصى للمشاركين",
-        "decrease": "تقليل المشاركين",
-        "increase": "زيادة المشاركين",
-        "create": "إنشاء الرابط",
-        "types": {
-          "private": "رابط مساحة عمل خاص",
-          "guest": "رابط ضيف عام",
-          "invitation": "دعوة عضو",
-          "passwordless": "رابط بدون كلمة مرور"
-        },
-        "permissions": {
-          "hostApproval": "موافقة المضيف",
-          "microphone": "الميكروفون",
-          "camera": "الكاميرا",
-          "screenShare": "مشاركة الشاشة",
-          "chat": "الدردشة"
-        },
-        "errors": {
-          "type": "اختر نوع الرابط",
-          "room": "اختر غرفة",
-          "expires": "اختر تاريخ الانتهاء"
-        }
-      }
-    },
-    "roles": {
-      "mentor": "مرشد",
-      "student": "طالب"
-    },
     "attendance": {
       "subtitle": "تصبح الحالات نهائية فقط بعد انتهاء كل جلسة ونافذة التحقق الخاصة بها.",
       "date": "التاريخ",
@@ -829,22 +779,9 @@
       "allRoles": "كل الأدوار",
       "allStatuses": "كل الحالات",
       "adjust": "تعديل",
-      "empty": "لا أحد يطابق هذه الفلاتر.",
-      "columns": {
-        "member": "العضو",
-        "team": "الفريق",
-        "scheduled": "المجدول",
-        "firstJoin": "أول انضمام",
-        "lateness": "التأخير المحتسب",
-        "connected": "متصل",
-        "disconnects": "الانقطاعات",
-        "status": "الحالة"
-      },
       "adjustDialog": {
         "title": "تعديل الحضور — {{name}}",
-        "description": "كل تعديل يحتاج إلى سبب ويُسجَّل في سجل التدقيق.",
-        "reason": "السبب",
-        "reasonError": "اكتب سببًا (5 أحرف على الأقل)"
+        "description": "كل تعديل يحتاج إلى سبب ويُسجَّل في سجل التدقيق."
       }
     },
     "schedules": {
@@ -1027,47 +964,6 @@
         "access": "اختر من يمكنه الدخول"
       }
     },
-    "recordings": {
-      "title": "التسجيلات",
-      "empty": "لا توجد تسجيلات بعد.",
-      "openInDrive": "فتح في Drive",
-      "retry": "إعادة الرفع",
-      "columns": {
-        "session": "الجلسة",
-        "host": "المضيف",
-        "duration": "المدة",
-        "size": "الحجم",
-        "upload": "الرفع",
-        "actions": "الإجراءات"
-      },
-      "upload": {
-        "uploaded": "تم الرفع",
-        "uploading": "جارٍ الرفع",
-        "retrying": "إعادة المحاولة",
-        "failed": "فشل",
-        "queued": "في الانتظار",
-        "attempt": "المحاولة {{attempt}} من {{max}}، التالية بعد {{seconds}} ث"
-      },
-      "errors": {
-        "driveFull": "مساحة Drive ممتلئة. أفرغ مساحة ثم أعد المحاولة."
-      },
-      "drive": {
-        "title": "Google Drive",
-        "connectedTitle": "Google Drive متصل",
-        "into": "يُرفع إلى",
-        "pendingHint": "تنتظر التسجيلات الجديدة كمعلّقة حتى تربط مجلد Drive.",
-        "connected": "متصل",
-        "notConnected": "غير متصل",
-        "changeFolder": "تغيير المجلد",
-        "disconnect": "فصل",
-        "connect": "ربط Google Drive"
-      },
-      "disconnectDialog": {
-        "title": "فصل Google Drive؟",
-        "description": "ستنتظر التسجيلات الجديدة كمعلّقة حتى تعيد الربط. الملفات الموجودة في Drive تبقى كما هي.",
-        "keep": "إبقاء الاتصال"
-      }
-    },
     "accessLinks": {
       "title": "روابط الدخول",
       "subtitle": "كل رابط محدد النطاق، وله مدة صلاحية، ويمكن إلغاؤه.",
@@ -1165,47 +1061,6 @@
       },
       "pdf": "PDF",
       "downloadPdf": "تنزيل فاتورة {{month}} بصيغة PDF"
-    },
-    "preferences": {
-      "subtitle": "قواعد المؤسسة التي تحدد الحضور والوصول.",
-      "save": "حفظ التغيير",
-      "attendancePolicy": "سياسة الحضور",
-      "timeZone": "المنطقة الزمنية",
-      "gracePeriod": "مهلة السماح (دقيقة)",
-      "heartbeat": "نبضة الاتصال كل (ثانية)",
-      "minAttendance": "الحد الأدنى للحضور",
-      "trackIdle": "تتبّع وقت الخمول بشكل منفصل",
-      "trackIdleHint": "يظهر كخامل، لا كغائب",
-      "allowBreaks": "السماح بالاستراحات",
-      "allowBreaksHint": "يمكن للأعضاء بدء الاستراحة وإنهاؤها",
-      "latenessAlerts": "تنبيهات التأخير للمرشدين",
-      "appearanceSecurity": "المظهر والأمان",
-      "darkMode": "الوضع الداكن",
-      "arabic": "الواجهة العربية",
-      "recordingConsent": "إشعار الموافقة على التسجيل",
-      "recordingConsentHint": "يظهر للجميع عند بدء التسجيل",
-      "dailySummary": "ملخص يومي بالبريد",
-      "dailySummaryHint_zero": "{{time}} بلا مستلمين",
-      "dailySummaryHint_one": "{{time}} إلى مستلم واحد",
-      "dailySummaryHint_two": "{{time}} إلى مستلمَين",
-      "dailySummaryHint_few": "{{time}} إلى {{count}} مستلمين",
-      "dailySummaryHint_many": "{{time}} إلى {{count}} مستلمًا",
-      "dailySummaryHint_other": "{{time}} إلى {{count}} مستلم",
-      "twoStep": "التحقق بخطوتين",
-      "soon": "قريبًا",
-      "dangerZone": "منطقة الخطر",
-      "deleteOldData": "حذف بيانات الحضور الأقدم من سنة",
-      "deleteOldDataHint": "لا يمكن التراجع عن ذلك، ويُسجَّل في سجل التدقيق.",
-      "deleteData": "حذف البيانات",
-      "deleteDialog": {
-        "title": "حذف بيانات الحضور الأقدم من سنة؟"
-      },
-      "errors": {
-        "timeZone": "اختر منطقة زمنية.",
-        "gracePeriod": "أدخل عدد دقائق صحيحًا من 0 إلى 60.",
-        "heartbeat": "أدخل عدد ثوانٍ صحيحًا من 10 إلى 300.",
-        "minAttendance": "أدخل نسبة صحيحة من 1 إلى 100."
-      }
     }
   },
   "presence": {
@@ -1233,7 +1088,23 @@
       "excused": "معذور",
       "pending": "قيد المراجعة"
     },
-    "noSession": "لا توجد جلسة"
+    "noSession": "لا توجد جلسة",
+    "columns": {
+      "member": "العضو",
+      "team": "الفريق",
+      "scheduled": "المجدول",
+      "firstJoin": "أول انضمام",
+      "lateness": "التأخير المحتسب",
+      "connected": "متصل",
+      "disconnects": "الانقطاعات",
+      "status": "الحالة"
+    },
+    "empty": "لا أحد يطابق هذه الفلاتر.",
+    "correction": {
+      "reason": "السبب",
+      "reasonError": "اكتب سببًا (5 أحرف على الأقل)"
+    },
+    "lateBy": "متأخر {{count}} د"
   },
   "csv": {
     "export": "تصدير CSV",
@@ -1244,5 +1115,267 @@
   },
   "schedule": {
     "grace": "مهلة {{count}} دقيقة"
+  },
+  "mentor": {
+    "myDay": "يومي",
+    "yourSession": "جلستك · {{time}}",
+    "nav": {
+      "home": "الرئيسية",
+      "sessions": "جلساتي",
+      "studentAttendance": "حضور الطلاب",
+      "myAttendance": "حضوري",
+      "groups": {
+        "work": "عملي",
+        "account": "حسابي"
+      }
+    },
+    "sessionWhen": "{{time}}، {{place}}",
+    "sessionState": {
+      "done": "انتهت",
+      "next": "التالية",
+      "today": "اليوم",
+      "upcoming": "قادمة"
+    },
+    "home": {
+      "subtitle": "لديك {{sessions}} اليوم و{{students}} في دفعة {{cohort}}.",
+      "sessionsCount_zero": "لا جلسات",
+      "sessionsCount_one": "جلسة واحدة",
+      "sessionsCount_two": "جلستان",
+      "sessionsCount_few": "{{count}} جلسات",
+      "sessionsCount_many": "{{count}} جلسة",
+      "sessionsCount_other": "{{count}} جلسة",
+      "studentsCount_zero": "لا طلاب",
+      "studentsCount_one": "طالب واحد",
+      "studentsCount_two": "طالبان",
+      "studentsCount_few": "{{count}} طلاب",
+      "studentsCount_many": "{{count}} طالبًا",
+      "studentsCount_other": "{{count}} طالب",
+      "nextIn_zero": "جلستك التالية تبدأ الآن",
+      "nextIn_one": "جلستك التالية بعد دقيقة",
+      "nextIn_two": "جلستك التالية بعد دقيقتين",
+      "nextIn_few": "جلستك التالية بعد {{count}} دقائق",
+      "nextIn_many": "جلستك التالية بعد {{count}} دقيقة",
+      "nextIn_other": "جلستك التالية بعد {{count}} دقيقة",
+      "nextTitle": "{{title}}، {{time}}",
+      "nextDetail_zero": "{{place}}، لا طلاب متوقعون، مهلة {{grace}} دقيقة",
+      "nextDetail_one": "{{place}}، طالب واحد متوقع، مهلة {{grace}} دقيقة",
+      "nextDetail_two": "{{place}}، طالبان متوقعان، مهلة {{grace}} دقيقة",
+      "nextDetail_few": "{{place}}، {{count}} طلاب متوقعون، مهلة {{grace}} دقيقة",
+      "nextDetail_many": "{{place}}، {{count}} طالبًا متوقعًا، مهلة {{grace}} دقيقة",
+      "nextDetail_other": "{{place}}، {{count}} طالب متوقع، مهلة {{grace}} دقيقة",
+      "join": "انضم إلى الجلسة",
+      "viewStudents": "عرض الطلاب",
+      "stats": {
+        "presentNow": "طلابك الحاضرون الآن",
+        "of": "من {{count}}",
+        "lateToday": "متأخرون اليوم",
+        "afterGrace": "بعد مهلة السماح",
+        "myAttendance": "حضورك هذا الشهر",
+        "minimum": "الحد الأدنى {{percent}}%",
+        "recordings": "تسجيلات هذا الأسبوع",
+        "uploaded": "مرفوعة إلى Drive"
+      },
+      "todaySessions": "جلسات اليوم",
+      "noSessions": "لا جلسات اليوم.",
+      "viewAll": "عرض الكل",
+      "followUp": {
+        "title": "طلاب يحتاجون متابعة",
+        "none": "الجميع على المسار الصحيح.",
+        "late": "متأخر",
+        "belowMinimum": "أقل من الحد الأدنى",
+        "underReview": "قيد المراجعة",
+        "lateDetail_zero": "لم يتأخر هذا الأسبوع",
+        "lateDetail_one": "تأخر {{minutes}} دقيقة مرة هذا الأسبوع",
+        "lateDetail_two": "تأخر {{minutes}} دقيقة مرتين هذا الأسبوع",
+        "lateDetail_few": "تأخر {{minutes}} دقيقة {{count}} مرات هذا الأسبوع",
+        "lateDetail_many": "تأخر {{minutes}} دقيقة {{count}} مرة هذا الأسبوع",
+        "lateDetail_other": "تأخر {{minutes}} دقيقة {{count}} مرة هذا الأسبوع",
+        "belowMinimumDetail": "حضور {{percent}}%، أقل من الحد الأدنى",
+        "underReviewDetail": "طلب مراجعة حضور {{date}}"
+      }
+    },
+    "sessions": {
+      "subtitle": "الجلسات التي تستضيفها هذا الأسبوع. التسجيل متاح عندما تسمح به مؤسستك.",
+      "week": "الأسبوع",
+      "weeks": {
+        "thisWeek": "هذا الأسبوع",
+        "nextWeek": "الأسبوع القادم",
+        "past": "السابقة"
+      },
+      "none": "لا جلسات في هذه الفترة.",
+      "attended": "حضر {{count}} من {{total}}",
+      "joined_zero": "لم ينضم أي طالب",
+      "joined_one": "انضم طالب واحد",
+      "joined_two": "انضم طالبان",
+      "joined_few": "انضم {{count}} طلاب",
+      "joined_many": "انضم {{count}} طالبًا",
+      "joined_other": "انضم {{count}} طالب",
+      "expected": "{{count}} متوقع",
+      "join": "انضم",
+      "recording": "التسجيل",
+      "details": "التفاصيل"
+    },
+    "attendance": {
+      "title": "حضور الطلاب",
+      "subtitle": "دفعة {{cohort}}، اليوم. التعديلات يجريها المسؤولون؛ ويمكنك طلب تعديل مع ذكر السبب.",
+      "requestEdit": "طلب تعديل",
+      "stats": {
+        "present": "حاضرون",
+        "avgConnected": "متوسط الاتصال"
+      },
+      "requestDialog": {
+        "title": "طلب تعديل — {{name}}",
+        "description": "يراجع أحد المسؤولين طلبك. كل تعديل يحتاج إلى سبب ويُسجَّل في سجل التدقيق.",
+        "send": "إرسال الطلب"
+      }
+    },
+    "myAttendance": {
+      "subtitle": "جلساتك كمرشد، تُحتسب بنفس القواعد المطبّقة على الجميع.",
+      "recent": "الجلسات الأخيرة",
+      "sessionAt": "{{title}}، {{time}}",
+      "stats": {
+        "punctuality": "نسبة الالتزام بالموعد",
+        "attended": "الجلسات المحضورة",
+        "avgLateness": "متوسط التأخير",
+        "connected": "ساعات الاتصال",
+        "minutes": "{{count}} د",
+        "hours": "{{count}} س"
+      }
+    }
+  },
+  "accessLink": {
+    "title": "إنشاء رابط وصول",
+    "description": "لا يحصل الضيوف أبدًا على هوية طالب أو مرشد.",
+    "type": "النوع",
+    "room": "الغرفة",
+    "expires": "ينتهي في",
+    "cap": "الحد الأقصى للمشاركين",
+    "decrease": "تقليل المشاركين",
+    "increase": "زيادة المشاركين",
+    "create": "إنشاء الرابط",
+    "types": {
+      "private": "رابط مساحة عمل خاص",
+      "guest": "رابط ضيف عام",
+      "invitation": "دعوة عضو",
+      "passwordless": "رابط بدون كلمة مرور"
+    },
+    "permissions": {
+      "hostApproval": "موافقة المضيف",
+      "microphone": "الميكروفون",
+      "camera": "الكاميرا",
+      "screenShare": "مشاركة الشاشة",
+      "chat": "الدردشة"
+    },
+    "errors": {
+      "type": "اختر نوع الرابط",
+      "room": "اختر غرفة",
+      "expires": "اختر تاريخ الانتهاء"
+    }
+  },
+  "office": {
+    "subtitle": "{{name}} · اقترب من أحدهم لبدء الحديث",
+    "resetView": "إعادة ضبط العرض",
+    "invite": "دعوة",
+    "online": "متصل · {{count}}",
+    "youAreIn": "أنت في",
+    "you": "أنت",
+    "call": "الأشخاص في محادثتك",
+    "hint": "تحرك بـ WASD أو انقر على الأرض. اسحب للتدوير، ومرّر للتكبير.",
+    "controls": {
+      "label": "أدوات المكالمة",
+      "leave": "مغادرة",
+      "camera": "الكاميرا",
+      "hand": "رفع اليد",
+      "screen": "مشاركة الشاشة",
+      "record": "تسجيل",
+      "mic": "الميكروفون"
+    }
+  },
+  "roles": {
+    "mentor": "مرشد",
+    "student": "طالب"
+  },
+  "recordings": {
+    "title": "التسجيلات",
+    "empty": "لا توجد تسجيلات بعد.",
+    "openInDrive": "فتح في Drive",
+    "retry": "إعادة الرفع",
+    "columns": {
+      "session": "الجلسة",
+      "host": "المضيف",
+      "duration": "المدة",
+      "size": "الحجم",
+      "upload": "الرفع",
+      "actions": "الإجراءات"
+    },
+    "upload": {
+      "uploaded": "تم الرفع",
+      "uploading": "جارٍ الرفع",
+      "retrying": "إعادة المحاولة",
+      "failed": "فشل",
+      "queued": "في الانتظار",
+      "attempt": "المحاولة {{attempt}} من {{max}}، التالية بعد {{seconds}} ث"
+    },
+    "errors": {
+      "driveFull": "مساحة Drive ممتلئة. أفرغ مساحة ثم أعد المحاولة."
+    },
+    "drive": {
+      "title": "Google Drive",
+      "connectedTitle": "Google Drive متصل",
+      "into": "يُرفع إلى",
+      "pendingHint": "تنتظر التسجيلات الجديدة كمعلّقة حتى تربط مجلد Drive.",
+      "connected": "متصل",
+      "notConnected": "غير متصل",
+      "changeFolder": "تغيير المجلد",
+      "disconnect": "فصل",
+      "connect": "ربط Google Drive"
+    },
+    "disconnectDialog": {
+      "title": "فصل Google Drive؟",
+      "description": "ستنتظر التسجيلات الجديدة كمعلّقة حتى تعيد الربط. الملفات الموجودة في Drive تبقى كما هي.",
+      "keep": "إبقاء الاتصال"
+    },
+    "subtitle": "تُرفع التسجيلات المنتهية إلى Google Drive تلقائيًا."
+  },
+  "preferences": {
+    "subtitle": "قواعد المؤسسة التي تحدد الحضور والوصول.",
+    "save": "حفظ التغيير",
+    "attendancePolicy": "سياسة الحضور",
+    "timeZone": "المنطقة الزمنية",
+    "gracePeriod": "مهلة السماح (دقيقة)",
+    "heartbeat": "نبضة الاتصال كل (ثانية)",
+    "minAttendance": "الحد الأدنى للحضور",
+    "trackIdle": "تتبّع وقت الخمول بشكل منفصل",
+    "trackIdleHint": "يظهر كخامل، لا كغائب",
+    "allowBreaks": "السماح بالاستراحات",
+    "allowBreaksHint": "يمكن للأعضاء بدء الاستراحة وإنهاؤها",
+    "latenessAlerts": "تنبيهات التأخير للمرشدين",
+    "appearanceSecurity": "المظهر والأمان",
+    "darkMode": "الوضع الداكن",
+    "arabic": "الواجهة العربية",
+    "recordingConsent": "إشعار الموافقة على التسجيل",
+    "recordingConsentHint": "يظهر للجميع عند بدء التسجيل",
+    "dailySummary": "ملخص يومي بالبريد",
+    "dailySummaryHint_zero": "{{time}} بلا مستلمين",
+    "dailySummaryHint_one": "{{time}} إلى مستلم واحد",
+    "dailySummaryHint_two": "{{time}} إلى مستلمَين",
+    "dailySummaryHint_few": "{{time}} إلى {{count}} مستلمين",
+    "dailySummaryHint_many": "{{time}} إلى {{count}} مستلمًا",
+    "dailySummaryHint_other": "{{time}} إلى {{count}} مستلم",
+    "twoStep": "التحقق بخطوتين",
+    "soon": "قريبًا",
+    "dangerZone": "منطقة الخطر",
+    "deleteOldData": "حذف بيانات الحضور الأقدم من سنة",
+    "deleteOldDataHint": "لا يمكن التراجع عن ذلك، ويُسجَّل في سجل التدقيق.",
+    "deleteData": "حذف البيانات",
+    "deleteDialog": {
+      "title": "حذف بيانات الحضور الأقدم من سنة؟"
+    },
+    "errors": {
+      "timeZone": "اختر منطقة زمنية.",
+      "gracePeriod": "أدخل عدد دقائق صحيحًا من 0 إلى 60.",
+      "heartbeat": "أدخل عدد ثوانٍ صحيحًا من 10 إلى 300.",
+      "minAttendance": "أدخل نسبة صحيحة من 1 إلى 100."
+    }
   }
 }

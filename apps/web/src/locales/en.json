@@ -700,9 +700,7 @@
     "minutes": "{{count}} min"
   },
   "dashboard": {
-    "navLabel": "Dashboard navigation"
-  },
-  "admin": {
+    "navLabel": "Dashboard navigation",
     "title": "Dashboard",
     "search": "Search members, sessions…",
     "enterOffice": "Enter office",
@@ -712,20 +710,24 @@
       "body": "Recordings upload automatically to {{folder}}."
     },
     "nav": {
-      "overview": "Overview",
       "office": "Virtual office",
       "messages": "Message",
+      "recordings": "Recording",
+      "preferences": "Preferences"
+    }
+  },
+  "admin": {
+    "nav": {
+      "overview": "Overview",
       "attendanceToday": "Today’s attendance",
       "schedules": "Schedules",
       "reports": "Reports",
       "members": "Members",
       "students": "Students",
       "rooms": "Rooms",
-      "recordings": "Recording",
       "accessLinks": "Access Link",
       "auditLog": "Audit log",
       "billing": "Plan & Billing",
-      "preferences": "Preferences",
       "groups": {
         "attendance": "Attendance",
         "workspace": "Workspace",
@@ -780,58 +782,6 @@
         "note": "Connected time shows time connected to the office, not productive work."
       }
     },
-    "office": {
-      "subtitle": "{{name}} · walk close to someone to start talking",
-      "resetView": "Reset view",
-      "invite": "Invite",
-      "online": "Online · {{count}}",
-      "youAreIn": "You are in",
-      "you": "You",
-      "call": "People in your conversation",
-      "hint": "Move with WASD or click the floor. Drag to rotate, scroll to zoom.",
-      "controls": {
-        "label": "Call controls",
-        "leave": "Leave",
-        "camera": "Camera",
-        "hand": "Raise hand",
-        "screen": "Share screen",
-        "record": "Record",
-        "mic": "Microphone"
-      },
-      "link": {
-        "title": "Create access link",
-        "description": "Guests never get a student or mentor identity.",
-        "type": "Type",
-        "room": "Room",
-        "expires": "Expires",
-        "cap": "Participant cap",
-        "decrease": "Fewer participants",
-        "increase": "More participants",
-        "create": "Create link",
-        "types": {
-          "private": "Private workspace link",
-          "guest": "Public guest link",
-          "invitation": "Member invitation",
-          "passwordless": "Passwordless link"
-        },
-        "permissions": {
-          "hostApproval": "Host approval",
-          "microphone": "Microphone",
-          "camera": "Camera",
-          "screenShare": "Screen share",
-          "chat": "Chat"
-        },
-        "errors": {
-          "type": "Choose a link type",
-          "room": "Choose a room",
-          "expires": "Choose an expiry date"
-        }
-      }
-    },
-    "roles": {
-      "mentor": "Mentor",
-      "student": "Student"
-    },
     "attendance": {
       "subtitle": "Statuses are final only after each session and its verification window end.",
       "date": "Date",
@@ -839,22 +789,9 @@
       "allRoles": "All roles",
       "allStatuses": "All status",
       "adjust": "Adjust",
-      "empty": "No one matches these filters.",
-      "columns": {
-        "member": "Member",
-        "team": "Team",
-        "scheduled": "Scheduled",
-        "firstJoin": "First join",
-        "lateness": "Counted lateness",
-        "connected": "Connected",
-        "disconnects": "Disconnects",
-        "status": "Status"
-      },
       "adjustDialog": {
         "title": "Adjust attendance — {{name}}",
-        "description": "Every correction needs a reason and is recorded in the audit log.",
-        "reason": "Reason",
-        "reasonError": "Write a reason (at least 5 characters)"
+        "description": "Every correction needs a reason and is recorded in the audit log."
       }
     },
     "schedules": {
@@ -1033,47 +970,6 @@
         "access": "Choose who can enter"
       }
     },
-    "recordings": {
-      "title": "Recordings",
-      "empty": "No recordings yet.",
-      "openInDrive": "Open in Drive",
-      "retry": "Retry upload",
-      "columns": {
-        "session": "Session",
-        "host": "Host",
-        "duration": "Duration",
-        "size": "Size",
-        "upload": "Upload",
-        "actions": "Actions"
-      },
-      "upload": {
-        "uploaded": "Uploaded",
-        "uploading": "Uploading",
-        "retrying": "Retrying",
-        "failed": "Failed",
-        "queued": "Queued",
-        "attempt": "Attempt {{attempt}} of {{max}}, next in {{seconds}}s"
-      },
-      "errors": {
-        "driveFull": "Drive storage is full. Free up space, then retry."
-      },
-      "drive": {
-        "title": "Google Drive",
-        "connectedTitle": "Google Drive, connected",
-        "into": "uploads into",
-        "pendingHint": "New recordings wait as Pending until you connect a Drive folder.",
-        "connected": "Connected",
-        "notConnected": "Not connected",
-        "changeFolder": "Change folder",
-        "disconnect": "Disconnect",
-        "connect": "Connect Google Drive"
-      },
-      "disconnectDialog": {
-        "title": "Disconnect Google Drive?",
-        "description": "New recordings will wait as Pending until you reconnect. Files already in Drive stay there.",
-        "keep": "Keep connected"
-      }
-    },
     "accessLinks": {
       "title": "Access links",
       "subtitle": "Every link is scoped, can expire and can be revoked.",
@@ -1163,43 +1059,6 @@
       },
       "pdf": "PDF",
       "downloadPdf": "Download the {{month}} invoice PDF"
-    },
-    "preferences": {
-      "subtitle": "Organization rules that shape attendance and access.",
-      "save": "Save change",
-      "attendancePolicy": "Attendance policy",
-      "timeZone": "Time zone",
-      "gracePeriod": "Grace period (min)",
-      "heartbeat": "Heartbeat every (sec)",
-      "minAttendance": "Minimum attendance",
-      "trackIdle": "Track idle time separately",
-      "trackIdleHint": "Shown as idle, not absent",
-      "allowBreaks": "Allow breaks",
-      "allowBreaksHint": "Members can start and end a break",
-      "latenessAlerts": "Lateness alerts for mentors",
-      "appearanceSecurity": "Appearance & security",
-      "darkMode": "Dark mode",
-      "arabic": "Arabic interface",
-      "recordingConsent": "Recording consent notice",
-      "recordingConsentHint": "Shown to everyone when a recording starts",
-      "dailySummary": "Daily email summary",
-      "dailySummaryHint_one": "{{time}} to {{count}} recipient",
-      "dailySummaryHint_other": "{{time}} to {{count}} recipients",
-      "twoStep": "Two-step verification",
-      "soon": "Soon",
-      "dangerZone": "Danger zone",
-      "deleteOldData": "Delete attendance data older than one year",
-      "deleteOldDataHint": "This can’t be undone, and it’s recorded in the audit log.",
-      "deleteData": "Delete data",
-      "deleteDialog": {
-        "title": "Delete attendance data older than one year?"
-      },
-      "errors": {
-        "timeZone": "Choose a time zone.",
-        "gracePeriod": "Enter whole minutes from 0 to 60.",
-        "heartbeat": "Enter whole seconds from 10 to 300.",
-        "minAttendance": "Enter a whole percentage from 1 to 100."
-      }
     }
   },
   "presence": {
@@ -1227,7 +1086,23 @@
       "excused": "Excused",
       "pending": "Pending review"
     },
-    "noSession": "No session"
+    "noSession": "No session",
+    "columns": {
+      "member": "Member",
+      "team": "Team",
+      "scheduled": "Scheduled",
+      "firstJoin": "First join",
+      "lateness": "Counted lateness",
+      "connected": "Connected",
+      "disconnects": "Disconnects",
+      "status": "Status"
+    },
+    "empty": "No one matches these filters.",
+    "correction": {
+      "reason": "Reason",
+      "reasonError": "Write a reason (at least 5 characters)"
+    },
+    "lateBy": "Late {{count}} min"
   },
   "csv": {
     "export": "Export CSV",
@@ -1238,5 +1113,239 @@
   },
   "schedule": {
     "grace": "{{count}} min grace"
+  },
+  "mentor": {
+    "myDay": "My day",
+    "yourSession": "Your session · {{time}}",
+    "nav": {
+      "home": "Home",
+      "sessions": "My sessions",
+      "studentAttendance": "Student attendance",
+      "myAttendance": "My attendance",
+      "groups": {
+        "work": "My work",
+        "account": "My account"
+      }
+    },
+    "sessionWhen": "{{time}}, {{place}}",
+    "sessionState": {
+      "done": "Done",
+      "next": "Next",
+      "today": "Today",
+      "upcoming": "Upcoming"
+    },
+    "home": {
+      "subtitle": "You have {{sessions}} today and {{students}} in the {{cohort}} cohort.",
+      "sessionsCount_one": "{{count}} session",
+      "sessionsCount_other": "{{count}} sessions",
+      "studentsCount_one": "{{count}} student",
+      "studentsCount_other": "{{count}} students",
+      "nextIn_one": "Your next session, in {{count}} min",
+      "nextIn_other": "Your next session, in {{count}} min",
+      "nextTitle": "{{title}}, {{time}}",
+      "nextDetail_one": "{{place}}, {{count}} student expected, {{grace}} min grace",
+      "nextDetail_other": "{{place}}, {{count}} students expected, {{grace}} min grace",
+      "join": "Join session",
+      "viewStudents": "View students",
+      "stats": {
+        "presentNow": "Your students present now",
+        "of": "of {{count}}",
+        "lateToday": "Late today",
+        "afterGrace": "After grace",
+        "myAttendance": "Your attendance this month",
+        "minimum": "Minimum {{percent}}%",
+        "recordings": "This week’s recordings",
+        "uploaded": "Uploaded to Drive"
+      },
+      "todaySessions": "Today’s sessions",
+      "noSessions": "No sessions today.",
+      "viewAll": "View all",
+      "followUp": {
+        "title": "Students needing follow-up",
+        "none": "Everyone is on track.",
+        "late": "Late",
+        "belowMinimum": "Below minimum",
+        "underReview": "Under review",
+        "lateDetail_one": "Late {{minutes}} min once this week",
+        "lateDetail_other": "Late {{minutes}} min {{count}} times this week",
+        "belowMinimumDetail": "{{percent}}% attendance, below the minimum",
+        "underReviewDetail": "Requested a review of {{date}} attendance"
+      }
+    },
+    "sessions": {
+      "subtitle": "Sessions you host this week. Recording is available when your organization allows it.",
+      "week": "Week",
+      "weeks": {
+        "thisWeek": "This week",
+        "nextWeek": "Next week",
+        "past": "Past"
+      },
+      "none": "No sessions in this period.",
+      "attended": "{{count}} of {{total}} attended",
+      "joined_one": "{{count}} student joined",
+      "joined_other": "{{count}} students joined",
+      "expected": "{{count}} expected",
+      "join": "Join",
+      "recording": "Recording",
+      "details": "Details"
+    },
+    "attendance": {
+      "title": "Students’ attendance",
+      "subtitle": "{{cohort}} cohort, today. Admins make changes; you can request one with a reason.",
+      "requestEdit": "Request edit",
+      "stats": {
+        "present": "Present",
+        "avgConnected": "Avg. connected"
+      },
+      "requestDialog": {
+        "title": "Request an edit — {{name}}",
+        "description": "An admin reviews your request. Every change needs a reason and is recorded in the audit log.",
+        "send": "Send request"
+      }
+    },
+    "myAttendance": {
+      "subtitle": "Your own sessions as a mentor, counted with the same rules as everyone’s.",
+      "recent": "Recent sessions",
+      "sessionAt": "{{title}}, {{time}}",
+      "stats": {
+        "punctuality": "Punctuality rate",
+        "attended": "Sessions attended",
+        "avgLateness": "Avg. lateness",
+        "connected": "Connected hours",
+        "minutes": "{{count}} min",
+        "hours": "{{count}}h"
+      }
+    }
+  },
+  "accessLink": {
+    "title": "Create access link",
+    "description": "Guests never get a student or mentor identity.",
+    "type": "Type",
+    "room": "Room",
+    "expires": "Expires",
+    "cap": "Participant cap",
+    "decrease": "Fewer participants",
+    "increase": "More participants",
+    "create": "Create link",
+    "types": {
+      "private": "Private workspace link",
+      "guest": "Public guest link",
+      "invitation": "Member invitation",
+      "passwordless": "Passwordless link"
+    },
+    "permissions": {
+      "hostApproval": "Host approval",
+      "microphone": "Microphone",
+      "camera": "Camera",
+      "screenShare": "Screen share",
+      "chat": "Chat"
+    },
+    "errors": {
+      "type": "Choose a link type",
+      "room": "Choose a room",
+      "expires": "Choose an expiry date"
+    }
+  },
+  "office": {
+    "subtitle": "{{name}} · walk close to someone to start talking",
+    "resetView": "Reset view",
+    "invite": "Invite",
+    "online": "Online · {{count}}",
+    "youAreIn": "You are in",
+    "you": "You",
+    "call": "People in your conversation",
+    "hint": "Move with WASD or click the floor. Drag to rotate, scroll to zoom.",
+    "controls": {
+      "label": "Call controls",
+      "leave": "Leave",
+      "camera": "Camera",
+      "hand": "Raise hand",
+      "screen": "Share screen",
+      "record": "Record",
+      "mic": "Microphone"
+    }
+  },
+  "roles": {
+    "mentor": "Mentor",
+    "student": "Student"
+  },
+  "recordings": {
+    "title": "Recordings",
+    "empty": "No recordings yet.",
+    "openInDrive": "Open in Drive",
+    "retry": "Retry upload",
+    "columns": {
+      "session": "Session",
+      "host": "Host",
+      "duration": "Duration",
+      "size": "Size",
+      "upload": "Upload",
+      "actions": "Actions"
+    },
+    "upload": {
+      "uploaded": "Uploaded",
+      "uploading": "Uploading",
+      "retrying": "Retrying",
+      "failed": "Failed",
+      "queued": "Queued",
+      "attempt": "Attempt {{attempt}} of {{max}}, next in {{seconds}}s"
+    },
+    "errors": {
+      "driveFull": "Drive storage is full. Free up space, then retry."
+    },
+    "drive": {
+      "title": "Google Drive",
+      "connectedTitle": "Google Drive, connected",
+      "into": "uploads into",
+      "pendingHint": "New recordings wait as Pending until you connect a Drive folder.",
+      "connected": "Connected",
+      "notConnected": "Not connected",
+      "changeFolder": "Change folder",
+      "disconnect": "Disconnect",
+      "connect": "Connect Google Drive"
+    },
+    "disconnectDialog": {
+      "title": "Disconnect Google Drive?",
+      "description": "New recordings will wait as Pending until you reconnect. Files already in Drive stay there.",
+      "keep": "Keep connected"
+    },
+    "subtitle": "Finished recordings upload to Google Drive automatically."
+  },
+  "preferences": {
+    "subtitle": "Organization rules that shape attendance and access.",
+    "save": "Save change",
+    "attendancePolicy": "Attendance policy",
+    "timeZone": "Time zone",
+    "gracePeriod": "Grace period (min)",
+    "heartbeat": "Heartbeat every (sec)",
+    "minAttendance": "Minimum attendance",
+    "trackIdle": "Track idle time separately",
+    "trackIdleHint": "Shown as idle, not absent",
+    "allowBreaks": "Allow breaks",
+    "allowBreaksHint": "Members can start and end a break",
+    "latenessAlerts": "Lateness alerts for mentors",
+    "appearanceSecurity": "Appearance & security",
+    "darkMode": "Dark mode",
+    "arabic": "Arabic interface",
+    "recordingConsent": "Recording consent notice",
+    "recordingConsentHint": "Shown to everyone when a recording starts",
+    "dailySummary": "Daily email summary",
+    "dailySummaryHint_one": "{{time}} to {{count}} recipient",
+    "dailySummaryHint_other": "{{time}} to {{count}} recipients",
+    "twoStep": "Two-step verification",
+    "soon": "Soon",
+    "dangerZone": "Danger zone",
+    "deleteOldData": "Delete attendance data older than one year",
+    "deleteOldDataHint": "This can’t be undone, and it’s recorded in the audit log.",
+    "deleteData": "Delete data",
+    "deleteDialog": {
+      "title": "Delete attendance data older than one year?"
+    },
+    "errors": {
+      "timeZone": "Choose a time zone.",
+      "gracePeriod": "Enter whole minutes from 0 to 60.",
+      "heartbeat": "Enter whole seconds from 10 to 300.",
+      "minAttendance": "Enter a whole percentage from 1 to 100."
+    }
   }
 }
