@@ -14,7 +14,7 @@ export function OrgSwitcher({ name, role, timezone }: OrgSwitcherProps) {
   return (
     <button
       type="button"
-      aria-label={t('admin.switchOrganization')}
+      aria-label={t('dashboard.switchOrganization')}
       className="flex w-full cursor-pointer items-center gap-2.5 rounded-12 border border-line-strong p-2.5 text-start transition-colors hover:bg-background"
     >
       <Avatar name={name} tone="pastel" size="md" />

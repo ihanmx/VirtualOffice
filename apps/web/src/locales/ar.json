@@ -690,9 +690,7 @@
     "minutes": "{{count}} دقيقة"
   },
   "dashboard": {
-    "navLabel": "تنقل لوحة التحكم"
-  },
-  "admin": {
+    "navLabel": "تنقل لوحة التحكم",
     "title": "لوحة التحكم",
     "search": "ابحث عن الأعضاء والجلسات…",
     "enterOffice": "ادخل المكتب",
@@ -702,20 +700,24 @@
       "body": "تُرفع التسجيلات تلقائيًا إلى {{folder}}."
     },
     "nav": {
-      "overview": "نظرة عامة",
       "office": "المكتب الافتراضي",
       "messages": "الرسائل",
+      "recordings": "التسجيلات",
+      "preferences": "التفضيلات"
+    }
+  },
+  "admin": {
+    "nav": {
+      "overview": "نظرة عامة",
       "attendanceToday": "حضور اليوم",
       "schedules": "الجداول",
       "reports": "التقارير",
       "members": "الأعضاء",
       "students": "الطلاب",
       "rooms": "الغرف",
-      "recordings": "التسجيلات",
       "accessLinks": "روابط الوصول",
       "auditLog": "سجل التدقيق",
       "billing": "الخطة والفوترة",
-      "preferences": "التفضيلات",
       "groups": {
         "attendance": "الحضور",
         "workspace": "مساحة العمل",
@@ -1244,5 +1246,19 @@
   },
   "schedule": {
     "grace": "مهلة {{count}} دقيقة"
+  },
+  "mentor": {
+    "myDay": "يومي",
+    "yourSession": "جلستك · {{time}}",
+    "nav": {
+      "home": "الرئيسية",
+      "sessions": "جلساتي",
+      "studentAttendance": "حضور الطلاب",
+      "myAttendance": "حضوري",
+      "groups": {
+        "work": "عملي",
+        "account": "حسابي"
+      }
+    }
   }
 }

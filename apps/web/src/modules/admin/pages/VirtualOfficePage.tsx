@@ -27,7 +27,7 @@ export function VirtualOfficePage() {
     <div className="flex flex-col gap-6">
       <PageHeader
         className="items-center"
-        title={t('admin.nav.office')}
+        title={t('dashboard.nav.office')}
         subtitle={t('admin.office.subtitle', { name: office.name })}
         actions={
           <>

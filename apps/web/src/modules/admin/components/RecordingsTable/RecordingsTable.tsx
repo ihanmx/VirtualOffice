@@ -98,7 +98,7 @@ export function RecordingsTable({ recordings, onRetry }: RecordingsTableProps) {
 
   return (
     <DataTable
-      label={t('admin.nav.recordings')}
+      label={t('dashboard.nav.recordings')}
       variant="lines"
       data={recordings}
       columns={columns}

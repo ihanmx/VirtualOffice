@@ -4,7 +4,9 @@ import { Link } from 'react-router'
 import { paths } from '@/app/router/paths'
 import { buttonVariants } from '@/shared/components/atoms'
 import {
+  DriveStatusCard,
   NotificationButton,
+  OrgSwitcher,
   SearchField,
   SidebarAccount,
   ThemeToggle,
@@ -13,8 +15,6 @@ import {
 import { DashboardLayout } from '@/shared/components/templates'
 import { adminMock } from '../../utils/admin.mock'
 import { adminNavigation } from '../../utils/admin.navigation'
-import { DriveStatusCard } from '../DriveStatusCard'
-import { OrgSwitcher } from '../OrgSwitcher'
 
 /** Admin dashboard shell: shared DashboardLayout configured with the admin menu and actions. */
 export function AdminLayout() {
@@ -36,8 +36,8 @@ export function AdminLayout() {
       topbarActions={
         <>
           <SearchField
-            aria-label={t('admin.search')}
-            placeholder={t('admin.search')}
+            aria-label={t('dashboard.search')}
+            placeholder={t('dashboard.search')}
             shortcut="⌘K"
             className="hidden w-75 xl:flex"
           />
@@ -49,7 +49,7 @@ export function AdminLayout() {
             })}
           >
             <LogIn aria-hidden="true" className="rtl:rotate-180" />
-            {t('admin.enterOffice')}
+            {t('dashboard.enterOffice')}
           </Link>
           <ThemeToggle />
           <NotificationButton unread={adminMock.notifications} />

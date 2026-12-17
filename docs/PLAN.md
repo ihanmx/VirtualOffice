@@ -74,6 +74,16 @@ Status legend: ⬜ not started · 🟨 in progress · ✅ done
 - ✅ Preferences (attendance policy form with zod, time-zone select, appearance switches bound to
   theme/language, danger-zone delete confirm; save & delete are TODO(api))
 
+### Mentor dashboard (docs/ui/03-mentor-dashboard) — branch `feature/mentor-ui`, UI only (mock data)
+
+Parts repeated from the admin dashboard move to `shared/` (ARCHITECTURE §2) and their text to neutral
+i18n namespaces, so both roles render the same components.
+
+- ✅ Shell: shared DashboardLayout with the mentor menu, next-session pill; OrgSwitcher and
+  DriveStatusCard moved to shared
+- ⬜ Home · Virtual office · Messages · My sessions · Student attendance · Recording · My attendance ·
+  Preferences (routes exist, placeholders)
+
 ### Sprint 1 — Specs (SRS §14 week 1)
 
 - ⬜ UX wireframes received and mapped to routes

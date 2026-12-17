@@ -700,9 +700,7 @@
     "minutes": "{{count}} min"
   },
   "dashboard": {
-    "navLabel": "Dashboard navigation"
-  },
-  "admin": {
+    "navLabel": "Dashboard navigation",
     "title": "Dashboard",
     "search": "Search members, sessions…",
     "enterOffice": "Enter office",
@@ -712,20 +710,24 @@
       "body": "Recordings upload automatically to {{folder}}."
     },
     "nav": {
-      "overview": "Overview",
       "office": "Virtual office",
       "messages": "Message",
+      "recordings": "Recording",
+      "preferences": "Preferences"
+    }
+  },
+  "admin": {
+    "nav": {
+      "overview": "Overview",
       "attendanceToday": "Today’s attendance",
       "schedules": "Schedules",
       "reports": "Reports",
       "members": "Members",
       "students": "Students",
       "rooms": "Rooms",
-      "recordings": "Recording",
       "accessLinks": "Access Link",
       "auditLog": "Audit log",
       "billing": "Plan & Billing",
-      "preferences": "Preferences",
       "groups": {
         "attendance": "Attendance",
         "workspace": "Workspace",
@@ -1238,5 +1240,19 @@
   },
   "schedule": {
     "grace": "{{count}} min grace"
+  },
+  "mentor": {
+    "myDay": "My day",
+    "yourSession": "Your session · {{time}}",
+    "nav": {
+      "home": "Home",
+      "sessions": "My sessions",
+      "studentAttendance": "Student attendance",
+      "myAttendance": "My attendance",
+      "groups": {
+        "work": "My work",
+        "account": "My account"
+      }
+    }
   }
 }

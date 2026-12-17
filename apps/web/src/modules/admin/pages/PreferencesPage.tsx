@@ -25,7 +25,7 @@ export function PreferencesPage() {
   return (
     <div className="flex flex-col gap-6">
       <PageHeader
-        title={t('admin.nav.preferences')}
+        title={t('dashboard.nav.preferences')}
         subtitle={t('admin.preferences.subtitle')}
         actions={
           <Button size="md" className="px-4 text-body-1" type="submit" form="preferences">
