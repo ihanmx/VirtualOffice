@@ -94,7 +94,8 @@ i18n namespaces, so both roles render the same components.
   recordings mock in `src/mocks`
 - ✅ My attendance: punctuality stats, month calendar (react-day-picker, a coloured tile + dot per
   status) and recent sessions with final statuses
-- ⬜ Preferences (route exists, placeholder)
+- ✅ Preferences: shared `PreferencesView` (policy, appearance & security, danger zone) for both
+  roles; preferences schema in `shared/schema`, mock in `src/mocks`
 
 ### Sprint 1 — Specs (SRS §14 week 1)
 

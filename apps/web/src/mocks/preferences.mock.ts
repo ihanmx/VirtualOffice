@@ -1,4 +1,4 @@
-import type { PreferencesForm } from '../schema/preferences.schema'
+import type { PreferencesForm } from '@/shared/schema/preferences.schema'
 
 // TODO(api): GET /org/preferences — replace with the organization's saved settings.
 export const orgPreferences: PreferencesForm = {

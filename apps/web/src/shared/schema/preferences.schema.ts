@@ -6,10 +6,10 @@ const wholeNumber = (min: number, max: number, error: string) =>
 
 /** Organization preferences (UI only). Messages are i18n keys. */
 export const preferencesSchema = z.object({
-  timeZone: z.string().min(1, { error: 'admin.preferences.errors.timeZone' }),
-  gracePeriod: wholeNumber(0, 60, 'admin.preferences.errors.gracePeriod'),
-  heartbeat: wholeNumber(10, 300, 'admin.preferences.errors.heartbeat'),
-  minAttendance: wholeNumber(1, 100, 'admin.preferences.errors.minAttendance'),
+  timeZone: z.string().min(1, { error: 'preferences.errors.timeZone' }),
+  gracePeriod: wholeNumber(0, 60, 'preferences.errors.gracePeriod'),
+  heartbeat: wholeNumber(10, 300, 'preferences.errors.heartbeat'),
+  minAttendance: wholeNumber(1, 100, 'preferences.errors.minAttendance'),
   trackIdle: z.boolean(),
   allowBreaks: z.boolean(),
   latenessAlerts: z.boolean(),

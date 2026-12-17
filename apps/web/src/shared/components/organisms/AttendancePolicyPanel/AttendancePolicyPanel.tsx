@@ -1,11 +1,10 @@
 import { useMemo } from 'react'
 import { Controller, useFormContext } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
-import { Input, Select } from '@/shared/components/atoms'
-import { FormField, Panel } from '@/shared/components/molecules'
+import type { PreferencesForm } from '@/shared/schema/preferences.schema'
 import { timeZoneOptions } from '@/shared/utils/timeZone'
-import type { PreferencesForm } from '../../schema/preferences.schema'
-import { PreferenceSwitch } from '../PreferenceSwitch'
+import { Input, Select } from '../../atoms'
+import { FormField, Panel, PreferenceSwitch } from '../../molecules'
 
 const NUMBER_FIELDS = ['gracePeriod', 'heartbeat'] as const
 
@@ -26,15 +25,11 @@ export function AttendancePolicyPanel() {
 
   return (
     <Panel
-      title={<span className="text-body-1">{t('admin.preferences.attendancePolicy')}</span>}
+      title={<span className="text-body-1">{t('preferences.attendancePolicy')}</span>}
       className="border-line-strong"
     >
       <div className="grid gap-4 sm:grid-cols-2">
-        <FormField
-          id="pref-timeZone"
-          label={t('admin.preferences.timeZone')}
-          error={error('timeZone')}
-        >
+        <FormField id="pref-timeZone" label={t('preferences.timeZone')} error={error('timeZone')}>
           <Controller
             control={control}
             name="timeZone"
@@ -53,7 +48,7 @@ export function AttendancePolicyPanel() {
           <FormField
             key={name}
             id={`pref-${name}`}
-            label={t(`admin.preferences.${name}`)}
+            label={t(`preferences.${name}`)}
             error={error(name)}
           >
             <Input
@@ -67,7 +62,7 @@ export function AttendancePolicyPanel() {
         ))}
         <FormField
           id="pref-minAttendance"
-          label={t('admin.preferences.minAttendance')}
+          label={t('preferences.minAttendance')}
           error={error('minAttendance')}
         >
           <div className="relative">
@@ -92,17 +87,17 @@ export function AttendancePolicyPanel() {
       <ul className="mt-4 border-t border-line-subtle">
         <PreferenceSwitch
           name="trackIdle"
-          label={t('admin.preferences.trackIdle')}
-          description={t('admin.preferences.trackIdleHint')}
+          label={t('preferences.trackIdle')}
+          description={t('preferences.trackIdleHint')}
         />
         <PreferenceSwitch
           name="allowBreaks"
-          label={t('admin.preferences.allowBreaks')}
-          description={t('admin.preferences.allowBreaksHint')}
+          label={t('preferences.allowBreaks')}
+          description={t('preferences.allowBreaksHint')}
         />
         <PreferenceSwitch
           name="latenessAlerts"
-          label={t('admin.preferences.latenessAlerts')}
+          label={t('preferences.latenessAlerts')}
           className="border-b-0 pb-0"
         />
       </ul>

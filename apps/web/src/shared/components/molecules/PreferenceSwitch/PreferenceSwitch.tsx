@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { Controller, useFormContext } from 'react-hook-form'
-import { SwitchRow } from '@/shared/components/molecules'
-import type { PreferencesForm } from '../../schema/preferences.schema'
+import type { PreferencesForm } from '@/shared/schema/preferences.schema'
+import { SwitchRow } from '../SwitchRow'
 
 type SwitchKey = {
   [K in keyof PreferencesForm]: PreferencesForm[K] extends boolean ? K : never

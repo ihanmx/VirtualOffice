@@ -1061,47 +1061,6 @@
       },
       "pdf": "PDF",
       "downloadPdf": "تنزيل فاتورة {{month}} بصيغة PDF"
-    },
-    "preferences": {
-      "subtitle": "قواعد المؤسسة التي تحدد الحضور والوصول.",
-      "save": "حفظ التغيير",
-      "attendancePolicy": "سياسة الحضور",
-      "timeZone": "المنطقة الزمنية",
-      "gracePeriod": "مهلة السماح (دقيقة)",
-      "heartbeat": "نبضة الاتصال كل (ثانية)",
-      "minAttendance": "الحد الأدنى للحضور",
-      "trackIdle": "تتبّع وقت الخمول بشكل منفصل",
-      "trackIdleHint": "يظهر كخامل، لا كغائب",
-      "allowBreaks": "السماح بالاستراحات",
-      "allowBreaksHint": "يمكن للأعضاء بدء الاستراحة وإنهاؤها",
-      "latenessAlerts": "تنبيهات التأخير للمرشدين",
-      "appearanceSecurity": "المظهر والأمان",
-      "darkMode": "الوضع الداكن",
-      "arabic": "الواجهة العربية",
-      "recordingConsent": "إشعار الموافقة على التسجيل",
-      "recordingConsentHint": "يظهر للجميع عند بدء التسجيل",
-      "dailySummary": "ملخص يومي بالبريد",
-      "dailySummaryHint_zero": "{{time}} بلا مستلمين",
-      "dailySummaryHint_one": "{{time}} إلى مستلم واحد",
-      "dailySummaryHint_two": "{{time}} إلى مستلمَين",
-      "dailySummaryHint_few": "{{time}} إلى {{count}} مستلمين",
-      "dailySummaryHint_many": "{{time}} إلى {{count}} مستلمًا",
-      "dailySummaryHint_other": "{{time}} إلى {{count}} مستلم",
-      "twoStep": "التحقق بخطوتين",
-      "soon": "قريبًا",
-      "dangerZone": "منطقة الخطر",
-      "deleteOldData": "حذف بيانات الحضور الأقدم من سنة",
-      "deleteOldDataHint": "لا يمكن التراجع عن ذلك، ويُسجَّل في سجل التدقيق.",
-      "deleteData": "حذف البيانات",
-      "deleteDialog": {
-        "title": "حذف بيانات الحضور الأقدم من سنة؟"
-      },
-      "errors": {
-        "timeZone": "اختر منطقة زمنية.",
-        "gracePeriod": "أدخل عدد دقائق صحيحًا من 0 إلى 60.",
-        "heartbeat": "أدخل عدد ثوانٍ صحيحًا من 10 إلى 300.",
-        "minAttendance": "أدخل نسبة صحيحة من 1 إلى 100."
-      }
     }
   },
   "presence": {
@@ -1377,5 +1336,46 @@
       "keep": "إبقاء الاتصال"
     },
     "subtitle": "تُرفع التسجيلات المنتهية إلى Google Drive تلقائيًا."
+  },
+  "preferences": {
+    "subtitle": "قواعد المؤسسة التي تحدد الحضور والوصول.",
+    "save": "حفظ التغيير",
+    "attendancePolicy": "سياسة الحضور",
+    "timeZone": "المنطقة الزمنية",
+    "gracePeriod": "مهلة السماح (دقيقة)",
+    "heartbeat": "نبضة الاتصال كل (ثانية)",
+    "minAttendance": "الحد الأدنى للحضور",
+    "trackIdle": "تتبّع وقت الخمول بشكل منفصل",
+    "trackIdleHint": "يظهر كخامل، لا كغائب",
+    "allowBreaks": "السماح بالاستراحات",
+    "allowBreaksHint": "يمكن للأعضاء بدء الاستراحة وإنهاؤها",
+    "latenessAlerts": "تنبيهات التأخير للمرشدين",
+    "appearanceSecurity": "المظهر والأمان",
+    "darkMode": "الوضع الداكن",
+    "arabic": "الواجهة العربية",
+    "recordingConsent": "إشعار الموافقة على التسجيل",
+    "recordingConsentHint": "يظهر للجميع عند بدء التسجيل",
+    "dailySummary": "ملخص يومي بالبريد",
+    "dailySummaryHint_zero": "{{time}} بلا مستلمين",
+    "dailySummaryHint_one": "{{time}} إلى مستلم واحد",
+    "dailySummaryHint_two": "{{time}} إلى مستلمَين",
+    "dailySummaryHint_few": "{{time}} إلى {{count}} مستلمين",
+    "dailySummaryHint_many": "{{time}} إلى {{count}} مستلمًا",
+    "dailySummaryHint_other": "{{time}} إلى {{count}} مستلم",
+    "twoStep": "التحقق بخطوتين",
+    "soon": "قريبًا",
+    "dangerZone": "منطقة الخطر",
+    "deleteOldData": "حذف بيانات الحضور الأقدم من سنة",
+    "deleteOldDataHint": "لا يمكن التراجع عن ذلك، ويُسجَّل في سجل التدقيق.",
+    "deleteData": "حذف البيانات",
+    "deleteDialog": {
+      "title": "حذف بيانات الحضور الأقدم من سنة؟"
+    },
+    "errors": {
+      "timeZone": "اختر منطقة زمنية.",
+      "gracePeriod": "أدخل عدد دقائق صحيحًا من 0 إلى 60.",
+      "heartbeat": "أدخل عدد ثوانٍ صحيحًا من 10 إلى 300.",
+      "minAttendance": "أدخل نسبة صحيحة من 1 إلى 100."
+    }
   }
 }
