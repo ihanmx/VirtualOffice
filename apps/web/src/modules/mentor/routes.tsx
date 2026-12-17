@@ -4,12 +4,12 @@ import { ComingSoon } from '@/shared/components/molecules'
 import type { DashboardRouteHandle } from '@/shared/components/templates'
 import { MentorLayout } from './components/MentorLayout'
 import { MentorHomePage } from './pages/MentorHomePage'
+import { MentorOfficePage } from './pages/MentorOfficePage'
 
 const page = (titleKey: string): DashboardRouteHandle => ({ titleKey })
 
 /** Mentor pages not built yet: route exists, shows the placeholder. */
 const PLANNED: [string, string][] = [
-  [paths.mentor.office, 'dashboard.title'],
   [paths.mentor.messages, 'dashboard.title'],
   [paths.mentor.sessions, 'dashboard.title'],
   [paths.mentor.studentAttendance, 'dashboard.title'],
@@ -24,6 +24,7 @@ export const mentorRoutes: RouteObject[] = [
     element: <MentorLayout />,
     children: [
       { path: paths.mentor.home, element: <MentorHomePage />, handle: page('mentor.myDay') },
+      { path: paths.mentor.office, element: <MentorOfficePage />, handle: page('dashboard.title') },
       ...PLANNED.map(([path, titleKey]) => ({
         path,
         element: <ComingSoon />,

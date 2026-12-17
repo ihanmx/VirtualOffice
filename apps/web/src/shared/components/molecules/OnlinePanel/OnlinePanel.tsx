@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { Avatar } from '@/shared/components/atoms'
 import { cn } from '@/shared/utils/cn'
-import type { OnlineMember } from '../../types/admin.types'
+import type { OnlineMember } from '@/shared/types/office'
 
 /** Dark overlay listing who is online and where (virtual office). */
 export function OnlinePanel({
@@ -16,10 +16,10 @@ export function OnlinePanel({
   const { t } = useTranslation()
   return (
     <section
-      aria-label={t('admin.office.online', { count: total })}
+      aria-label={t('office.online', { count: total })}
       className={cn('rounded-16 bg-brand-night/95 p-4 text-fg-inverse', className)}
     >
-      <h2 className="text-body-3 font-semibold">{t('admin.office.online', { count: total })}</h2>
+      <h2 className="text-body-3 font-semibold">{t('office.online', { count: total })}</h2>
       <ul className="mt-3 flex max-h-100 flex-col gap-3 overflow-y-auto">
         {members.map((member) => (
           <li key={member.name} className="flex items-center gap-2.5">

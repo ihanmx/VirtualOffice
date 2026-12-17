@@ -39,17 +39,17 @@ export function CallControls({ onLeave }: { onLeave: () => void }) {
   return (
     <div
       role="toolbar"
-      aria-label={t('admin.office.controls.label')}
+      aria-label={t('office.controls.label')}
       className="flex items-center gap-2 rounded-16 border border-line-strong/40 bg-brand-night p-2"
     >
       <Button variant="danger" size="md" className="px-4" onClick={onLeave}>
         <LogOut aria-hidden="true" className="rtl:rotate-180" />
-        {t('admin.office.controls.leave')}
+        {t('office.controls.leave')}
       </Button>
       {CONTROLS.map(({ key, on, off, danger }) => {
         const pressed = state[key]
         const Icon = !pressed && off ? off : on
-        const label = t(`admin.office.controls.${key}`)
+        const label = t(`office.controls.${key}`)
         return (
           <Tooltip key={key} content={label}>
             <Toggle.Root

@@ -44,17 +44,6 @@ export interface TeamScore {
   color: string
 }
 
-export interface OnlineMember extends Person {
-  place: string
-}
-
-export interface CallParticipant extends Person {
-  /** Shown on the tile instead of the name (e.g. "You"). */
-  isYou?: boolean
-  /** Tile gradient class. */
-  gradient: string
-}
-
 export type AccessLinkType = 'private' | 'guest' | 'invitation' | 'passwordless'
 
 export type MemberRole = 'mentor' | 'student'

@@ -17,14 +17,15 @@ import {
   PARTICIPANT_CAP,
   type AccessLinkForm,
   type AccessLinkValues,
-} from '../../schema/accessLink.schema'
-import { adminMock } from '../../utils/admin.mock'
+} from '@/shared/schema/accessLink.schema'
 
 const PERMISSIONS = ['hostApproval', 'microphone', 'camera', 'screenShare', 'chat'] as const
 
 export interface CreateAccessLinkDialogProps {
   open: boolean
   onOpenChange: (open: boolean) => void
+  /** Rooms the link can open. */
+  rooms: string[]
   /** Called with the validated form (UI only: the server creates the real link). */
   onCreate?: (link: AccessLinkValues) => void
 }
@@ -33,6 +34,7 @@ export interface CreateAccessLinkDialogProps {
 export function CreateAccessLinkDialog({
   open,
   onOpenChange,
+  rooms,
   onCreate,
 }: CreateAccessLinkDialogProps) {
   const { t } = useTranslation()
@@ -78,61 +80,57 @@ export function CreateAccessLinkDialog({
     <Modal
       open={open}
       onOpenChange={(next) => (next ? onOpenChange(true) : close())}
-      title={t('admin.office.link.title')}
-      description={t('admin.office.link.description')}
+      title={t('accessLink.title')}
+      description={t('accessLink.description')}
       footer={
         <>
           <Button variant="neutral" size="md" className="border-line-strong px-4" onClick={close}>
             {t('common.cancel')}
           </Button>
           <Button size="md" className="px-4" type="submit" form="create-access-link">
-            {t('admin.office.link.create')}
+            {t('accessLink.create')}
           </Button>
         </>
       }
     >
       <form id="create-access-link" onSubmit={onSubmit} noValidate className="flex flex-col gap-4">
         <div className="grid gap-6 sm:grid-cols-2">
-          <FormField id="link-type" label={t('admin.office.link.type')} error={error('type')}>
+          <FormField id="link-type" label={t('accessLink.type')} error={error('type')}>
             <Controller
               control={control}
               name="type"
               render={({ field }) => (
                 <Select
                   id="link-type"
-                  placeholder={t('admin.office.link.type')}
+                  placeholder={t('accessLink.type')}
                   aria-invalid={!!errors.type}
                   value={field.value}
                   onValueChange={field.onChange}
                   options={ACCESS_LINK_TYPES.map((type) => ({
                     value: type,
-                    label: t(`admin.office.link.types.${type}`),
+                    label: t(`accessLink.types.${type}`),
                   }))}
                 />
               )}
             />
           </FormField>
-          <FormField id="link-room" label={t('admin.office.link.room')} error={error('room')}>
+          <FormField id="link-room" label={t('accessLink.room')} error={error('room')}>
             <Controller
               control={control}
               name="room"
               render={({ field }) => (
                 <Select
                   id="link-room"
-                  placeholder={t('admin.office.link.room')}
+                  placeholder={t('accessLink.room')}
                   aria-invalid={!!errors.room}
                   value={field.value}
                   onValueChange={field.onChange}
-                  options={adminMock.office.rooms.map((room) => ({ value: room, label: room }))}
+                  options={rooms.map((room) => ({ value: room, label: room }))}
                 />
               )}
             />
           </FormField>
-          <FormField
-            id="link-expires"
-            label={t('admin.office.link.expires')}
-            error={error('expires')}
-          >
+          <FormField id="link-expires" label={t('accessLink.expires')} error={error('expires')}>
             <Controller
               control={control}
               name="expires"
@@ -140,7 +138,7 @@ export function CreateAccessLinkDialog({
                 <DatePicker
                   id="link-expires"
                   appearance="field"
-                  label={t('admin.office.link.expires')}
+                  label={t('accessLink.expires')}
                   value={field.value}
                   onChange={field.onChange}
                   minDate={today}
@@ -148,7 +146,7 @@ export function CreateAccessLinkDialog({
               )}
             />
           </FormField>
-          <FormField id="link-cap" label={t('admin.office.link.cap')}>
+          <FormField id="link-cap" label={t('accessLink.cap')}>
             <Controller
               control={control}
               name="participantCap"
@@ -159,8 +157,8 @@ export function CreateAccessLinkDialog({
                   onChange={field.onChange}
                   min={PARTICIPANT_CAP.min}
                   max={PARTICIPANT_CAP.max}
-                  decreaseLabel={t('admin.office.link.decrease')}
-                  increaseLabel={t('admin.office.link.increase')}
+                  decreaseLabel={t('accessLink.decrease')}
+                  increaseLabel={t('accessLink.increase')}
                 />
               )}
             />
@@ -176,7 +174,7 @@ export function CreateAccessLinkDialog({
               render={({ field }) => (
                 <SwitchRow
                   id={`link-${permission}`}
-                  label={t(`admin.office.link.permissions.${permission}`)}
+                  label={t(`accessLink.permissions.${permission}`)}
                   checked={field.value}
                   onCheckedChange={field.onChange}
                 />
