@@ -2,6 +2,7 @@ import { createBrowserRouter } from 'react-router'
 import { adminRoutes } from '@/modules/admin'
 import { authRoutes } from '@/modules/auth'
 import { mentorRoutes } from '@/modules/mentor'
+import { studentRoutes } from '@/modules/student'
 import { systemRoutes } from '@/modules/system'
 import { websiteRoutes } from '@/modules/website'
 
@@ -11,5 +12,6 @@ export const router = createBrowserRouter([
   ...authRoutes,
   ...adminRoutes,
   ...mentorRoutes,
+  ...studentRoutes,
   ...systemRoutes,
 ])

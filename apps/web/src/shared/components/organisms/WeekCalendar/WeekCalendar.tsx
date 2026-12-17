@@ -1,10 +1,11 @@
 import arLocale from '@fullcalendar/core/locales/ar'
 import FullCalendar from '@fullcalendar/react'
 import timeGridPlugin from '@fullcalendar/timegrid'
-import { useMemo, useRef, type RefObject } from 'react'
+import { useEffect, useMemo, useRef, type RefObject } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useResizeObserver } from 'usehooks-ts'
 import type { CalendarClosure, WeeklySession } from '@/shared/types/schedule'
+import { cn } from '@/shared/utils/cn'
 import { SESSION_COLORS } from '@/shared/utils/sessionColors'
 import './week-calendar.css'
 
@@ -16,6 +17,12 @@ export interface WeekCalendarProps {
   dayEnd?: string
   /** First day of the week: 6 = Saturday (Middle East work week). */
   firstDay?: number
+  /** A day in the week to show (default: this week). */
+  date?: Date
+  /** "10 min grace" under each session (default true). */
+  showGrace?: boolean
+  /** Shade today's column (default false). */
+  highlightToday?: boolean
   onSessionClick?: (id: string) => void
 }
 
@@ -26,6 +33,9 @@ export function WeekCalendar({
   dayStart = '09:00:00',
   dayEnd = '22:00:00',
   firstDay = 6,
+  date,
+  showGrace = true,
+  highlightToday = false,
   onSessionClick,
 }: WeekCalendarProps) {
   const { t, i18n } = useTranslation()
@@ -38,6 +48,10 @@ export function WeekCalendar({
     ref: containerRef as RefObject<HTMLDivElement>,
     onResize: () => calendarRef.current?.getApi().updateSize(),
   })
+  // FullCalendar reads initialDate once; move to a new week through its API.
+  useEffect(() => {
+    if (date) calendarRef.current?.getApi().gotoDate(date)
+  }, [date])
   const fmt = useMemo(
     () => ({
       weekday: new Intl.DateTimeFormat(i18n.language, { weekday: 'short' }),
@@ -74,12 +88,16 @@ export function WeekCalendar({
   return (
     <div
       ref={containerRef}
-      className="vo-week-calendar rounded-24 border border-line-subtle bg-surface"
+      className={cn(
+        'vo-week-calendar rounded-24 border border-line-subtle bg-surface',
+        highlightToday && 'vo-week-calendar--today',
+      )}
     >
       <FullCalendar
         ref={calendarRef}
         plugins={[timeGridPlugin]}
         initialView="timeGridWeek"
+        initialDate={date}
         headerToolbar={false}
         firstDay={firstDay}
         allDaySlot={false}
@@ -103,9 +121,11 @@ export function WeekCalendar({
                 {info.event.start && fmt.time.format(info.event.start)} –{' '}
                 {info.event.end && fmt.time.format(info.event.end)}
               </span>
-              <span className="opacity-80">
-                {t('schedule.grace', { count: info.event.extendedProps.graceMin as number })}
-              </span>
+              {showGrace && (
+                <span className="opacity-80">
+                  {t('schedule.grace', { count: info.event.extendedProps.graceMin as number })}
+                </span>
+              )}
             </span>
           )
         }

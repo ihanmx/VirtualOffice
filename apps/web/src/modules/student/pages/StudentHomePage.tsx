@@ -1,0 +1,113 @@
+import { useTranslation } from 'react-i18next'
+import { Link, useNavigate } from 'react-router'
+import { paths } from '@/app/router/paths'
+import { Button, buttonVariants } from '@/shared/components/atoms'
+import { PageHeader, StatCard } from '@/shared/components/molecules'
+import { NextSessionCard, TodaySessionsPanel } from '@/shared/components/organisms'
+import { cn } from '@/shared/utils/cn'
+import { MentorNotePanel } from '../components/MentorNotePanel'
+import { NewRecordingsPanel } from '../components/NewRecordingsPanel'
+import {
+  cohort,
+  homeStats as stats,
+  mentorNote,
+  newRecordings,
+  nextSession,
+  todaySessions,
+} from '../utils/home.mock'
+import { studentMock } from '../utils/student.mock'
+
+/** Student home ("My day") — source: docs/ui/04-student-dashboard/Home (1).png (mock data). */
+export function StudentHomePage() {
+  const { t } = useTranslation()
+  const navigate = useNavigate()
+  const aboveMinimum = stats.attendanceRate >= stats.minimum
+
+  return (
+    <div className="flex flex-col gap-6">
+      <PageHeader
+        title={t('student.home.greeting', { name: studentMock.user.firstName })}
+        subtitle={t('student.home.subtitle', { cohort: cohort.name, mentor: cohort.mentor })}
+      />
+
+      <NextSessionCard
+        {...nextSession}
+        detail={t('student.home.nextDetail', {
+          place: nextSession.place,
+          mentor: nextSession.mentor,
+          grace: nextSession.graceMin,
+        })}
+        actions={
+          <Button
+            size="md"
+            className="px-4 text-body-1"
+            // TODO(realtime): join the session's room once the office world is live.
+            onClick={() => void navigate(paths.student.office)}
+          >
+            {t('student.home.enterOffice')}
+          </Button>
+        }
+      />
+
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <StatCard
+          size="sm"
+          tone="night"
+          className="min-h-27"
+          label={t('student.home.stats.attendance')}
+          value={`${stats.attendanceRate}%`}
+          footnote={t(
+            aboveMinimum ? 'student.home.stats.aboveMinimum' : 'student.home.stats.belowMinimum',
+            { percent: stats.minimum },
+          )}
+        />
+        <StatCard
+          size="sm"
+          className="min-h-27"
+          label={t('student.home.stats.timesLate')}
+          value={stats.timesLateThisMonth}
+          footnote={<span className="text-fg-warning">{t('student.home.stats.thisMonth')}</span>}
+        />
+        <StatCard
+          size="sm"
+          className="min-h-27"
+          label={t('student.home.stats.connected')}
+          value={t('common.hours', { count: stats.connectedHours })}
+          footnote={
+            <span className="text-fg-slate">
+              {t('student.home.stats.ofScheduled', { count: stats.scheduledHours })}
+            </span>
+          }
+        />
+        <StatCard
+          size="sm"
+          className="min-h-27"
+          label={t('student.home.stats.sessionsLeft')}
+          value={stats.sessionsLeftThisWeek}
+        />
+      </div>
+
+      <div className="grid items-start gap-4 lg:grid-cols-2 xl:grid-cols-3">
+        <TodaySessionsPanel
+          title={t('student.home.todaySchedule')}
+          sessions={todaySessions}
+          action={
+            <Link
+              to={paths.student.schedule}
+              className={cn(buttonVariants({ variant: 'link' }), 'text-body-2')}
+            >
+              {t('student.home.fullSchedule')}
+            </Link>
+          }
+          footer={
+            <p className="mt-4 rounded-16 bg-background p-4 text-body-2 text-fg-slate">
+              {t('student.home.attendanceNote')}
+            </p>
+          }
+        />
+        <MentorNotePanel note={mentorNote} />
+        <NewRecordingsPanel recordings={newRecordings} />
+      </div>
+    </div>
+  )
+}

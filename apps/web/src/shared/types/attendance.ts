@@ -21,3 +21,27 @@ export interface AttendanceRecord<Team extends string = string> {
   disconnects: number
   status: AttendanceStatus
 }
+
+/** A final result for one of your own session days. */
+export type DayAttendance = Extract<
+  AttendanceStatus,
+  'onTime' | 'late' | 'absent' | 'partial' | 'excused'
+>
+
+/** One of your own past sessions with its final status. Times are "HH:mm" (org time zone). */
+export interface AttendedSession {
+  id: string
+  title: string
+  /** "YYYY-MM-DD". */
+  date: string
+  status: DayAttendance
+  /** Scheduled start, shown when there is no join detail. */
+  start?: string
+  firstJoin?: string
+  /** Time connected (shown for `partial`). */
+  connectedMin?: number
+  /** Counted lateness, for `late`. */
+  latenessMin?: number
+  /** You asked an admin to review this status. */
+  reviewRequested?: boolean
+}

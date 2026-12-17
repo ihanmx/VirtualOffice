@@ -687,7 +687,8 @@
     "cancel": "إلغاء",
     "close": "إغلاق",
     "save": "حفظ",
-    "minutes": "{{count}} دقيقة"
+    "minutes": "{{count}} دقيقة",
+    "hours": "{{count}} س"
   },
   "dashboard": {
     "navLabel": "تنقل لوحة التحكم",
@@ -703,12 +704,17 @@
       "office": "المكتب الافتراضي",
       "messages": "الرسائل",
       "recordings": "التسجيلات",
-      "preferences": "التفضيلات"
-    }
+      "preferences": "التفضيلات",
+      "overview": "نظرة عامة",
+      "myAttendance": "حضوري",
+      "groups": {
+        "account": "حسابي"
+      }
+    },
+    "myDay": "يومي"
   },
   "admin": {
     "nav": {
-      "overview": "نظرة عامة",
       "attendanceToday": "حضور اليوم",
       "schedules": "الجداول",
       "reports": "التقارير",
@@ -1104,7 +1110,15 @@
       "reason": "السبب",
       "reasonError": "اكتب سببًا (5 أحرف على الأقل)"
     },
-    "lateBy": "متأخر {{count}} د"
+    "lateBy": "متأخر {{count}} د",
+    "recent": {
+      "title": "الجلسات الأخيرة",
+      "at": "{{title}}، {{time}}",
+      "firstJoin": "{{title}}، أول دخول {{time}}",
+      "connected": "{{title}}، متصل {{duration}}",
+      "noJoin": "{{title}}، لم يدخل"
+    },
+    "reviewRequested": "أُرسل طلب المراجعة"
   },
   "csv": {
     "export": "تصدير CSV",
@@ -1114,27 +1128,23 @@
     "copied": "تم النسخ"
   },
   "schedule": {
-    "grace": "مهلة {{count}} دقيقة"
+    "grace": "مهلة {{count}} دقيقة",
+    "weeks": {
+      "thisWeek": "هذا الأسبوع",
+      "nextWeek": "الأسبوع القادم",
+      "past": "السابقة"
+    },
+    "week": "الأسبوع"
   },
   "mentor": {
-    "myDay": "يومي",
     "yourSession": "جلستك · {{time}}",
     "nav": {
       "home": "الرئيسية",
       "sessions": "جلساتي",
       "studentAttendance": "حضور الطلاب",
-      "myAttendance": "حضوري",
       "groups": {
-        "work": "عملي",
-        "account": "حسابي"
+        "work": "عملي"
       }
-    },
-    "sessionWhen": "{{time}}، {{place}}",
-    "sessionState": {
-      "done": "انتهت",
-      "next": "التالية",
-      "today": "اليوم",
-      "upcoming": "قادمة"
     },
     "home": {
       "subtitle": "لديك {{sessions}} اليوم و{{students}} في دفعة {{cohort}}.",
@@ -1150,13 +1160,6 @@
       "studentsCount_few": "{{count}} طلاب",
       "studentsCount_many": "{{count}} طالبًا",
       "studentsCount_other": "{{count}} طالب",
-      "nextIn_zero": "جلستك التالية تبدأ الآن",
-      "nextIn_one": "جلستك التالية بعد دقيقة",
-      "nextIn_two": "جلستك التالية بعد دقيقتين",
-      "nextIn_few": "جلستك التالية بعد {{count}} دقائق",
-      "nextIn_many": "جلستك التالية بعد {{count}} دقيقة",
-      "nextIn_other": "جلستك التالية بعد {{count}} دقيقة",
-      "nextTitle": "{{title}}، {{time}}",
       "nextDetail_zero": "{{place}}، لا طلاب متوقعون، مهلة {{grace}} دقيقة",
       "nextDetail_one": "{{place}}، طالب واحد متوقع، مهلة {{grace}} دقيقة",
       "nextDetail_two": "{{place}}، طالبان متوقعان، مهلة {{grace}} دقيقة",
@@ -1176,7 +1179,6 @@
         "uploaded": "مرفوعة إلى Drive"
       },
       "todaySessions": "جلسات اليوم",
-      "noSessions": "لا جلسات اليوم.",
       "viewAll": "عرض الكل",
       "followUp": {
         "title": "طلاب يحتاجون متابعة",
@@ -1196,12 +1198,6 @@
     },
     "sessions": {
       "subtitle": "الجلسات التي تستضيفها هذا الأسبوع. التسجيل متاح عندما تسمح به مؤسستك.",
-      "week": "الأسبوع",
-      "weeks": {
-        "thisWeek": "هذا الأسبوع",
-        "nextWeek": "الأسبوع القادم",
-        "past": "السابقة"
-      },
       "none": "لا جلسات في هذه الفترة.",
       "attended": "حضر {{count}} من {{total}}",
       "joined_zero": "لم ينضم أي طالب",
@@ -1231,15 +1227,11 @@
     },
     "myAttendance": {
       "subtitle": "جلساتك كمرشد، تُحتسب بنفس القواعد المطبّقة على الجميع.",
-      "recent": "الجلسات الأخيرة",
-      "sessionAt": "{{title}}، {{time}}",
       "stats": {
         "punctuality": "نسبة الالتزام بالموعد",
         "attended": "الجلسات المحضورة",
         "avgLateness": "متوسط التأخير",
-        "connected": "ساعات الاتصال",
-        "minutes": "{{count}} د",
-        "hours": "{{count}} س"
+        "connected": "ساعات الاتصال"
       }
     }
   },
@@ -1377,5 +1369,81 @@
       "heartbeat": "أدخل عدد ثوانٍ صحيحًا من 10 إلى 300.",
       "minAttendance": "أدخل نسبة صحيحة من 1 إلى 100."
     }
+  },
+  "student": {
+    "sessionStartsIn": "تبدأ الجلسة خلال {{count}} د",
+    "nav": {
+      "office": "المكتب",
+      "schedule": "جداولي",
+      "groups": {
+        "studies": "دراستي"
+      }
+    },
+    "schedule": {
+      "title": "جدولي",
+      "subtitle": "مواعيدك الأسبوعية بتوقيت {{city}}. ستصلك إشعارات عند أي تغيير."
+    },
+    "attendance": {
+      "subtitle": "إذا بدت لك حالة غير صحيحة، اطلب مراجعتها مع ذكر السبب وستصل إلى المسؤول.",
+      "requestReview": "طلب مراجعة",
+      "month": "الشهر",
+      "months": {
+        "thisMonth": "هذا الشهر",
+        "lastMonth": "الشهر الماضي"
+      },
+      "rate": "نسبة الحضور",
+      "aboveMinimum": "أعلى من الحد الأدنى",
+      "belowMinimum": "أقل من الحد الأدنى",
+      "requestDialog": {
+        "title": "طلب مراجعة",
+        "description": "يراجع المسؤول طلبك. كل تغيير يحتاج إلى سبب ويُسجَّل في سجل التدقيق.",
+        "session": "الجلسة",
+        "sessionPlaceholder": "اختر جلسة",
+        "sessionError": "اختر جلسة",
+        "send": "إرسال الطلب"
+      }
+    },
+    "home": {
+      "greeting": "أهلًا {{name}}",
+      "subtitle": "دفعة {{cohort}}. مرشدك هو {{mentor}}.",
+      "nextDetail": "{{place}} مع {{mentor}}، سماح {{grace}} د",
+      "enterOffice": "ادخل المكتب",
+      "stats": {
+        "attendance": "نسبة حضوري",
+        "aboveMinimum": "أعلى من الحد الأدنى {{percent}}%",
+        "belowMinimum": "أقل من الحد الأدنى {{percent}}%",
+        "timesLate": "مرات التأخير",
+        "thisMonth": "هذا الشهر",
+        "connected": "ساعات الاتصال",
+        "ofScheduled": "من {{count}} س مجدولة",
+        "sessionsLeft": "الجلسات المتبقية هذا الأسبوع"
+      },
+      "todaySchedule": "جدولي اليوم",
+      "fullSchedule": "الجدول الكامل",
+      "attendanceNote": "يُحتسب الحضور من أول دخول مُتحقَّق منه. إذا انقطع اتصالك، عُد للدخول فقط — لن يُحتسب الوقت مرتين.",
+      "fromMentor": "من مرشدك",
+      "newRecordings": "تسجيلات جديدة",
+      "allRecordings": "كل التسجيلات",
+      "noRecordings": "لا توجد تسجيلات جديدة.",
+      "recordingTitle": "{{title}}، {{date}}",
+      "watch": "مشاهدة"
+    }
+  },
+  "session": {
+    "when": "{{time}}، {{place}}",
+    "state": {
+      "done": "انتهت",
+      "next": "التالية",
+      "today": "اليوم",
+      "upcoming": "قادمة"
+    },
+    "noneToday": "لا جلسات اليوم.",
+    "nextTitle": "{{title}}، {{time}}",
+    "nextIn_zero": "جلستك التالية تبدأ الآن",
+    "nextIn_one": "جلستك التالية بعد دقيقة",
+    "nextIn_two": "جلستك التالية بعد دقيقتين",
+    "nextIn_few": "جلستك التالية بعد {{count}} دقائق",
+    "nextIn_many": "جلستك التالية بعد {{count}} دقيقة",
+    "nextIn_other": "جلستك التالية بعد {{count}} دقيقة"
   }
 }

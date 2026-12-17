@@ -40,9 +40,9 @@ export const mentorNavigation: NavGroup[] = [
     ],
   },
   {
-    labelKey: 'mentor.nav.groups.account',
+    labelKey: 'dashboard.nav.groups.account',
     items: [
-      { to: paths.mentor.myAttendance, labelKey: 'mentor.nav.myAttendance', icon: CircleCheck },
+      { to: paths.mentor.myAttendance, labelKey: 'dashboard.nav.myAttendance', icon: CircleCheck },
       { to: paths.mentor.preferences, labelKey: 'dashboard.nav.preferences', icon: Settings },
     ],
   },

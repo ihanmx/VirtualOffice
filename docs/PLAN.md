@@ -97,6 +97,20 @@ i18n namespaces, so both roles render the same components.
 - ✅ Preferences: shared `PreferencesView` (policy, appearance & security, danger zone) for both
   roles; preferences schema in `shared/schema`, mock in `src/mocks`
 
+#### Student dashboard (UI only, mock data) — `docs/ui/04-student-dashboard`
+
+Built on the mentor and admin pieces in `shared/`; the student module only holds what is its own.
+
+- ✅ Shell: shared `MemberDashboardLayout` (mentor + student) with the student menu and a
+  "Session starts in" `TopbarPill`
+- ✅ Office · Messages · Recording · Preferences: thin pages on the shared views
+- ✅ My schedule: shared `WeekCalendar` (new optional `date`, `showGrace`, `highlightToday`),
+  This week / Next week
+- ✅ My attendance: calendar card and recent sessions moved to shared (mentor uses them too), status
+  counts, This month / Last month, "Request review" dialog (session + reason; no design)
+- ✅ Home: next-session banner, session label and today's sessions panel moved to shared (mentor
+  uses them too), KPIs, note from your mentor, new recordings
+
 ### Sprint 1 — Specs (SRS §14 week 1)
 
 - ⬜ UX wireframes received and mapped to routes

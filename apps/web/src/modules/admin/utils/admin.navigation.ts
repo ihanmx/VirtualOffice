@@ -22,7 +22,7 @@ import { adminMock } from './admin.mock'
 export const adminNavigation: NavGroup[] = [
   {
     items: [
-      { to: paths.admin.overview, labelKey: 'admin.nav.overview', icon: House, end: true },
+      { to: paths.admin.overview, labelKey: 'dashboard.nav.overview', icon: House, end: true },
       { to: paths.admin.office, labelKey: 'dashboard.nav.office', icon: Map },
       {
         to: paths.admin.messages,

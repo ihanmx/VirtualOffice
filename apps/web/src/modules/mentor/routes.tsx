@@ -19,7 +19,7 @@ export const mentorRoutes: RouteObject[] = [
   {
     element: <MentorLayout />,
     children: [
-      { path: paths.mentor.home, element: <MentorHomePage />, handle: page('mentor.myDay') },
+      { path: paths.mentor.home, element: <MentorHomePage />, handle: page('dashboard.myDay') },
       { path: paths.mentor.office, element: <MentorOfficePage />, handle: dashboard },
       { path: paths.mentor.messages, element: <MentorMessagesPage />, handle: dashboard },
       { path: paths.mentor.sessions, element: <MySessionsPage />, handle: dashboard },
