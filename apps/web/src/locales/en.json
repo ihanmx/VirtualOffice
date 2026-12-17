@@ -1129,6 +1129,77 @@
         "linkExpired": "Guest link {{url}} expired",
         "sessionsRevoked": "{{actor}} revoked {{target}}’s sessions on all devices"
       }
+    },
+    "billing": {
+      "subtitle": "You’re on the {{name}} plan.",
+      "subtitleTrial": "You’re on the {{name}} trial.",
+      "usage": "Usage this month",
+      "meters": {
+        "seats": "Seats",
+        "spaces": "Spaces",
+        "storage": "Recording storage",
+        "guestMinutes": "Guest minutes"
+      },
+      "currentPlan": "Current plan",
+      "trialName": "{{name}}, trial",
+      "trialLeft_one": "{{count}} day left. Then {{price}} per seat per month.",
+      "trialLeft_other": "{{count}} days left. Then {{price}} per seat per month.",
+      "perSeat": "{{price}} per seat per month.",
+      "addPayment": "Add payment method",
+      "comparePlans": "Compare plans",
+      "invoices": "Invoices",
+      "noInvoices": "No invoices yet.",
+      "columns": {
+        "month": "Month",
+        "plan": "Plan",
+        "amount": "Amount"
+      },
+      "to": "to",
+      "status": {
+        "trial": "Trial",
+        "paid": "Paid",
+        "due": "Due",
+        "failed": "Failed"
+      },
+      "pdf": "PDF",
+      "downloadPdf": "Download the {{month}} invoice PDF"
+    },
+    "preferences": {
+      "subtitle": "Organization rules that shape attendance and access.",
+      "save": "Save change",
+      "attendancePolicy": "Attendance policy",
+      "timeZone": "Time zone",
+      "gracePeriod": "Grace period (min)",
+      "heartbeat": "Heartbeat every (sec)",
+      "minAttendance": "Minimum attendance",
+      "trackIdle": "Track idle time separately",
+      "trackIdleHint": "Shown as idle, not absent",
+      "allowBreaks": "Allow breaks",
+      "allowBreaksHint": "Members can start and end a break",
+      "latenessAlerts": "Lateness alerts for mentors",
+      "appearanceSecurity": "Appearance & security",
+      "darkMode": "Dark mode",
+      "arabic": "Arabic interface",
+      "recordingConsent": "Recording consent notice",
+      "recordingConsentHint": "Shown to everyone when a recording starts",
+      "dailySummary": "Daily email summary",
+      "dailySummaryHint_one": "{{time}} to {{count}} recipient",
+      "dailySummaryHint_other": "{{time}} to {{count}} recipients",
+      "twoStep": "Two-step verification",
+      "soon": "Soon",
+      "dangerZone": "Danger zone",
+      "deleteOldData": "Delete attendance data older than one year",
+      "deleteOldDataHint": "This can’t be undone, and it’s recorded in the audit log.",
+      "deleteData": "Delete data",
+      "deleteDialog": {
+        "title": "Delete attendance data older than one year?"
+      },
+      "errors": {
+        "timeZone": "Choose a time zone.",
+        "gracePeriod": "Enter whole minutes from 0 to 60.",
+        "heartbeat": "Enter whole seconds from 10 to 300.",
+        "minAttendance": "Enter a whole percentage from 1 to 100."
+      }
     }
   },
   "presence": {

@@ -6,14 +6,14 @@ before it is considered done** (see the checklist at the bottom).
 
 ## 1. System overview (SRS §10)
 
-| Layer | Technology | Location | Responsibility |
-|---|---|---|---|
-| Web client | React + TypeScript + Vite, React Router, TanStack Query, Zustand, Tailwind + shadcn/ui, PixiJS, LiveKit React SDK | `apps/web` | UI, 2D world, avatars, controls |
-| Core API | Laravel modular monolith | `apps/api` (later) | Auth, orgs, memberships, schedules, attendance, reports, Drive, billing |
-| World server | Node.js + WebSockets | `apps/world` (later) | Authoritative movement, presence, proximity, room events |
-| Data | PostgreSQL, Redis + queue workers | docker-compose | Durable data, cache, jobs |
-| Media | LiveKit (or equivalent) | external / container | Audio, video, screen share, recording |
-| Ops | Docker, GitHub Actions CI/CD | `.github/workflows`, `Dockerfile`s | Build, test, image publish, deploy |
+| Layer        | Technology                                                                                                        | Location                           | Responsibility                                                          |
+| ------------ | ----------------------------------------------------------------------------------------------------------------- | ---------------------------------- | ----------------------------------------------------------------------- |
+| Web client   | React + TypeScript + Vite, React Router, TanStack Query, Zustand, Tailwind + shadcn/ui, PixiJS, LiveKit React SDK | `apps/web`                         | UI, 2D world, avatars, controls                                         |
+| Core API     | Laravel modular monolith                                                                                          | `apps/api` (later)                 | Auth, orgs, memberships, schedules, attendance, reports, Drive, billing |
+| World server | Node.js + WebSockets                                                                                              | `apps/world` (later)               | Authoritative movement, presence, proximity, room events                |
+| Data         | PostgreSQL, Redis + queue workers                                                                                 | docker-compose                     | Durable data, cache, jobs                                               |
+| Media        | LiveKit (or equivalent)                                                                                           | external / container               | Audio, video, screen share, recording                                   |
+| Ops          | Docker, GitHub Actions CI/CD                                                                                      | `.github/workflows`, `Dockerfile`s | Build, test, image publish, deploy                                      |
 
 Hard rules carried from the SRS (never violate):
 
@@ -32,6 +32,7 @@ Hard rules carried from the SRS (never violate):
 Status legend: ⬜ not started · 🟨 in progress · ✅ done
 
 ### Sprint 0 — Foundation (web) 🟨
+
 - ✅ Monorepo layout (`apps/web`, `docs/`), git flow branches (`main`, `develop`, `feature/*`)
 - ✅ Vite + React + TS scaffold, path alias `@/`, typed env config
 - ✅ Design system tokens from the Figma boards (colours, semantic light theme, typography, radius, effects) — see [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md); shadow values and dark mode pending design confirmation
@@ -46,6 +47,7 @@ Status legend: ⬜ not started · 🟨 in progress · ✅ done
 - 🟨 Shared atoms/molecules built from the design-system boards (those needed by the auth screens done)
 
 ### Website (public pages, docs/ui/01-web) — branch `feature/web-ui`
+
 - ✅ i18n setup (en/ar, RTL) + shared `SiteHeader` (nav, language, theme, sign in / start free)
 - ✅ Home: hero section with entrance + ambient motion (respects reduced motion)
 - ✅ Home: all sections (clients, steps, lateness, recordings, links, roles, pricing, FAQ, testimonials, learn more, CTA) + shared `SiteFooter`
@@ -54,6 +56,7 @@ Status legend: ⬜ not started · 🟨 in progress · ✅ done
 - ⬜ Careers · Privacy · Terms — linked from the footer, no designs yet
 
 ### Admin dashboard (docs/ui/02-admin-dashboard) — branch `feature/adminDashboard-ui`, UI only (mock data)
+
 - ✅ Shared `DashboardLayout` (config-driven Sidebar, Topbar, mobile Sheet) reusable by mentor/student
 - ✅ Overview: stats, attendance by date (date picker), punctuality chart, review queue, live office, teams
 - ✅ UI libraries instead of hand-built widgets: Radix UI, Recharts, react-day-picker + date-fns,
@@ -67,16 +70,19 @@ Status legend: ⬜ not started · 🟨 in progress · ✅ done
 - ✅ Recordings (Drive connection card, upload states with retry, disconnect confirm)
 - ✅ Access links (stats, links table, create link reuses the office dialog, revoke confirm)
 - ✅ Audit log (shared Timeline, before → after chips, reasons)
-- ⬜ Plan & Billing · Preferences
-  (routes exist, placeholders)
+- ✅ Plan & Billing (usage meters, current-plan card, invoices table; payment & PDF are TODO(api))
+- ✅ Preferences (attendance policy form with zod, time-zone select, appearance switches bound to
+  theme/language, danger-zone delete confirm; save & delete are TODO(api))
 
 ### Sprint 1 — Specs (SRS §14 week 1)
+
 - ⬜ UX wireframes received and mapped to routes
 - ⬜ API contract (OpenAPI) agreed with backend for auth/orgs
 - ⬜ Resolve open decisions in §4 below that block Sprint 2
 - ⬜ Backend scaffold `apps/api` (Laravel), Postgres + Redis in compose
 
 ### Sprint 2 — Auth, organizations, roles, links (SRS §3, §4)
+
 - ✅ `auth` UI (not connected): Sign in, Register your company, Reset password (phone → code → success), responsive
 - ✅ `auth` client-side validation (zod schemas: phone per country/E.164, password ≥ 8, OTP 4 digits)
 - ⬜ `auth` API layer — removed during the UI stage; copy kept in `docs/recovery/auth-api-layer.md`, restore with the backend
@@ -87,33 +93,40 @@ Status legend: ⬜ not started · 🟨 in progress · ✅ done
 - ⬜ Route guards by auth + role (UX only; server enforces)
 
 ### Sprint 3 — Schedules & attendance events (SRS §5)
+
 - ⬜ `schedules` module: recurring rules, one-off sessions, grace, breaks, exceptions, holidays
 - ⬜ Attendance event client: join/heartbeat/leave signalling (server-confirmed)
 - ⬜ Display lateness/status computed by server: On Time, Late, Absent, Partial, Excused, Pending Review
 
 ### Sprint 4 — Dashboard, reports, CSV (SRS §6)
+
 - ⬜ `dashboard` module: today counts, connected time, punctuality, exceptions, filters
 - ⬜ `reports` module: mentor/student reports, trends, session detail, CSV export
 - ⬜ `attendance` corrections with mandatory reason (audited server-side)
 
 ### Sprint 5 — 2D world (SRS §7 FR-VO-01..03, 06)
+
 - ⬜ `world` module: PixiJS map, avatars, movement over WebSocket, rooms, presence list
 - ⬜ Client prediction + server reconciliation; server rejects forbidden moves
 
 ### Sprint 6 — Media (SRS §7 FR-VO-04, 05, 07)
+
 - ⬜ `media` module: LiveKit proximity audio, meetings, video, screen share, mute/camera/leave
 - ⬜ Media tokens issued by Laravel (short-lived, scoped)
 
 ### Sprint 7 — Recording & Google Drive (SRS §8)
+
 - ⬜ `integrations/drive` module: connect/disconnect, folder selection, connection state
 - ⬜ `recordings` module: consent notice, start/stop, history, upload status (Pending → Uploaded/Failed), manual retry
 
 ### Sprint 8 — Hardening (SRS §11, §12, §14 week 8)
+
 - ⬜ Accessibility pass (keyboard, focus, contrast, labels)
 - ⬜ Cross-tenant and permission E2E tests, load tests, monitoring, backups
 - ⬜ Pilot checklist
 
 ### Later (P1/P2)
+
 - DMs & channels, custom avatars/furniture/themes, Google Calendar, billing & plans, AI summaries.
 
 ## 3. Git flow
@@ -128,13 +141,13 @@ Status legend: ⬜ not started · 🟨 in progress · ✅ done
 
 ## 4. Open decisions (SRS §16 + frontend)
 
-| ID | Decision | Current assumption | Status |
-|---|---|---|---|
-| SRS-16 | Recording trigger, attendance expectation, Drive ownership, concurrency, market, retention | See SRS §16 recommendations | Open (product owner) |
-| FE-1 | Token storage | `tokenService` abstraction, persisted in `localStorage`. Safer alternative: Laravel Sanctum httpOnly cookie sessions. Swappable without touching modules. | Open |
-| FE-2 | Brand colours / typography | Neutral placeholder tokens until UI/UX is delivered | Waiting on UI/UX |
-| FE-3 | i18n / RTL | i18next + react-i18next, English + Arabic, `<html dir>` switches to RTL (`src/config/i18n.ts`, `src/locales/`) | Decided |
-| FE-4 | Hosting / deploy target for CD | CI builds and publishes image to GHCR; deploy step pending | Open |
+| ID     | Decision                                                                                   | Current assumption                                                                                                                                        | Status               |
+| ------ | ------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------- |
+| SRS-16 | Recording trigger, attendance expectation, Drive ownership, concurrency, market, retention | See SRS §16 recommendations                                                                                                                               | Open (product owner) |
+| FE-1   | Token storage                                                                              | `tokenService` abstraction, persisted in `localStorage`. Safer alternative: Laravel Sanctum httpOnly cookie sessions. Swappable without touching modules. | Open                 |
+| FE-2   | Brand colours / typography                                                                 | Neutral placeholder tokens until UI/UX is delivered                                                                                                       | Waiting on UI/UX     |
+| FE-3   | i18n / RTL                                                                                 | i18next + react-i18next, English + Arabic, `<html dir>` switches to RTL (`src/config/i18n.ts`, `src/locales/`)                                            | Decided              |
+| FE-4   | Hosting / deploy target for CD                                                             | CI builds and publishes image to GHCR; deploy step pending                                                                                                | Open                 |
 
 ## 5. Definition of Done per task (SRS §17 + plan compliance)
 
