@@ -103,8 +103,12 @@ Built on the mentor and admin pieces in `shared/`; the student module only holds
 
 - ✅ Shell: shared `MemberDashboardLayout` (mentor + student) with the student menu and a
   "Session starts in" `TopbarPill`
-- ⬜ Home · Office · Messages · My schedules · My attendance · Recording · Preferences (routes exist,
-  placeholders)
+- ✅ Office · Messages · Recording · Preferences: thin pages on the shared views
+- ✅ My schedule: shared `WeekCalendar` (new optional `date`, `showGrace`, `highlightToday`),
+  This week / Next week
+- ✅ My attendance: calendar card and recent sessions moved to shared (mentor uses them too), status
+  counts, This month / Last month, "Request review" dialog (session + reason; no design)
+- ⬜ Home (route exists, placeholder)
 
 ### Sprint 1 — Specs (SRS §14 week 1)
 

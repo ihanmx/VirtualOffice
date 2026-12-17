@@ -1109,7 +1109,15 @@
       "reason": "السبب",
       "reasonError": "اكتب سببًا (5 أحرف على الأقل)"
     },
-    "lateBy": "متأخر {{count}} د"
+    "lateBy": "متأخر {{count}} د",
+    "recent": {
+      "title": "الجلسات الأخيرة",
+      "at": "{{title}}، {{time}}",
+      "firstJoin": "{{title}}، أول دخول {{time}}",
+      "connected": "{{title}}، متصل {{duration}}",
+      "noJoin": "{{title}}، لم يدخل"
+    },
+    "reviewRequested": "أُرسل طلب المراجعة"
   },
   "csv": {
     "export": "تصدير CSV",
@@ -1233,8 +1241,6 @@
     },
     "myAttendance": {
       "subtitle": "جلساتك كمرشد، تُحتسب بنفس القواعد المطبّقة على الجميع.",
-      "recent": "الجلسات الأخيرة",
-      "sessionAt": "{{title}}، {{time}}",
       "stats": {
         "punctuality": "نسبة الالتزام بالموعد",
         "attended": "الجلسات المحضورة",
@@ -1392,6 +1398,26 @@
     "schedule": {
       "title": "جدولي",
       "subtitle": "مواعيدك الأسبوعية بتوقيت {{city}}. ستصلك إشعارات عند أي تغيير."
+    },
+    "attendance": {
+      "subtitle": "إذا بدت لك حالة غير صحيحة، اطلب مراجعتها مع ذكر السبب وستصل إلى المسؤول.",
+      "requestReview": "طلب مراجعة",
+      "month": "الشهر",
+      "months": {
+        "thisMonth": "هذا الشهر",
+        "lastMonth": "الشهر الماضي"
+      },
+      "rate": "نسبة الحضور",
+      "aboveMinimum": "أعلى من الحد الأدنى",
+      "belowMinimum": "أقل من الحد الأدنى",
+      "requestDialog": {
+        "title": "طلب مراجعة",
+        "description": "يراجع المسؤول طلبك. كل تغيير يحتاج إلى سبب ويُسجَّل في سجل التدقيق.",
+        "session": "الجلسة",
+        "sessionPlaceholder": "اختر جلسة",
+        "sessionError": "اختر جلسة",
+        "send": "إرسال الطلب"
+      }
     }
   }
 }

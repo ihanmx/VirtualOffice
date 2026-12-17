@@ -1107,7 +1107,15 @@
       "reason": "Reason",
       "reasonError": "Write a reason (at least 5 characters)"
     },
-    "lateBy": "Late {{count}} min"
+    "lateBy": "Late {{count}} min",
+    "recent": {
+      "title": "Recent sessions",
+      "at": "{{title}}, {{time}}",
+      "firstJoin": "{{title}}, first join {{time}}",
+      "connected": "{{title}}, connected {{duration}}",
+      "noJoin": "{{title}}, no join"
+    },
+    "reviewRequested": "Review request sent"
   },
   "csv": {
     "export": "Export CSV",
@@ -1207,8 +1215,6 @@
     },
     "myAttendance": {
       "subtitle": "Your own sessions as a mentor, counted with the same rules as everyone’s.",
-      "recent": "Recent sessions",
-      "sessionAt": "{{title}}, {{time}}",
       "stats": {
         "punctuality": "Punctuality rate",
         "attended": "Sessions attended",
@@ -1362,6 +1368,26 @@
     "schedule": {
       "title": "My schedule",
       "subtitle": "Your weekly times in {{city}} time. You’ll get a notification if anything changes."
+    },
+    "attendance": {
+      "subtitle": "If a status looks wrong, request a review with a reason and it goes to the admin.",
+      "requestReview": "Request review",
+      "month": "Month",
+      "months": {
+        "thisMonth": "This month",
+        "lastMonth": "Last month"
+      },
+      "rate": "Attendance rate",
+      "aboveMinimum": "Above minimum",
+      "belowMinimum": "Below minimum",
+      "requestDialog": {
+        "title": "Request a review",
+        "description": "An admin reviews your request. Every change needs a reason and is recorded in the audit log.",
+        "session": "Session",
+        "sessionPlaceholder": "Choose a session",
+        "sessionError": "Choose a session",
+        "send": "Send request"
+      }
     }
   }
 }

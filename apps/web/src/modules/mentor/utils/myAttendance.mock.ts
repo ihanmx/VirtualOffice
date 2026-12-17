@@ -1,4 +1,5 @@
-import type { AttendedSession, DayAttendance, MyAttendanceStats } from '../types/mentor.types'
+import type { AttendedSession, DayAttendance } from '@/shared/types/attendance'
+import type { MyAttendanceStats } from '../types/mentor.types'
 
 // TODO(api): replace with the mentor's own attendance report.
 

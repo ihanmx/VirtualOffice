@@ -1,10 +1,10 @@
 import { format, parseISO } from 'date-fns'
 import { useTranslation } from 'react-i18next'
-import { Calendar } from '@/shared/components/molecules'
 import { useToday } from '@/shared/hooks/useToday'
+import type { DayAttendance } from '@/shared/types/attendance'
 import { attendanceLabelKey } from '@/shared/utils/attendance'
 import { cn } from '@/shared/utils/cn'
-import type { DayAttendance } from '../../types/mentor.types'
+import { Calendar } from '../../molecules'
 
 /**
  * Day tile per result: a tint of the status colour + status dot (the `after:` element).

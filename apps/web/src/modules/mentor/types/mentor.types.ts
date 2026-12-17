@@ -1,6 +1,5 @@
 import type { AvatarTone } from '@/shared/components/atoms'
 import type { SessionColor } from '@/shared/types/schedule'
-import type { AttendanceStatus } from '@/shared/utils/attendance'
 
 /** Where a session stands for the mentor: drives the badge and the row action. */
 export type SessionState = 'done' | 'next' | 'today' | 'upcoming'
@@ -55,12 +54,6 @@ export type FollowUp =
 
 export type FollowUpStudent = FollowUp & { id: string; name: string; tone: AvatarTone }
 
-/** A final result for one of the mentor's own session days. */
-export type DayAttendance = Extract<
-  AttendanceStatus,
-  'onTime' | 'late' | 'absent' | 'partial' | 'excused'
->
-
 export interface MyAttendanceStats {
   /** % of sessions joined on time. */
   punctuality: number
@@ -70,17 +63,4 @@ export interface MyAttendanceStats {
   scheduled: number
   avgLatenessMin: number
   connectedHours: number
-}
-
-/** One of the mentor's past sessions with its final status. */
-export interface AttendedSession {
-  id: string
-  title: string
-  /** "YYYY-MM-DD". */
-  date: string
-  /** "HH:mm". */
-  start: string
-  status: DayAttendance
-  /** Counted lateness, for `late`. */
-  latenessMin?: number
 }

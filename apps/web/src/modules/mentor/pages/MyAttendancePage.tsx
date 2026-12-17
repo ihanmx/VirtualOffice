@@ -1,7 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { PageHeader, StatCard } from '@/shared/components/molecules'
-import { AttendanceMonthCard } from '../components/AttendanceMonthCard'
-import { RecentSessionsPanel } from '../components/RecentSessionsPanel'
+import { AttendanceMonthCard, RecentSessionsPanel } from '@/shared/components/organisms'
 import {
   attendanceDays,
   attendanceMonth,
