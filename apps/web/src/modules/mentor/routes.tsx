@@ -6,12 +6,12 @@ import { MentorLayout } from './components/MentorLayout'
 import { MentorHomePage } from './pages/MentorHomePage'
 import { MentorMessagesPage } from './pages/MentorMessagesPage'
 import { MentorOfficePage } from './pages/MentorOfficePage'
+import { MySessionsPage } from './pages/MySessionsPage'
 
 const page = (titleKey: string): DashboardRouteHandle => ({ titleKey })
 
 /** Mentor pages not built yet: route exists, shows the placeholder. */
 const PLANNED: [string, string][] = [
-  [paths.mentor.sessions, 'dashboard.title'],
   [paths.mentor.studentAttendance, 'dashboard.title'],
   [paths.mentor.recordings, 'dashboard.title'],
   [paths.mentor.myAttendance, 'dashboard.title'],
@@ -30,6 +30,7 @@ export const mentorRoutes: RouteObject[] = [
         element: <MentorMessagesPage />,
         handle: page('dashboard.title'),
       },
+      { path: paths.mentor.sessions, element: <MySessionsPage />, handle: page('dashboard.title') },
       ...PLANNED.map(([path, titleKey]) => ({
         path,
         element: <ComingSoon />,

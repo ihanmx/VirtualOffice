@@ -1276,6 +1276,27 @@
         "belowMinimumDetail": "حضور {{percent}}%، أقل من الحد الأدنى",
         "underReviewDetail": "طلب مراجعة حضور {{date}}"
       }
+    },
+    "sessions": {
+      "subtitle": "الجلسات التي تستضيفها هذا الأسبوع. التسجيل متاح عندما تسمح به مؤسستك.",
+      "week": "الأسبوع",
+      "weeks": {
+        "thisWeek": "هذا الأسبوع",
+        "nextWeek": "الأسبوع القادم",
+        "past": "السابقة"
+      },
+      "none": "لا جلسات في هذه الفترة.",
+      "attended": "حضر {{count}} من {{total}}",
+      "joined_zero": "لم ينضم أي طالب",
+      "joined_one": "انضم طالب واحد",
+      "joined_two": "انضم طالبان",
+      "joined_few": "انضم {{count}} طلاب",
+      "joined_many": "انضم {{count}} طالبًا",
+      "joined_other": "انضم {{count}} طالب",
+      "expected": "{{count}} متوقع",
+      "join": "انضم",
+      "recording": "التسجيل",
+      "details": "التفاصيل"
     }
   },
   "accessLink": {

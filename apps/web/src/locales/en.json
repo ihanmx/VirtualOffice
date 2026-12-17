@@ -1250,6 +1250,23 @@
         "belowMinimumDetail": "{{percent}}% attendance, below the minimum",
         "underReviewDetail": "Requested a review of {{date}} attendance"
       }
+    },
+    "sessions": {
+      "subtitle": "Sessions you host this week. Recording is available when your organization allows it.",
+      "week": "Week",
+      "weeks": {
+        "thisWeek": "This week",
+        "nextWeek": "Next week",
+        "past": "Past"
+      },
+      "none": "No sessions in this period.",
+      "attended": "{{count}} of {{total}} attended",
+      "joined_one": "{{count}} student joined",
+      "joined_other": "{{count}} students joined",
+      "expected": "{{count}} expected",
+      "join": "Join",
+      "recording": "Recording",
+      "details": "Details"
     }
   },
   "accessLink": {
