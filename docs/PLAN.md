@@ -92,8 +92,9 @@ i18n namespaces, so both roles render the same components.
   (admin saves a correction, mentor sends a request with a reason), KPIs, CSV export
 - ✅ Recording: shared `RecordingsView` (Drive card, upload states, disconnect confirm) for both roles;
   recordings mock in `src/mocks`
-- ⬜ My attendance ·
-  Preferences (routes exist, placeholders)
+- ✅ My attendance: punctuality stats, month calendar (react-day-picker, a coloured tile + dot per
+  status) and recent sessions with final statuses
+- ⬜ Preferences (route exists, placeholder)
 
 ### Sprint 1 — Specs (SRS §14 week 1)
 

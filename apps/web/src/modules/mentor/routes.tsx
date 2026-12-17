@@ -7,16 +7,14 @@ import { MentorHomePage } from './pages/MentorHomePage'
 import { MentorMessagesPage } from './pages/MentorMessagesPage'
 import { MentorOfficePage } from './pages/MentorOfficePage'
 import { MentorRecordingsPage } from './pages/MentorRecordingsPage'
+import { MyAttendancePage } from './pages/MyAttendancePage'
 import { MySessionsPage } from './pages/MySessionsPage'
 import { StudentAttendancePage } from './pages/StudentAttendancePage'
 
 const page = (titleKey: string): DashboardRouteHandle => ({ titleKey })
 
 /** Mentor pages not built yet: route exists, shows the placeholder. */
-const PLANNED: [string, string][] = [
-  [paths.mentor.myAttendance, 'dashboard.title'],
-  [paths.mentor.preferences, 'dashboard.title'],
-]
+const PLANNED: [string, string][] = [[paths.mentor.preferences, 'dashboard.title']]
 
 // TODO(auth): wrap in a role guard (Mentor) when the API is connected.
 export const mentorRoutes: RouteObject[] = [
@@ -39,6 +37,11 @@ export const mentorRoutes: RouteObject[] = [
       {
         path: paths.mentor.recordings,
         element: <MentorRecordingsPage />,
+        handle: page('dashboard.title'),
+      },
+      {
+        path: paths.mentor.myAttendance,
+        element: <MyAttendancePage />,
         handle: page('dashboard.title'),
       },
       ...PLANNED.map(([path, titleKey]) => ({
