@@ -1,4 +1,15 @@
 import type { StatusTone } from '@/shared/components/molecules'
+import type { AttendanceRecord } from '@/shared/types/attendance'
+
+/** CSV columns every attendance export has; modules add their own (team, disconnects…). */
+export const attendanceCsvRow = (record: AttendanceRecord) => ({
+  member: record.name,
+  scheduled_start: record.scheduledStart,
+  first_join: record.firstJoin ?? '',
+  counted_lateness_min: record.latenessMin,
+  connected_min: record.connectedMin,
+  status: record.status,
+})
 
 /**
  * Attendance statuses (SRS §5): one definition for every dashboard.

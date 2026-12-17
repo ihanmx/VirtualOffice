@@ -63,7 +63,7 @@ export function AccessLinksTable({ links, onRevoke }: AccessLinksTableProps) {
       },
       {
         id: 'status',
-        header: t('admin.attendance.columns.status'),
+        header: t('attendance.columns.status'),
         cell: ({ row }) => (
           <StatusBadge tone={STATUS_TONES[row.original.status]}>
             {t(`admin.accessLinks.status.${row.original.status}`)}

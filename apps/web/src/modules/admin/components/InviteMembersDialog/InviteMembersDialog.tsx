@@ -136,7 +136,7 @@ export function InviteMembersDialog({
                     aria-invalid={!!errors.role}
                     value={field.value}
                     onValueChange={field.onChange}
-                    options={ROLES.map((value) => ({ value, label: t(`admin.roles.${value}`) }))}
+                    options={ROLES.map((value) => ({ value, label: t(`roles.${value}`) }))}
                   />
                 )}
               />

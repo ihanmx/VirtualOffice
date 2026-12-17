@@ -88,7 +88,9 @@ i18n namespaces, so both roles render the same components.
 - ✅ Messages: shared `MessagesView` (ChatPanel + local send) for both roles; chat mock in `src/mocks`
 - ✅ My sessions: This week / Next week / Past, session rows (reuse Home’s SessionLabel and state
   badges) with Join, Recording or Details; Details is a TODO (no design)
-- ⬜ Student attendance · Recording · My attendance ·
+- ✅ Student attendance: shared `AttendanceTable` (columns per role) and `AttendanceCorrectionDialog`
+  (admin saves a correction, mentor sends a request with a reason), KPIs, CSV export
+- ⬜ Recording · My attendance ·
   Preferences (routes exist, placeholders)
 
 ### Sprint 1 — Specs (SRS §14 week 1)

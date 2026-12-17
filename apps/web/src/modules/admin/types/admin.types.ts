@@ -1,5 +1,9 @@
 import type { AvatarTone } from '@/shared/components/atoms'
 import type { HeatmapDay } from '@/shared/components/molecules'
+import type {
+  AttendanceRecord as SharedAttendanceRecord,
+  MemberRole,
+} from '@/shared/types/attendance'
 import type { PresenceState } from '@/shared/types/presence'
 import type { WeeklySession } from '@/shared/types/schedule'
 import type { AttendanceStatus } from '@/shared/utils/attendance'
@@ -46,24 +50,11 @@ export interface TeamScore {
 
 export type AccessLinkType = 'private' | 'guest' | 'invitation' | 'passwordless'
 
-export type MemberRole = 'mentor' | 'student'
+export type { MemberRole } from '@/shared/types/attendance'
 export type TeamKey = Exclude<TeamFilter, 'all'>
 
 /** One person's attendance for a day (Today's attendance table). */
-export interface AttendanceRecord extends Person {
-  id: string
-  role: MemberRole
-  team: TeamKey
-  /** Display times in the organization timezone, e.g. "9:00 AM". */
-  scheduledStart: string
-  scheduledEnd: string
-  firstJoin?: string
-  latenessMin: number
-  connectedMin: number
-  scheduledMin: number
-  disconnects: number
-  status: AttendanceStatus
-}
+export type AttendanceRecord = SharedAttendanceRecord<TeamKey>
 
 export type ScheduleAudience = 'mentors' | 'students'
 

@@ -83,7 +83,7 @@ export function MembersPage() {
             }))}
           />
           <Select
-            aria-label={t('admin.attendance.columns.team')}
+            aria-label={t('attendance.columns.team')}
             className="h-auto min-h-10 w-auto min-w-30"
             value={team}
             onValueChange={(value) => setTeam(value as TeamFilter)}

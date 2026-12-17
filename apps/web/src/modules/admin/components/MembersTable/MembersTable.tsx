@@ -21,7 +21,7 @@ export function MembersTable({ members, onRoleChange, onRevoke }: MembersTablePr
     () => [
       {
         id: 'member',
-        header: t('admin.attendance.columns.member'),
+        header: t('attendance.columns.member'),
         accessorKey: 'name',
         enableSorting: true,
         cell: ({ row }) => (
@@ -50,7 +50,7 @@ export function MembersTable({ members, onRoleChange, onRevoke }: MembersTablePr
             className="h-10 w-28 rounded-8"
             value={row.original.role}
             onValueChange={(value) => onRoleChange(row.original, value as MemberRole)}
-            options={ROLES.map((value) => ({ value, label: t(`admin.roles.${value}`) }))}
+            options={ROLES.map((value) => ({ value, label: t(`roles.${value}`) }))}
           />
         ),
       },
@@ -100,7 +100,7 @@ export function MembersTable({ members, onRoleChange, onRevoke }: MembersTablePr
       data={members}
       columns={columns}
       getRowId={(member) => member.id}
-      empty={t('admin.attendance.empty')}
+      empty={t('attendance.empty')}
     />
   )
 }

@@ -81,7 +81,7 @@ export function StudentsTable({
       },
       {
         id: 'status',
-        header: t('admin.attendance.columns.status'),
+        header: t('attendance.columns.status'),
         cell: ({ row }) => (
           <StatusBadge tone={STANDING_TONES[row.original.standing]}>
             {t(`admin.students.standing.${row.original.standing}`)}
@@ -102,7 +102,7 @@ export function StudentsTable({
       getRowId={(student) => student.id}
       selectedRowId={selectedId}
       onRowClick={onSelect}
-      empty={t('admin.attendance.empty')}
+      empty={t('attendance.empty')}
     />
   )
 }
