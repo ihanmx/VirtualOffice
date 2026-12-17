@@ -1,8 +1,8 @@
 import { HardDrive } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { Button } from '@/shared/components/atoms'
-import { StatusBadge } from '@/shared/components/molecules'
-import type { DriveConnection } from '../../types/admin.types'
+import { Button } from '../../atoms'
+import { StatusBadge } from '../StatusBadge'
+import type { DriveConnection } from '@/shared/types/recordings'
 
 const outline = 'border-line-strong px-4 text-body-1 text-fg-slate'
 
@@ -29,43 +29,35 @@ export function DriveConnectionCard({
       </span>
       <div className="min-w-0 flex-1">
         <h3 className="text-body-2 text-fg-default">
-          {t(
-            drive.connected
-              ? 'admin.recordings.drive.connectedTitle'
-              : 'admin.recordings.drive.title',
-          )}
+          {t(drive.connected ? 'recordings.drive.connectedTitle' : 'recordings.drive.title')}
         </h3>
         <p className="mt-1 text-body-3 break-words text-fg-slate">
           {drive.connected ? (
             <>
               {drive.account} <span aria-hidden="true">→</span>
-              <span className="sr-only">{t('admin.recordings.drive.into')}</span> {drive.folder}
+              <span className="sr-only">{t('recordings.drive.into')}</span> {drive.folder}
             </>
           ) : (
-            t('admin.recordings.drive.pendingHint')
+            t('recordings.drive.pendingHint')
           )}
         </p>
       </div>
       <div className="flex flex-wrap items-center gap-3">
         <StatusBadge tone={drive.connected ? 'success' : 'warning'}>
-          {t(
-            drive.connected
-              ? 'admin.recordings.drive.connected'
-              : 'admin.recordings.drive.notConnected',
-          )}
+          {t(drive.connected ? 'recordings.drive.connected' : 'recordings.drive.notConnected')}
         </StatusBadge>
         {drive.connected ? (
           <>
             <Button variant="neutral" size="md" className={outline} onClick={onChangeFolder}>
-              {t('admin.recordings.drive.changeFolder')}
+              {t('recordings.drive.changeFolder')}
             </Button>
             <Button variant="neutral" size="md" className={outline} onClick={onDisconnect}>
-              {t('admin.recordings.drive.disconnect')}
+              {t('recordings.drive.disconnect')}
             </Button>
           </>
         ) : (
           <Button size="md" className="px-4 text-body-1" onClick={onConnect}>
-            {t('admin.recordings.drive.connect')}
+            {t('recordings.drive.connect')}
           </Button>
         )}
       </div>

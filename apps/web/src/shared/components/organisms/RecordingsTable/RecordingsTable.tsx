@@ -4,11 +4,11 @@ import { Video } from 'lucide-react'
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button, buttonVariants } from '@/shared/components/atoms'
-import { DataTable } from '@/shared/components/organisms'
+import type { Recording } from '@/shared/types/recordings'
 import { formatBytes } from '@/shared/utils/bytes'
 import { cn } from '@/shared/utils/cn'
 import { formatMinutes } from '@/shared/utils/duration'
-import type { Recording } from '../../types/admin.types'
+import { DataTable } from '../DataTable'
 import { UploadStatus } from './UploadStatus'
 
 const outline = 'border-line-strong px-4 text-body-1 text-fg-slate'
@@ -27,7 +27,7 @@ export function RecordingsTable({ recordings, onRetry }: RecordingsTableProps) {
     return [
       {
         id: 'session',
-        header: t('admin.recordings.columns.session'),
+        header: t('recordings.columns.session'),
         accessorKey: 'title',
         cell: ({ row }) => (
           <span className="flex items-center gap-3">
@@ -43,10 +43,10 @@ export function RecordingsTable({ recordings, onRetry }: RecordingsTableProps) {
           </span>
         ),
       },
-      { id: 'host', header: t('admin.recordings.columns.host'), accessorKey: 'host' },
+      { id: 'host', header: t('recordings.columns.host'), accessorKey: 'host' },
       {
         id: 'duration',
-        header: t('admin.recordings.columns.duration'),
+        header: t('recordings.columns.duration'),
         accessorKey: 'durationMin',
         enableSorting: true,
         cell: ({ row }) => {
@@ -56,19 +56,19 @@ export function RecordingsTable({ recordings, onRetry }: RecordingsTableProps) {
       },
       {
         id: 'size',
-        header: t('admin.recordings.columns.size'),
+        header: t('recordings.columns.size'),
         accessorKey: 'sizeBytes',
         enableSorting: true,
         cell: ({ row }) => formatBytes(row.original.sizeBytes, i18n.language),
       },
       {
         id: 'upload',
-        header: t('admin.recordings.columns.upload'),
+        header: t('recordings.columns.upload'),
         cell: ({ row }) => <UploadStatus upload={row.original.upload} />,
       },
       {
         id: 'actions',
-        header: () => <span className="sr-only">{t('admin.recordings.columns.actions')}</span>,
+        header: () => <span className="sr-only">{t('recordings.columns.actions')}</span>,
         cell: ({ row }) => {
           const { upload, driveUrl } = row.original
           if (upload.state === 'uploaded' && driveUrl) {
@@ -79,14 +79,14 @@ export function RecordingsTable({ recordings, onRetry }: RecordingsTableProps) {
                 rel="noopener noreferrer"
                 className={cn(buttonVariants({ variant: 'neutral', size: 'md' }), outline)}
               >
-                {t('admin.recordings.openInDrive')}
+                {t('recordings.openInDrive')}
               </a>
             )
           }
           if (upload.state === 'failed') {
             return (
               <Button size="md" className="px-4 text-body-1" onClick={() => onRetry(row.original)}>
-                {t('admin.recordings.retry')}
+                {t('recordings.retry')}
               </Button>
             )
           }
@@ -103,7 +103,7 @@ export function RecordingsTable({ recordings, onRetry }: RecordingsTableProps) {
       data={recordings}
       columns={columns}
       getRowId={(recording) => recording.id}
-      empty={t('admin.recordings.empty')}
+      empty={t('recordings.empty')}
     />
   )
 }

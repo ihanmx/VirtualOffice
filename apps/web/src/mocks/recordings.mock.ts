@@ -1,5 +1,8 @@
-/** MOCK DATA — UI stage only (docs/ui/02-admin-dashboard/Recording(-1).png). TODO(api): GET /recordings. */
-import type { DriveConnection, Recording } from '../types/admin.types'
+/**
+ * MOCK DATA — the organization's recordings and Drive connection, the same for every role
+ * (docs/ui/02-admin-dashboard and 03-mentor-dashboard "Recording"). TODO(api): GET /recordings.
+ */
+import type { DriveConnection, Recording } from '@/shared/types/recordings'
 
 const MB = 1024 ** 2
 const GB = 1024 ** 3
@@ -47,7 +50,7 @@ export const recordings: Recording[] = [
     host: 'Omar Haddad',
     durationMin: 90,
     sizeBytes: 1.4 * GB,
-    upload: { state: 'failed', errorKey: 'admin.recordings.errors.driveFull' },
+    upload: { state: 'failed', errorKey: 'recordings.errors.driveFull' },
   },
   {
     id: 'rec5',

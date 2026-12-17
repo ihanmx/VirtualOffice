@@ -90,7 +90,9 @@ i18n namespaces, so both roles render the same components.
   badges) with Join, Recording or Details; Details is a TODO (no design)
 - ✅ Student attendance: shared `AttendanceTable` (columns per role) and `AttendanceCorrectionDialog`
   (admin saves a correction, mentor sends a request with a reason), KPIs, CSV export
-- ⬜ Recording · My attendance ·
+- ✅ Recording: shared `RecordingsView` (Drive card, upload states, disconnect confirm) for both roles;
+  recordings mock in `src/mocks`
+- ⬜ My attendance ·
   Preferences (routes exist, placeholders)
 
 ### Sprint 1 — Specs (SRS §14 week 1)

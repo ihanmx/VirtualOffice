@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { ProgressBar } from '@/shared/components/atoms'
 import { StatusBadge, type StatusTone } from '@/shared/components/molecules'
-import type { RecordingUpload, UploadState } from '../../types/admin.types'
+import type { RecordingUpload, UploadState } from '@/shared/types/recordings'
 
 const TONES: Record<UploadState, StatusTone> = {
   uploaded: 'success',
@@ -14,7 +14,7 @@ const TONES: Record<UploadState, StatusTone> = {
 /** Upload badge + progress / retry / failure detail for one recording. */
 export function UploadStatus({ upload }: { upload: RecordingUpload }) {
   const { t } = useTranslation()
-  const label = t(`admin.recordings.upload.${upload.state}`)
+  const label = t(`recordings.upload.${upload.state}`)
   const inProgress = upload.state === 'uploading' || upload.state === 'retrying'
 
   return (
@@ -28,7 +28,7 @@ export function UploadStatus({ upload }: { upload: RecordingUpload }) {
       )}
       {upload.state === 'retrying' && (
         <span className="text-body-3 text-fg-slate">
-          {t('admin.recordings.upload.attempt', {
+          {t('recordings.upload.attempt', {
             attempt: upload.attempt,
             max: upload.maxAttempts,
             seconds: upload.retryInSec,
