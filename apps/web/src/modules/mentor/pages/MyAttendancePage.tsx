@@ -17,7 +17,7 @@ export function MyAttendancePage() {
   return (
     <div className="flex flex-col gap-6">
       <PageHeader
-        title={t('mentor.nav.myAttendance')}
+        title={t('dashboard.nav.myAttendance')}
         subtitle={t('mentor.myAttendance.subtitle')}
       />
 

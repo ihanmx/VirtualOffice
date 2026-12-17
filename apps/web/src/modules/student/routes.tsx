@@ -1,0 +1,27 @@
+import type { RouteObject } from 'react-router'
+import { paths } from '@/app/router/paths'
+import { ComingSoon } from '@/shared/components/molecules'
+import type { DashboardRouteHandle } from '@/shared/components/templates'
+import { StudentLayout } from './components/StudentLayout'
+
+const page = (titleKey: string): DashboardRouteHandle => ({ titleKey })
+const dashboard = page('dashboard.title')
+
+/** Student pages not built yet: route exists, shows the placeholder. */
+const PLANNED: [string, DashboardRouteHandle][] = [
+  [paths.student.home, page('dashboard.myDay')],
+  [paths.student.office, dashboard],
+  [paths.student.messages, dashboard],
+  [paths.student.schedule, dashboard],
+  [paths.student.attendance, dashboard],
+  [paths.student.recordings, dashboard],
+  [paths.student.preferences, dashboard],
+]
+
+// TODO(auth): wrap in a role guard (Student) when the API is connected.
+export const studentRoutes: RouteObject[] = [
+  {
+    element: <StudentLayout />,
+    children: PLANNED.map(([path, handle]) => ({ path, element: <ComingSoon />, handle })),
+  },
+]

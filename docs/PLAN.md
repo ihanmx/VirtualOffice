@@ -97,6 +97,15 @@ i18n namespaces, so both roles render the same components.
 - ✅ Preferences: shared `PreferencesView` (policy, appearance & security, danger zone) for both
   roles; preferences schema in `shared/schema`, mock in `src/mocks`
 
+#### Student dashboard (UI only, mock data) — `docs/ui/04-student-dashboard`
+
+Built on the mentor and admin pieces in `shared/`; the student module only holds what is its own.
+
+- ✅ Shell: shared `MemberDashboardLayout` (mentor + student) with the student menu and a
+  "Session starts in" `TopbarPill`
+- ⬜ Home · Office · Messages · My schedules · My attendance · Recording · Preferences (routes exist,
+  placeholders)
+
 ### Sprint 1 — Specs (SRS §14 week 1)
 
 - ⬜ UX wireframes received and mapped to routes

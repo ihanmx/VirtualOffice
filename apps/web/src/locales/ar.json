@@ -703,12 +703,17 @@
       "office": "المكتب الافتراضي",
       "messages": "الرسائل",
       "recordings": "التسجيلات",
-      "preferences": "التفضيلات"
-    }
+      "preferences": "التفضيلات",
+      "overview": "نظرة عامة",
+      "myAttendance": "حضوري",
+      "groups": {
+        "account": "حسابي"
+      }
+    },
+    "myDay": "يومي"
   },
   "admin": {
     "nav": {
-      "overview": "نظرة عامة",
       "attendanceToday": "حضور اليوم",
       "schedules": "الجداول",
       "reports": "التقارير",
@@ -1117,16 +1122,13 @@
     "grace": "مهلة {{count}} دقيقة"
   },
   "mentor": {
-    "myDay": "يومي",
     "yourSession": "جلستك · {{time}}",
     "nav": {
       "home": "الرئيسية",
       "sessions": "جلساتي",
       "studentAttendance": "حضور الطلاب",
-      "myAttendance": "حضوري",
       "groups": {
-        "work": "عملي",
-        "account": "حسابي"
+        "work": "عملي"
       }
     },
     "sessionWhen": "{{time}}، {{place}}",
@@ -1376,6 +1378,16 @@
       "gracePeriod": "أدخل عدد دقائق صحيحًا من 0 إلى 60.",
       "heartbeat": "أدخل عدد ثوانٍ صحيحًا من 10 إلى 300.",
       "minAttendance": "أدخل نسبة صحيحة من 1 إلى 100."
+    }
+  },
+  "student": {
+    "sessionStartsIn": "تبدأ الجلسة خلال {{count}} د",
+    "nav": {
+      "office": "المكتب",
+      "schedule": "جداولي",
+      "groups": {
+        "studies": "دراستي"
+      }
     }
   }
 }

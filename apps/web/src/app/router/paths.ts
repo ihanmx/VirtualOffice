@@ -38,6 +38,15 @@ export const paths = {
     myAttendance: '/mentor/my-attendance',
     preferences: '/mentor/preferences',
   },
+  student: {
+    home: '/student',
+    office: '/student/office',
+    messages: '/student/messages',
+    schedule: '/student/schedule',
+    attendance: '/student/attendance',
+    recordings: '/student/recordings',
+    preferences: '/student/preferences',
+  },
   auth: {
     signIn: '/sign-in',
     registerCompany: '/register',

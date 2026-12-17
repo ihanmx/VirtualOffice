@@ -713,12 +713,17 @@
       "office": "Virtual office",
       "messages": "Message",
       "recordings": "Recording",
-      "preferences": "Preferences"
-    }
+      "preferences": "Preferences",
+      "overview": "Overview",
+      "myAttendance": "My attendance",
+      "groups": {
+        "account": "My account"
+      }
+    },
+    "myDay": "My day"
   },
   "admin": {
     "nav": {
-      "overview": "Overview",
       "attendanceToday": "Today’s attendance",
       "schedules": "Schedules",
       "reports": "Reports",
@@ -1115,16 +1120,13 @@
     "grace": "{{count}} min grace"
   },
   "mentor": {
-    "myDay": "My day",
     "yourSession": "Your session · {{time}}",
     "nav": {
       "home": "Home",
       "sessions": "My sessions",
       "studentAttendance": "Student attendance",
-      "myAttendance": "My attendance",
       "groups": {
-        "work": "My work",
-        "account": "My account"
+        "work": "My work"
       }
     },
     "sessionWhen": "{{time}}, {{place}}",
@@ -1346,6 +1348,16 @@
       "gracePeriod": "Enter whole minutes from 0 to 60.",
       "heartbeat": "Enter whole seconds from 10 to 300.",
       "minAttendance": "Enter a whole percentage from 1 to 100."
+    }
+  },
+  "student": {
+    "sessionStartsIn": "Session starts in {{count}} min",
+    "nav": {
+      "office": "Office",
+      "schedule": "My schedules",
+      "groups": {
+        "studies": "My studies"
+      }
     }
   }
 }
