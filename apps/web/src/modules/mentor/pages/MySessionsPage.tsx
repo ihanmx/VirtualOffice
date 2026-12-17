@@ -22,10 +22,10 @@ export function MySessionsPage() {
         subtitle={t('mentor.sessions.subtitle')}
         actions={
           <SegmentedControl
-            label={t('mentor.sessions.week')}
+            label={t('schedule.week')}
             value={week}
             onChange={setWeek}
-            options={WEEKS.map((value) => ({ value, label: t(`mentor.sessions.weeks.${value}`) }))}
+            options={WEEKS.map((value) => ({ value, label: t(`schedule.weeks.${value}`) }))}
             className="border border-line-strong"
             itemClassName="px-3 text-body-2"
           />

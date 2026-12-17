@@ -22,6 +22,15 @@
   color: var(--vo-text-black);
 }
 
+/* highlightToday: grey column, blue day name. */
+.vo-week-calendar.vo-week-calendar--today .fc {
+  --fc-today-bg-color: var(--vo-bg-subtle);
+}
+
+.vo-week-calendar.vo-week-calendar--today .fc .fc-day-today .fc-col-header-cell-cushion {
+  color: var(--vo-text-link);
+}
+
 .vo-week-calendar .fc .fc-timegrid-slot {
   height: 3rem;
 }

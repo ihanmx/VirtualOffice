@@ -1117,7 +1117,13 @@
     "copied": "Copied"
   },
   "schedule": {
-    "grace": "{{count}} min grace"
+    "grace": "{{count}} min grace",
+    "weeks": {
+      "thisWeek": "This week",
+      "nextWeek": "Next week",
+      "past": "Past"
+    },
+    "week": "Week"
   },
   "mentor": {
     "yourSession": "Your session · {{time}}",
@@ -1176,12 +1182,6 @@
     },
     "sessions": {
       "subtitle": "Sessions you host this week. Recording is available when your organization allows it.",
-      "week": "Week",
-      "weeks": {
-        "thisWeek": "This week",
-        "nextWeek": "Next week",
-        "past": "Past"
-      },
       "none": "No sessions in this period.",
       "attended": "{{count}} of {{total}} attended",
       "joined_one": "{{count}} student joined",
@@ -1358,6 +1358,10 @@
       "groups": {
         "studies": "My studies"
       }
+    },
+    "schedule": {
+      "title": "My schedule",
+      "subtitle": "Your weekly times in {{city}} time. You’ll get a notification if anything changes."
     }
   }
 }
