@@ -1127,6 +1127,44 @@
         "linkExpired": "انتهت صلاحية رابط الضيف {{url}}",
         "sessionsRevoked": "ألغى {{actor}} جلسات {{target}} على كل الأجهزة"
       }
+    },
+    "billing": {
+      "subtitle": "أنت على خطة {{name}}.",
+      "subtitleTrial": "أنت على الفترة التجريبية لخطة {{name}}.",
+      "usage": "الاستخدام هذا الشهر",
+      "meters": {
+        "seats": "المقاعد",
+        "spaces": "المساحات",
+        "storage": "تخزين التسجيلات",
+        "guestMinutes": "دقائق الضيوف"
+      },
+      "currentPlan": "الخطة الحالية",
+      "trialName": "{{name}}، تجريبية",
+      "trialLeft_zero": "تنتهي الفترة التجريبية اليوم. ثم {{price}} لكل مقعد شهريًا.",
+      "trialLeft_one": "بقي يوم واحد. ثم {{price}} لكل مقعد شهريًا.",
+      "trialLeft_two": "بقي يومان. ثم {{price}} لكل مقعد شهريًا.",
+      "trialLeft_few": "بقيت {{count}} أيام. ثم {{price}} لكل مقعد شهريًا.",
+      "trialLeft_many": "بقي {{count}} يومًا. ثم {{price}} لكل مقعد شهريًا.",
+      "trialLeft_other": "بقي {{count}} يوم. ثم {{price}} لكل مقعد شهريًا.",
+      "perSeat": "{{price}} لكل مقعد شهريًا.",
+      "addPayment": "إضافة وسيلة دفع",
+      "comparePlans": "مقارنة الخطط",
+      "invoices": "الفواتير",
+      "noInvoices": "لا توجد فواتير بعد.",
+      "columns": {
+        "month": "الشهر",
+        "plan": "الخطة",
+        "amount": "المبلغ"
+      },
+      "to": "إلى",
+      "status": {
+        "trial": "تجريبية",
+        "paid": "مدفوعة",
+        "due": "مستحقة",
+        "failed": "فشلت"
+      },
+      "pdf": "PDF",
+      "downloadPdf": "تنزيل فاتورة {{month}} بصيغة PDF"
     }
   },
   "presence": {

@@ -1129,6 +1129,40 @@
         "linkExpired": "Guest link {{url}} expired",
         "sessionsRevoked": "{{actor}} revoked {{target}}’s sessions on all devices"
       }
+    },
+    "billing": {
+      "subtitle": "You’re on the {{name}} plan.",
+      "subtitleTrial": "You’re on the {{name}} trial.",
+      "usage": "Usage this month",
+      "meters": {
+        "seats": "Seats",
+        "spaces": "Spaces",
+        "storage": "Recording storage",
+        "guestMinutes": "Guest minutes"
+      },
+      "currentPlan": "Current plan",
+      "trialName": "{{name}}, trial",
+      "trialLeft_one": "{{count}} day left. Then {{price}} per seat per month.",
+      "trialLeft_other": "{{count}} days left. Then {{price}} per seat per month.",
+      "perSeat": "{{price}} per seat per month.",
+      "addPayment": "Add payment method",
+      "comparePlans": "Compare plans",
+      "invoices": "Invoices",
+      "noInvoices": "No invoices yet.",
+      "columns": {
+        "month": "Month",
+        "plan": "Plan",
+        "amount": "Amount"
+      },
+      "to": "to",
+      "status": {
+        "trial": "Trial",
+        "paid": "Paid",
+        "due": "Due",
+        "failed": "Failed"
+      },
+      "pdf": "PDF",
+      "downloadPdf": "Download the {{month}} invoice PDF"
     }
   },
   "presence": {

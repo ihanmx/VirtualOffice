@@ -239,6 +239,37 @@ export interface AuditEntry {
   change?: { from: string; to: string; labelPrefix?: string }
 }
 
+export type UsageKey = 'seats' | 'spaces' | 'storage' | 'guestMinutes'
+
+export interface UsageMeter {
+  key: UsageKey
+  used: number
+  limit: number
+  /** Unit shown after both numbers, e.g. "GB". */
+  unit?: string
+}
+
+export interface CurrentPlan {
+  name: string
+  trial: boolean
+  trialDaysLeft: number
+  pricePerSeat: number
+  currency: string
+}
+
+export type InvoiceStatus = 'trial' | 'paid' | 'due' | 'failed'
+
+export interface Invoice {
+  id: string
+  /** ISO month, e.g. "2026-11". */
+  month: string
+  fromPlan: string
+  toPlan: string
+  amount: number
+  currency: string
+  status: InvoiceStatus
+}
+
 export interface ReportData {
   /** Bars: scheduled vs verified connected hours per bucket. */
   hours: { label: string; scheduled: number; connected: number }[]
