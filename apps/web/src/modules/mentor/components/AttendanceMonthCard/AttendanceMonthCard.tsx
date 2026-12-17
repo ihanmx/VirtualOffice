@@ -6,17 +6,20 @@ import { attendanceLabelKey } from '@/shared/utils/attendance'
 import { cn } from '@/shared/utils/cn'
 import type { DayAttendance } from '../../types/mentor.types'
 
-/** Day tile per result: background + status dot (the `after:` element). */
+/**
+ * Day tile per result: a tint of the status colour + status dot (the `after:` element).
+ * Tints (not the `*-subtle` tokens) to match the design's saturation in light and dark mode.
+ */
 const DAY_STYLES: Record<DayAttendance, string> = {
-  onTime: 'bg-success-subtle after:bg-fg-success',
-  late: 'bg-warning-subtle after:bg-fg-warning',
-  absent: 'bg-error-subtle after:bg-fg-error',
-  partial: 'bg-info-subtle after:bg-fg-navy',
-  excused: 'bg-surface-sunken/50 after:bg-fg-info',
+  onTime: 'bg-fg-success/20 after:bg-fg-success',
+  late: 'bg-fg-warning/20 after:bg-fg-warning',
+  absent: 'bg-fg-error/20 after:bg-fg-error',
+  partial: 'bg-fg-info/20 after:bg-fg-navy',
+  excused: 'bg-surface-sunken/35 after:bg-fg-info',
 }
 
 /** No session, not yet, or outside the month. */
-const BLANK_TILE = 'bg-surface-sunken/50'
+const BLANK_TILE = 'bg-surface-sunken/35'
 
 /** Same dot colours, for the legend. */
 const DOTS: Record<DayAttendance, string> = {
