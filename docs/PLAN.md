@@ -85,7 +85,8 @@ i18n namespaces, so both roles render the same components.
   formatting, session colours and an `inverse` button variant)
 - ✅ Virtual office: one shared `VirtualOfficeView` (scene, online list, call tiles/controls, create
   access link) renders both roles; office mock shared in `src/mocks`
-- ⬜ Messages · My sessions · Student attendance · Recording · My attendance ·
+- ✅ Messages: shared `MessagesView` (ChatPanel + local send) for both roles; chat mock in `src/mocks`
+- ⬜ My sessions · Student attendance · Recording · My attendance ·
   Preferences (routes exist, placeholders)
 
 ### Sprint 1 — Specs (SRS §14 week 1)

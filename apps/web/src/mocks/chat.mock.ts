@@ -1,4 +1,7 @@
-/** MOCK DATA — UI stage only. Replace with the chat API / realtime channel later. */
+/**
+ * MOCK DATA — the organization's chat, the same for every role. UI stage only.
+ * TODO(realtime): replace with the chat API / realtime channel.
+ */
 import { setHours, setMinutes, startOfToday } from 'date-fns'
 import type { ChatMessage, Conversation } from '@/shared/types/chat'
 
