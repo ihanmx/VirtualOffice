@@ -1253,6 +1253,51 @@
         "work": "My work",
         "account": "My account"
       }
+    },
+    "sessionWhen": "{{time}}, {{place}}",
+    "sessionState": {
+      "done": "Done",
+      "next": "Next",
+      "today": "Today",
+      "upcoming": "Upcoming"
+    },
+    "home": {
+      "subtitle": "You have {{sessions}} today and {{students}} in the {{cohort}} cohort.",
+      "sessionsCount_one": "{{count}} session",
+      "sessionsCount_other": "{{count}} sessions",
+      "studentsCount_one": "{{count}} student",
+      "studentsCount_other": "{{count}} students",
+      "nextIn_one": "Your next session, in {{count}} min",
+      "nextIn_other": "Your next session, in {{count}} min",
+      "nextTitle": "{{title}}, {{time}}",
+      "nextDetail_one": "{{place}}, {{count}} student expected, {{grace}} min grace",
+      "nextDetail_other": "{{place}}, {{count}} students expected, {{grace}} min grace",
+      "join": "Join session",
+      "viewStudents": "View students",
+      "stats": {
+        "presentNow": "Your students present now",
+        "of": "of {{count}}",
+        "lateToday": "Late today",
+        "afterGrace": "After grace",
+        "myAttendance": "Your attendance this month",
+        "minimum": "Minimum {{percent}}%",
+        "recordings": "This week’s recordings",
+        "uploaded": "Uploaded to Drive"
+      },
+      "todaySessions": "Today’s sessions",
+      "noSessions": "No sessions today.",
+      "viewAll": "View all",
+      "followUp": {
+        "title": "Students needing follow-up",
+        "none": "Everyone is on track.",
+        "late": "Late",
+        "belowMinimum": "Below minimum",
+        "underReview": "Under review",
+        "lateDetail_one": "Late {{minutes}} min once this week",
+        "lateDetail_other": "Late {{minutes}} min {{count}} times this week",
+        "belowMinimumDetail": "{{percent}}% attendance, below the minimum",
+        "underReviewDetail": "Requested a review of {{date}} attendance"
+      }
     }
   }
 }

@@ -1,4 +1,3 @@
-import { parse } from 'date-fns'
 import { LogIn } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
@@ -13,20 +12,15 @@ import {
   UserChip,
 } from '@/shared/components/molecules'
 import { DashboardLayout } from '@/shared/components/templates'
+import { formatClock } from '@/shared/utils/dates'
 import { mentorMock } from '../../utils/mentor.mock'
 import { mentorNavigation } from '../../utils/mentor.navigation'
-
-/** Any fixed day: only the time of day is shown. */
-const TIME_ONLY_DAY = new Date(2000, 0, 1)
 
 /** Mentor dashboard shell: shared DashboardLayout configured with the mentor menu and actions. */
 export function MentorLayout() {
   const { t, i18n } = useTranslation()
   const { user, organization } = mentorMock
-  const sessionAt = new Intl.DateTimeFormat(i18n.language, {
-    hour: 'numeric',
-    minute: '2-digit',
-  }).format(parse(mentorMock.nextSessionAt, 'HH:mm', TIME_ONLY_DAY))
+  const sessionAt = formatClock(mentorMock.nextSessionAt, i18n.language)
 
   return (
     <DashboardLayout

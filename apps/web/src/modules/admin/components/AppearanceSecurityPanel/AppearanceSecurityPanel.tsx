@@ -1,16 +1,13 @@
-import { parse } from 'date-fns'
 import { useTranslation } from 'react-i18next'
 import { Panel, SwitchRow } from '@/shared/components/molecules'
 import { useTheme } from '@/shared/hooks/useTheme'
+import { formatClock } from '@/shared/utils/dates'
 import { PreferenceSwitch } from '../PreferenceSwitch'
 
 export interface AppearanceSecurityPanelProps {
   /** Daily email summary: send time ("HH:mm") and recipient count. */
   summary: { time: string; recipients: number }
 }
-
-/** Any fixed day: only the time of day is shown. */
-const TIME_ONLY_DAY = new Date(2000, 0, 1)
 
 /**
  * Appearance & security. Dark mode and Arabic apply at once on this device (personal settings);
@@ -19,10 +16,7 @@ const TIME_ONLY_DAY = new Date(2000, 0, 1)
 export function AppearanceSecurityPanel({ summary }: AppearanceSecurityPanelProps) {
   const { t, i18n } = useTranslation()
   const { resolvedTheme, setTheme } = useTheme()
-  const sendAt = new Intl.DateTimeFormat(i18n.language, {
-    hour: 'numeric',
-    minute: '2-digit',
-  }).format(parse(summary.time, 'HH:mm', TIME_ONLY_DAY))
+  const sendAt = formatClock(summary.time, i18n.language)
 
   return (
     <Panel

@@ -40,6 +40,12 @@ export const buttonVariants = cva(
           'hover:bg-action-ghost-hover hover:text-fg-default active:bg-action-ghost',
           'disabled:border-line-disabled disabled:text-fg-disabled',
         ],
+        /** Light outline on dark cards ("Compare plans", "View students"). */
+        inverse: [
+          'border border-fg-inverse/40 bg-transparent text-fg-inverse/80',
+          'hover:bg-fg-inverse/10 hover:text-fg-inverse active:bg-fg-inverse/15',
+          'disabled:border-line-disabled disabled:text-fg-disabled',
+        ],
         /** Destructive action (Leave call, Delete…). */
         danger: [
           'bg-error text-white hover:bg-error-hover active:bg-error-pressed',

@@ -1,0 +1,79 @@
+import { useTranslation } from 'react-i18next'
+import { useNavigate } from 'react-router'
+import { paths } from '@/app/router/paths'
+import { PageHeader, StatCard } from '@/shared/components/molecules'
+import { useToday } from '@/shared/hooks/useToday'
+import { SCORE_TEXT, scoreTone } from '@/shared/utils/attendance'
+import { greetingKey } from '@/shared/utils/greeting'
+import { FollowUpPanel } from '../components/FollowUpPanel'
+import { NextSessionCard } from '../components/NextSessionCard'
+import { TodaySessionsPanel } from '../components/TodaySessionsPanel'
+import { cohort, followUps, mentorStats, nextSession, todaySessions } from '../utils/home.mock'
+import { mentorMock } from '../utils/mentor.mock'
+
+/** Mentor home ("My day") — source: docs/ui/03-mentor-dashboard/Home.png (mock data). */
+export function MentorHomePage() {
+  const { t } = useTranslation()
+  const navigate = useNavigate()
+  const today = useToday()
+  const stats = mentorStats
+
+  return (
+    <div className="flex flex-col gap-6">
+      <PageHeader
+        title={t(greetingKey(today), { name: mentorMock.user.firstName })}
+        subtitle={t('mentor.home.subtitle', {
+          sessions: t('mentor.home.sessionsCount', { count: todaySessions.length }),
+          students: t('mentor.home.studentsCount', { count: cohort.students }),
+          cohort: cohort.name,
+        })}
+      />
+
+      <NextSessionCard
+        session={nextSession}
+        // TODO(realtime): join the session's room once the office world is live.
+        onJoin={() => void navigate(paths.mentor.office)}
+      />
+
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <StatCard
+          size="sm"
+          label={t('mentor.home.stats.presentNow')}
+          value={stats.presentNow}
+          footnote={
+            <span className="text-fg-success">
+              {t('mentor.home.stats.of', { count: stats.students })}
+            </span>
+          }
+        />
+        <StatCard
+          size="sm"
+          label={t('mentor.home.stats.lateToday')}
+          value={stats.lateToday}
+          footnote={<span className="text-fg-warning">{t('mentor.home.stats.afterGrace')}</span>}
+        />
+        <StatCard
+          size="sm"
+          label={t('mentor.home.stats.myAttendance')}
+          value={`${stats.myAttendance}%`}
+          footnote={
+            <span className={SCORE_TEXT[scoreTone(stats.myAttendance, stats.minimumAttendance)]}>
+              {t('mentor.home.stats.minimum', { percent: stats.minimumAttendance })}
+            </span>
+          }
+        />
+        <StatCard
+          size="sm"
+          label={t('mentor.home.stats.recordings')}
+          value={stats.weekRecordings}
+          footnote={<span className="text-fg-slate">{t('mentor.home.stats.uploaded')}</span>}
+        />
+      </div>
+
+      <div className="grid items-start gap-6 lg:grid-cols-2">
+        <TodaySessionsPanel sessions={todaySessions} />
+        <FollowUpPanel students={followUps} />
+      </div>
+    </div>
+  )
+}

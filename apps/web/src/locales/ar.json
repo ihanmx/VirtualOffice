@@ -1259,6 +1259,71 @@
         "work": "عملي",
         "account": "حسابي"
       }
+    },
+    "sessionWhen": "{{time}}، {{place}}",
+    "sessionState": {
+      "done": "انتهت",
+      "next": "التالية",
+      "today": "اليوم",
+      "upcoming": "قادمة"
+    },
+    "home": {
+      "subtitle": "لديك {{sessions}} اليوم و{{students}} في دفعة {{cohort}}.",
+      "sessionsCount_zero": "لا جلسات",
+      "sessionsCount_one": "جلسة واحدة",
+      "sessionsCount_two": "جلستان",
+      "sessionsCount_few": "{{count}} جلسات",
+      "sessionsCount_many": "{{count}} جلسة",
+      "sessionsCount_other": "{{count}} جلسة",
+      "studentsCount_zero": "لا طلاب",
+      "studentsCount_one": "طالب واحد",
+      "studentsCount_two": "طالبان",
+      "studentsCount_few": "{{count}} طلاب",
+      "studentsCount_many": "{{count}} طالبًا",
+      "studentsCount_other": "{{count}} طالب",
+      "nextIn_zero": "جلستك التالية تبدأ الآن",
+      "nextIn_one": "جلستك التالية بعد دقيقة",
+      "nextIn_two": "جلستك التالية بعد دقيقتين",
+      "nextIn_few": "جلستك التالية بعد {{count}} دقائق",
+      "nextIn_many": "جلستك التالية بعد {{count}} دقيقة",
+      "nextIn_other": "جلستك التالية بعد {{count}} دقيقة",
+      "nextTitle": "{{title}}، {{time}}",
+      "nextDetail_zero": "{{place}}، لا طلاب متوقعون، مهلة {{grace}} دقيقة",
+      "nextDetail_one": "{{place}}، طالب واحد متوقع، مهلة {{grace}} دقيقة",
+      "nextDetail_two": "{{place}}، طالبان متوقعان، مهلة {{grace}} دقيقة",
+      "nextDetail_few": "{{place}}، {{count}} طلاب متوقعون، مهلة {{grace}} دقيقة",
+      "nextDetail_many": "{{place}}، {{count}} طالبًا متوقعًا، مهلة {{grace}} دقيقة",
+      "nextDetail_other": "{{place}}، {{count}} طالب متوقع، مهلة {{grace}} دقيقة",
+      "join": "انضم إلى الجلسة",
+      "viewStudents": "عرض الطلاب",
+      "stats": {
+        "presentNow": "طلابك الحاضرون الآن",
+        "of": "من {{count}}",
+        "lateToday": "متأخرون اليوم",
+        "afterGrace": "بعد مهلة السماح",
+        "myAttendance": "حضورك هذا الشهر",
+        "minimum": "الحد الأدنى {{percent}}%",
+        "recordings": "تسجيلات هذا الأسبوع",
+        "uploaded": "مرفوعة إلى Drive"
+      },
+      "todaySessions": "جلسات اليوم",
+      "noSessions": "لا جلسات اليوم.",
+      "viewAll": "عرض الكل",
+      "followUp": {
+        "title": "طلاب يحتاجون متابعة",
+        "none": "الجميع على المسار الصحيح.",
+        "late": "متأخر",
+        "belowMinimum": "أقل من الحد الأدنى",
+        "underReview": "قيد المراجعة",
+        "lateDetail_zero": "لم يتأخر هذا الأسبوع",
+        "lateDetail_one": "تأخر {{minutes}} دقيقة مرة هذا الأسبوع",
+        "lateDetail_two": "تأخر {{minutes}} دقيقة مرتين هذا الأسبوع",
+        "lateDetail_few": "تأخر {{minutes}} دقيقة {{count}} مرات هذا الأسبوع",
+        "lateDetail_many": "تأخر {{minutes}} دقيقة {{count}} مرة هذا الأسبوع",
+        "lateDetail_other": "تأخر {{minutes}} دقيقة {{count}} مرة هذا الأسبوع",
+        "belowMinimumDetail": "حضور {{percent}}%، أقل من الحد الأدنى",
+        "underReviewDetail": "طلب مراجعة حضور {{date}}"
+      }
     }
   }
 }

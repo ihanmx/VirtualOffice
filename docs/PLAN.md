@@ -81,7 +81,9 @@ i18n namespaces, so both roles render the same components.
 
 - ✅ Shell: shared DashboardLayout with the mentor menu, next-session pill; OrgSwitcher and
   DriveStatusCard moved to shared
-- ⬜ Home · Virtual office · Messages · My sessions · Student attendance · Recording · My attendance ·
+- ✅ Home: next-session banner, KPIs, today’s sessions, students needing follow-up (shared clock
+  formatting, session colours and an `inverse` button variant)
+- ⬜ Virtual office · Messages · My sessions · Student attendance · Recording · My attendance ·
   Preferences (routes exist, placeholders)
 
 ### Sprint 1 — Specs (SRS §14 week 1)
