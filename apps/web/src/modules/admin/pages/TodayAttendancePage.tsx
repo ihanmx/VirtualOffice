@@ -1,35 +1,47 @@
-import { Download } from 'lucide-react'
+import { format } from 'date-fns'
 import { useCallback, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Button, Select } from '@/shared/components/atoms'
-import { CsvPreviewDialog, DatePicker, PageHeader } from '@/shared/components/molecules'
-import { AttendanceCorrectionDialog, AttendanceTable } from '@/shared/components/organisms'
+import { useAttendanceList, useCorrectAttendance } from '@/modules/attendance'
+import { useSession } from '@/modules/auth'
+import { Select } from '@/shared/components/atoms'
+import { Alert, AsyncContent, DatePicker, PageHeader } from '@/shared/components/molecules'
+import {
+  AttendanceCorrectionDialog,
+  AttendanceTable,
+  ExportButton,
+} from '@/shared/components/organisms'
 import { useToday } from '@/shared/hooks/useToday'
 import {
   ATTENDANCE_STATUSES,
-  attendanceCsvRow,
+  attendanceExportColumns,
   attendanceLabelKey,
   type AttendanceStatus,
 } from '@/shared/utils/attendance'
-import { toCsv } from '@/shared/utils/csv'
+import type { ExportDocument } from '@/shared/utils/export'
+import { formatLongDate } from '@/shared/utils/greeting'
 import { AttendanceSummary } from '../components/AttendanceSummary'
-import type { AttendanceRecord, MemberRole, TeamFilter } from '../types/admin.types'
+import type { AttendanceRecord, MemberRole, TeamFilter, TeamKey } from '../types/admin.types'
 import { ROLES, TEAM_FILTERS } from '../utils/admin.constants'
-import { attendanceRecords } from '../utils/attendance.mock'
 
 const ALL = 'all'
+const NO_RECORDS: AttendanceRecord[] = []
 
-/** Today's attendance — source: docs/ui/02-admin-dashboard/Today’s attendance.png (mock data). */
+/**
+ * Today's attendance — source: docs/ui/02-admin-dashboard/Today’s attendance.png.
+ * Rows come from the API (GET /attendance); statuses are computed by the server (SRS §5).
+ */
 export function TodayAttendancePage() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
+  const { organization } = useSession()
   const today = useToday()
-  const [records, setRecords] = useState(attendanceRecords)
   const [date, setDate] = useState(today)
   const [team, setTeam] = useState<TeamFilter>(ALL)
   const [role, setRole] = useState<MemberRole | typeof ALL>(ALL)
   const [status, setStatus] = useState<AttendanceStatus | typeof ALL>(ALL)
   const [adjusting, setAdjusting] = useState<AttendanceRecord | null>(null)
-  const [csvOpen, setCsvOpen] = useState(false)
+  const list = useAttendanceList<TeamKey>({ date: format(date, 'yyyy-MM-dd') })
+  const records = list.data ?? NO_RECORDS
+  const correction = useCorrectAttendance()
 
   const visible = useMemo(
     () =>
@@ -45,21 +57,38 @@ export function TodayAttendancePage() {
   const counts = useMemo(
     () =>
       Object.fromEntries(
-        ATTENDANCE_STATUSES.map((s) => [s, records.filter((r) => r.status === s).length]),
+        ATTENDANCE_STATUSES.map((s) => [
+          s,
+          // Not joined yet is not Absent until the session is over (SRS §5.3).
+          records.filter((r) => r.status === s && !(s === 'absent' && r.final === false)).length,
+        ]),
       ) as Record<AttendanceStatus, number>,
     [records],
   )
 
-  const csv = useMemo(
-    () =>
-      toCsv(
-        visible.map((record) => ({
-          ...attendanceCsvRow(record),
-          team: t(`admin.teams.${record.team}`),
-          disconnects: record.disconnects,
-        })),
-      ),
-    [visible, t],
+  const exportDoc = useMemo<ExportDocument<AttendanceRecord>>(
+    () => ({
+      title: t('admin.nav.attendanceToday'),
+      subtitle: formatLongDate(date, i18n.language),
+      filename: 'attendance',
+      organization: organization?.name,
+      timezone: organization?.timezone,
+      rows: visible,
+      columns: [
+        ...attendanceExportColumns(t),
+        {
+          key: 'team',
+          label: t('attendance.columns.team'),
+          value: (r) => t(`admin.teams.${r.team}`),
+        },
+        {
+          key: 'disconnects',
+          label: t('attendance.columns.disconnects'),
+          value: (r) => r.disconnects,
+        },
+      ],
+    }),
+    [visible, date, organization, t, i18n.language],
   )
 
   const teamLabel = useCallback((record: AttendanceRecord) => t(`admin.teams.${record.team}`), [t])
@@ -76,16 +105,7 @@ export function TodayAttendancePage() {
       <PageHeader
         title={t('admin.nav.attendanceToday')}
         subtitle={t('admin.attendance.subtitle')}
-        actions={
-          <Button
-            variant="neutral"
-            className="border-line-strong px-4 text-fg-slate"
-            onClick={() => setCsvOpen(true)}
-          >
-            <Download aria-hidden="true" />
-            {t('csv.export')}
-          </Button>
-        }
+        actions={<ExportButton document={exportDoc} />}
       />
 
       <AttendanceSummary counts={counts} />
@@ -133,16 +153,29 @@ export function TodayAttendancePage() {
           />
         </div>
 
-        <AttendanceTable
-          label={t('admin.nav.attendanceToday')}
-          records={visible}
-          teamLabel={teamLabel}
-          detailed
-          action={adjust}
-        />
+        {correction.isError && (
+          <Alert tone="error" className="mb-4">
+            {correction.error.message}
+          </Alert>
+        )}
+
+        <AsyncContent
+          isPending={list.isPending}
+          isError={list.isError}
+          onRetry={() => void list.refetch()}
+          loadingLabel={t('attendance.loading')}
+          errorMessage={t('attendance.loadFailed')}
+        >
+          <AttendanceTable
+            label={t('admin.nav.attendanceToday')}
+            records={visible}
+            teamLabel={teamLabel}
+            detailed
+            action={adjust}
+          />
+        </AsyncContent>
       </section>
 
-      <CsvPreviewDialog open={csvOpen} onOpenChange={setCsvOpen} csv={csv} />
       {adjusting && (
         <AttendanceCorrectionDialog
           status={adjusting.status}
@@ -150,12 +183,9 @@ export function TodayAttendancePage() {
           description={t('admin.attendance.adjustDialog.description')}
           submitLabel={t('common.save')}
           onClose={() => setAdjusting(null)}
-          onSubmit={({ status: next }) => {
-            // TODO(api): send the correction + reason (audit log) when the backend exists.
-            setRecords((current) =>
-              current.map((r) => (r.id === adjusting.id ? { ...r, status: next } : r)),
-            )
+          onSubmit={({ status: next, reason }) => {
             setAdjusting(null)
+            correction.mutate({ id: adjusting.id, status: next, reason })
           }}
         />
       )}

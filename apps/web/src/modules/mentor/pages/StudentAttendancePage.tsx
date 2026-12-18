@@ -1,22 +1,32 @@
-import { Download } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Button } from '@/shared/components/atoms'
-import { CsvPreviewDialog, PageHeader, StatCard } from '@/shared/components/molecules'
-import { AttendanceCorrectionDialog, AttendanceTable } from '@/shared/components/organisms'
+import { useAttendanceList } from '@/modules/attendance'
+import { useSession } from '@/modules/auth'
+import { AsyncContent, PageHeader, StatCard } from '@/shared/components/molecules'
+import {
+  AttendanceCorrectionDialog,
+  AttendanceTable,
+  ExportButton,
+} from '@/shared/components/organisms'
 import type { AttendanceRecord } from '@/shared/types/attendance'
-import { attendanceCsvRow } from '@/shared/utils/attendance'
-import { toCsv } from '@/shared/utils/csv'
+import { attendanceExportColumns } from '@/shared/utils/attendance'
+import type { ExportDocument } from '@/shared/utils/export'
 import { formatMinutes } from '@/shared/utils/duration'
 import { cohort } from '../utils/home.mock'
-import { studentAttendance } from '../utils/studentAttendance.mock'
 
-/** Students' attendance — source: docs/ui/03-mentor-dashboard/Student attendance.png (mock data). */
+/**
+ * Students' attendance — source: docs/ui/03-mentor-dashboard/Student attendance.png.
+ * The mentor's cohort today, from the API (GET /attendance); statuses are computed by the server.
+ */
+const NO_RECORDS: AttendanceRecord[] = []
+
 export function StudentAttendancePage() {
   const { t } = useTranslation()
+  const { organization } = useSession()
   const [requesting, setRequesting] = useState<AttendanceRecord | null>(null)
-  const [csvOpen, setCsvOpen] = useState(false)
-  const records = studentAttendance
+  // TODO(api): the cohort comes from the mentor's assignment; the mock mentor teaches Frontend.
+  const list = useAttendanceList({ role: 'student', team: 'frontend' })
+  const records = list.data ?? NO_RECORDS
 
   const stats = useMemo(() => {
     const count = (...statuses: AttendanceRecord['status'][]) =>
@@ -25,10 +35,23 @@ export function StudentAttendancePage() {
     const avg = connected.length
       ? Math.round(connected.reduce((sum, r) => sum + r.connectedMin, 0) / connected.length)
       : 0
-    return { present: count('onTime', 'late'), late: count('late'), absent: count('absent'), avg }
+    // Not joined yet is not Absent until the session is over (SRS §5.3).
+    const absent = records.filter((r) => r.status === 'absent' && r.final !== false).length
+    return { present: count('onTime', 'late'), late: count('late'), absent, avg }
   }, [records])
 
-  const csv = useMemo(() => toCsv(records.map(attendanceCsvRow)), [records])
+  const exportDoc = useMemo<ExportDocument<AttendanceRecord>>(
+    () => ({
+      title: t('mentor.attendance.title'),
+      subtitle: t('mentor.attendance.subtitle', { cohort: cohort.name }),
+      filename: 'student-attendance',
+      organization: organization?.name,
+      timezone: organization?.timezone,
+      rows: records,
+      columns: attendanceExportColumns(t, t('roles.student')),
+    }),
+    [records, organization, t],
+  )
 
   const requestEdit = useMemo(
     () => ({
@@ -43,16 +66,7 @@ export function StudentAttendancePage() {
       <PageHeader
         title={t('mentor.attendance.title')}
         subtitle={t('mentor.attendance.subtitle', { cohort: cohort.name })}
-        actions={
-          <Button
-            variant="neutral"
-            className="border-line-strong px-4 text-fg-slate"
-            onClick={() => setCsvOpen(true)}
-          >
-            <Download aria-hidden="true" />
-            {t('csv.export')}
-          </Button>
-        }
+        actions={<ExportButton document={exportDoc} />}
       />
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -88,16 +102,23 @@ export function StudentAttendancePage() {
       </div>
 
       <section className="rounded-24 border border-line-strong bg-surface p-4 sm:p-5">
-        <AttendanceTable
-          label={t('mentor.attendance.title')}
-          memberHeader={t('roles.student')}
-          records={records}
-          action={requestEdit}
-          variant="lines"
-        />
+        <AsyncContent
+          isPending={list.isPending}
+          isError={list.isError}
+          onRetry={() => void list.refetch()}
+          loadingLabel={t('attendance.loading')}
+          errorMessage={t('attendance.loadFailed')}
+        >
+          <AttendanceTable
+            label={t('mentor.attendance.title')}
+            memberHeader={t('roles.student')}
+            records={records}
+            action={requestEdit}
+            variant="lines"
+          />
+        </AsyncContent>
       </section>
 
-      <CsvPreviewDialog open={csvOpen} onOpenChange={setCsvOpen} csv={csv} />
       {requesting && (
         <AttendanceCorrectionDialog
           status={requesting.status}

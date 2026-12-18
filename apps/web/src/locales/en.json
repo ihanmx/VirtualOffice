@@ -698,7 +698,8 @@
     "close": "Close",
     "save": "Save",
     "minutes": "{{count}} min",
-    "hours": "{{count}}h"
+    "hours": "{{count}}h",
+    "retry": "Try again"
   },
   "dashboard": {
     "navLabel": "Dashboard navigation",
@@ -910,7 +911,6 @@
     "students": {
       "subtitle": "Finished recordings upload to Google Drive automatically.",
       "invite": "Invite students",
-      "csv": "CSV export",
       "search": "Search students",
       "stats": {
         "total": "Total students",
@@ -1117,14 +1117,25 @@
       "connected": "{{title}}, connected {{duration}}",
       "noJoin": "{{title}}, no join"
     },
-    "reviewRequested": "Review request sent"
+    "reviewRequested": "Review request sent",
+    "notJoinedYet": "Not joined yet",
+    "correctedBy": "Corrected by {{name}}",
+    "loading": "Loading attendance…",
+    "loadFailed": "We couldn’t load attendance.",
+    "tracker": {
+      "joining": "Connecting attendance…",
+      "counting": "Attendance is counting",
+      "waiting": "Counted in another tab",
+      "notScheduled": "No session to count now",
+      "offline": "Offline — reconnecting"
+    }
   },
   "csv": {
-    "export": "Export CSV",
     "title": "CSV ready",
     "description": "Copy it into a spreadsheet. Respects your role and timezone.",
     "copy": "Copy CSV",
-    "copied": "Copied"
+    "copied": "Copied",
+    "download": "Download CSV"
   },
   "schedule": {
     "grace": "{{count}} min grace",
@@ -1419,5 +1430,16 @@
     "nextTitle": "{{title}}, {{time}}",
     "nextIn_one": "Your next session, in {{count}} min",
     "nextIn_other": "Your next session, in {{count}} min"
+  },
+  "export": {
+    "button": "Export",
+    "csv": "CSV (spreadsheet)",
+    "pdf": "PDF (print or save)",
+    "timezone": "Times in {{timezone}}",
+    "generatedAt": "Generated {{date}}",
+    "rows_one": "{{count}} row",
+    "rows_other": "{{count}} rows",
+    "date": "Date",
+    "mobile": "Mobile"
   }
 }

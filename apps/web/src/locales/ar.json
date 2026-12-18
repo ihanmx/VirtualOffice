@@ -688,7 +688,8 @@
     "close": "إغلاق",
     "save": "حفظ",
     "minutes": "{{count}} دقيقة",
-    "hours": "{{count}} س"
+    "hours": "{{count}} س",
+    "retry": "حاول مرة أخرى"
   },
   "dashboard": {
     "navLabel": "تنقل لوحة التحكم",
@@ -900,7 +901,6 @@
     "students": {
       "subtitle": "تُرفع التسجيلات المكتملة إلى Google Drive تلقائيًا.",
       "invite": "دعوة طلاب",
-      "csv": "تصدير CSV",
       "search": "ابحث عن طالب",
       "stats": {
         "total": "إجمالي الطلاب",
@@ -1119,14 +1119,25 @@
       "connected": "{{title}}، متصل {{duration}}",
       "noJoin": "{{title}}، لم يدخل"
     },
-    "reviewRequested": "أُرسل طلب المراجعة"
+    "reviewRequested": "أُرسل طلب المراجعة",
+    "notJoinedYet": "لم ينضم بعد",
+    "correctedBy": "عدّله {{name}}",
+    "loading": "جارٍ تحميل الحضور…",
+    "loadFailed": "تعذّر تحميل الحضور.",
+    "tracker": {
+      "joining": "جارٍ ربط الحضور…",
+      "counting": "يتم احتساب الحضور",
+      "waiting": "يُحتسب في تبويب آخر",
+      "notScheduled": "لا توجد جلسة لاحتسابها الآن",
+      "offline": "غير متصل — جارٍ إعادة الاتصال"
+    }
   },
   "csv": {
-    "export": "تصدير CSV",
     "title": "ملف CSV جاهز",
     "description": "انسخه إلى جدول بيانات. يراعي دورك ومنطقتك الزمنية.",
     "copy": "نسخ CSV",
-    "copied": "تم النسخ"
+    "copied": "تم النسخ",
+    "download": "تنزيل CSV"
   },
   "schedule": {
     "grace": "مهلة {{count}} دقيقة",
@@ -1449,5 +1460,20 @@
     "nextIn_few": "جلستك التالية بعد {{count}} دقائق",
     "nextIn_many": "جلستك التالية بعد {{count}} دقيقة",
     "nextIn_other": "جلستك التالية بعد {{count}} دقيقة"
+  },
+  "export": {
+    "button": "تصدير",
+    "csv": "CSV (جدول بيانات)",
+    "pdf": "PDF (طباعة أو حفظ)",
+    "timezone": "الأوقات بتوقيت {{timezone}}",
+    "generatedAt": "أُنشئ في {{date}}",
+    "rows_zero": "لا صفوف",
+    "rows_one": "صف واحد",
+    "rows_two": "صفان",
+    "rows_few": "{{count}} صفوف",
+    "rows_many": "{{count}} صفًا",
+    "rows_other": "{{count}} صف",
+    "date": "التاريخ",
+    "mobile": "الجوال"
   }
 }

@@ -1,8 +1,14 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useSession } from '@/modules/auth'
 import { Button } from '@/shared/components/atoms'
 import { PageHeader, SegmentedControl, StatCard } from '@/shared/components/molecules'
-import { AttendanceMonthCard, RecentSessionsPanel } from '@/shared/components/organisms'
+import {
+  AttendanceMonthCard,
+  ExportButton,
+  RecentSessionsPanel,
+} from '@/shared/components/organisms'
+import { monthAttendanceDocument } from '@/shared/utils/attendance'
 import { RequestReviewDialog } from '../components/RequestReviewDialog'
 import type { AttendanceMonth } from '../types/student.types'
 import { attendanceByMonth, recentSessions } from '../utils/attendance.mock'
@@ -11,11 +17,24 @@ const MONTHS: AttendanceMonth[] = ['thisMonth', 'lastMonth']
 
 /** The student's own attendance — source: docs/ui/04-student-dashboard/My schedules-1.png (mock data). */
 export function MyAttendancePage() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
+  const { organization } = useSession()
   const [period, setPeriod] = useState<AttendanceMonth>('thisMonth')
   const [requesting, setRequesting] = useState(false)
   const [sessions, setSessions] = useState(recentSessions)
   const { month, days, stats } = attendanceByMonth[period]
+  const exportDoc = useMemo(
+    () =>
+      monthAttendanceDocument({
+        t,
+        locale: i18n.language,
+        title: t('dashboard.nav.myAttendance'),
+        month,
+        days,
+        organization,
+      }),
+    [t, i18n.language, month, days, organization],
+  )
 
   const counts = [
     ['onTime', stats.onTime],
@@ -42,6 +61,7 @@ export function MyAttendancePage() {
             <Button size="md" className="px-4 text-body-1" onClick={() => setRequesting(true)}>
               {t('student.attendance.requestReview')}
             </Button>
+            <ExportButton document={exportDoc} className="h-10 px-3 text-body-2" />
             <SegmentedControl
               label={t('student.attendance.month')}
               value={period}

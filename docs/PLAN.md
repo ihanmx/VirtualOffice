@@ -132,14 +132,14 @@ Built on the mentor and admin pieces in `shared/`; the student module only holds
 ### Sprint 3 — Schedules & attendance events (SRS §5)
 
 - ⬜ `schedules` module: recurring rules, one-off sessions, grace, breaks, exceptions, holidays
-- ⬜ Attendance event client: join/heartbeat/leave signalling (server-confirmed)
-- ⬜ Display lateness/status computed by server: On Time, Late, Absent, Partial, Excused, Pending Review
+- ✅ Attendance event client: join/heartbeat/leave while in the office, one tab counts (Web Locks), offline/online handled (`modules/attendance`, contract `api/attendance-contract.md`, mock engine tested against SRS §13.1)
+- ✅ Display lateness/status computed by server: On Time, Late, Absent, Partial, Excused, Pending Review; "Not joined yet" until the session is final (Today's attendance, mentor Student attendance)
 
 ### Sprint 4 — Dashboard, reports, CSV (SRS §6)
 
 - ⬜ `dashboard` module: today counts, connected time, punctuality, exceptions, filters
-- ⬜ `reports` module: mentor/student reports, trends, session detail, CSV export
-- ⬜ `attendance` corrections with mandatory reason (audited server-side)
+- 🟨 `reports` module: mentor/student reports, trends, session detail (mock); CSV + PDF export done (shared `ExportButton`, see SERVICES_PLAN §4)
+- ✅ `attendance` corrections with mandatory reason through `PATCH /attendance/{id}` (audit log is server-side)
 
 ### Sprint 5 — 2D world (SRS §7 FR-VO-01..03, 06)
 

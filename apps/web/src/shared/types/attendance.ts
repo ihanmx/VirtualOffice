@@ -20,6 +20,13 @@ export interface AttendanceRecord<Team extends string = string> {
   scheduledMin: number
   disconnects: number
   status: AttendanceStatus
+  /**
+   * False while the session (plus its verification window) is still running: "Absent" then means
+   * "not joined yet" (SRS §5.3). Missing = final.
+   */
+  final?: boolean
+  /** Set when an admin changed the status (SRS §5.2 manual adjustment). */
+  correction?: { reason: string; by: string }
 }
 
 /** A final result for one of your own session days. */
