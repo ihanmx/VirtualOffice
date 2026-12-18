@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { paths } from '@/app/router/paths'
 import { useDashboardAccount } from '@/modules/auth'
+import { NotificationsBell } from '@/modules/notifications'
 import { TopbarPill } from '@/shared/components/molecules'
 import { MemberDashboardLayout } from '@/shared/components/templates'
 import { studentMock } from '../../utils/student.mock'
@@ -17,7 +18,7 @@ export function StudentLayout() {
       account={account}
       driveFolder={studentMock.driveFolder}
       officePath={paths.student.office}
-      notifications={studentMock.notifications}
+      notifications={<NotificationsBell />}
       status={
         <TopbarPill tone="warning">
           {t('student.sessionStartsIn', { count: studentMock.nextSessionInMin })}

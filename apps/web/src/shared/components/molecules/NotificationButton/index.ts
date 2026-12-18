@@ -1,1 +1,1 @@
-export { NotificationButton } from './NotificationButton'
+export { NotificationButton, type NotificationButtonProps } from './NotificationButton'

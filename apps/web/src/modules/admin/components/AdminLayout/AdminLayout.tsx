@@ -3,10 +3,10 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { paths } from '@/app/router/paths'
 import { useDashboardAccount } from '@/modules/auth'
+import { NotificationsBell } from '@/modules/notifications'
 import { buttonVariants } from '@/shared/components/atoms'
 import {
   DriveStatusCard,
-  NotificationButton,
   OrgSwitcher,
   SearchField,
   SidebarAccount,
@@ -58,7 +58,7 @@ export function AdminLayout() {
             {t('dashboard.enterOffice')}
           </Link>
           <ThemeToggle />
-          <NotificationButton unread={adminMock.notifications} />
+          <NotificationsBell />
           <UserChip name={user.name} caption={user.role} className="hidden md:flex" />
         </>
       }

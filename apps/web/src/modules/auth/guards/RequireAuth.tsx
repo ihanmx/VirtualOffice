@@ -3,6 +3,7 @@ import { useEffect } from 'react'
 import { Navigate, Outlet, useLocation } from 'react-router'
 import { paths } from '@/app/router/paths'
 import { organizationContext, UNAUTHORIZED_EVENT } from '@/services/api'
+import { realtime } from '@/services/realtime'
 import { authKeys } from '../api/auth.api'
 import { SessionStatusScreen } from '../components/SessionStatusScreen'
 import { useSession } from '../hooks/useSession'
@@ -22,6 +23,13 @@ export function RequireAuth() {
     window.addEventListener(UNAUTHORIZED_EVENT, signOut)
     return () => window.removeEventListener(UNAUTHORIZED_EVENT, signOut)
   }, [queryClient])
+
+  // One realtime connection while signed in (attendance updates, notifications…).
+  useEffect(() => {
+    if (status !== 'authenticated') return
+    realtime.connect()
+    return () => realtime.disconnect()
+  }, [status])
 
   // Keep the request header on an organization the user really belongs to.
   useEffect(() => {

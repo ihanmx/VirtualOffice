@@ -162,6 +162,12 @@ Built on the mentor and admin pieces in `shared/`; the student module only holds
 - ⬜ Cross-tenant and permission E2E tests, load tests, monitoring, backups
 - ⬜ Pilot checklist
 
+### Realtime & notifications (services plan, service 8)
+
+- ✅ One Reverb connection (laravel-echo + pusher-js) while signed in; private channels authorized by the API
+- ✅ Live attendance lists (`attendance.updated`), polling only while disconnected
+- ✅ Notifications bell: list, mark read / all read, live push, opt-in desktop alerts (contract `api/realtime-contract.md`)
+
 ### Later (P1/P2)
 
 - DMs & channels, custom avatars/furniture/themes, Google Calendar, billing & plans, AI summaries.

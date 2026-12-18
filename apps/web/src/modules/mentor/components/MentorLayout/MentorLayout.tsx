@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { paths } from '@/app/router/paths'
 import { useDashboardAccount } from '@/modules/auth'
+import { NotificationsBell } from '@/modules/notifications'
 import { TopbarPill } from '@/shared/components/molecules'
 import { MemberDashboardLayout } from '@/shared/components/templates'
 import { formatClock } from '@/shared/utils/dates'
@@ -18,7 +19,7 @@ export function MentorLayout() {
       account={account}
       driveFolder={mentorMock.driveFolder}
       officePath={paths.mentor.office}
-      notifications={mentorMock.notifications}
+      notifications={<NotificationsBell />}
       status={
         <TopbarPill>
           {t('mentor.yourSession', {

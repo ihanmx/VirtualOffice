@@ -115,15 +115,21 @@ export function recordEvent(
   userId: string,
   type: AttendanceEvent['type'],
   now: number,
-): { start: number; end: number } | null {
+): { start: number; end: number; firstJoin: boolean; countedLatenessMin: number } | null {
   if (!liveMember(userId, organizationId)) return null
   return withDay(organizationId, today(organizationId, now), (day) => {
     const live = ensureLive(day, now)
     if (now < live.start - HOUR || now > live.end) return null
-    ;(day.events[userId] ??= []).push({ type, at: now })
-    return live
+    const events = (day.events[userId] ??= [])
+    const firstJoin = type === 'join' && !events.some((event) => event.type === 'join')
+    events.push({ type, at: now })
+    const rawMin = Math.max(0, Math.floor((now - live.start) / 60_000))
+    return { ...live, firstJoin, countedLatenessMin: Math.max(0, rawMin - DEFAULT_POLICY.graceMin) }
   })
 }
+
+/** The session title of a live member (for notifications). */
+export const LIVE_SESSION_TITLE = 'Frontend cohort'
 
 export function hasJoined(organizationId: string, userId: string, now: number): boolean {
   return withDay(organizationId, today(organizationId, now), (day) =>

@@ -8,5 +8,4 @@ export const studentMock = {
   /** Minutes until the student's next session starts. */
   nextSessionInMin: 12,
   unreadMessages: 1,
-  notifications: 1,
 }

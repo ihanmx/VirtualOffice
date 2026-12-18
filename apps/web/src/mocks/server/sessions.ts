@@ -29,11 +29,30 @@ function randomToken(): string {
 }
 
 export const mockServer = {
-  /* ---- Cookie mode: one session per browser (Sanctum SPA) ---- */
-  sessionUserId: (): string | null => read<string | null>(KEYS.session, null),
-  startSession: (userId: string) => write(KEYS.session, userId),
-  endSession: () => write(KEYS.session, null),
-
+  /*
+   * ---- Cookie mode (Sanctum SPA) ----
+   * Like a session cookie, a new tab starts with the browser's current sign-in. Unlike a cookie,
+   * each tab then keeps its own (sessionStorage), so one browser can play several people at once —
+   * e.g. sign in as the admin in one tab and the student in another and watch updates live.
+   */
+  sessionUserId(): string | null {
+    let id = window.sessionStorage.getItem(KEYS.session)
+    if (id === null) {
+      id = read<string | null>(KEYS.session, null)
+      if (id) window.sessionStorage.setItem(KEYS.session, id)
+    }
+    return id
+  },
+  startSession(userId: string) {
+    window.sessionStorage.setItem(KEYS.session, userId)
+    write(KEYS.session, userId)
+  },
+  endSession() {
+    if (read<string | null>(KEYS.session, null) === window.sessionStorage.getItem(KEYS.session)) {
+      write(KEYS.session, null)
+    }
+    window.sessionStorage.removeItem(KEYS.session)
+  },
   /** Like `GET /sanctum/csrf-cookie`: a new token, also set as the readable XSRF-TOKEN cookie. */
   issueCsrf(): string {
     const token = randomToken()

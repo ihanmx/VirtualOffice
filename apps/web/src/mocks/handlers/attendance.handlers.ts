@@ -1,16 +1,20 @@
 import { http } from 'msw'
+import { mockAccounts } from '../server/accounts'
 import { env } from '@/config/env'
 import { ATTENDANCE_STATUSES, type AttendanceStatus } from '@/shared/utils/attendance'
 import { DEFAULT_POLICY } from '../server/attendance/engine'
 import {
   correctAttendance,
   hasJoined,
+  LIVE_SESSION_TITLE,
   listAttendance,
   recordEvent,
   today,
 } from '../server/attendance/store'
 import { reply } from '../server/cors'
 import { currentMembership } from '../server/currentUser'
+import { mockNotifications } from '../server/notifications'
+import { channels, mockRealtime } from '../server/realtime'
 
 /**
  * MOCK BACKEND — attendance endpoints of docs/api/attendance-contract.md.
@@ -19,6 +23,20 @@ import { currentMembership } from '../server/currentUser'
 
 const api = (path: string) => `${env.apiBaseUrl}${path}`
 
+/** `broadcast(new AttendanceUpdated($date))` on the organization's channel. */
+function announce(organizationId: string, now: number): void {
+  mockRealtime.publish({
+    channel: channels.attendance(organizationId),
+    event: 'attendance.updated',
+    data: { date: today(organizationId, now) },
+  })
+}
+
+const adminsOf = (organizationId: string) =>
+  mockAccounts.filter((a) =>
+    a.memberships.some((m) => m.organizationId === organizationId && m.role === 'org_admin'),
+  )
+
 const forbidden = (request: Request) =>
   reply(request, { message: 'You are not a member of this organization.' }, 403)
 
@@ -26,7 +44,29 @@ export const attendanceHandlers = [
   http.post(api('/attendance/join'), ({ request }) => {
     const caller = currentMembership(request)
     if (!caller) return forbidden(request)
-    const session = recordEvent(caller.organizationId, caller.account.id, 'join', Date.now())
+    const now = Date.now()
+    const session = recordEvent(caller.organizationId, caller.account.id, 'join', now)
+    if (session) {
+      announce(caller.organizationId, now)
+      // Lateness alerts (SRS §6.3): to the member, and to the organization's admins.
+      if (session.firstJoin && session.countedLatenessMin > 0) {
+        const minutes = session.countedLatenessMin
+        mockNotifications.notify(
+          caller.account.id,
+          'attendance.late',
+          { session: LIVE_SESSION_TITLE, minutes },
+          now,
+        )
+        for (const admin of adminsOf(caller.organizationId)) {
+          mockNotifications.notify(
+            admin.id,
+            'attendance.member_late',
+            { member: caller.account.name, minutes },
+            now,
+          )
+        }
+      }
+    }
     return reply(request, {
       data: {
         tracking: session !== null,
@@ -54,7 +94,10 @@ export const attendanceHandlers = [
   http.post(api('/attendance/leave'), ({ request }) => {
     const caller = currentMembership(request)
     if (!caller) return forbidden(request)
-    recordEvent(caller.organizationId, caller.account.id, 'leave', Date.now())
+    const now = Date.now()
+    if (recordEvent(caller.organizationId, caller.account.id, 'leave', now)) {
+      announce(caller.organizationId, now)
+    }
     return reply(request, null, 204)
   }),
 
@@ -101,6 +144,16 @@ export const attendanceHandlers = [
       Date.now(),
     )
     if (!row) return reply(request, { message: 'Attendance record not found.' }, 404)
+    announce(caller.organizationId, Date.now())
+    // Tell the member when they have an account (the live demo rows).
+    if (mockAccounts.some((a) => a.id === row.member.id)) {
+      mockNotifications.notify(
+        row.member.id,
+        'attendance.corrected',
+        { status: row.status, reason, by: caller.account.name },
+        Date.now(),
+      )
+    }
     return reply(request, { data: row })
   }),
 ]

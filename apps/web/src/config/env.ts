@@ -14,6 +14,13 @@ const envSchema = z.object({
   VITE_AUTH_MODE: z.enum(['cookie', 'token']).default('cookie'),
   /** Cookie mode: endpoint that sets the CSRF cookie. Default: `<API origin>/sanctum/csrf-cookie`. */
   VITE_CSRF_COOKIE_URL: z.url().optional(),
+  /** Laravel Reverb (WebSocket server, Pusher protocol) — docs/api/realtime-contract.md. */
+  VITE_REVERB_APP_KEY: z.string().min(1).default('cirvo-local'),
+  VITE_REVERB_HOST: z.string().min(1).default('localhost'),
+  VITE_REVERB_PORT: z.coerce.number().int().positive().default(8080),
+  VITE_REVERB_SCHEME: z.enum(['http', 'https']).default('http'),
+  /** Private channel authorization. Default: `<API origin>/broadcasting/auth`. */
+  VITE_BROADCAST_AUTH_URL: z.url().optional(),
 })
 
 const parsed = envSchema.safeParse(import.meta.env)
@@ -35,5 +42,14 @@ export const env = Object.freeze({
   csrfCookieUrl:
     parsed.data.VITE_CSRF_COOKIE_URL ??
     `${new URL(parsed.data.VITE_API_BASE_URL).origin}/sanctum/csrf-cookie`,
+  reverb: {
+    key: parsed.data.VITE_REVERB_APP_KEY,
+    host: parsed.data.VITE_REVERB_HOST,
+    port: parsed.data.VITE_REVERB_PORT,
+    tls: parsed.data.VITE_REVERB_SCHEME === 'https',
+  },
+  broadcastAuthUrl:
+    parsed.data.VITE_BROADCAST_AUTH_URL ??
+    `${new URL(parsed.data.VITE_API_BASE_URL).origin}/broadcasting/auth`,
   isDev: import.meta.env.DEV,
 })

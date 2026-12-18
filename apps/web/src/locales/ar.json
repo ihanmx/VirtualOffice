@@ -1475,5 +1475,41 @@
     "rows_other": "{{count}} صف",
     "date": "التاريخ",
     "mobile": "الجوال"
+  },
+  "notifications": {
+    "title": "الإشعارات",
+    "markAllRead": "تعليم الكل كمقروء",
+    "empty": "لا جديد.",
+    "unread": "غير مقروء",
+    "loading": "جارٍ تحميل الإشعارات…",
+    "loadFailed": "تعذّر تحميل إشعاراتك.",
+    "enableDesktop": "تفعيل تنبيهات سطح المكتب",
+    "generic": "إشعار جديد",
+    "kinds": {
+      "attendance_late": {
+        "title": "تأخرت {{minutes}} د",
+        "body": "{{session}} — محسوب بعد فترة السماح."
+      },
+      "attendance_member_late": {
+        "title": "{{member}} متأخر {{minutes}} د",
+        "body": "تنبيه تأخير من حضور اليوم."
+      },
+      "attendance_corrected": {
+        "title": "تم تغيير حضورك إلى {{status}}",
+        "body": "{{by}}: «{{reason}}»"
+      },
+      "attendance_review_requested": {
+        "title": "طلب {{member}} مراجعة الحضور",
+        "body": "{{session}}"
+      },
+      "recording_upload_failed": {
+        "title": "فشل رفع التسجيل",
+        "body": "{{recording}} — أعد المحاولة من التسجيلات."
+      },
+      "schedule_changed": {
+        "title": "تغيّر موعد {{session}}",
+        "body": "أصبح يوم {{day}}. راجع جدولك."
+      }
+    }
   }
 }
