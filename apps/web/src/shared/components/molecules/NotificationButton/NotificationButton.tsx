@@ -1,12 +1,17 @@
 import { Bell } from 'lucide-react'
+import type { ComponentProps } from 'react'
 import { useTranslation } from 'react-i18next'
 import { IconButton } from '../../atoms'
 
-/** Bell icon with a red dot when there is something unread. */
-export function NotificationButton({ unread = 0 }: { unread?: number }) {
+export interface NotificationButtonProps extends Omit<ComponentProps<'button'>, 'aria-label'> {
+  unread?: number
+}
+
+/** Bell icon with a red dot when there is something unread. Props pass through (menu trigger). */
+export function NotificationButton({ unread = 0, ...props }: NotificationButtonProps) {
   const { t } = useTranslation()
   return (
-    <IconButton aria-label={t('common.notifications', { count: unread })}>
+    <IconButton aria-label={t('common.notifications', { count: unread })} {...props}>
       <Bell aria-hidden="true" />
       {unread > 0 && (
         <span

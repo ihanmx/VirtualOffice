@@ -60,7 +60,6 @@ export const adminMock = {
   driveFolder: 'Cirvo Recordings / Mentorship HQ',
   unreadMessages: 3,
   pendingReviews: 4,
-  notifications: 2,
   stats,
   attendanceByDate: {
     today: {

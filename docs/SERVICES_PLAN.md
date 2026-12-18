@@ -98,7 +98,7 @@ The product's differentiator (SRS §2.4); the dashboards already display its res
 **✅ Done against the mock.** Contract: [api/attendance-contract.md](api/attendance-contract.md).
 Built differently from the bullets above: the client sends only join / heartbeat / leave (the
 server derives disconnect and reconnect from gaps); one tab counts through the Web Locks API;
-the lists refresh every 15 s until the realtime channel (step 3 in the order, service 8) replaces it.
+the lists refresh live over the realtime channel (service 8), polling every 15 s only while disconnected.
 The mentor and student **My attendance** pages still use mock data (their endpoint comes later).
 
 **Manual test — pending.** Accounts in `docs/api/auth-contract.md` §6. The demo accounts Omar,
@@ -204,6 +204,27 @@ attendance pages. Invoice PDFs stay `TODO(api)` (they come from the billing prov
 - Browser notifications (Notification API) only after the user opts in.
 - Email summaries and their schedule are server-side (Laravel mail + queue); the frontend keeps the
   existing "Email schedule" settings.
+
+**✅ Done against the mock, with the realtime foundation (service 1).** Contract:
+[api/realtime-contract.md](api/realtime-contract.md). `services/realtime` (laravel-echo + pusher-js →
+Reverb), `shared/hooks/useRealtime`, `modules/notifications` (bell). Attendance lists update live
+(polling only while disconnected). MSW mocks Reverb's Pusher protocol; events reach the other tabs of
+the browser through a BroadcastChannel. Email summaries remain server-side.
+
+**Manual test — pending.** One browser, two tabs (each tab can be a different person in the mock;
+a new tab starts with the current sign-in — use the sidebar sign-out to switch person):
+
+- ⬜ Tab A: admin (`1001234561`) → Today's attendance; bell shows 2 unread; console
+  `voMock.attendance.startSessionMinutesAgo(15)`
+- ⬜ Tab B: sign out, student (`1001234563`) → Office ("Attendance is counting")
+- ⬜ Tab A, without reloading: Nour's row turns **Late** within a second; bell gets
+  "Nour Khalil is 5 min late"
+- ⬜ Tab B bell: "You were 5 min late"
+- ⬜ Tab A: Adjust Nour → Excused + reason; Tab B bell: "Your attendance was changed to Excused"
+- ⬜ Mark one / Mark all as read; reload → stays read
+- ⬜ "Turn on desktop alerts" → allow; switch away from tab B, trigger a correction in tab A → a
+  desktop alert appears
+- ⬜ Arabic: notification texts and times ("منذ ساعتين") translated
 
 ### 9 · Live chat: channels & direct messages (P1)
 

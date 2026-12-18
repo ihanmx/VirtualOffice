@@ -6,7 +6,6 @@ import type { NavGroup } from '@/shared/types/navigation'
 import { buttonVariants } from '../../atoms'
 import {
   DriveStatusCard,
-  NotificationButton,
   OrgSwitcher,
   SidebarAccount,
   ThemeToggle,
@@ -31,7 +30,8 @@ export interface MemberDashboardLayoutProps {
   driveFolder: string
   /** Where "Enter office" goes. */
   officePath: string
-  notifications: number
+  /** The notifications bell (module component). */
+  notifications: ReactNode
   /** Top bar status before "Enter office", e.g. a TopbarPill. */
   status?: ReactNode
 }
@@ -78,7 +78,7 @@ export function MemberDashboardLayout({
             {t('dashboard.enterOffice')}
           </Link>
           <ThemeToggle />
-          <NotificationButton unread={notifications} />
+          {notifications}
           <UserChip name={user.name} caption={user.role} className="hidden md:flex" />
         </>
       }

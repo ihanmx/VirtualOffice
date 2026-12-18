@@ -9,5 +9,4 @@ export const mentorMock = {
   nextSessionAt: '18:00',
   unreadMessages: 2,
   pendingRequests: 2,
-  notifications: 1,
 }

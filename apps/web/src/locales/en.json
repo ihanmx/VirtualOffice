@@ -1441,5 +1441,41 @@
     "rows_other": "{{count}} rows",
     "date": "Date",
     "mobile": "Mobile"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "markAllRead": "Mark all as read",
+    "empty": "You’re all caught up.",
+    "unread": "unread",
+    "loading": "Loading notifications…",
+    "loadFailed": "We couldn’t load your notifications.",
+    "enableDesktop": "Turn on desktop alerts",
+    "generic": "New notification",
+    "kinds": {
+      "attendance_late": {
+        "title": "You were {{minutes}} min late",
+        "body": "{{session}} — counted after the grace period."
+      },
+      "attendance_member_late": {
+        "title": "{{member}} is {{minutes}} min late",
+        "body": "Lateness alert from today’s attendance."
+      },
+      "attendance_corrected": {
+        "title": "Your attendance was changed to {{status}}",
+        "body": "{{by}}: “{{reason}}”"
+      },
+      "attendance_review_requested": {
+        "title": "{{member}} asked for an attendance review",
+        "body": "{{session}}"
+      },
+      "recording_upload_failed": {
+        "title": "Recording upload failed",
+        "body": "{{recording}} — retry it from Recording."
+      },
+      "schedule_changed": {
+        "title": "{{session}} moved",
+        "body": "Now on {{day}}. Check My schedule."
+      }
+    }
   }
 }
