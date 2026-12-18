@@ -61,6 +61,21 @@ depends on it.
 
 Contract for the backend team: [api/auth-contract.md](api/auth-contract.md).
 
+**Manual test — pending (to do by the product owner).** Run `npm run dev` in `apps/web`, sign in
+with country Egypt (+20), password `password123` (accounts in the contract, §6):
+
+- ⬜ Signed out, open `/admin` → sign-in page; sign in as the student (`1001234563`) → `/student`
+- ⬜ As the student, type `/admin` → back to `/student`; refresh → still signed in
+- ⬜ Wrong password and unknown phone show the same message; 5 wrong tries lock the phone for 60 s
+- ⬜ Pending (`1001234565`) shows a warning, rejected (`1001234566`) an error
+- ⬜ Omar (`1001234564`) lands on `/mentor`; switcher → Masar Bootcamp → `/admin`, Admin · Africa/Cairo;
+  refresh keeps Masar
+- ⬜ Sidebar sign-out icon → sign-in page; `/student` then asks to sign in again
+- ⬜ DevTools → Network: login sends `X-XSRF-TOKEN`, no `Authorization` header (cookie mode)
+- ⬜ `VITE_AUTH_MODE=token` in `apps/web/.env.local`, restart: same results, requests carry
+  `Authorization: Bearer`
+- Reset the mock: DevTools → Application → Clear site data
+
 - Restore the auth API layer (`docs/recovery/auth-api-layer.md`), `tokenService` (decision FE-1:
   token in storage vs Sanctum cookie).
 - Route guards per role (admin / mentor / student / guest), org switcher writes the active
