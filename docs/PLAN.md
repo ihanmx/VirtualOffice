@@ -122,12 +122,12 @@ Built on the mentor and admin pieces in `shared/`; the student module only holds
 
 - ✅ `auth` UI (not connected): Sign in, Register your company, Reset password (phone → code → success), responsive
 - ✅ `auth` client-side validation (zod schemas: phone per country/E.164, password ≥ 8, OTP 4 digits)
-- ⬜ `auth` API layer — removed during the UI stage; copy kept in `docs/recovery/auth-api-layer.md`, restore with the backend
-- ⬜ `auth` module: phone + password login (normalized E.164), logout, session revocation UX
+- 🟨 `auth` API layer: sign in / me / sign out connected (contract: [api/auth-contract.md](api/auth-contract.md), served by the MSW mock until the API runs); register + reset password still in `docs/recovery/auth-api-layer.md`
+- ✅ `auth` module: phone + password login (E.164), session from `GET /auth/me`, logout, expired session (401/419) → sign in and back; cookie or token mode via `VITE_AUTH_MODE` (FE-1)
 - ⬜ Forgot password via OTP (non-enumerating responses, rate-limit messaging)
-- ⬜ `organizations` module: org switcher, members, roles (Super Admin, Org Admin, Mentor, Student, Guest)
+- 🟨 Organizations: switcher in every dashboard (active org sent as `X-Organization-Id`, cache cleared on switch, role per org); members/roles management still mock
 - ⬜ `invitations` / `access-links` module: private, public guest, member invite, passwordless
-- ⬜ Route guards by auth + role (UX only; server enforces)
+- ✅ Route guards by auth + role (UX only; server enforces): `RequireAuth`, `RequireRole`, `RedirectIfAuthenticated`
 
 ### Sprint 3 — Schedules & attendance events (SRS §5)
 
@@ -181,7 +181,7 @@ Built on the mentor and admin pieces in `shared/`; the student module only holds
 | ID     | Decision                                                                                   | Current assumption                                                                                                                                        | Status               |
 | ------ | ------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------- |
 | SRS-16 | Recording trigger, attendance expectation, Drive ownership, concurrency, market, retention | See SRS §16 recommendations                                                                                                                               | Open (product owner) |
-| FE-1   | Token storage                                                                              | `tokenService` abstraction, persisted in `localStorage`. Safer alternative: Laravel Sanctum httpOnly cookie sessions. Swappable without touching modules. | Open                 |
+| FE-1   | Token storage                                                                              | Sanctum SPA cookie + CSRF by default; token mode (localStorage + Bearer) with `VITE_AUTH_MODE=token`. Both tested against the mock. Backend team to confirm.   | Decided (to confirm) |
 | FE-2   | Brand colours / typography                                                                 | Neutral placeholder tokens until UI/UX is delivered                                                                                                       | Waiting on UI/UX     |
 | FE-3   | i18n / RTL                                                                                 | i18next + react-i18next, English + Arabic, `<html dir>` switches to RTL (`src/config/i18n.ts`, `src/locales/`)                                            | Decided              |
 | FE-4   | Hosting / deploy target for CD                                                             | CI builds and publishes image to GHCR; deploy step pending                                                                                                | Open                 |

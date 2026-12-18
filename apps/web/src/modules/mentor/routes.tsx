@@ -14,7 +14,7 @@ import { StudentAttendancePage } from './pages/StudentAttendancePage'
 const page = (titleKey: string): DashboardRouteHandle => ({ titleKey })
 const dashboard = page('dashboard.title')
 
-// TODO(auth): wrap in a role guard (Mentor) when the API is connected.
+// Guarded in app/router/router.tsx: signed in + Mentor role in the active organization.
 export const mentorRoutes: RouteObject[] = [
   {
     element: <MentorLayout />,

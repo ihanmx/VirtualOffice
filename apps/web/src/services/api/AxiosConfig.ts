@@ -1,15 +1,17 @@
 import axios, { type AxiosInstance } from 'axios'
 import { env } from '@/config/env'
+import { ORGANIZATION_HEADER, organizationContext } from './organizationContext'
 import { responseService } from './responseService'
-import { tokenService } from './tokenService'
+import { sessionStrategy, type SessionStrategy } from './sessionStrategy'
 
 /** Dispatched on `window` when the API answers 401/419. The auth module decides how to react. */
 export const UNAUTHORIZED_EVENT = 'auth:unauthorized'
 
-export function createAxiosInstance(): AxiosInstance {
+export function createAxiosInstance(strategy: SessionStrategy = sessionStrategy): AxiosInstance {
   const instance = axios.create({
     baseURL: env.apiBaseUrl,
     timeout: env.apiTimeoutMs,
+    ...strategy.axiosDefaults,
     headers: {
       Accept: 'application/json',
       'Content-Type': 'application/json',
@@ -18,8 +20,9 @@ export function createAxiosInstance(): AxiosInstance {
   })
 
   instance.interceptors.request.use((config) => {
-    const token = tokenService.getToken()
-    if (token) config.headers.set('Authorization', `Bearer ${token}`)
+    strategy.authorize(config)
+    const organizationId = organizationContext.get()
+    if (organizationId) config.headers.set(ORGANIZATION_HEADER, organizationId)
     return config
   })
 
@@ -29,7 +32,7 @@ export function createAxiosInstance(): AxiosInstance {
       const apiError = responseService.toApiError(error)
 
       if (apiError.kind === 'unauthorized') {
-        tokenService.clearToken()
+        strategy.clear()
         window.dispatchEvent(new CustomEvent(UNAUTHORIZED_EVENT))
       }
 

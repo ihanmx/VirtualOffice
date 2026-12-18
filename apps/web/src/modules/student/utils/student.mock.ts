@@ -3,8 +3,7 @@
  * Names and numbers are samples shown in docs/ui/04-student-dashboard.
  */
 export const studentMock = {
-  user: { name: 'Nour Khalil', firstName: 'Nour', role: 'Student' },
-  organization: { name: 'Mentorship HQ', timezone: 'Asia/Riyadh' },
+  // User and organization come from the session (useSession in @/modules/auth).
   driveFolder: 'Cirvo Recordings / Mentorship HQ',
   /** Minutes until the student's next session starts. */
   nextSessionInMin: 12,

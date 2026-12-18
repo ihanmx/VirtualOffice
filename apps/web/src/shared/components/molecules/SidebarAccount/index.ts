@@ -1,1 +1,1 @@
-export { SidebarAccount } from './SidebarAccount'
+export { SidebarAccount, type SidebarAccountProps } from './SidebarAccount'

@@ -1,6 +1,6 @@
 /**
- * The only place that reads or writes the auth token.
- * Storage strategy is an open decision (docs/PLAN.md FE-1). Swap the storage here without touching modules.
+ * The only place that reads or writes the auth token. Used in token mode only
+ * (`VITE_AUTH_MODE=token`, see sessionStrategy.ts); cookie mode stores nothing in the browser.
  */
 
 const STORAGE_KEY = 'vo.auth.token'

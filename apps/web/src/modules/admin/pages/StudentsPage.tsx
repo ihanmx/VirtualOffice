@@ -1,3 +1,4 @@
+import { useSession } from '@/modules/auth'
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/shared/components/atoms'
@@ -14,11 +15,11 @@ import { StudentDetailCard } from '../components/StudentDetailCard'
 import { StudentsTable } from '../components/StudentsTable'
 import type { TeamFilter } from '../types/admin.types'
 import { TEAM_FILTERS } from '../utils/admin.constants'
-import { adminMock } from '../utils/admin.mock'
 import { studentStats, students } from '../utils/students.mock'
 
 /** Students — source: docs/ui/02-admin-dashboard/Student.png (mock data). */
 export function StudentsPage() {
+  const { organization } = useSession()
   const { t } = useTranslation()
   const [team, setTeam] = useState<TeamFilter>('all')
   const [query, setQuery] = useState('')
@@ -153,7 +154,7 @@ export function StudentsPage() {
       <InviteMembersDialog
         open={inviteOpen}
         onOpenChange={setInviteOpen}
-        organization={adminMock.organization.name}
+        organization={organization?.name ?? ''}
         role="student"
         // TODO(api): send SMS invitations to new students.
         onInvite={() => undefined}

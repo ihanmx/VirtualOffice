@@ -1,29 +1,17 @@
-import { zodResolver } from '@hookform/resolvers/zod'
-import { useForm } from 'react-hook-form'
 import { Link } from 'react-router'
-import type { z } from 'zod'
 import { paths } from '@/app/router/paths'
 import { Button, buttonVariants, Divider, Input, TextLink } from '@/shared/components/atoms'
-import { FormField, PhoneInputField } from '@/shared/components/molecules'
-import { DEFAULT_PHONE_COUNTRY } from '@/shared/utils/phone'
-import { signInSchema } from '../schema/auth.schema'
+import { Alert, FormField, PhoneInputField } from '@/shared/components/molecules'
+import { useSignIn } from '../hooks/useSignIn'
 
-type SignInForm = z.infer<typeof signInSchema>
-
-/** Sign in — source: docs/ui/00-auth/authantication 1.png (UI only, not connected to the API). */
+/** Sign in — source: docs/ui/00-auth/authantication 1.png. Connected through useSignIn (SRS §4.1). */
 export function SignInPage() {
+  const { form, onSubmit, banner, isSubmitting } = useSignIn()
   const {
     register,
     control,
-    handleSubmit,
     formState: { errors },
-  } = useForm<SignInForm>({
-    resolver: zodResolver(signInSchema),
-    defaultValues: { country: DEFAULT_PHONE_COUNTRY, phone: '', password: '' },
-  })
-
-  // TODO(api): call the sign-in endpoint when the backend is connected.
-  const onSubmit = handleSubmit(() => {})
+  } = form
 
   return (
     <section>
@@ -31,6 +19,12 @@ export function SignInPage() {
       <p className="mt-6.5 max-w-93 text-body-2 leading-5.5 text-fg-muted">
         Students and companies sign in with their phone number and password.
       </p>
+
+      {banner && (
+        <Alert tone={banner.tone} className="mt-6">
+          {banner.message}
+        </Alert>
+      )}
 
       <form className="mt-6 flex flex-col" onSubmit={onSubmit} noValidate>
         <div className="flex flex-col gap-6">
@@ -60,7 +54,7 @@ export function SignInPage() {
           Forgot password?
         </TextLink>
 
-        <Button type="submit" fullWidth className="mt-8">
+        <Button type="submit" fullWidth className="mt-8" loading={isSubmitting}>
           sign in
         </Button>
       </form>

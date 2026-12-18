@@ -1,1 +1,1 @@
-﻿export { OrgSwitcher, type OrgSwitcherProps } from './OrgSwitcher'
+export { OrgSwitcher, type OrgOption, type OrgSwitcherProps } from './OrgSwitcher'

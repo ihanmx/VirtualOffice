@@ -7,6 +7,13 @@ const envSchema = z.object({
   VITE_WORLD_WS_URL: z.url().default('ws://localhost:4000'),
   /** Mock the API in the browser (MSW). Unset = on in dev, off in production builds. */
   VITE_API_MOCKS: z.enum(['true', 'false']).optional(),
+  /**
+   * How the session is carried (docs/PLAN.md FE-1):
+   * `cookie` = Laravel Sanctum SPA session cookie + CSRF; `token` = API token in storage + Bearer.
+   */
+  VITE_AUTH_MODE: z.enum(['cookie', 'token']).default('cookie'),
+  /** Cookie mode: endpoint that sets the CSRF cookie. Default: `<API origin>/sanctum/csrf-cookie`. */
+  VITE_CSRF_COOKIE_URL: z.url().optional(),
 })
 
 const parsed = envSchema.safeParse(import.meta.env)
@@ -24,5 +31,9 @@ export const env = Object.freeze({
   apiTimeoutMs: parsed.data.VITE_API_TIMEOUT_MS,
   worldWsUrl: parsed.data.VITE_WORLD_WS_URL,
   apiMocks: mocks === undefined ? import.meta.env.DEV : mocks === 'true',
+  authMode: parsed.data.VITE_AUTH_MODE,
+  csrfCookieUrl:
+    parsed.data.VITE_CSRF_COOKIE_URL ??
+    `${new URL(parsed.data.VITE_API_BASE_URL).origin}/sanctum/csrf-cookie`,
   isDev: import.meta.env.DEV,
 })

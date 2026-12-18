@@ -171,7 +171,10 @@ addEventListener('fetch', function (event) {
 
   // Opening the DevTools triggers the "only-if-cached" request
   // that cannot be handled by the worker. Bypass such requests.
-  if (event.request.cache === 'only-if-cached' && event.request.mode !== 'same-origin') {
+  if (
+    event.request.cache === 'only-if-cached' &&
+    event.request.mode !== 'same-origin'
+  ) {
     return
   }
 
@@ -245,7 +248,8 @@ async function readStoredActiveClientIds() {
  * and an earlier success cannot clear the flag of a later failure.
  */
 function storeActiveClientIds() {
-  activeClientIdsStorePromise = activeClientIdsStorePromise.then(writeActiveClientIds)
+  activeClientIdsStorePromise =
+    activeClientIdsStorePromise.then(writeActiveClientIds)
   return activeClientIdsStorePromise
 }
 
@@ -289,7 +293,9 @@ async function handleRequest(event) {
     }
 
     pending.add(responsePromise)
-    responsePromise.finally(() => pending.delete(responsePromise)).catch(() => {})
+    responsePromise
+      .finally(() => pending.delete(responsePromise))
+      .catch(() => {})
   }
 
   let response
@@ -353,7 +359,9 @@ async function handleRequest(event) {
           },
         },
       },
-      responseClone && responseClone.body ? [serializedRequest.body, responseClone.body] : [],
+      responseClone && responseClone.body
+        ? [serializedRequest.body, responseClone.body]
+        : [],
     )
   }
 
@@ -435,7 +443,8 @@ async function resolveNavigationClient(event) {
     ? []
     : allClients.filter((client) => {
         return (
-          (client.frameType === 'top-level' || activeClientIds.has(client.id)) &&
+          (client.frameType === 'top-level' ||
+            activeClientIds.has(client.id)) &&
           getClientUrl(client) === referrer
         )
       })
@@ -443,7 +452,8 @@ async function resolveNavigationClient(event) {
   // The referrer cannot always be matched against the client
   // (e.g. the client has changed its URL via the History API).
   // In that case, any of the clients could have initiated the navigation.
-  const initiatorClients = referrerClients.length > 0 ? referrerClients : topLevelClients
+  const initiatorClients =
+    referrerClients.length > 0 ? referrerClients : topLevelClients
 
   // Never guess the initiator among multiple clients.
   // Bypass the navigation instead.
@@ -509,7 +519,9 @@ async function getResponse(event, client, requestId) {
     const acceptHeader = headers.get('accept')
     if (acceptHeader) {
       const values = acceptHeader.split(',').map((value) => value.trim())
-      const filteredValues = values.filter((value) => value !== 'msw/passthrough')
+      const filteredValues = values.filter(
+        (value) => value !== 'msw/passthrough',
+      )
 
       if (filteredValues.length > 0) {
         headers.set('accept', filteredValues.join(', '))
@@ -597,7 +609,10 @@ function sendToClient(client, message, transferrables = []) {
       resolve(event.data)
     }
 
-    client.postMessage(message, [channel.port2, ...transferrables.filter(Boolean)])
+    client.postMessage(message, [
+      channel.port2,
+      ...transferrables.filter(Boolean),
+    ])
   })
 }
 

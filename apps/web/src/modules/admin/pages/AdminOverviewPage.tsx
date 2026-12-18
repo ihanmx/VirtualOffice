@@ -1,3 +1,4 @@
+import { useSession } from '@/modules/auth'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { PageHeader, SegmentedControl } from '@/shared/components/molecules'
@@ -15,6 +16,7 @@ import { adminMock } from '../utils/admin.mock'
 
 /** Admin overview — source: docs/ui/02-admin-dashboard/Admin (overview).png. Mock data (UI only). */
 export function AdminOverviewPage() {
+  const { firstName } = useSession()
   const { t, i18n } = useTranslation()
   const [team, setTeam] = useState<TeamFilter>('all')
   const today = useToday()
@@ -24,7 +26,7 @@ export function AdminOverviewPage() {
     <div className="flex flex-col gap-6">
       <PageHeader
         className="items-center"
-        title={t(greetingKey(today), { name: adminMock.greetingName })}
+        title={t(greetingKey(today), { name: firstName })}
         subtitle={`${formatLongDate(today, i18n.language)} · ${t('admin.overview.expected', { count: stats.expected })}`}
         actions={
           <SegmentedControl

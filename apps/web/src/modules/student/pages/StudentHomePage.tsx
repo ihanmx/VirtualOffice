@@ -1,3 +1,4 @@
+import { useSession } from '@/modules/auth'
 import { useTranslation } from 'react-i18next'
 import { Link, useNavigate } from 'react-router'
 import { paths } from '@/app/router/paths'
@@ -15,10 +16,10 @@ import {
   nextSession,
   todaySessions,
 } from '../utils/home.mock'
-import { studentMock } from '../utils/student.mock'
 
 /** Student home ("My day") — source: docs/ui/04-student-dashboard/Home (1).png (mock data). */
 export function StudentHomePage() {
+  const { firstName } = useSession()
   const { t } = useTranslation()
   const navigate = useNavigate()
   const aboveMinimum = stats.attendanceRate >= stats.minimum
@@ -26,7 +27,7 @@ export function StudentHomePage() {
   return (
     <div className="flex flex-col gap-6">
       <PageHeader
-        title={t('student.home.greeting', { name: studentMock.user.firstName })}
+        title={t('student.home.greeting', { name: firstName })}
         subtitle={t('student.home.subtitle', { cohort: cohort.name, mentor: cohort.mentor })}
       />
 

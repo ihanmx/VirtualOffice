@@ -1,5 +1,9 @@
 ﻿# Auth API layer — recovery copy
 
+> **2026-12-17:** sign in, session (`/auth/me`), sign out and the guards are back in the app,
+> rewritten for cookie/token modes (see `docs/api/auth-contract.md`). Still to restore from this
+> copy: `useRegisterCompany`, `usePasswordReset`, `applyServerErrors` and their endpoints.
+
 Removed from `apps/web/src/modules/auth` while we are in the UI stage (2026-12-15).
 Restore these files when we connect the Laravel API (Sprint 2 API work). `schema/auth.schema.ts` and
 `utils/auth.constants.ts` are kept in the app in a trimmed form; the full versions are below.

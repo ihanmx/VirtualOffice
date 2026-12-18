@@ -19,7 +19,7 @@ import { VirtualOfficePage } from './pages/VirtualOfficePage'
 
 const page = (titleKey: string): DashboardRouteHandle => ({ titleKey })
 
-// TODO(auth): wrap in a role guard (Org Admin) when the API is connected.
+// Guarded in app/router/router.tsx: signed in + Org Admin role in the active organization.
 export const adminRoutes: RouteObject[] = [
   {
     element: <AdminLayout />,

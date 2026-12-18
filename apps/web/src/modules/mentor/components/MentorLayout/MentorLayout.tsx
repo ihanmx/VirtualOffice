@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { paths } from '@/app/router/paths'
+import { useDashboardAccount } from '@/modules/auth'
 import { TopbarPill } from '@/shared/components/molecules'
 import { MemberDashboardLayout } from '@/shared/components/templates'
 import { formatClock } from '@/shared/utils/dates'
@@ -9,12 +10,12 @@ import { mentorNavigation } from '../../utils/mentor.navigation'
 /** Mentor dashboard shell: the shared member shell with the mentor menu and session time. */
 export function MentorLayout() {
   const { t, i18n } = useTranslation()
+  const account = useDashboardAccount()
 
   return (
     <MemberDashboardLayout
       navGroups={mentorNavigation}
-      user={mentorMock.user}
-      organization={mentorMock.organization}
+      account={account}
       driveFolder={mentorMock.driveFolder}
       officePath={paths.mentor.office}
       notifications={mentorMock.notifications}
