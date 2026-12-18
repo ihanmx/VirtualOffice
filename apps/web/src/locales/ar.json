@@ -688,7 +688,8 @@
     "close": "إغلاق",
     "save": "حفظ",
     "minutes": "{{count}} دقيقة",
-    "hours": "{{count}} س"
+    "hours": "{{count}} س",
+    "retry": "حاول مرة أخرى"
   },
   "dashboard": {
     "navLabel": "تنقل لوحة التحكم",
@@ -1118,7 +1119,18 @@
       "connected": "{{title}}، متصل {{duration}}",
       "noJoin": "{{title}}، لم يدخل"
     },
-    "reviewRequested": "أُرسل طلب المراجعة"
+    "reviewRequested": "أُرسل طلب المراجعة",
+    "notJoinedYet": "لم ينضم بعد",
+    "correctedBy": "عدّله {{name}}",
+    "loading": "جارٍ تحميل الحضور…",
+    "loadFailed": "تعذّر تحميل الحضور.",
+    "tracker": {
+      "joining": "جارٍ ربط الحضور…",
+      "counting": "يتم احتساب الحضور",
+      "waiting": "يُحتسب في تبويب آخر",
+      "notScheduled": "لا توجد جلسة لاحتسابها الآن",
+      "offline": "غير متصل — جارٍ إعادة الاتصال"
+    }
   },
   "csv": {
     "title": "ملف CSV جاهز",

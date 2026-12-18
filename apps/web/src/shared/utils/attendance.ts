@@ -40,8 +40,17 @@ export function attendanceExportColumns(
     {
       key: 'status',
       label: t('attendance.columns.status'),
-      value: (r) => t(attendanceLabelKey(r.status)),
+      value: (r) =>
+        r.final === false && r.status === 'absent'
+          ? t('attendance.notJoinedYet')
+          : t(attendanceLabelKey(r.status)),
       csv: (r) => r.status,
+    },
+    {
+      key: 'final',
+      label: '',
+      value: (r) => (r.final === false ? 'no' : 'yes'),
+      only: 'csv',
     },
   ]
 }

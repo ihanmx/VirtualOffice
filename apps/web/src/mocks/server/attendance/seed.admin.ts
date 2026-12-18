@@ -1,22 +1,11 @@
-/** MOCK DATA — UI stage only (docs/ui/02-admin-dashboard/Today’s attendance.png). */
-import type { AttendanceRecord } from '../types/admin.types'
+/**
+ * MOCK BACKEND SEED — fixed sample results for today's sessions (docs/ui/02-admin-dashboard/
+ * Today’s attendance.png). Times are the organization's local time. The live demo accounts
+ * (Omar, Yusuf, Nour) are computed from real events instead (store.ts).
+ */
+import type { AttendanceRecord } from '@/shared/types/attendance'
 
-export const attendanceRecords: AttendanceRecord[] = [
-  {
-    id: 'a1',
-    name: 'Omar Haddad',
-    tone: 'purple',
-    role: 'mentor',
-    team: 'frontend',
-    scheduledStart: '9:00 AM',
-    scheduledEnd: '1:00 PM',
-    firstJoin: '9:58 AM',
-    latenessMin: 0,
-    connectedMin: 220,
-    scheduledMin: 240,
-    disconnects: 0,
-    status: 'onTime',
-  },
+export const adminSeed: AttendanceRecord[] = [
   {
     id: 'a2',
     name: 'Sara Nabil',

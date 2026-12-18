@@ -1,5 +1,5 @@
 import { RotateCcw, UserPlus } from 'lucide-react'
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { AccessLinkValues } from '@/shared/schema/accessLink.schema'
 import type { OfficeSnapshot } from '@/shared/types/office'
@@ -14,6 +14,8 @@ export interface VirtualOfficeViewProps {
   onLeave: () => void
   /** "Invite" → create access link. */
   onCreateLink?: (link: AccessLinkValues) => void
+  /** Shown first in the header, e.g. the attendance tracker status. */
+  status?: ReactNode
 }
 
 /**
@@ -22,7 +24,12 @@ export interface VirtualOfficeViewProps {
  * UI only: the scene is the office render until the PixiJS world (Sprint 5), and the call
  * tiles/controls are placeholders until LiveKit (Sprint 6).
  */
-export function VirtualOfficeView({ office, onLeave, onCreateLink }: VirtualOfficeViewProps) {
+export function VirtualOfficeView({
+  office,
+  onLeave,
+  onCreateLink,
+  status,
+}: VirtualOfficeViewProps) {
   const { t } = useTranslation()
   const [inviteOpen, setInviteOpen] = useState(false)
 
@@ -34,6 +41,7 @@ export function VirtualOfficeView({ office, onLeave, onCreateLink }: VirtualOffi
         subtitle={t('office.subtitle', { name: office.name })}
         actions={
           <>
+            {status}
             {/* TODO(realtime): reset the camera of the PixiJS world. */}
             <Button variant="neutral" className="border-line-strong px-4 text-fg-slate">
               <RotateCcw aria-hidden="true" />

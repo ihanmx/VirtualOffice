@@ -2,6 +2,7 @@ import { delay, http } from 'msw'
 import { env } from '@/config/env'
 import { mockAccounts, toSessionUser } from '../server/accounts'
 import { reply } from '../server/cors'
+import { bearerToken, currentUserId } from '../server/currentUser'
 import { mockServer } from '../server/sessions'
 
 /**
@@ -18,18 +19,6 @@ const LATENCY_MS = import.meta.env.MODE === 'test' ? 0 : 400
 const MAX_ATTEMPTS = 5
 const LOCK_SECONDS = 60
 const failures = new Map<string, { count: number; lockedUntil: number }>()
-
-const bearer = (request: Request) =>
-  request.headers.get('authorization')?.match(/^Bearer (.+)$/)?.[1] ?? null
-
-/** The signed-in account for this request, in the active auth mode. */
-function currentUserId(request: Request): string | null {
-  if (env.authMode === 'token') {
-    const token = bearer(request)
-    return token ? mockServer.tokenUserId(token) : null
-  }
-  return mockServer.sessionUserId()
-}
 
 const unauthenticated = (request: Request) => reply(request, { message: 'Unauthenticated.' }, 401)
 
@@ -95,7 +84,7 @@ export const authHandlers = [
 
   http.post(api('/auth/logout'), ({ request }) => {
     if (!currentUserId(request)) return unauthenticated(request)
-    const token = bearer(request)
+    const token = bearerToken(request)
     if (env.authMode === 'token' && token) mockServer.revokeToken(token)
     else mockServer.endSession()
     return reply(request, null, 204)

@@ -1,4 +1,4 @@
-/** MOCK DATA — docs/ui/03-mentor-dashboard/Student attendance.png. TODO(api): GET /mentor/attendance. */
+/** MOCK BACKEND SEED — the Frontend cohort's evening session (docs/ui/03-mentor-dashboard/Student attendance.png). */
 import type { AttendanceRecord } from '@/shared/types/attendance'
 
 const evening = {
@@ -10,7 +10,7 @@ const evening = {
   disconnects: 0,
 } as const
 
-export const studentAttendance: AttendanceRecord[] = [
+export const mentorSeed: AttendanceRecord[] = [
   {
     ...evening,
     id: 'sn',

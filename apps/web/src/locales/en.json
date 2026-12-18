@@ -698,7 +698,8 @@
     "close": "Close",
     "save": "Save",
     "minutes": "{{count}} min",
-    "hours": "{{count}}h"
+    "hours": "{{count}}h",
+    "retry": "Try again"
   },
   "dashboard": {
     "navLabel": "Dashboard navigation",
@@ -1116,7 +1117,18 @@
       "connected": "{{title}}, connected {{duration}}",
       "noJoin": "{{title}}, no join"
     },
-    "reviewRequested": "Review request sent"
+    "reviewRequested": "Review request sent",
+    "notJoinedYet": "Not joined yet",
+    "correctedBy": "Corrected by {{name}}",
+    "loading": "Loading attendance…",
+    "loadFailed": "We couldn’t load attendance.",
+    "tracker": {
+      "joining": "Connecting attendance…",
+      "counting": "Attendance is counting",
+      "waiting": "Counted in another tab",
+      "notScheduled": "No session to count now",
+      "offline": "Offline — reconnecting"
+    }
   },
   "csv": {
     "title": "CSV ready",

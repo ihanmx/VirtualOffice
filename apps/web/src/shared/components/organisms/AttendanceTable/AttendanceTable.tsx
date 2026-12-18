@@ -5,7 +5,7 @@ import type { AttendanceRecord } from '@/shared/types/attendance'
 import { cn } from '@/shared/utils/cn'
 import { formatMinutes } from '@/shared/utils/duration'
 import { Button, ProgressBar } from '../../atoms'
-import { AttendanceBadge, PersonCell } from '../../molecules'
+import { AttendanceBadge, PersonCell, StatusBadge } from '../../molecules'
 import { DataTable } from '../DataTable'
 
 export interface AttendanceTableProps<R extends AttendanceRecord> {
@@ -123,7 +123,25 @@ export function AttendanceTable<R extends AttendanceRecord>({
       {
         id: 'status',
         header: t('attendance.columns.status'),
-        cell: ({ row }) => <AttendanceBadge status={row.original.status} />,
+        cell: ({ row }) => {
+          const record = row.original
+          // SRS §5.3: not Absent until the session and its verification window have ended.
+          const badge =
+            record.final === false && record.status === 'absent' ? (
+              <StatusBadge tone="info">{t('attendance.notJoinedYet')}</StatusBadge>
+            ) : (
+              <AttendanceBadge status={record.status} />
+            )
+          if (!record.correction) return badge
+          return (
+            <span className="flex flex-col items-start gap-1">
+              {badge}
+              <span className="text-body-4 text-fg-slate" title={record.correction.reason}>
+                {t('attendance.correctedBy', { name: record.correction.by })}
+              </span>
+            </span>
+          )
+        },
       },
       {
         id: 'actions',

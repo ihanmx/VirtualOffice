@@ -95,6 +95,29 @@ The product's differentiator (SRS §2.4); the dashboards already display its res
 - **Done when:** the SRS §13.1 cases pass against the mock (6:07 PM → On time, 6:15 PM → Late 5 min,
   reconnect not double-counted).
 
+**✅ Done against the mock.** Contract: [api/attendance-contract.md](api/attendance-contract.md).
+Built differently from the bullets above: the client sends only join / heartbeat / leave (the
+server derives disconnect and reconnect from gaps); one tab counts through the Web Locks API;
+the lists refresh every 15 s until the realtime channel (step 3 in the order, service 8) replaces it.
+The mentor and student **My attendance** pages still use mock data (their endpoint comes later).
+
+**Manual test — pending.** Accounts in `docs/api/auth-contract.md` §6. The demo accounts Omar,
+Yusuf and Nour have a live 4-hour "Frontend cohort" session today, starting at the top of the hour.
+In the browser console: `voMock.attendance.startSessionMinutesAgo(15)` moves it to 15 min ago,
+`voMock.attendance.reset()` clears today's events.
+
+- ⬜ Student (`1001234563`): console `voMock.attendance.startSessionMinutesAgo(15)`, open Office →
+  green "Attendance is counting"
+- ⬜ Second tab on Office → "Counted in another tab"; close the first tab → the second counts
+- ⬜ Admin (`1001234561`, sign out the student first) → Today's attendance: Nour Khalil is
+  **Late, 5 min**; Omar / Yusuf show **Not joined yet** (not Absent)
+- ⬜ Repeat with `startSessionMinutesAgo(7)` → Nour **On time, 0 min**
+- ⬜ Student in Office, DevTools → Network → Offline for 2+ min, back Online → badge goes
+  "Offline — reconnecting" then counting; admin sees 1 disconnect, time not doubled
+- ⬜ Admin: Adjust Nour → Excused with a reason → "Corrected by Sara Al-Amri" under the badge
+- ⬜ Mentor (`1001234562`) → Student attendance shows students only, no Adjust allowed on the server
+- ⬜ Lists refresh by themselves within 15 s
+
 ### 4 · Export CSV & PDF (P0 CSV, PDF added) — ✅ done (CSV + print-to-PDF)
 
 Built: shared `ExportButton` (menu: CSV / PDF) fed by one `ExportDocument` (columns + rows) per

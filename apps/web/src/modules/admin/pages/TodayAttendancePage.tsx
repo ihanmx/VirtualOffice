@@ -1,8 +1,10 @@
+import { format } from 'date-fns'
 import { useCallback, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useAttendanceList, useCorrectAttendance } from '@/modules/attendance'
 import { useSession } from '@/modules/auth'
 import { Select } from '@/shared/components/atoms'
-import { DatePicker, PageHeader } from '@/shared/components/molecules'
+import { Alert, AsyncContent, DatePicker, PageHeader } from '@/shared/components/molecules'
 import {
   AttendanceCorrectionDialog,
   AttendanceTable,
@@ -18,23 +20,28 @@ import {
 import type { ExportDocument } from '@/shared/utils/export'
 import { formatLongDate } from '@/shared/utils/greeting'
 import { AttendanceSummary } from '../components/AttendanceSummary'
-import type { AttendanceRecord, MemberRole, TeamFilter } from '../types/admin.types'
+import type { AttendanceRecord, MemberRole, TeamFilter, TeamKey } from '../types/admin.types'
 import { ROLES, TEAM_FILTERS } from '../utils/admin.constants'
-import { attendanceRecords } from '../utils/attendance.mock'
 
 const ALL = 'all'
+const NO_RECORDS: AttendanceRecord[] = []
 
-/** Today's attendance — source: docs/ui/02-admin-dashboard/Today’s attendance.png (mock data). */
+/**
+ * Today's attendance — source: docs/ui/02-admin-dashboard/Today’s attendance.png.
+ * Rows come from the API (GET /attendance); statuses are computed by the server (SRS §5).
+ */
 export function TodayAttendancePage() {
   const { t, i18n } = useTranslation()
   const { organization } = useSession()
   const today = useToday()
-  const [records, setRecords] = useState(attendanceRecords)
   const [date, setDate] = useState(today)
   const [team, setTeam] = useState<TeamFilter>(ALL)
   const [role, setRole] = useState<MemberRole | typeof ALL>(ALL)
   const [status, setStatus] = useState<AttendanceStatus | typeof ALL>(ALL)
   const [adjusting, setAdjusting] = useState<AttendanceRecord | null>(null)
+  const list = useAttendanceList<TeamKey>({ date: format(date, 'yyyy-MM-dd') })
+  const records = list.data ?? NO_RECORDS
+  const correction = useCorrectAttendance()
 
   const visible = useMemo(
     () =>
@@ -50,7 +57,11 @@ export function TodayAttendancePage() {
   const counts = useMemo(
     () =>
       Object.fromEntries(
-        ATTENDANCE_STATUSES.map((s) => [s, records.filter((r) => r.status === s).length]),
+        ATTENDANCE_STATUSES.map((s) => [
+          s,
+          // Not joined yet is not Absent until the session is over (SRS §5.3).
+          records.filter((r) => r.status === s && !(s === 'absent' && r.final === false)).length,
+        ]),
       ) as Record<AttendanceStatus, number>,
     [records],
   )
@@ -142,13 +153,27 @@ export function TodayAttendancePage() {
           />
         </div>
 
-        <AttendanceTable
-          label={t('admin.nav.attendanceToday')}
-          records={visible}
-          teamLabel={teamLabel}
-          detailed
-          action={adjust}
-        />
+        {correction.isError && (
+          <Alert tone="error" className="mb-4">
+            {correction.error.message}
+          </Alert>
+        )}
+
+        <AsyncContent
+          isPending={list.isPending}
+          isError={list.isError}
+          onRetry={() => void list.refetch()}
+          loadingLabel={t('attendance.loading')}
+          errorMessage={t('attendance.loadFailed')}
+        >
+          <AttendanceTable
+            label={t('admin.nav.attendanceToday')}
+            records={visible}
+            teamLabel={teamLabel}
+            detailed
+            action={adjust}
+          />
+        </AsyncContent>
       </section>
 
       {adjusting && (
@@ -158,12 +183,9 @@ export function TodayAttendancePage() {
           description={t('admin.attendance.adjustDialog.description')}
           submitLabel={t('common.save')}
           onClose={() => setAdjusting(null)}
-          onSubmit={({ status: next }) => {
-            // TODO(api): send the correction + reason (audit log) when the backend exists.
-            setRecords((current) =>
-              current.map((r) => (r.id === adjusting.id ? { ...r, status: next } : r)),
-            )
+          onSubmit={({ status: next, reason }) => {
             setAdjusting(null)
+            correction.mutate({ id: adjusting.id, status: next, reason })
           }}
         />
       )}
