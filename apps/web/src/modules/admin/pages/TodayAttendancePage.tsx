@@ -1,17 +1,22 @@
-import { Download } from 'lucide-react'
 import { useCallback, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Button, Select } from '@/shared/components/atoms'
-import { CsvPreviewDialog, DatePicker, PageHeader } from '@/shared/components/molecules'
-import { AttendanceCorrectionDialog, AttendanceTable } from '@/shared/components/organisms'
+import { useSession } from '@/modules/auth'
+import { Select } from '@/shared/components/atoms'
+import { DatePicker, PageHeader } from '@/shared/components/molecules'
+import {
+  AttendanceCorrectionDialog,
+  AttendanceTable,
+  ExportButton,
+} from '@/shared/components/organisms'
 import { useToday } from '@/shared/hooks/useToday'
 import {
   ATTENDANCE_STATUSES,
-  attendanceCsvRow,
+  attendanceExportColumns,
   attendanceLabelKey,
   type AttendanceStatus,
 } from '@/shared/utils/attendance'
-import { toCsv } from '@/shared/utils/csv'
+import type { ExportDocument } from '@/shared/utils/export'
+import { formatLongDate } from '@/shared/utils/greeting'
 import { AttendanceSummary } from '../components/AttendanceSummary'
 import type { AttendanceRecord, MemberRole, TeamFilter } from '../types/admin.types'
 import { ROLES, TEAM_FILTERS } from '../utils/admin.constants'
@@ -21,7 +26,8 @@ const ALL = 'all'
 
 /** Today's attendance — source: docs/ui/02-admin-dashboard/Today’s attendance.png (mock data). */
 export function TodayAttendancePage() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
+  const { organization } = useSession()
   const today = useToday()
   const [records, setRecords] = useState(attendanceRecords)
   const [date, setDate] = useState(today)
@@ -29,7 +35,6 @@ export function TodayAttendancePage() {
   const [role, setRole] = useState<MemberRole | typeof ALL>(ALL)
   const [status, setStatus] = useState<AttendanceStatus | typeof ALL>(ALL)
   const [adjusting, setAdjusting] = useState<AttendanceRecord | null>(null)
-  const [csvOpen, setCsvOpen] = useState(false)
 
   const visible = useMemo(
     () =>
@@ -50,16 +55,29 @@ export function TodayAttendancePage() {
     [records],
   )
 
-  const csv = useMemo(
-    () =>
-      toCsv(
-        visible.map((record) => ({
-          ...attendanceCsvRow(record),
-          team: t(`admin.teams.${record.team}`),
-          disconnects: record.disconnects,
-        })),
-      ),
-    [visible, t],
+  const exportDoc = useMemo<ExportDocument<AttendanceRecord>>(
+    () => ({
+      title: t('admin.nav.attendanceToday'),
+      subtitle: formatLongDate(date, i18n.language),
+      filename: 'attendance',
+      organization: organization?.name,
+      timezone: organization?.timezone,
+      rows: visible,
+      columns: [
+        ...attendanceExportColumns(t),
+        {
+          key: 'team',
+          label: t('attendance.columns.team'),
+          value: (r) => t(`admin.teams.${r.team}`),
+        },
+        {
+          key: 'disconnects',
+          label: t('attendance.columns.disconnects'),
+          value: (r) => r.disconnects,
+        },
+      ],
+    }),
+    [visible, date, organization, t, i18n.language],
   )
 
   const teamLabel = useCallback((record: AttendanceRecord) => t(`admin.teams.${record.team}`), [t])
@@ -76,16 +94,7 @@ export function TodayAttendancePage() {
       <PageHeader
         title={t('admin.nav.attendanceToday')}
         subtitle={t('admin.attendance.subtitle')}
-        actions={
-          <Button
-            variant="neutral"
-            className="border-line-strong px-4 text-fg-slate"
-            onClick={() => setCsvOpen(true)}
-          >
-            <Download aria-hidden="true" />
-            {t('csv.export')}
-          </Button>
-        }
+        actions={<ExportButton document={exportDoc} />}
       />
 
       <AttendanceSummary counts={counts} />
@@ -142,7 +151,6 @@ export function TodayAttendancePage() {
         />
       </section>
 
-      <CsvPreviewDialog open={csvOpen} onOpenChange={setCsvOpen} csv={csv} />
       {adjusting && (
         <AttendanceCorrectionDialog
           status={adjusting.status}

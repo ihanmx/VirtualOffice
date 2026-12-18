@@ -910,7 +910,6 @@
     "students": {
       "subtitle": "Finished recordings upload to Google Drive automatically.",
       "invite": "Invite students",
-      "csv": "CSV export",
       "search": "Search students",
       "stats": {
         "total": "Total students",
@@ -1120,11 +1119,11 @@
     "reviewRequested": "Review request sent"
   },
   "csv": {
-    "export": "Export CSV",
     "title": "CSV ready",
     "description": "Copy it into a spreadsheet. Respects your role and timezone.",
     "copy": "Copy CSV",
-    "copied": "Copied"
+    "copied": "Copied",
+    "download": "Download CSV"
   },
   "schedule": {
     "grace": "{{count}} min grace",
@@ -1419,5 +1418,16 @@
     "nextTitle": "{{title}}, {{time}}",
     "nextIn_one": "Your next session, in {{count}} min",
     "nextIn_other": "Your next session, in {{count}} min"
+  },
+  "export": {
+    "button": "Export",
+    "csv": "CSV (spreadsheet)",
+    "pdf": "PDF (print or save)",
+    "timezone": "Times in {{timezone}}",
+    "generatedAt": "Generated {{date}}",
+    "rows_one": "{{count}} row",
+    "rows_other": "{{count}} rows",
+    "date": "Date",
+    "mobile": "Mobile"
   }
 }

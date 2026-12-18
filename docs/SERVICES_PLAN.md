@@ -95,7 +95,23 @@ The product's differentiator (SRS §2.4); the dashboards already display its res
 - **Done when:** the SRS §13.1 cases pass against the mock (6:07 PM → On time, 6:15 PM → Late 5 min,
   reconnect not double-counted).
 
-### 4 · Export CSV & PDF (P0 CSV, PDF added)
+### 4 · Export CSV & PDF (P0 CSV, PDF added) — ✅ done (CSV + print-to-PDF)
+
+Built: shared `ExportButton` (menu: CSV / PDF) fed by one `ExportDocument` (columns + rows) per
+page, on Today's attendance, Students, Reports, the mentor's Student attendance and both My
+attendance pages. Invoice PDFs stay `TODO(api)` (they come from the billing provider).
+
+**Manual test — pending.** Sign in as the admin (`1001234561`, see `docs/api/auth-contract.md` §6):
+
+- ⬜ Today's attendance → Export → CSV: preview, Copy, Download; the file opens in Excel with
+  Arabic intact (switch the app to Arabic first)
+- ⬜ Export → PDF: print dialog → "Save as PDF"; header shows title, date, organization, time zone,
+  generated time; columns repeat on every page
+- ⬜ Arabic: same PDF is right-to-left with translated statuses
+- ⬜ Filters (team / role / status) change what is exported
+- ⬜ Reports: CSV has separate `sessions_attended` / `sessions_scheduled`; the PDF shows "4 / 5"
+- ⬜ Students, mentor Student attendance (`1001234562`), My attendance (mentor and student
+  `1001234563`, This month / Last month)
 
 | Format | Technology | Notes |
 | --- | --- | --- |

@@ -1,8 +1,9 @@
-import { Check, Copy } from 'lucide-react'
+import { Check, Copy, Download } from 'lucide-react'
 import { ScrollArea } from 'radix-ui'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useCopyToClipboard } from 'usehooks-ts'
+import { downloadCsv } from '@/shared/utils/export'
 import { Button } from '../../atoms'
 import { Modal } from '../Modal'
 
@@ -10,10 +11,12 @@ export interface CsvPreviewDialogProps {
   open: boolean
   onOpenChange: (open: boolean) => void
   csv: string
+  /** File name without extension; shows a Download button when set. */
+  filename?: string
 }
 
-/** "CSV ready" dialog: shows the CSV and copies it to the clipboard. */
-export function CsvPreviewDialog({ open, onOpenChange, csv }: CsvPreviewDialogProps) {
+/** "CSV ready" dialog: shows the CSV, copies it to the clipboard or downloads it as a file. */
+export function CsvPreviewDialog({ open, onOpenChange, csv, filename }: CsvPreviewDialogProps) {
   const { t } = useTranslation()
   const [, copy] = useCopyToClipboard()
   const [copied, setCopied] = useState(false)
@@ -39,6 +42,17 @@ export function CsvPreviewDialog({ open, onOpenChange, csv }: CsvPreviewDialogPr
           >
             {t('common.close')}
           </Button>
+          {filename && (
+            <Button
+              variant="neutral"
+              size="md"
+              className="border-line-strong px-4"
+              onClick={() => downloadCsv(csv, filename)}
+            >
+              <Download aria-hidden="true" />
+              {t('csv.download')}
+            </Button>
+          )}
           <Button
             size="md"
             className="px-4"

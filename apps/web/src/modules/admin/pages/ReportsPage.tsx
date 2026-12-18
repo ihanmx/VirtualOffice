@@ -1,6 +1,7 @@
 import { Mail } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useSession } from '@/modules/auth'
 import { Button } from '@/shared/components/atoms'
 import {
   BarChart,
@@ -11,9 +12,11 @@ import {
   TrendChart,
   type ChartSeries,
 } from '@/shared/components/molecules'
+import { ExportButton } from '@/shared/components/organisms'
+import type { ExportDocument } from '@/shared/utils/export'
 import { EmailScheduleDialog } from '../components/EmailScheduleDialog'
 import { MemberReportTable } from '../components/MemberReportTable'
-import type { ReportPeriod } from '../types/admin.types'
+import type { MemberReport, ReportPeriod } from '../types/admin.types'
 import { reportFor } from '../utils/reports.mock'
 
 const PERIODS: ReportPeriod[] = ['daily', 'weekly', 'monthly']
@@ -21,9 +24,67 @@ const PERIODS: ReportPeriod[] = ['daily', 'weekly', 'monthly']
 /** Reports — source: docs/ui/02-admin-dashboard/Reports(-1).png (mock data). */
 export function ReportsPage() {
   const { t } = useTranslation()
+  const { organization } = useSession()
   const [period, setPeriod] = useState<ReportPeriod>('monthly')
   const [emailOpen, setEmailOpen] = useState(false)
   const report = useMemo(() => reportFor(period), [period])
+
+  const exportDoc = useMemo<ExportDocument<MemberReport>>(
+    () => ({
+      title: t('admin.reports.byMember'),
+      subtitle: t(`admin.reports.periods.${period}`),
+      filename: `report-${period}`,
+      organization: organization?.name,
+      timezone: organization?.timezone,
+      rows: report.members,
+      columns: [
+        { key: 'member', label: t('attendance.columns.member'), value: (m) => m.name },
+        {
+          key: 'role',
+          label: t('admin.attendance.role'),
+          value: (m) => t(`roles.${m.role}`),
+          csv: (m) => m.role,
+        },
+        {
+          key: 'team',
+          label: t('attendance.columns.team'),
+          value: (m) => t(`admin.teams.${m.team}`),
+        },
+        {
+          key: 'sessions_attended',
+          label: t('admin.reports.columns.sessions'),
+          value: (m) => `${m.sessionsAttended} / ${m.sessionsScheduled}`,
+          csv: (m) => m.sessionsAttended,
+        },
+        { key: 'sessions_scheduled', label: '', value: (m) => m.sessionsScheduled, only: 'csv' },
+        {
+          key: 'punctuality_percent',
+          label: t('admin.reports.columns.punctuality'),
+          value: (m) => `${m.punctuality}%`,
+          csv: (m) => m.punctuality,
+        },
+        {
+          key: 'avg_lateness_min',
+          label: t('admin.reports.columns.avgLateness'),
+          value: (m) => t('common.minutes', { count: m.avgLatenessMin }),
+          csv: (m) => m.avgLatenessMin,
+        },
+        {
+          key: 'connected_hours',
+          label: t('admin.reports.columns.connected'),
+          value: (m) => `${m.connectedHours}h / ${m.scheduledHours}h`,
+          csv: (m) => m.connectedHours,
+        },
+        { key: 'scheduled_hours', label: '', value: (m) => m.scheduledHours, only: 'csv' },
+        {
+          key: 'left_early',
+          label: t('admin.reports.columns.leftEarly'),
+          value: (m) => m.leftEarly,
+        },
+      ],
+    }),
+    [report, period, organization, t],
+  )
 
   const hoursSeries: ChartSeries[] = [
     { key: 'connected', label: t('admin.reports.connected'), color: 'var(--vo-brand-gradient-to)' },
@@ -32,7 +93,11 @@ export function ReportsPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <PageHeader title={t('admin.nav.reports')} subtitle={t('admin.reports.subtitle')} />
+      <PageHeader
+        title={t('admin.nav.reports')}
+        subtitle={t('admin.reports.subtitle')}
+        actions={<ExportButton document={exportDoc} />}
+      />
 
       <div className="flex flex-wrap items-center gap-6">
         <SegmentedControl

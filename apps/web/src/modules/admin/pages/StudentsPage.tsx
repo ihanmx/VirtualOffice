@@ -1,15 +1,10 @@
-import { useSession } from '@/modules/auth'
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useSession } from '@/modules/auth'
 import { Button } from '@/shared/components/atoms'
-import {
-  CsvPreviewDialog,
-  PageHeader,
-  SearchField,
-  SegmentedControl,
-  StatCard,
-} from '@/shared/components/molecules'
-import { toCsv } from '@/shared/utils/csv'
+import { PageHeader, SearchField, SegmentedControl, StatCard } from '@/shared/components/molecules'
+import { ExportButton } from '@/shared/components/organisms'
+import type { ExportDocument } from '@/shared/utils/export'
 import { InviteMembersDialog } from '../components/InviteMembersDialog'
 import { StudentDetailCard } from '../components/StudentDetailCard'
 import { StudentsTable } from '../components/StudentsTable'
@@ -25,7 +20,6 @@ export function StudentsPage() {
   const [query, setQuery] = useState('')
   const [selectedId, setSelectedId] = useState(students[0]?.id)
   const [inviteOpen, setInviteOpen] = useState(false)
-  const [csvOpen, setCsvOpen] = useState(false)
   const { minimumAttendance } = studentStats
 
   const visible = useMemo(() => {
@@ -43,20 +37,39 @@ export function StudentsPage() {
   const average = Math.round(students.reduce((sum, s) => sum + s.attendance, 0) / students.length)
   const belowMinimum = students.filter((s) => s.attendance < minimumAttendance).length
 
-  const csv = useMemo(
-    () =>
-      toCsv(
-        visible.map((s) => ({
-          student: s.name,
-          mobile: s.phone,
-          cohort: t(`admin.teams.${s.team}`),
-          mentor: s.mentor,
-          attendance_percent: s.attendance,
-          late: s.late,
-          status: s.standing,
-        })),
-      ),
-    [visible, t],
+  const exportDoc = useMemo<ExportDocument<(typeof students)[number]>>(
+    () => ({
+      title: t('admin.nav.students'),
+      subtitle: team === 'all' ? undefined : t(`admin.teams.${team}`),
+      filename: 'students',
+      organization: organization?.name,
+      timezone: organization?.timezone,
+      rows: visible,
+      columns: [
+        { key: 'student', label: t('admin.students.columns.student'), value: (s) => s.name },
+        { key: 'mobile', label: t('export.mobile'), value: (s) => s.phone },
+        {
+          key: 'cohort',
+          label: t('admin.students.columns.cohort'),
+          value: (s) => t(`admin.teams.${s.team}`),
+        },
+        { key: 'mentor', label: t('admin.students.columns.mentor'), value: (s) => s.mentor },
+        {
+          key: 'attendance_percent',
+          label: t('admin.students.columns.attendance'),
+          value: (s) => `${s.attendance}%`,
+          csv: (s) => s.attendance,
+        },
+        { key: 'late', label: t('admin.students.columns.late'), value: (s) => s.late },
+        {
+          key: 'status',
+          label: t('attendance.columns.status'),
+          value: (s) => t(`admin.students.standing.${s.standing}`),
+          csv: (s) => s.standing,
+        },
+      ],
+    }),
+    [visible, team, organization, t],
   )
 
   return (
@@ -69,14 +82,7 @@ export function StudentsPage() {
             <Button size="md" className="h-10 px-4 text-body-1" onClick={() => setInviteOpen(true)}>
               {t('admin.students.invite')}
             </Button>
-            <Button
-              variant="neutral"
-              size="md"
-              className="h-10 border-line-strong px-4 text-body-1 text-fg-slate"
-              onClick={() => setCsvOpen(true)}
-            >
-              {t('admin.students.csv')}
-            </Button>
+            <ExportButton document={exportDoc} className="h-10 text-body-1" />
           </>
         }
       />
@@ -159,7 +165,6 @@ export function StudentsPage() {
         // TODO(api): send SMS invitations to new students.
         onInvite={() => undefined}
       />
-      <CsvPreviewDialog open={csvOpen} onOpenChange={setCsvOpen} csv={csv} />
     </div>
   )
 }
