@@ -1477,5 +1477,13 @@
         "body": "Now on {{day}}. Check My schedule."
       }
     }
+  },
+  "world": {
+    "canvasLabel": "Virtual office map. Move with W A S D or the arrow keys, or click a spot to walk there. Drag to look around, scroll to zoom.",
+    "status": {
+      "connecting": "Connecting to the office…",
+      "offline": "Office world offline — retrying",
+      "replaced": "Office open in another tab"
+    }
   }
 }

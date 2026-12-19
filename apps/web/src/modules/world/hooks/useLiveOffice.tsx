@@ -1,0 +1,84 @@
+import { useEffect, useMemo, useRef, useSyncExternalStore } from 'react'
+import { env } from '@/config/env'
+import { useSession } from '@/modules/auth'
+import type { OfficeSnapshot } from '@/shared/types/office'
+import { worldApi } from '../api/world.api'
+import { LazyOfficeWorld, type OfficeWorldHandle } from '../components/OfficeWorld'
+import type { WorldSnapshot } from '../types/world.types'
+import { WorldClient } from '../utils/WorldClient'
+
+const IDLE: WorldSnapshot = {
+  status: 'connecting',
+  map: null,
+  players: [],
+  selfId: null,
+  self: null,
+  selfRoom: null,
+}
+const idle = () => IDLE
+
+const noSubscription = () => () => {}
+
+/**
+ * The live virtual office for the office pages: connects to the world server, and returns the
+ * office data with the real online list and your room, plus the canvas to show.
+ * While the world server can't be reached, `scene` is undefined (the page keeps the picture) and
+ * `base` data is shown.
+ */
+export function useLiveOffice(base: OfficeSnapshot) {
+  const { organization, role } = useSession()
+  const handle = useRef<OfficeWorldHandle>(null)
+  const organizationId = organization?.id
+
+  const client = useMemo(
+    () =>
+      organizationId && role
+        ? new WorldClient({
+            url: env.worldWsUrl,
+            organizationId,
+            role,
+            getToken: () => worldApi.token().then((response) => response.token),
+          })
+        : null,
+    [organizationId, role],
+  )
+
+  useEffect(() => {
+    if (!client) return
+    void client.connect()
+    return () => client.disconnect()
+  }, [client])
+
+  const snapshot = useSyncExternalStore(
+    client?.subscribe ?? noSubscription,
+    client?.getSnapshot ?? idle,
+  )
+  const map = snapshot.status === 'connected' ? snapshot.map : null
+
+  const office = useMemo((): OfficeSnapshot => {
+    const name = organization?.name ?? base.name
+    if (!map) return { ...base, name }
+    const roomName = (id: string) => map.rooms.find((room) => room.id === id)?.name
+    return {
+      ...base,
+      name,
+      currentRoom: snapshot.selfRoom ?? base.currentRoom,
+      onlineCount: snapshot.players.length,
+      online: snapshot.players.map((player) => ({
+        name: player.name,
+        place: roomName(player.room) ?? '—',
+      })),
+      rooms: map.rooms.map((room) => room.name),
+    }
+  }, [base, map, organization, snapshot.players, snapshot.selfRoom])
+
+  return {
+    office,
+    status: snapshot.status,
+    scene:
+      map && client ? (
+        <LazyOfficeWorld ref={handle} client={client} snapshot={snapshot} />
+      ) : undefined,
+    resetView: () => handle.current?.resetView(),
+  }
+}

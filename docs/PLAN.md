@@ -10,7 +10,7 @@ before it is considered done** (see the checklist at the bottom).
 | ------------ | ----------------------------------------------------------------------------------------------------------------- | ---------------------------------- | ----------------------------------------------------------------------- |
 | Web client   | React + TypeScript + Vite, React Router, TanStack Query, Zustand, Tailwind + shadcn/ui, PixiJS, LiveKit React SDK | `apps/web`                         | UI, 2D world, avatars, controls                                         |
 | Core API     | Laravel modular monolith                                                                                          | `apps/api` (later)                 | Auth, orgs, memberships, schedules, attendance, reports, Drive, billing |
-| World server | Node.js + WebSockets                                                                                              | `apps/world` (later)               | Authoritative movement, presence, proximity, room events                |
+| World server | Node.js + Colyseus (WebSockets)                                                                                  | `apps/world`                       | Authoritative movement, presence, proximity, room events                |
 | Data         | PostgreSQL, Redis + queue workers                                                                                 | docker-compose                     | Durable data, cache, jobs                                               |
 | Media        | LiveKit (or equivalent)                                                                                           | external / container               | Audio, video, screen share, recording                                   |
 | Ops          | Docker, GitHub Actions CI/CD                                                                                      | `.github/workflows`, `Dockerfile`s | Build, test, image publish, deploy                                      |
@@ -143,8 +143,8 @@ Built on the mentor and admin pieces in `shared/`; the student module only holds
 
 ### Sprint 5 — 2D world (SRS §7 FR-VO-01..03, 06)
 
-- ⬜ `world` module: PixiJS map, avatars, movement over WebSocket, rooms, presence list
-- ⬜ Client prediction + server reconciliation; server rejects forbidden moves
+- ✅ `world` module: PixiJS map (top-down, placeholder art), avatars, movement over WebSocket, rooms, presence list; world server `apps/world` (Colyseus), contract `api/world-contract.md`
+- ✅ Client prediction + server corrections; server rejects jumps, walls, restricted rooms and speed (tested with a real server)
 
 ### Sprint 6 — Media (SRS §7 FR-VO-04, 05, 07)
 
