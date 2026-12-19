@@ -1,12 +1,13 @@
 import { Server } from '@colyseus/core'
 import { WebSocketTransport } from '@colyseus/ws-transport'
-import { loadOfficeMap, type OfficeMap } from './map/officeMap.ts'
+import { loadTemplates } from './map/officeMap.ts'
+import { OfficeStore } from './offices/officeStore.ts'
 import { OfficeRoom } from './rooms/OfficeRoom.ts'
 
 /** Builds the world server (not listening yet) — shared by index.ts and the tests. */
-export function createWorldServer(map: OfficeMap = loadOfficeMap()): Server {
-  const server = new Server({ transport: new WebSocketTransport() })
-  // One office room per organization; every member of it joins the same room.
-  server.define('office', OfficeRoom, { map }).filterBy(['organizationId'])
+export function createWorldServer(store = new OfficeStore(loadTemplates())): Server {
+  const server = new Server({ transport: new WebSocketTransport(), greet: false })
+  // One office room per organization, built from that organization's settings.
+  server.define('office', OfficeRoom, { store }).filterBy(['organizationId'])
   return server
 }

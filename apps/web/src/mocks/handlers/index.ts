@@ -2,6 +2,7 @@ import { corsHandlers } from '../server/cors'
 import { attendanceHandlers } from './attendance.handlers'
 import { authHandlers } from './auth.handlers'
 import { notificationHandlers } from './notifications.handlers'
+import { officeHandlers } from './office.handlers'
 import { realtimeHandlers } from './realtime.handlers'
 import { worldHandlers } from './world.handlers'
 
@@ -13,4 +14,5 @@ export const handlers = [
   ...notificationHandlers,
   ...realtimeHandlers,
   ...worldHandlers,
+  ...officeHandlers,
 ]

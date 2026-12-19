@@ -171,7 +171,21 @@ attendance pages. Invoice PDFs stay `TODO(api)` (they come from the billing prov
 Decided: top-down first. Built differently from the table above: PixiJS is driven directly (one
 canvas + game loop) instead of `@pixi/react`; the map comes from the server on join (Tiled JSON in
 `apps/world/maps`), so `apps/web` imports no server code. Proximity groups come with media (service 6).
-Not yet: per-organization maps, away / in-meeting presence states, avatar art.
+Not yet: away / in-meeting presence states, avatar art, who is inside each room on the Rooms page.
+
+**✅ Office per organization (FR-VO-01, decided: template + rooms).** Three layout templates (Small
+team, Bootcamp, Large office); on the admin Rooms page an organization picks one and renames / sets
+access / adds / removes rooms in the template's areas. Laravel stores it and pushes it to the world
+server's internal API, which applies it live (mocked: the browser forwards to it). Drag-and-drop map
+editing and furniture / themes stay P1 (FR-VO-09).
+
+**Manual test — pending.** `apps/world` running. Admin (`1001234561`) → Rooms; student
+(`1001234563`) in the Office in another window:
+
+- ⬜ Rooms shows the Small team rooms; switch layout to Bootcamp → confirm → the student's map changes at once
+- ⬜ Access rules on a room: rename it, set Private → the student can't enter it any more (if inside, moved to the lobby)
+- ⬜ Remove a room → New room offers that area again; create a room there
+- ⬜ Omar (`1001234564`) as admin of Masar Bootcamp: a different office than Mentorship HQ
 
 **Manual test — pending.** Two terminals: `apps/world` → `npm run dev` (ws://localhost:4000), and
 `apps/web` → `npm run dev`. Use two browsers or one normal + one private window (two people).

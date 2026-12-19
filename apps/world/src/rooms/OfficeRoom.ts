@@ -2,19 +2,20 @@ import { Room, validate, type Client } from '@colyseus/core'
 import { z } from 'zod'
 import { verifyWorldToken, type WorldIdentity } from '../auth/worldToken.ts'
 import { config } from '../config.ts'
-import { roomAt, type OfficeMap } from '../map/officeMap.ts'
+import { isBlocked, mayEnter, roomAt, type OfficeMap, type Role } from '../map/officeMap.ts'
 import { checkStep, freeTileNear } from '../movement.ts'
-import { OfficeState, Player, type OfficeStateType } from './OfficeState.ts'
+import type { OfficeStore } from '../offices/officeStore.ts'
+import { OfficeState, Player, type OfficeStateType, type PlayerType } from './OfficeState.ts'
 
 interface JoinOptions {
   token?: string
   organizationId?: string
 }
 
-/** map comes from server.define(); organizationId from the first member's join options. */
+/** `store` comes from server.define(); `organizationId` from the first member's join options. */
 interface CreateOptions {
   organizationId?: string
-  map: OfficeMap
+  store: OfficeStore
 }
 
 const stepMessage = z.object({
@@ -28,13 +29,16 @@ const directionOf = (dx: number, dy: number) =>
   dx > 0 ? 'right' : dx < 0 ? 'left' : dy > 0 ? 'down' : 'up'
 
 /**
- * One virtual office per organization (`filterBy: ['organizationId']`). The server owns every
- * position: clients ask to step to a neighbour tile; illegal steps are refused with a correction
- * (SRS §7 "authoritative server validation", §13.4). Presence = who is in this room.
+ * One virtual office per organization (`filterBy: ['organizationId']`), built from that
+ * organization's layout template and rooms. The server owns every position: clients ask to step to
+ * a neighbour tile; illegal steps are refused with a correction (SRS §7, §13.4).
+ * When an admin saves the office, the new map is sent to everyone at once.
  */
 export class OfficeRoom extends Room<{ state: OfficeStateType }> {
   maxClients = 200
   private map!: OfficeMap
+  private organizationId = ''
+  private stopWatching: (() => void) | null = null
   /** Per session: when the last accepted step happened (rate limit). */
   private lastStepAt = new Map<string, number>()
 
@@ -48,7 +52,7 @@ export class OfficeRoom extends Room<{ state: OfficeStateType }> {
         {
           x: player.x,
           y: player.y,
-          role: player.role as WorldIdentity['role'],
+          role: player.role as Role,
           lastStepAt: this.lastStepAt.get(client.sessionId) ?? 0,
         },
         step,
@@ -67,9 +71,13 @@ export class OfficeRoom extends Room<{ state: OfficeStateType }> {
   }
 
   onCreate(options: CreateOptions) {
-    this.map = options.map
+    this.organizationId = options.organizationId ?? ''
+    this.map = options.store.map(this.organizationId)
     this.setState(new OfficeState())
-    this.setMetadata({ organizationId: options.organizationId })
+    this.setMetadata({ organizationId: this.organizationId })
+    this.stopWatching = options.store.onChange((organizationId) => {
+      if (organizationId === this.organizationId) this.applyMap(options.store.map(organizationId))
+    })
   }
 
   async onAuth(_client: Client, options: JoinOptions): Promise<WorldIdentity> {
@@ -88,9 +96,7 @@ export class OfficeRoom extends Room<{ state: OfficeStateType }> {
         this.clients.getById(sessionId)?.leave(4000, 'Opened in another tab')
       }
     }
-    const taken = (x: number, y: number) =>
-      [...this.state.players.values()].some((p) => p.x === x && p.y === y)
-    const tile = freeTileNear(this.map, this.map.spawn, taken)
+    const tile = this.spawnTile(identity.role)
     this.state.players.set(
       client.sessionId,
       new Player({
@@ -109,5 +115,31 @@ export class OfficeRoom extends Room<{ state: OfficeStateType }> {
   onLeave(client: Client) {
     this.state.players.delete(client.sessionId)
     this.lastStepAt.delete(client.sessionId)
+  }
+
+  onDispose() {
+    this.stopWatching?.()
+  }
+
+  /** The admin changed the office: send the new map; move anyone now in a wall or a closed room. */
+  private applyMap(map: OfficeMap) {
+    this.map = map
+    this.broadcast('map', map.tiled)
+    this.state.players.forEach((player: PlayerType) => {
+      const room = roomAt(map, player.x, player.y)
+      if (isBlocked(map, player.x, player.y) || !mayEnter(room, player.role as Role)) {
+        const tile = this.spawnTile(player.role as Role)
+        player.x = tile.x
+        player.y = tile.y
+      }
+      player.room = roomAt(map, player.x, player.y)?.id ?? ''
+    })
+  }
+
+  private spawnTile(role: Role) {
+    const taken = (x: number, y: number) =>
+      [...this.state.players.values()].some((p) => p.x === x && p.y === y) ||
+      !mayEnter(roomAt(this.map, x, y), role)
+    return freeTileNear(this.map, this.map.spawn, taken)
   }
 }

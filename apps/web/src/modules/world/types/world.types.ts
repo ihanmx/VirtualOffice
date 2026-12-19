@@ -14,7 +14,9 @@ export interface WorldRoom {
   w: number
   h: number
   color: string
-  access: 'public' | 'restricted'
+  /** public / members = members, guests = also guests, private = only 
+oles. */
+  access: 'public' | 'members' | 'guests' | 'private'
   roles: Role[]
 }
 

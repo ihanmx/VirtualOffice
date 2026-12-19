@@ -145,6 +145,7 @@ Built on the mentor and admin pieces in `shared/`; the student module only holds
 
 - ✅ `world` module: PixiJS map (top-down, placeholder art), avatars, movement over WebSocket, rooms, presence list; world server `apps/world` (Colyseus), contract `api/world-contract.md`
 - ✅ Client prediction + server corrections; server rejects jumps, walls, restricted rooms and speed (tested with a real server)
+- ✅ Office per organization: layout templates + rooms edited on the admin Rooms page, applied live (FR-VO-01, FR-VO-03)
 
 ### Sprint 6 — Media (SRS §7 FR-VO-04, 05, 07)
 

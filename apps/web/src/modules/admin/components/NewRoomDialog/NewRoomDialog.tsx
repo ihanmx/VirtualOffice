@@ -10,13 +10,15 @@ import { ROOM_ACCESS } from '../../utils/rooms'
 export interface NewRoomDialogProps {
   open: boolean
   onOpenChange: (open: boolean) => void
-  onCreate: (room: { name: string; access: RoomAccess }) => void
+  /** Free areas of the layout (where the room is drawn). */
+  areas: { id: string; name: string }[]
+  onCreate: (room: { area: string; name: string; access: RoomAccess }) => void
 }
 
-const DEFAULTS: RoomForm = { name: '', access: '' }
+const DEFAULTS: RoomForm = { area: '', name: '', access: '' }
 
-/** "New room": name + privacy. The room is drawn on the map afterwards. */
-export function NewRoomDialog({ open, onOpenChange, onCreate }: NewRoomDialogProps) {
+/** "New room": a free area of the layout, name + privacy. It appears on the office map at once. */
+export function NewRoomDialog({ open, onOpenChange, areas, onCreate }: NewRoomDialogProps) {
   const { t } = useTranslation()
   const {
     register,
@@ -37,7 +39,7 @@ export function NewRoomDialog({ open, onOpenChange, onCreate }: NewRoomDialogPro
   }
 
   const submit = handleSubmit((values) => {
-    onCreate({ name: values.name, access: values.access as RoomAccess })
+    onCreate({ area: values.area, name: values.name.trim(), access: values.access as RoomAccess })
     close()
   })
 
@@ -59,6 +61,22 @@ export function NewRoomDialog({ open, onOpenChange, onCreate }: NewRoomDialogPro
       }
     >
       <form id="new-room" noValidate onSubmit={submit} className="flex flex-col gap-6">
+        <FormField id="room-area" label={t('admin.rooms.area')} error={error('area')}>
+          <Controller
+            control={control}
+            name="area"
+            render={({ field }) => (
+              <Select
+                id="room-area"
+                placeholder={t('admin.rooms.area')}
+                aria-invalid={!!errors.area}
+                value={field.value}
+                onValueChange={field.onChange}
+                options={areas.map((area) => ({ value: area.id, label: area.name }))}
+              />
+            )}
+          />
+        </FormField>
         <FormField id="room-name" label={t('admin.rooms.name')} error={error('name')}>
           <Input
             id="room-name"

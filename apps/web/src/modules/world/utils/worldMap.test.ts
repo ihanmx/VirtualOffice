@@ -36,7 +36,7 @@ const fixture = {
           width: 2 * T,
           height: 3 * T,
           properties: [
-            { name: 'access', value: 'restricted' },
+            { name: 'access', value: 'private' },
             { name: 'roles', value: 'mentor,org_admin' },
           ],
         },
@@ -51,7 +51,7 @@ describe('parseWorldMap', () => {
   it('reads walls and rooms from the Tiled layers', () => {
     expect(map.rooms.map((r) => [r.id, r.access, r.roles])).toEqual([
       ['open', 'public', []],
-      ['desks', 'restricted', ['mentor', 'org_admin']],
+      ['desks', 'private', ['mentor', 'org_admin']],
     ])
     expect(roomAt(map, { x: 4, y: 2 })?.name).toBe('Desks')
     expect(isWalkable(map, { x: 0, y: 0 }, 'student')).toBe(false)

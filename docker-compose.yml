@@ -16,6 +16,8 @@ services:
     environment:
       # Development secret; set a real one (shared with Laravel) outside local runs.
       WORLD_JWT_SECRET: ${WORLD_JWT_SECRET:-cirvo-world-dev-secret}
+      WORLD_INTERNAL_SECRET: ${WORLD_INTERNAL_SECRET:-cirvo-world-internal-dev-secret}
     ports:
       - '4000:4000'
+      - '4001:4001'
     restart: unless-stopped

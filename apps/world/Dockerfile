@@ -16,9 +16,12 @@ COPY package.json package-lock.json ./
 RUN npm ci --omit=dev
 COPY --from=build /app/dist ./dist
 COPY maps ./maps
+# Office settings are kept here between restarts (mount a volume in production).
+RUN mkdir -p data && chown node:node data
 
-# WORLD_JWT_SECRET is required in production (shared with Laravel, which issues world tokens).
-ENV WORLD_PORT=4000
-EXPOSE 4000
+# WORLD_JWT_SECRET and WORLD_INTERNAL_SECRET are required in production (shared with Laravel).
+ENV WORLD_PORT=4000 WORLD_ADMIN_PORT=4001
+# 4000: WebSocket for browsers. 4001: internal API for Laravel only (do not expose publicly).
+EXPOSE 4000 4001
 USER node
 CMD ["node", "dist/index.js"]

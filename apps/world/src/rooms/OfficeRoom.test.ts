@@ -4,14 +4,17 @@ import { SignJWT } from 'jose'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { config } from '../config.ts'
 import { MIN_STEP_MS } from '../movement.ts'
+import { loadTemplates } from '../map/officeMap.ts'
+import { OfficeStore } from '../offices/officeStore.ts'
 import { createWorldServer } from '../server.ts'
 
 const PORT = 4100 + Math.floor(Math.random() * 800)
 let server: Server
+const store = new OfficeStore(loadTemplates())
 const rooms: Room[] = []
 
 beforeAll(async () => {
-  server = createWorldServer()
+  server = createWorldServer(store)
   await server.listen(PORT)
 })
 
@@ -97,7 +100,7 @@ describe('office room', () => {
     const room = await join('u6', 'student', 'org-e')
     const corrections: { reason: string }[] = []
     room.onMessage('correction', (c) => corrections.push(c))
-    // Walk to the doorway (27, 15) through the lobby, then try to step in.
+    // Walk to the doorway (29, 15) through the lobby, then try to step in.
     let seq = 0
     const walk = async (x: number, y: number) => {
       room.send('step', { x, y, seq: ++seq })
@@ -105,12 +108,12 @@ describe('office room', () => {
       await pause()
     }
     while (me(room).y !== 12) await walk(me(room).x, me(room).y + Math.sign(12 - me(room).y))
-    while (me(room).x !== 27) await walk(me(room).x + Math.sign(27 - me(room).x), 12)
-    for (const y of [13, 14, 15]) await walk(27, y)
+    while (me(room).x !== 29) await walk(me(room).x + Math.sign(29 - me(room).x), 12)
+    for (const y of [13, 14, 15]) await walk(29, y)
 
-    room.send('step', { x: 27, y: 16, seq: ++seq })
+    room.send('step', { x: 29, y: 16, seq: ++seq })
     await until(() => corrections.length === 1)
-    expect(corrections[0]).toMatchObject({ reason: 'restricted_room', x: 27, y: 15 })
+    expect(corrections[0]).toMatchObject({ reason: 'restricted_room', x: 29, y: 15 })
     expect(me(room).room).toBe('')
   })
 
@@ -131,5 +134,26 @@ describe('office room', () => {
     const second = await join('u9', 'student', 'org-g')
     await until(() => leftCode === 4000)
     await until(() => second.state.players.size === 1)
+  })
+
+  it('applies an organization’s saved office live: new map to everyone inside', async () => {
+    const room = await join('u10', 'student', 'org-h')
+    const maps: { width: number }[] = []
+    room.onMessage('map', (map) => maps.push(map))
+    expect(
+      store.set('org-h', {
+        template: 'bootcamp',
+        rooms: [{ area: 'classroom-a', name: 'Frontend cohort', access: 'public' }],
+      }),
+    ).toBeNull()
+    await until(() => maps.some((map) => map.width === 48))
+    // Another organization keeps its own office.
+    expect(store.get('org-a').template).toBe('small-team')
+    expect(
+      store.set('org-h', {
+        template: 'bootcamp',
+        rooms: [{ area: 'nope', name: 'X1', access: 'public' }],
+      }),
+    ).toMatch(/not in template/)
   })
 })

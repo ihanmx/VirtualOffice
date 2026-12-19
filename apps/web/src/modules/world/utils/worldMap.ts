@@ -24,14 +24,16 @@ export function parseWorldMap(json: unknown): WorldMap {
             (object.properties ?? []).map((p) => [p.name, String(p.value)]),
           )
           return {
-            id: slug(object.name),
+            id: props.area ?? slug(object.name),
             name: object.name,
             x: Math.round(object.x / tile),
             y: Math.round(object.y / tile),
             w: Math.round(object.width / tile),
             h: Math.round(object.height / tile),
             color: props.color ?? '#9aa3b5',
-            access: props.access === 'restricted' ? 'restricted' : 'public',
+            access: ACCESS.includes(props.access as WorldRoom['access'])
+              ? (props.access as WorldRoom['access'])
+              : 'public',
             roles: (props.roles ?? '')
               .split(',')
               .filter((r): r is Role => (ROLES as readonly string[]).includes(r)),
@@ -48,10 +50,17 @@ export const isBlocked = (map: WorldMap, { x, y }: Tile) =>
 export const roomAt = (map: WorldMap, { x, y }: Tile): WorldRoom | null =>
   map.rooms.find((r) => x >= r.x && x < r.x + r.w && y >= r.y && y < r.y + r.h) ?? null
 
-/** The same rule the server applies; used to predict and to path around closed rooms. */
+const ACCESS: WorldRoom['access'][] = ['public', 'members', 'guests', 'private']
+
+/**
+ * The same rule the server applies (apps/world mayEnter): public / members = every member,
+ * guests = members and guests, private = only the room's roles. Used to predict and path-find.
+ */
 export const mayEnter = (map: WorldMap, tile: Tile, role: string) => {
   const room = roomAt(map, tile)
-  return !room || room.access === 'public' || room.roles.includes(role as Role)
+  if (!room || room.access === 'guests') return true
+  if (room.access === 'private') return room.roles.includes(role as Role)
+  return role !== 'guest'
 }
 
 export const isWalkable = (map: WorldMap, tile: Tile, role: string) =>

@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { isBlocked, loadOfficeMap, roomAt } from './map/officeMap.ts'
+import { isBlocked, loadTemplates, roomAt } from './map/officeMap.ts'
 import { checkStep, freeTileNear, MIN_STEP_MS } from './movement.ts'
+import { OfficeStore } from './offices/officeStore.ts'
 
-const map = loadOfficeMap()
+const map = new OfficeStore(loadTemplates()).map('org-test') // default: Small team template
 const student = (x: number, y: number) => ({ x, y, role: 'student' as const, lastStepAt: 0 })
 const mentor = (x: number, y: number) => ({ x, y, role: 'mentor' as const, lastStepAt: 0 })
 const NOW = 10_000
@@ -37,9 +38,9 @@ describe('checkStep — server-side movement rules (SRS §13.4)', () => {
   })
 
   it('keeps students out of the restricted Mentor desks; mentors may enter', () => {
-    // Door into Mentor desks at (27, 15); the room starts at y = 16.
-    expect(checkStep(map, student(27, 15), { x: 27, y: 16 }, NOW)).toBe('restricted_room')
-    expect(checkStep(map, mentor(27, 15), { x: 27, y: 16 }, NOW)).toBeNull()
+    // Door into Mentor desks at (29, 15); the room starts at y = 16.
+    expect(checkStep(map, student(29, 15), { x: 29, y: 16 }, NOW)).toBe('restricted_room')
+    expect(checkStep(map, mentor(29, 15), { x: 29, y: 16 }, NOW)).toBeNull()
   })
 
   it('rejects steps faster than walking pace', () => {

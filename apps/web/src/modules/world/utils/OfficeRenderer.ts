@@ -95,7 +95,7 @@ export class OfficeRenderer {
     this.mapLayer.addChild(ground)
     for (const room of map.rooms) {
       const label = new Text({
-        text: room.access === 'restricted' ? `${room.name} · 🔒` : room.name,
+        text: room.access === 'private' ? `${room.name} · 🔒` : room.name,
         style: {
           fontFamily: 'Inter Variable, sans-serif',
           fontSize: 13,
