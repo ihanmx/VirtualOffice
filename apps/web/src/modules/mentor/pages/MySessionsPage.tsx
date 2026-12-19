@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router'
 import { paths } from '@/app/router/paths'
+import { AddToCalendar } from '@/modules/calendar'
 import { PageHeader, SegmentedControl } from '@/shared/components/molecules'
 import { SessionRow } from '../components/SessionRow'
 import { sessionsByWeek, type SessionsWeek } from '../utils/sessions.mock'
@@ -21,14 +22,17 @@ export function MySessionsPage() {
         title={t('mentor.nav.sessions')}
         subtitle={t('mentor.sessions.subtitle')}
         actions={
-          <SegmentedControl
-            label={t('schedule.week')}
-            value={week}
-            onChange={setWeek}
-            options={WEEKS.map((value) => ({ value, label: t(`schedule.weeks.${value}`) }))}
-            className="border border-line-strong"
-            itemClassName="px-3 text-body-2"
-          />
+          <>
+            <AddToCalendar />
+            <SegmentedControl
+              label={t('schedule.week')}
+              value={week}
+              onChange={setWeek}
+              options={WEEKS.map((value) => ({ value, label: t(`schedule.weeks.${value}`) }))}
+              className="border border-line-strong"
+              itemClassName="px-3 text-body-2"
+            />
+          </>
         }
       />
 

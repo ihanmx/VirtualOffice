@@ -52,11 +52,15 @@ export function exportFilename(base: string, date: Date = new Date()): string {
  * (without it Excel guesses a legacy encoding and shows garbled characters).
  */
 export function downloadCsv(csv: string, filename: string): void {
-  const blob = new Blob(['\uFEFF', csv], { type: 'text/csv;charset=utf-8' })
+  downloadBlob(new Blob(['\uFEFF', csv], { type: 'text/csv;charset=utf-8' }), `${filename}.csv`)
+}
+
+/** Save a file the browser already has (a Blob) under `filename`. */
+export function downloadBlob(blob: Blob, filename: string): void {
   const url = URL.createObjectURL(blob)
   const link = document.createElement('a')
   link.href = url
-  link.download = `${filename}.csv`
+  link.download = filename
   document.body.append(link)
   link.click()
   link.remove()

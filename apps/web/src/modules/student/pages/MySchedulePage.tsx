@@ -1,4 +1,5 @@
 import { useSession } from '@/modules/auth'
+import { AddToCalendar } from '@/modules/calendar'
 import { addWeeks } from 'date-fns'
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -26,14 +27,17 @@ export function MySchedulePage() {
         title={t('student.schedule.title')}
         subtitle={t('student.schedule.subtitle', { city })}
         actions={
-          <SegmentedControl
-            label={t('schedule.week')}
-            value={week}
-            onChange={setWeek}
-            options={WEEKS.map((value) => ({ value, label: t(`schedule.weeks.${value}`) }))}
-            className="border border-line-strong"
-            itemClassName="px-3 text-body-2"
-          />
+          <>
+            <AddToCalendar />
+            <SegmentedControl
+              label={t('schedule.week')}
+              value={week}
+              onChange={setWeek}
+              options={WEEKS.map((value) => ({ value, label: t(`schedule.weeks.${value}`) }))}
+              className="border border-line-strong"
+              itemClassName="px-3 text-body-2"
+            />
+          </>
         }
       />
 

@@ -327,6 +327,20 @@ a new tab starts with the current sign-in — use the sidebar sign-out to switch
 - Recommended: ICS first (cheap, covers all calendars), API sync later.
 - Frontend: "Add to calendar" on My schedule / My sessions, connection card in Preferences.
 
+**✅ Built — ICS feed chosen** (contract `docs/api/calendar-contract.md`):
+
+- `modules/calendar`: `AddToCalendar` on *My schedule* (student) and *My sessions* (mentor):
+  private link + copy, Google / Outlook / Apple subscribe links, download `.ics`, reset link.
+- MSW serves a demo weekly feed per user + organization; reset revokes the old link.
+- Not built: Google Calendar API sync (later, if instant updates are needed).
+
+**Pending manual test** (web app only):
+
+- ⬜ Nour → My schedule → Add to calendar → a link appears; Copy works
+- ⬜ Download .ics → open it → Calendar shows "Frontend cohort" Sun–Thu 18:00–21:00 (Riyadh time)
+- ⬜ Reset link → confirm → a new link; the old link no longer downloads
+- ⬜ Yusuf → My sessions → same button works; Arabic UI reads right-to-left
+
 ### 11 · Later (P1/P2)
 
 Billing (provider after market decision, SRS §10.2), XLSX, ⌘K search (**cmdk**) for the top-bar

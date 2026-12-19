@@ -172,6 +172,8 @@ Built on the mentor and admin pieces in `shared/`; the student module only holds
 ### Later (P1/P2)
 
 - DMs & channels, custom avatars/furniture/themes, Google Calendar, billing & plans, AI summaries.
+  - ✅ Google Calendar: ICS subscription feed ("Add to calendar", `docs/api/calendar-contract.md`);
+    API sync later. Chat: UI only until the backend arrives.
 
 ## 3. Git flow
 
