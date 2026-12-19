@@ -15,10 +15,21 @@ export const Player = schema(
   'Player',
 )
 
+/** A recording running in a room: everyone there sees the recording notice. */
+export const Recording = schema(
+  {
+    room: t.string(),
+    by: t.string(),
+  },
+  'Recording',
+)
+
 export const OfficeState = schema(
   {
     /** Keyed by Colyseus session id. */
     players: t.map(Player),
+    /** Keyed by recording id. */
+    recordings: t.map(Recording),
   },
   'OfficeState',
 )

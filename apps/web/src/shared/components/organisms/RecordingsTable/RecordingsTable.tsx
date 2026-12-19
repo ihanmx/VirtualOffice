@@ -15,7 +15,8 @@ const outline = 'border-line-strong px-4 text-body-1 text-fg-slate'
 
 export interface RecordingsTableProps {
   recordings: Recording[]
-  onRetry: (recording: Recording) => void
+  /** Omit to hide the retry button (only admins may retry). */
+  onRetry?: (recording: Recording) => void
 }
 
 /** Finished sessions and their Drive upload state. */
@@ -83,7 +84,7 @@ export function RecordingsTable({ recordings, onRetry }: RecordingsTableProps) {
               </a>
             )
           }
-          if (upload.state === 'failed') {
+          if (upload.state === 'failed' && onRetry) {
             return (
               <Button size="md" className="px-4 text-body-1" onClick={() => onRetry(row.original)}>
                 {t('recordings.retry')}

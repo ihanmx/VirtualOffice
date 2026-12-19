@@ -5,6 +5,7 @@ import { mediaHandlers } from './media.handlers'
 import { notificationHandlers } from './notifications.handlers'
 import { officeHandlers } from './office.handlers'
 import { realtimeHandlers } from './realtime.handlers'
+import { recordingsHandlers } from './recordings.handlers'
 import { worldHandlers } from './world.handlers'
 
 /** Every mocked API endpoint. Add a module's handlers here as its service is connected. */
@@ -17,4 +18,5 @@ export const handlers = [
   ...worldHandlers,
   ...officeHandlers,
   ...mediaHandlers,
+  ...recordingsHandlers,
 ]

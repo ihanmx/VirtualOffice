@@ -1343,10 +1343,24 @@
       "retrying": "إعادة المحاولة",
       "failed": "فشل",
       "queued": "في الانتظار",
+      "recording": "جارٍ التسجيل",
       "attempt": "المحاولة {{attempt}} من {{max}}، التالية بعد {{seconds}} ث"
     },
     "errors": {
-      "driveFull": "مساحة Drive ممتلئة. أفرغ مساحة ثم أعد المحاولة."
+      "driveFull": "مساحة Drive ممتلئة. أفرغ مساحة ثم أعد المحاولة.",
+      "driveRevoked": "تم إلغاء الوصول إلى Drive. أعد الربط ثم أعد المحاولة.",
+      "waitingForDrive": "بانتظار ربط Google Drive",
+      "unknown": "تعذّر الرفع. أعد المحاولة."
+    },
+    "notice": "يتم تسجيل هذه الغرفة · {{name}}",
+    "actionFailed": "تعذّر بدء التسجيل أو إيقافه",
+    "folderDialog": {
+      "title": "مجلد التسجيلات",
+      "description": "تُرفع التسجيلات المنتهية إلى هذا المجلد في Google Drive الخاص بالمؤسسة.",
+      "label": "مسار المجلد",
+      "save": "حفظ المجلد",
+      "required": "أدخل اسم المجلد",
+      "tooLong": "اسم المجلد طويل جدًا"
     },
     "drive": {
       "title": "Google Drive",
@@ -1355,6 +1369,9 @@
       "pendingHint": "تنتظر التسجيلات الجديدة كمعلّقة حتى تربط مجلد Drive.",
       "connected": "متصل",
       "notConnected": "غير متصل",
+      "expired": "منتهي الصلاحية",
+      "error": "خطأ",
+      "reconnect": "إعادة الربط",
       "changeFolder": "تغيير المجلد",
       "disconnect": "فصل",
       "connect": "ربط Google Drive"

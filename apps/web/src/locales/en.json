@@ -1317,10 +1317,24 @@
       "retrying": "Retrying",
       "failed": "Failed",
       "queued": "Queued",
+      "recording": "Recording",
       "attempt": "Attempt {{attempt}} of {{max}}, next in {{seconds}}s"
     },
     "errors": {
-      "driveFull": "Drive storage is full. Free up space, then retry."
+      "driveFull": "Drive storage is full. Free up space, then retry.",
+      "driveRevoked": "Drive access was revoked. Reconnect, then retry.",
+      "waitingForDrive": "Waiting for Google Drive to be connected",
+      "unknown": "The upload failed. Retry it."
+    },
+    "notice": "This room is being recorded · {{name}}",
+    "actionFailed": "Couldn't start or stop the recording",
+    "folderDialog": {
+      "title": "Recordings folder",
+      "description": "Finished recordings upload to this folder in the organization's Google Drive.",
+      "label": "Folder path",
+      "save": "Save folder",
+      "required": "Enter a folder name",
+      "tooLong": "The folder name is too long"
     },
     "drive": {
       "title": "Google Drive",
@@ -1329,6 +1343,9 @@
       "pendingHint": "New recordings wait as Pending until you connect a Drive folder.",
       "connected": "Connected",
       "notConnected": "Not connected",
+      "expired": "Expired",
+      "error": "Error",
+      "reconnect": "Reconnect",
       "changeFolder": "Change folder",
       "disconnect": "Disconnect",
       "connect": "Connect Google Drive"

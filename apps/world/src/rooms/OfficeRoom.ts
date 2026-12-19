@@ -5,7 +5,14 @@ import { config } from '../config.ts'
 import { isBlocked, mayEnter, roomAt, type OfficeMap, type Role } from '../map/officeMap.ts'
 import { checkStep, freeTileNear } from '../movement.ts'
 import type { OfficeStore } from '../offices/officeStore.ts'
-import { OfficeState, Player, type OfficeStateType, type PlayerType } from './OfficeState.ts'
+import type { RecordingRegistry } from '../recordings/recordingRegistry.ts'
+import {
+  OfficeState,
+  Player,
+  Recording,
+  type OfficeStateType,
+  type PlayerType,
+} from './OfficeState.ts'
 
 interface JoinOptions {
   token?: string
@@ -16,6 +23,7 @@ interface JoinOptions {
 interface CreateOptions {
   organizationId?: string
   store: OfficeStore
+  recordings: RecordingRegistry
 }
 
 const stepMessage = z.object({
@@ -39,6 +47,7 @@ export class OfficeRoom extends Room<{ state: OfficeStateType }> {
   private map!: OfficeMap
   private organizationId = ''
   private stopWatching: (() => void) | null = null
+  private stopWatchingRecordings: (() => void) | null = null
   /** Per session: when the last accepted step happened (rate limit). */
   private lastStepAt = new Map<string, number>()
 
@@ -77,6 +86,20 @@ export class OfficeRoom extends Room<{ state: OfficeStateType }> {
     this.setMetadata({ organizationId: this.organizationId })
     this.stopWatching = options.store.onChange((organizationId) => {
       if (organizationId === this.organizationId) this.applyMap(options.store.map(organizationId))
+    })
+    const syncRecordings = () => {
+      const active = options.recordings.list(this.organizationId)
+      this.state.recordings.forEach((_recording, id) => {
+        if (!active.some((recording) => recording.id === id)) this.state.recordings.delete(id)
+      })
+      for (const { id, room, by } of active) {
+        if (!this.state.recordings.has(id))
+          this.state.recordings.set(id, new Recording({ room, by }))
+      }
+    }
+    syncRecordings()
+    this.stopWatchingRecordings = options.recordings.onChange((organizationId) => {
+      if (organizationId === this.organizationId) syncRecordings()
     })
   }
 
@@ -119,6 +142,7 @@ export class OfficeRoom extends Room<{ state: OfficeStateType }> {
 
   onDispose() {
     this.stopWatching?.()
+    this.stopWatchingRecordings?.()
   }
 
   /** The admin changed the office: send the new map; move anyone now in a wall or a closed room. */

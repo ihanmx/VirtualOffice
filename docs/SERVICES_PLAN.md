@@ -254,6 +254,30 @@ browsers/users):
   The recording itself can be tested for real with the local LiveKit Egress.
 - **Done when:** the SRS §13.3 cases pass on the mock; after the API, against a test Drive.
 
+**✅ Built** (mock pipeline, contract `docs/api/recordings-contract.md`):
+
+- `modules/recordings`: `RecordingsPanel` (live list + Drive card + folder dialog) on all three
+  Recordings pages; `useOfficeRecording` + `RecordingNotice` in the office. Admins and mentors
+  record the room they stand in; admins manage Drive and retry; everyone else sees the states.
+- Recording notice to everyone in that room through the world server (`recordings` in the room
+  state, set by Laravel via the internal API), so it works across browsers.
+- MSW worker simulates Pending → Uploading → Uploaded / Retrying / Failed, with admin alerts.
+  Tests: `mocks/server/recordings.test.ts` (§13.3), `apps/world` room test.
+- Not built yet: real capture (LiveKit Egress), real Google OAuth + Picker — both with the Laravel API.
+
+**Pending manual test** (world server + web app; Sara = admin, Yusuf = mentor, Nour = student):
+
+- ⬜ Sara and Nour in the same room (two browsers); Sara presses Record → both see "This room is
+  being recorded · Sara Al-Amri"; Nour's Record button is disabled
+- ⬜ Someone in another room doesn't see the notice; walking in shows it
+- ⬜ Sara stops → notice gone; Recordings page (Sara's browser): Queued → Uploading % → Uploaded,
+  "Open in Drive"
+- ⬜ Record twice more → the 2nd one shows Retrying "Attempt 1 of 5", then Uploaded
+- ⬜ Change folder to "Recordings full" → next upload Failed "Drive storage is full" + bell alert;
+  change the folder back → Retry → Uploaded
+- ⬜ Disconnect Drive → new recordings "Waiting for Google Drive"; Connect → they upload
+- ⬜ Yusuf (mentor) can record; on Recordings he sees no Drive buttons and no Retry; Nour the same
+
 ### 8 · Notifications (P0) ➕
 
 - In-app: the bell gets a list (Radix Popover) fed by a private realtime channel. Events: lateness

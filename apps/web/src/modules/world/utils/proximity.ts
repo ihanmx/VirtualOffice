@@ -5,6 +5,11 @@ export const HEARING_TILES = 3
 /** Big shared spaces use proximity, not "whole room" calls. */
 const OPEN_ROOMS = new Set(['', 'lobby'])
 
+/** Same meeting room, or both in open space (lobby / corridors). */
+export function sameSpace(roomA: string, roomB: string): boolean {
+  return roomA === roomB || (OPEN_ROOMS.has(roomA) && OPEN_ROOMS.has(roomB))
+}
+
 /**
  * Who you are in a call with (SRS FR-VO-04 proximity audio, FR-VO-05 meetings):
  * everyone in the same room when you are in a room (a meeting), otherwise everyone within

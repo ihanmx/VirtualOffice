@@ -154,8 +154,8 @@ Built on the mentor and admin pieces in `shared/`; the student module only holds
 
 ### Sprint 7 — Recording & Google Drive (SRS §8)
 
-- ⬜ `integrations/drive` module: connect/disconnect, folder selection, connection state
-- ⬜ `recordings` module: consent notice, start/stop, history, upload status (Pending → Uploaded/Failed), manual retry
+- ✅ Drive connection (in the `recordings` module): connect/disconnect, folder selection, connection state — mocked; real OAuth + Google Picker with the Laravel API
+- ✅ `recordings` module: consent notice, start/stop, history, upload status (Pending → Uploaded/Failed), manual retry (manual test pending)
 
 ### Sprint 8 — Hardening (SRS §11, §12, §14 week 8)
 

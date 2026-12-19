@@ -1,13 +1,22 @@
 import { HardDrive } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '../../atoms'
-import { StatusBadge } from '../StatusBadge'
-import type { DriveConnection } from '@/shared/types/recordings'
+import { StatusBadge, type StatusTone } from '../StatusBadge'
+import type { DriveConnection, DriveState } from '@/shared/types/recordings'
 
 const outline = 'border-line-strong px-4 text-body-1 text-fg-slate'
 
+const BADGE: Record<DriveState, { tone: StatusTone; key: string }> = {
+  connected: { tone: 'success', key: 'recordings.drive.connected' },
+  expired: { tone: 'warning', key: 'recordings.drive.expired' },
+  error: { tone: 'error', key: 'recordings.drive.error' },
+  disconnected: { tone: 'warning', key: 'recordings.drive.notConnected' },
+}
+
 export interface DriveConnectionCardProps {
   drive: DriveConnection
+  /** Admins manage the connection; everyone else sees its state. */
+  canManage?: boolean
   onChangeFolder: () => void
   onDisconnect: () => void
   onConnect: () => void
@@ -16,11 +25,16 @@ export interface DriveConnectionCardProps {
 /** Google Drive destination for finished recordings: account → folder, change or disconnect. */
 export function DriveConnectionCard({
   drive,
+  canManage = true,
   onChangeFolder,
   onDisconnect,
   onConnect,
 }: DriveConnectionCardProps) {
   const { t } = useTranslation()
+  const state = drive.state ?? (drive.connected ? 'connected' : 'disconnected')
+  const badge = BADGE[state]
+  // Expired / Error: the admin re-authorizes (SRS §8.1).
+  const reconnect = state === 'expired' || state === 'error'
 
   return (
     <section className="flex flex-wrap items-center gap-4 rounded-24 border border-line-strong bg-surface px-5 py-8">
@@ -43,23 +57,22 @@ export function DriveConnectionCard({
         </p>
       </div>
       <div className="flex flex-wrap items-center gap-3">
-        <StatusBadge tone={drive.connected ? 'success' : 'warning'}>
-          {t(drive.connected ? 'recordings.drive.connected' : 'recordings.drive.notConnected')}
-        </StatusBadge>
-        {drive.connected ? (
-          <>
-            <Button variant="neutral" size="md" className={outline} onClick={onChangeFolder}>
-              {t('recordings.drive.changeFolder')}
+        <StatusBadge tone={badge.tone}>{t(badge.key)}</StatusBadge>
+        {canManage &&
+          (drive.connected ? (
+            <>
+              <Button variant="neutral" size="md" className={outline} onClick={onChangeFolder}>
+                {t('recordings.drive.changeFolder')}
+              </Button>
+              <Button variant="neutral" size="md" className={outline} onClick={onDisconnect}>
+                {t('recordings.drive.disconnect')}
+              </Button>
+            </>
+          ) : (
+            <Button size="md" className="px-4 text-body-1" onClick={onConnect}>
+              {t(reconnect ? 'recordings.drive.reconnect' : 'recordings.drive.connect')}
             </Button>
-            <Button variant="neutral" size="md" className={outline} onClick={onDisconnect}>
-              {t('recordings.drive.disconnect')}
-            </Button>
-          </>
-        ) : (
-          <Button size="md" className="px-4 text-body-1" onClick={onConnect}>
-            {t('recordings.drive.connect')}
-          </Button>
-        )}
+          ))}
       </div>
     </section>
   )
