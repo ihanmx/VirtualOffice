@@ -27,7 +27,9 @@ services:
   # local only. Production: a real key pair shared with Laravel, plus TURN (docs/api/media-contract.md).
   livekit:
     image: livekit/livekit-server:v1.9
-    command: --dev --bind 0.0.0.0
+    # --node-ip: the address browsers send media to. Docker's internal IP is unreachable from the
+    # host, so locally it is 127.0.0.1; on a server, its public IP.
+    command: --dev --bind 0.0.0.0 --node-ip 127.0.0.1
     ports:
       - '7880:7880'
       - '7881:7881'
