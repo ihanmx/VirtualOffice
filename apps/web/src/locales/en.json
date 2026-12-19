@@ -1267,8 +1267,13 @@
       "expires": "Choose an expiry date"
     }
   },
+  "media": {
+    "offline": "Calls unavailable",
+    "deviceError": "Camera or microphone blocked"
+  },
   "office": {
     "subtitle": "{{name}} · walk close to someone to start talking",
+    "muted": "muted",
     "resetView": "Reset view",
     "invite": "Invite",
     "online": "Online · {{count}}",

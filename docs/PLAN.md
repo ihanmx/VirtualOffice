@@ -149,8 +149,8 @@ Built on the mentor and admin pieces in `shared/`; the student module only holds
 
 ### Sprint 6 — Media (SRS §7 FR-VO-04, 05, 07)
 
-- ⬜ `media` module: LiveKit proximity audio, meetings, video, screen share, mute/camera/leave
-- ⬜ Media tokens issued by Laravel (short-lived, scoped)
+- ✅ `media` module: LiveKit proximity audio, meetings, video, screen share, mute/camera/leave (manual test pending)
+- ⬜ Media tokens issued by Laravel (short-lived, scoped) — contract `docs/api/media-contract.md`, mocked by MSW
 
 ### Sprint 7 — Recording & Google Drive (SRS §8)
 

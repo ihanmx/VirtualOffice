@@ -4,7 +4,13 @@ import { useTranslation } from 'react-i18next'
 import type { AccessLinkValues } from '@/shared/schema/accessLink.schema'
 import type { OfficeSnapshot } from '@/shared/types/office'
 import { Button } from '../../atoms'
-import { CallControls, CallTiles, OnlinePanel, PageHeader } from '../../molecules'
+import {
+  CallControls,
+  CallTiles,
+  OnlinePanel,
+  PageHeader,
+  type CallControlsProps,
+} from '../../molecules'
 import { CreateAccessLinkDialog } from '../CreateAccessLinkDialog'
 import { OfficeScene } from '../OfficeScene'
 
@@ -45,6 +51,8 @@ export interface VirtualOfficeViewProps {
   scene?: ReactNode
   /** "Reset view": recentre the live office. */
   onResetView?: () => void
+  /** Live call state and actions (media session); without it the toolbar is local only. */
+  callControls?: Omit<CallControlsProps, 'onLeave'>
 }
 
 /**
@@ -60,6 +68,7 @@ export function VirtualOfficeView({
   status,
   scene,
   onResetView,
+  callControls,
 }: VirtualOfficeViewProps) {
   const { t } = useTranslation()
   const [inviteOpen, setInviteOpen] = useState(false)
@@ -104,7 +113,7 @@ export function VirtualOfficeView({
 
         <div className="absolute inset-x-0 bottom-4 flex flex-col items-center gap-3 sm:bottom-6">
           <CallTiles participants={office.call} />
-          <CallControls onLeave={onLeave} />
+          <CallControls onLeave={onLeave} {...callControls} />
         </div>
 
         <p className="absolute end-6 bottom-6 hidden max-w-63 rounded-16 bg-brand-night/95 p-4 text-body-3 text-fg-muted xl:block">

@@ -5,6 +5,7 @@ import type { OfficeSnapshot } from '@/shared/types/office'
 import { worldApi } from '../api/world.api'
 import { LazyOfficeWorld, type OfficeWorldHandle } from '../components/OfficeWorld'
 import type { WorldSnapshot } from '../types/world.types'
+import { audienceOf } from '../utils/proximity'
 import { WorldClient } from '../utils/WorldClient'
 
 const IDLE: WorldSnapshot = {
@@ -72,8 +73,17 @@ export function useLiveOffice(base: OfficeSnapshot) {
     }
   }, [base, map, organization, snapshot.players, snapshot.selfRoom])
 
+  /** People in your call now (same meeting room, or nearby in open space). */
+  const audience = useMemo(() => {
+    const ids = new Set(audienceOf(snapshot.players, snapshot.selfId))
+    return snapshot.players
+      .filter((player) => ids.has(player.userId))
+      .map((player) => ({ userId: player.userId, name: player.name }))
+  }, [snapshot.players, snapshot.selfId])
+
   return {
     office,
+    audience,
     status: snapshot.status,
     scene:
       map && client ? (

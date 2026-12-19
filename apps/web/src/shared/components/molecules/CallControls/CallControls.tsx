@@ -15,9 +15,9 @@ import { useTranslation } from 'react-i18next'
 import { Button, Tooltip } from '@/shared/components/atoms'
 import { cn } from '@/shared/utils/cn'
 
-type Control = 'camera' | 'hand' | 'screen' | 'record' | 'mic'
+export type CallControl = 'camera' | 'hand' | 'screen' | 'record' | 'mic'
 
-const CONTROLS: { key: Control; on: LucideIcon; off?: LucideIcon; danger?: boolean }[] = [
+const CONTROLS: { key: CallControl; on: LucideIcon; off?: LucideIcon; danger?: boolean }[] = [
   { key: 'camera', on: Video, off: VideoOff },
   { key: 'hand', on: Hand },
   { key: 'screen', on: ScreenShare },
@@ -25,16 +25,28 @@ const CONTROLS: { key: Control; on: LucideIcon; off?: LucideIcon; danger?: boole
   { key: 'mic', on: Mic, off: MicOff },
 ]
 
-/** Call toolbar (Radix Toggle + Tooltip). Local state only until LiveKit is connected. */
-export function CallControls({ onLeave }: { onLeave: () => void }) {
+export interface CallControlsProps {
+  onLeave: () => void
+  /** Controlled state (from the media session); without it the toolbar keeps its own state. */
+  state?: Partial<Record<CallControl, boolean>>
+  onToggle?: (control: CallControl, on: boolean) => void
+  /** Controls that can't be used now (no media connection, room rule…). */
+  disabled?: Partial<Record<CallControl, boolean>>
+}
+
+const INITIAL: Record<CallControl, boolean> = {
+  camera: false,
+  hand: false,
+  screen: false,
+  record: false,
+  mic: false,
+}
+
+/** Call toolbar (Radix Toggle + Tooltip): leave, camera, raise hand, screen share, record, mic. */
+export function CallControls({ onLeave, state, onToggle, disabled }: CallControlsProps) {
   const { t } = useTranslation()
-  const [state, setState] = useState<Record<Control, boolean>>({
-    camera: true,
-    hand: false,
-    screen: false,
-    record: true,
-    mic: true,
-  })
+  const [local, setLocal] = useState(INITIAL)
+  const current = { ...local, ...state }
 
   return (
     <div
@@ -47,17 +59,21 @@ export function CallControls({ onLeave }: { onLeave: () => void }) {
         {t('office.controls.leave')}
       </Button>
       {CONTROLS.map(({ key, on, off, danger }) => {
-        const pressed = state[key]
+        const pressed = current[key]
         const Icon = !pressed && off ? off : on
         const label = t(`office.controls.${key}`)
         return (
           <Tooltip key={key} content={label}>
             <Toggle.Root
               pressed={pressed}
-              onPressedChange={(value) => setState((current) => ({ ...current, [key]: value }))}
+              disabled={disabled?.[key]}
+              onPressedChange={(value) => {
+                setLocal((previous) => ({ ...previous, [key]: value }))
+                onToggle?.(key, value)
+              }}
               aria-label={label}
               className={cn(
-                'flex size-10 cursor-pointer items-center justify-center rounded-8 border border-line-strong/40 text-white transition-colors hover:bg-night-card',
+                'flex size-10 cursor-pointer items-center justify-center rounded-8 border border-line-strong/40 text-white transition-colors hover:bg-night-card disabled:cursor-not-allowed disabled:opacity-40',
                 danger && 'aria-pressed:border-error aria-pressed:bg-error',
               )}
             >

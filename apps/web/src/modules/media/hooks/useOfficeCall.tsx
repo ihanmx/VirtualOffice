@@ -1,0 +1,103 @@
+import { useEffect, useState, useSyncExternalStore } from 'react'
+import { env } from '@/config/env'
+import { useSession } from '@/modules/auth'
+import type { CallControl, CallControlsProps } from '@/shared/components/molecules'
+import type { CallParticipant } from '@/shared/types/office'
+import { mediaApi } from '../api/media.api'
+import { VideoTrack } from '../components/VideoTrack/VideoTrack'
+import type { MediaSession, MediaSnapshot } from '../utils/MediaSession'
+
+const GRADIENTS = [
+  'bg-linear-to-br from-brand-via to-brand-night',
+  'bg-linear-to-br from-success to-brand-night',
+  'bg-linear-to-br from-brand-from to-brand-night',
+  'bg-linear-to-br from-warning to-brand-night',
+]
+
+const IDLE: MediaSnapshot = {
+  status: 'idle',
+  mic: false,
+  camera: false,
+  screen: false,
+  peers: new Map(),
+  error: null,
+}
+const idle = () => IDLE
+const noSubscription = () => () => {}
+
+/**
+ * The office call: connects to LiveKit with a token from the API, listens to / watches only your
+ * audience (from the world: same meeting room or nearby), and gives the page the call tiles and the
+ * toolbar state. Without a media server the tiles still show who you're with (initials).
+ */
+export function useOfficeCall(audience: { userId: string; name: string }[]) {
+  const { organization, user } = useSession()
+  const organizationId = organization?.id
+  const [session, setSession] = useState<MediaSession | null>(null)
+
+  // livekit-client is loaded only when the office opens (its own chunk, not the main bundle).
+  useEffect(() => {
+    if (!organizationId) return
+    let active = true
+    let current: MediaSession | null = null
+    void Promise.all([import('../utils/MediaSession'), mediaApi.token()])
+      .then(([{ MediaSession: Session }, { token, url }]) => {
+        if (!active) return
+        current = new Session()
+        setSession(current)
+        return current.connect(url ?? env.livekitUrl, token)
+      })
+      .catch(() => undefined)
+    return () => {
+      active = false
+      current?.disconnect()
+      setSession(null)
+    }
+  }, [organizationId])
+
+  const ids = audience.map((person) => person.userId).join(',')
+  useEffect(() => {
+    session?.setAudience(ids ? ids.split(',') : [])
+  }, [session, ids])
+
+  const media = useSyncExternalStore(
+    session?.subscribe ?? noSubscription,
+    session?.getSnapshot ?? idle,
+  )
+
+  const call: CallParticipant[] = [
+    {
+      id: 'you',
+      name: user?.name ?? '',
+      isYou: true,
+      gradient: GRADIENTS[0]!,
+      muted: !media.mic,
+      video: media.localCamera ? <VideoTrack track={media.localCamera} mirror /> : undefined,
+    },
+    ...audience.map((person, index): CallParticipant => {
+      const peer = media.peers.get(person.userId)
+      const track = peer?.screen ?? peer?.camera
+      return {
+        id: person.userId,
+        name: person.name,
+        gradient: GRADIENTS[(index + 1) % GRADIENTS.length]!,
+        speaking: peer?.speaking,
+        muted: peer ? peer.micMuted : undefined,
+        video: track ? <VideoTrack track={track} /> : undefined,
+      }
+    }),
+  ]
+
+  const offline = media.status !== 'connected'
+  const controls: Omit<CallControlsProps, 'onLeave'> = {
+    state: { mic: media.mic, camera: media.camera, screen: media.screen },
+    disabled: { mic: offline, camera: offline, screen: offline, record: true },
+    onToggle: (control: CallControl, on: boolean) => {
+      if (control === 'mic') void session?.setMic(on)
+      if (control === 'camera') void session?.setCamera(on)
+      if (control === 'screen') void session?.setScreen(on)
+    },
+  }
+
+  return { call, controls, status: media.status, error: media.error }
+}

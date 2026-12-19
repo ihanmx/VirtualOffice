@@ -216,6 +216,29 @@ editing and furniture / themes stay P1 (FR-VO-09).
 - **Done when:** audio fades in/out with distance, screen share works in Chrome/Edge/Firefox/Safari,
   denied permissions show a clear message.
 
+**✅ Built** (branch `feature/s6-world`, contract `docs/api/media-contract.md`):
+
+- One LiveKit room per organization, with `autoSubscribe: false`. The audience comes from the world
+  (`modules/world/utils/proximity.ts`): the same meeting room, or within 3 tiles in open space. You
+  subscribe and unsubscribe as people come and go.
+- `modules/media`: `MediaSession` (livekit-client), `useOfficeCall`, `VideoTrack`,
+  `MediaStatusBadge`. `CallControls` now drives the mic, camera and screen share; `CallTiles` shows
+  video, speaking and muted states.
+- Tokens: `POST /media/token`, issued by Laravel. The MSW mock signs it with the LiveKit `--dev`
+  keys. LiveKit runs in `docker-compose` (`livekit` service).
+- Not built yet: the pre-join device picker and guest-link permissions (P1). Recording is service 7.
+
+**Pending manual test** (`docker compose up livekit world`, `npm run dev` in `apps/web`, two
+browsers/users):
+
+- ⬜ Walk next to the other person → you hear each other; walk more than 3 tiles away → the audio stops
+- ⬜ Both enter the same meeting room → you hear each other anywhere in the room; someone outside doesn't
+- ⬜ Camera on → your tile and their tile show video; screen share → shown in your tile for them
+- ⬜ Speaking ring and "muted" label update live
+- ⬜ Block the camera permission → "Camera or microphone blocked"
+- ⬜ Stop LiveKit → "Calls unavailable", the call buttons are disabled
+- ⬜ Screen share in Chrome, Edge, Firefox and Safari
+
 ### 7 · Recordings + Google Drive (P0)
 
 - Recording: **LiveKit Egress** (room composite) → temporary storage (S3 / MinIO) → Laravel queue

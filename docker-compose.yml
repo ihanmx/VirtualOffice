@@ -6,6 +6,7 @@ services:
       args:
         VITE_API_BASE_URL: ${VITE_API_BASE_URL:-http://localhost:8000/api/v1}
         VITE_WORLD_WS_URL: ${VITE_WORLD_WS_URL:-ws://localhost:4000}
+        VITE_LIVEKIT_URL: ${VITE_LIVEKIT_URL:-ws://localhost:7880}
     ports:
       - '8080:8080'
     restart: unless-stopped
@@ -20,4 +21,15 @@ services:
     ports:
       - '4000:4000'
       - '4001:4001'
+    restart: unless-stopped
+
+  # Calls, meetings, screen share (SRS FR-VO-04/05/07). `--dev` = API key "devkey", secret "secret":
+  # local only. Production: a real key pair shared with Laravel, plus TURN (docs/api/media-contract.md).
+  livekit:
+    image: livekit/livekit-server:v1.9
+    command: --dev --bind 0.0.0.0
+    ports:
+      - '7880:7880'
+      - '7881:7881'
+      - '7882:7882/udp'
     restart: unless-stopped
