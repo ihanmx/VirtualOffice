@@ -1,4 +1,4 @@
-# Local stack. Backend services (api, world, postgres, redis, livekit) are added in their sprints (docs/PLAN.md).
+# Local stack. Backend services (api, postgres, redis, livekit) are added in their sprints (docs/PLAN.md).
 services:
   web:
     build:
@@ -8,4 +8,16 @@ services:
         VITE_WORLD_WS_URL: ${VITE_WORLD_WS_URL:-ws://localhost:4000}
     ports:
       - '8080:8080'
+    restart: unless-stopped
+
+  world:
+    build:
+      context: ./apps/world
+    environment:
+      # Development secret; set a real one (shared with Laravel) outside local runs.
+      WORLD_JWT_SECRET: ${WORLD_JWT_SECRET:-cirvo-world-dev-secret}
+      WORLD_INTERNAL_SECRET: ${WORLD_INTERNAL_SECRET:-cirvo-world-internal-dev-secret}
+    ports:
+      - '4000:4000'
+      - '4001:4001'
     restart: unless-stopped

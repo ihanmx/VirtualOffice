@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Auth module public API: sign in, the session (who / which organization / which role),
  * route guards and organization switching. Other modules import only from here.
  *
@@ -12,5 +12,6 @@ export { useDashboardAccount } from './hooks/useDashboardAccount'
 export { useSession } from './hooks/useSession'
 export { useSignOut } from './hooks/useSignOut'
 export { useSwitchOrganization } from './hooks/useSwitchOrganization'
+export { ROLES } from './schema/session.schema'
 export { DASHBOARD_ROLES, homeForRole } from './utils/roles'
 export type { Membership, Organization, Role, SessionUser } from './types/auth.types'

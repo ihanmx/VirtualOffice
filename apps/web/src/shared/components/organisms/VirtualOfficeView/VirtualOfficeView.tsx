@@ -8,6 +8,31 @@ import { CallControls, CallTiles, OnlinePanel, PageHeader } from '../../molecule
 import { CreateAccessLinkDialog } from '../CreateAccessLinkDialog'
 import { OfficeScene } from '../OfficeScene'
 
+/** The live canvas with the overlays on top, or the office picture when there is no live world. */
+function OfficeStage({
+  scene,
+  alt,
+  children,
+}: {
+  scene?: ReactNode
+  alt: string
+  children: ReactNode
+}) {
+  if (!scene) {
+    return (
+      <OfficeScene alt={alt} className="rounded-24 shadow-none">
+        {children}
+      </OfficeScene>
+    )
+  }
+  return (
+    <div className="relative h-[min(44rem,75vh)] min-h-96 overflow-hidden rounded-24 bg-brand-night">
+      {scene}
+      {children}
+    </div>
+  )
+}
+
 export interface VirtualOfficeViewProps {
   office: OfficeSnapshot
   /** "Leave" in the call toolbar. */
@@ -16,19 +41,25 @@ export interface VirtualOfficeViewProps {
   onCreateLink?: (link: AccessLinkValues) => void
   /** Shown first in the header, e.g. the attendance tracker status. */
   status?: ReactNode
+  /** The live 2D office (canvas). Without it, the office picture is shown. */
+  scene?: ReactNode
+  /** "Reset view": recentre the live office. */
+  onResetView?: () => void
 }
 
 /**
  * Virtual office page body, the same for every role: header (Reset view, Invite), office scene with
  * who is online, your room, call tiles and controls.
- * UI only: the scene is the office render until the PixiJS world (Sprint 5), and the call
- * tiles/controls are placeholders until LiveKit (Sprint 6).
+ * The scene is the live PixiJS world when the page passes one (modules/world), else the office
+ * picture; the call tiles/controls are placeholders until LiveKit (Sprint 6).
  */
 export function VirtualOfficeView({
   office,
   onLeave,
   onCreateLink,
   status,
+  scene,
+  onResetView,
 }: VirtualOfficeViewProps) {
   const { t } = useTranslation()
   const [inviteOpen, setInviteOpen] = useState(false)
@@ -42,8 +73,12 @@ export function VirtualOfficeView({
         actions={
           <>
             {status}
-            {/* TODO(realtime): reset the camera of the PixiJS world. */}
-            <Button variant="neutral" className="border-line-strong px-4 text-fg-slate">
+            <Button
+              variant="neutral"
+              className="border-line-strong px-4 text-fg-slate"
+              onClick={onResetView}
+              disabled={!onResetView || !scene}
+            >
               <RotateCcw aria-hidden="true" />
               {t('office.resetView')}
             </Button>
@@ -55,7 +90,7 @@ export function VirtualOfficeView({
         }
       />
 
-      <OfficeScene alt={t('home.hero.illustrationAlt')} className="rounded-24 shadow-none">
+      <OfficeStage scene={scene} alt={t('home.hero.illustrationAlt')}>
         <OnlinePanel
           members={office.online}
           total={office.onlineCount}
@@ -75,7 +110,7 @@ export function VirtualOfficeView({
         <p className="absolute end-6 bottom-6 hidden max-w-63 rounded-16 bg-brand-night/95 p-4 text-body-3 text-fg-muted xl:block">
           {t('office.hint')}
         </p>
-      </OfficeScene>
+      </OfficeStage>
 
       <CreateAccessLinkDialog
         open={inviteOpen}

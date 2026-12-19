@@ -167,6 +167,40 @@ attendance pages. Invoice PDFs stay `TODO(api)` (they come from the billing prov
 - **Done when:** two browsers see the same positions; a crafted move into a private room is
   refused.
 
+**✅ Done (top-down, placeholder art).** Contract: [api/world-contract.md](api/world-contract.md).
+Decided: top-down first. Built differently from the table above: PixiJS is driven directly (one
+canvas + game loop) instead of `@pixi/react`; the map comes from the server on join (Tiled JSON in
+`apps/world/maps`), so `apps/web` imports no server code. Proximity groups come with media (service 6).
+Not yet: away / in-meeting presence states, avatar art, who is inside each room on the Rooms page.
+
+**✅ Office per organization (FR-VO-01, decided: template + rooms).** Three layout templates (Small
+team, Bootcamp, Large office); on the admin Rooms page an organization picks one and renames / sets
+access / adds / removes rooms in the template's areas. Laravel stores it and pushes it to the world
+server's internal API, which applies it live (mocked: the browser forwards to it). Drag-and-drop map
+editing and furniture / themes stay P1 (FR-VO-09).
+
+**Manual test — pending.** `apps/world` running. Admin (`1001234561`) → Rooms; student
+(`1001234563`) in the Office in another window:
+
+- ⬜ Rooms shows the Small team rooms; switch layout to Bootcamp → confirm → the student's map changes at once
+- ⬜ Access rules on a room: rename it, set Private → the student can't enter it any more (if inside, moved to the lobby)
+- ⬜ Remove a room → New room offers that area again; create a room there
+- ⬜ Omar (`1001234564`) as admin of Masar Bootcamp: a different office than Mentorship HQ
+
+**Manual test — pending.** Two terminals: `apps/world` → `npm run dev` (ws://localhost:4000), and
+`apps/web` → `npm run dev`. Use two browsers or one normal + one private window (two people).
+
+- ⬜ Student (`1001234563`) → Office: the live map replaces the picture; "You are in Lobby"
+- ⬜ Mentor (`1001234562`) in the other window → Office: both see each other on the map and in
+  the Online list
+- ⬜ Arrow keys / WASD walk (hold to keep walking); walls stop you; the other window sees it move
+- ⬜ Click a spot in another room → the avatar walks there through the door; "You are in …" updates
+- ⬜ Student tries to walk into **Mentor desks** (bottom right) → stopped at the door; the mentor can enter
+- ⬜ Drag to pan, scroll / pinch to zoom, "Reset view" recentres on you
+- ⬜ Open the office in a second tab of the same browser → the first shows "Office open in another tab"
+- ⬜ Stop the world server → "Office world offline — retrying" and the picture; start it again →
+  the live map comes back by itself
+
 ### 6 · Video calls & meetings (P0)
 
 - **LiveKit**: one LiveKit room per workspace area; the world server tells the client who is "near".

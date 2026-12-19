@@ -974,7 +974,20 @@
       "errors": {
         "name": "Name the room (at least 2 characters)",
         "nameLong": "Keep the name under 40 characters",
-        "access": "Choose who can enter"
+        "access": "Choose who can enter",
+        "area": "Choose where the room goes"
+      },
+      "layout": "Office layout",
+      "area": "Place on the map",
+      "remove": "Remove room",
+      "loading": "Loading the office…",
+      "loadFailed": "We couldn’t load the office layout.",
+      "areasFree_one": "{{count}} free area for a new room.",
+      "areasFree_other": "{{count}} free areas for new rooms.",
+      "changeLayout": {
+        "title": "Switch to the “{{name}}” layout?",
+        "description": "Rooms are reset to the ones of this layout. Everyone in the office sees the new map at once.",
+        "confirm": "Switch layout"
       }
     },
     "accessLinks": {
@@ -1476,6 +1489,14 @@
         "title": "{{session}} moved",
         "body": "Now on {{day}}. Check My schedule."
       }
+    }
+  },
+  "world": {
+    "canvasLabel": "Virtual office map. Move with W A S D or the arrow keys, or click a spot to walk there. Drag to look around, scroll to zoom.",
+    "status": {
+      "connecting": "Connecting to the office…",
+      "offline": "Office world offline — retrying",
+      "replaced": "Office open in another tab"
     }
   }
 }
