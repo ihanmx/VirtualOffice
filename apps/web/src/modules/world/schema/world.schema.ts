@@ -51,6 +51,12 @@ export const playerSchema = z.object({
   room: z.string(),
 })
 
+/** A recording running in a room (the recording notice). */
+export const recordingSchema = z.object({
+  room: z.string(),
+  by: z.string(),
+})
+
 export const correctionSchema = z.object({
   x: z.number().int(),
   y: z.number().int(),

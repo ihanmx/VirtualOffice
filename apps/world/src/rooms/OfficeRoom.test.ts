@@ -6,15 +6,17 @@ import { config } from '../config.ts'
 import { MIN_STEP_MS } from '../movement.ts'
 import { loadTemplates } from '../map/officeMap.ts'
 import { OfficeStore } from '../offices/officeStore.ts'
+import { RecordingRegistry } from '../recordings/recordingRegistry.ts'
 import { createWorldServer } from '../server.ts'
 
 const PORT = 4100 + Math.floor(Math.random() * 800)
 let server: Server
 const store = new OfficeStore(loadTemplates())
+const recordings = new RecordingRegistry()
 const rooms: Room[] = []
 
 beforeAll(async () => {
-  server = createWorldServer(store)
+  server = createWorldServer(store, recordings)
   await server.listen(PORT)
 })
 
@@ -155,5 +157,15 @@ describe('office room', () => {
         rooms: [{ area: 'nope', name: 'X1', access: 'public' }],
       }),
     ).toMatch(/not in template/)
+  })
+
+  it('shows a running recording to its organization only, and clears it on stop', async () => {
+    const room = await join('u11', 'student', 'org-r')
+    const other = await join('u12', 'student', 'org-s')
+    recordings.start('org-r', { id: 'rec-1', room: 'studio-b', by: 'Sara' })
+    await until(() => room.state.recordings?.get('rec-1')?.room === 'studio-b')
+    expect(other.state.recordings.size).toBe(0)
+    recordings.stop('org-r', 'rec-1')
+    await until(() => room.state.recordings.size === 0)
   })
 })

@@ -5,6 +5,8 @@ const envSchema = z.object({
   VITE_API_BASE_URL: z.url().default('http://localhost:8000/api/v1'),
   VITE_API_TIMEOUT_MS: z.coerce.number().int().positive().default(15000),
   VITE_WORLD_WS_URL: z.url().default('ws://localhost:4000'),
+  /** LiveKit (audio / video / screen share) — docs/api/media-contract.md. */
+  VITE_LIVEKIT_URL: z.url().default('ws://localhost:7880'),
   /** Mock the API in the browser (MSW). Unset = on in dev, off in production builds. */
   VITE_API_MOCKS: z.enum(['true', 'false']).optional(),
   /**
@@ -37,6 +39,7 @@ export const env = Object.freeze({
   apiBaseUrl: parsed.data.VITE_API_BASE_URL,
   apiTimeoutMs: parsed.data.VITE_API_TIMEOUT_MS,
   worldWsUrl: parsed.data.VITE_WORLD_WS_URL,
+  livekitUrl: parsed.data.VITE_LIVEKIT_URL,
   apiMocks: mocks === undefined ? import.meta.env.DEV : mocks === 'true',
   authMode: parsed.data.VITE_AUTH_MODE,
   csrfCookieUrl:

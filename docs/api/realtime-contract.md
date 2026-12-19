@@ -28,6 +28,7 @@ notification endpoints (`apps/web/src/mocks/handlers/realtime.handlers.ts`,
 | Channel (`routes/channels.php`) | Who may join | Event (`broadcastAs`) | Payload | App reaction |
 | --- | --- | --- | --- | --- |
 | `private-organization.{organizationId}.attendance` | Members of the organization | `attendance.updated` | `{ "date": "YYYY-MM-DD" }` | Reloads attendance lists |
+| `private-organization.{organizationId}.recordings` | Members of the organization | `recording.updated` | `{}` | Reloads recordings + Drive state (docs/api/recordings-contract.md) |
 | `private-App.Models.User.{userId}` | That user | Laravel broadcast notification (`BroadcastNotificationCreated`) | Notification data + `id` + `type` | Adds it to the bell; desktop alert if the tab is hidden and the user opted in |
 
 - Events use **`broadcastAs()`** names (the app listens to `.attendance.updated`, not a PHP class).

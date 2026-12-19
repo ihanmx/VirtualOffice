@@ -1,6 +1,6 @@
 import { Client, type Room } from '@colyseus/sdk'
-import { correctionSchema, playerSchema } from '../schema/world.schema'
-import type { Tile, WorldPlayer, WorldSnapshot } from '../types/world.types'
+import { correctionSchema, playerSchema, recordingSchema } from '../schema/world.schema'
+import type { Tile, WorldPlayer, WorldRecording, WorldSnapshot } from '../types/world.types'
 import { findPath } from './pathfinding'
 import { isWalkable, parseWorldMap, roomAt } from './worldMap'
 
@@ -9,6 +9,12 @@ export const STEP_MS = 130
 const RETRY_MS = 5_000
 /** Close code the server uses when the same person opens the office elsewhere. */
 const REPLACED = 4000
+
+/** The synced room state as it arrives (validated per entry). */
+interface WireState {
+  players: Map<string, unknown>
+  recordings?: Map<string, unknown>
+}
 
 export interface WorldClientOptions {
   url: string
@@ -35,6 +41,7 @@ export class WorldClient {
     selfId: null,
     self: null,
     selfRoom: null,
+    recordings: [],
   }
   private readonly listeners = new Set<() => void>()
   private disposed = false
@@ -79,7 +86,7 @@ export class WorldClient {
         this.path = []
         this.update({ self: { x: correction.data.x, y: correction.data.y } })
       })
-      room.onStateChange((state: { players: Map<string, unknown> }) => this.syncPlayers(state))
+      room.onStateChange((state: WireState) => this.syncPlayers(state))
       room.onLeave((code) => {
         this.room = null
         this.stopWalking()
@@ -152,18 +159,23 @@ export class WorldClient {
     this.path = []
   }
 
-  private syncPlayers(state: { players: Map<string, unknown> }): void {
+  private syncPlayers(state: WireState): void {
     const players: WorldPlayer[] = []
     state.players.forEach((value, id) => {
       const parsed = playerSchema.safeParse(value)
       if (parsed.success) players.push({ id, ...parsed.data })
+    })
+    const recordings: WorldRecording[] = []
+    state.recordings?.forEach((value, id) => {
+      const parsed = recordingSchema.safeParse(value)
+      if (parsed.success) recordings.push({ id, ...parsed.data })
     })
     const server = players.find((p) => p.id === this.snapshot.selfId)
     // Adopt the server position when we are not mid-move (first sync, or after a long pause).
     const idle = !this.walkTimer && Date.now() - this.lastStepAt > 1_000
     const self =
       server && (!this.snapshot.self || idle) ? { x: server.x, y: server.y } : this.snapshot.self
-    this.update({ players, self })
+    this.update({ players, self, recordings })
   }
 
   private retry(): void {

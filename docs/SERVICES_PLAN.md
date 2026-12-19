@@ -216,6 +216,29 @@ editing and furniture / themes stay P1 (FR-VO-09).
 - **Done when:** audio fades in/out with distance, screen share works in Chrome/Edge/Firefox/Safari,
   denied permissions show a clear message.
 
+**✅ Built** (branch `feature/s6-world`, contract `docs/api/media-contract.md`):
+
+- One LiveKit room per organization, with `autoSubscribe: false`. The audience comes from the world
+  (`modules/world/utils/proximity.ts`): the same meeting room, or within 3 tiles in open space. You
+  subscribe and unsubscribe as people come and go.
+- `modules/media`: `MediaSession` (livekit-client), `useOfficeCall`, `VideoTrack`,
+  `MediaStatusBadge`. `CallControls` now drives the mic, camera and screen share; `CallTiles` shows
+  video, speaking and muted states.
+- Tokens: `POST /media/token`, issued by Laravel. The MSW mock signs it with the LiveKit `--dev`
+  keys. LiveKit runs in `docker-compose` (`livekit` service).
+- Not built yet: the pre-join device picker and guest-link permissions (P1). Recording is service 7.
+
+**Pending manual test** (`docker compose up livekit world`, `npm run dev` in `apps/web`, two
+browsers/users):
+
+- ⬜ Walk next to the other person → you hear each other; walk more than 3 tiles away → the audio stops
+- ⬜ Both enter the same meeting room → you hear each other anywhere in the room; someone outside doesn't
+- ⬜ Camera on → your tile and their tile show video; screen share → shown in your tile for them
+- ⬜ Speaking ring and "muted" label update live
+- ⬜ Block the camera permission → "Camera or microphone blocked"
+- ⬜ Stop LiveKit → "Calls unavailable", the call buttons are disabled
+- ⬜ Screen share in Chrome, Edge, Firefox and Safari
+
 ### 7 · Recordings + Google Drive (P0)
 
 - Recording: **LiveKit Egress** (room composite) → temporary storage (S3 / MinIO) → Laravel queue
@@ -230,6 +253,30 @@ editing and furniture / themes stay P1 (FR-VO-09).
 - **Now (mock):** MSW simulates an upload going Pending → Uploading (progress) → Uploaded or Failed.
   The recording itself can be tested for real with the local LiveKit Egress.
 - **Done when:** the SRS §13.3 cases pass on the mock; after the API, against a test Drive.
+
+**✅ Built** (mock pipeline, contract `docs/api/recordings-contract.md`):
+
+- `modules/recordings`: `RecordingsPanel` (live list + Drive card + folder dialog) on all three
+  Recordings pages; `useOfficeRecording` + `RecordingNotice` in the office. Admins and mentors
+  record the room they stand in; admins manage Drive and retry; everyone else sees the states.
+- Recording notice to everyone in that room through the world server (`recordings` in the room
+  state, set by Laravel via the internal API), so it works across browsers.
+- MSW worker simulates Pending → Uploading → Uploaded / Retrying / Failed, with admin alerts.
+  Tests: `mocks/server/recordings.test.ts` (§13.3), `apps/world` room test.
+- Not built yet: real capture (LiveKit Egress), real Google OAuth + Picker — both with the Laravel API.
+
+**Pending manual test** (world server + web app; Sara = admin, Yusuf = mentor, Nour = student):
+
+- ⬜ Sara and Nour in the same room (two browsers); Sara presses Record → both see "This room is
+  being recorded · Sara Al-Amri"; Nour's Record button is disabled
+- ⬜ Someone in another room doesn't see the notice; walking in shows it
+- ⬜ Sara stops → notice gone; Recordings page (Sara's browser): Queued → Uploading % → Uploaded,
+  "Open in Drive"
+- ⬜ Record twice more → the 2nd one shows Retrying "Attempt 1 of 5", then Uploaded
+- ⬜ Change folder to "Recordings full" → next upload Failed "Drive storage is full" + bell alert;
+  change the folder back → Retry → Uploaded
+- ⬜ Disconnect Drive → new recordings "Waiting for Google Drive"; Connect → they upload
+- ⬜ Yusuf (mentor) can record; on Recordings he sees no Drive buttons and no Retry; Nour the same
 
 ### 8 · Notifications (P0) ➕
 
@@ -279,6 +326,20 @@ a new tab starts with the current sign-in — use the sidebar sign-out to switch
      events and change at once; needs Google app verification.
 - Recommended: ICS first (cheap, covers all calendars), API sync later.
 - Frontend: "Add to calendar" on My schedule / My sessions, connection card in Preferences.
+
+**✅ Built — ICS feed chosen** (contract `docs/api/calendar-contract.md`):
+
+- `modules/calendar`: `AddToCalendar` on *My schedule* (student) and *My sessions* (mentor):
+  private link + copy, Google / Outlook / Apple subscribe links, download `.ics`, reset link.
+- MSW serves a demo weekly feed per user + organization; reset revokes the old link.
+- Not built: Google Calendar API sync (later, if instant updates are needed).
+
+**Pending manual test** (web app only):
+
+- ⬜ Nour → My schedule → Add to calendar → a link appears; Copy works
+- ⬜ Download .ics → open it → Calendar shows "Frontend cohort" Sun–Thu 18:00–21:00 (Riyadh time)
+- ⬜ Reset link → confirm → a new link; the old link no longer downloads
+- ⬜ Yusuf → My sessions → same button works; Arabic UI reads right-to-left
 
 ### 11 · Later (P1/P2)
 

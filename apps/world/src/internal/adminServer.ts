@@ -1,5 +1,7 @@
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from 'node:http'
+import { z } from 'zod'
 import type { OfficeStore } from '../offices/officeStore.ts'
+import type { RecordingRegistry } from '../recordings/recordingRegistry.ts'
 
 /**
  * Internal HTTP API for Laravel (not for browsers in production): office templates and each
@@ -9,9 +11,14 @@ import type { OfficeStore } from '../offices/officeStore.ts'
  *   GET /templates                 → { data: [{ id, name, description, width, height, areas }] }
  *   GET /offices/{organizationId}  → { data: { template, rooms } }
  *   PUT /offices/{organizationId}  { template, rooms } → 204, applied live to the open office
+ *   PUT    /offices/{organizationId}/recordings/{id}  { room, by } → 204, recording notice on
+ *   DELETE /offices/{organizationId}/recordings/{id}               → 204, recording notice off
  */
+const recordingBody = z.object({ room: z.string().max(64), by: z.string().min(1).max(120) })
+
 export function createAdminServer(
   store: OfficeStore,
+  recordings: RecordingRegistry,
   secret: string,
   options: { allowBrowser: boolean },
 ): Server {
@@ -20,19 +27,42 @@ export function createAdminServer(
     if (options.allowBrowser) {
       response.setHeader('Access-Control-Allow-Origin', request.headers.origin ?? '*')
       response.setHeader('Access-Control-Allow-Headers', 'Authorization, Content-Type')
-      response.setHeader('Access-Control-Allow-Methods', 'GET, PUT, OPTIONS')
+      response.setHeader('Access-Control-Allow-Methods', 'GET, PUT, DELETE, OPTIONS')
       if (request.method === 'OPTIONS') return send(response, 204)
     }
     if (request.headers.authorization !== `Bearer ${secret}`) {
       return send(response, 401, { message: 'Unauthorized' })
     }
-    void route(store, request, response).catch(() => send(response, 500, { message: 'Error' }))
+    void route(store, recordings, request, response).catch(() =>
+      send(response, 500, { message: 'Error' }),
+    )
   })
 }
 
-async function route(store: OfficeStore, request: IncomingMessage, response: ServerResponse) {
+async function route(
+  store: OfficeStore,
+  recordings: RecordingRegistry,
+  request: IncomingMessage,
+  response: ServerResponse,
+) {
   const url = new URL(request.url ?? '/', 'http://internal')
   const office = url.pathname.match(/^\/offices\/([^/]+)$/)?.[1]
+  const recording = url.pathname.match(/^\/offices\/([^/]+)\/recordings\/([^/]+)$/)
+
+  if (recording) {
+    const organizationId = decodeURIComponent(recording[1]!)
+    const id = decodeURIComponent(recording[2]!)
+    if (request.method === 'DELETE') {
+      recordings.stop(organizationId, id)
+      return send(response, 204)
+    }
+    if (request.method === 'PUT') {
+      const body = recordingBody.safeParse(await readJson(request))
+      if (!body.success) return send(response, 422, { message: 'room and by are required' })
+      recordings.start(organizationId, { id, ...body.data })
+      return send(response, 204)
+    }
+  }
 
   if (request.method === 'GET' && url.pathname === '/templates') {
     const data = [...store.templates.values()].map(

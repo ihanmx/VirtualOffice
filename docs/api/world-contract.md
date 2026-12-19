@@ -78,6 +78,11 @@ Port `WORLD_ADMIN_PORT` (4001) — **not public**. Every call: `Authorization: B
   A PUT is validated against the template (`422 { message }`), saved, and **applied live**: everyone
   in that office gets the new map; anyone standing in a wall or a room they may no longer enter is
   moved to the lobby.
+- `PUT /offices/{organizationId}/recordings/{recordingId}` `{ room, by }` → 204 /
+  `DELETE /offices/{organizationId}/recordings/{recordingId}` → 204 — a recording started / stopped
+  (docs/api/recordings-contract.md). Synced in the room state as `recordings` (`{ room, by }` by id):
+  everyone in that room (or in open space, for an open-space recording) sees the recording notice.
+  Kept in memory: after a world restart Laravel re-sends the recordings still running.
 
 Laravel is the source of truth: on save it calls `PUT /offices/{id}`; the world server keeps a copy
 (`WORLD_DATA_FILE`) so a restart keeps the last layout.

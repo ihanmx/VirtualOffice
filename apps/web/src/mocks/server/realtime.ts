@@ -39,5 +39,6 @@ export const NOTIFICATION_EVENT = 'Illuminate\\Notifications\\Events\\BroadcastN
 
 export const channels = {
   attendance: (organizationId: string) => `private-organization.${organizationId}.attendance`,
+  recordings: (organizationId: string) => `private-organization.${organizationId}.recordings`,
   user: (userId: string) => `private-App.Models.User.${userId}`,
 }

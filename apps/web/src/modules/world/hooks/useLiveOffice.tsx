@@ -5,6 +5,7 @@ import type { OfficeSnapshot } from '@/shared/types/office'
 import { worldApi } from '../api/world.api'
 import { LazyOfficeWorld, type OfficeWorldHandle } from '../components/OfficeWorld'
 import type { WorldSnapshot } from '../types/world.types'
+import { audienceOf, sameSpace } from '../utils/proximity'
 import { WorldClient } from '../utils/WorldClient'
 
 const IDLE: WorldSnapshot = {
@@ -14,6 +15,7 @@ const IDLE: WorldSnapshot = {
   selfId: null,
   self: null,
   selfRoom: null,
+  recordings: [],
 }
 const idle = () => IDLE
 
@@ -72,8 +74,27 @@ export function useLiveOffice(base: OfficeSnapshot) {
     }
   }, [base, map, organization, snapshot.players, snapshot.selfRoom])
 
+  /** People in your call now (same meeting room, or nearby in open space). */
+  const audience = useMemo(() => {
+    const ids = new Set(audienceOf(snapshot.players, snapshot.selfId))
+    return snapshot.players
+      .filter((player) => ids.has(player.userId))
+      .map((player) => ({ userId: player.userId, name: player.name }))
+  }, [snapshot.players, snapshot.selfId])
+
+  /** The room you are in (server-side id; "" = open space) and a recording running there. */
+  const selfRoomId = snapshot.players.find((player) => player.id === snapshot.selfId)?.room ?? ''
+  const room = { id: selfRoomId, name: snapshot.selfRoom ?? '' }
+  const recordingHere =
+    snapshot.status === 'connected'
+      ? (snapshot.recordings.find((recording) => sameSpace(recording.room, selfRoomId)) ?? null)
+      : null
+
   return {
     office,
+    audience,
+    room,
+    recordingHere,
     status: snapshot.status,
     scene:
       map && client ? (

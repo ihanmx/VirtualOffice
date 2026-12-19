@@ -149,13 +149,13 @@ Built on the mentor and admin pieces in `shared/`; the student module only holds
 
 ### Sprint 6 — Media (SRS §7 FR-VO-04, 05, 07)
 
-- ⬜ `media` module: LiveKit proximity audio, meetings, video, screen share, mute/camera/leave
-- ⬜ Media tokens issued by Laravel (short-lived, scoped)
+- ✅ `media` module: LiveKit proximity audio, meetings, video, screen share, mute/camera/leave (manual test pending)
+- ⬜ Media tokens issued by Laravel (short-lived, scoped) — contract `docs/api/media-contract.md`, mocked by MSW
 
 ### Sprint 7 — Recording & Google Drive (SRS §8)
 
-- ⬜ `integrations/drive` module: connect/disconnect, folder selection, connection state
-- ⬜ `recordings` module: consent notice, start/stop, history, upload status (Pending → Uploaded/Failed), manual retry
+- ✅ Drive connection (in the `recordings` module): connect/disconnect, folder selection, connection state — mocked; real OAuth + Google Picker with the Laravel API
+- ✅ `recordings` module: consent notice, start/stop, history, upload status (Pending → Uploaded/Failed), manual retry (manual test pending)
 
 ### Sprint 8 — Hardening (SRS §11, §12, §14 week 8)
 
@@ -172,6 +172,8 @@ Built on the mentor and admin pieces in `shared/`; the student module only holds
 ### Later (P1/P2)
 
 - DMs & channels, custom avatars/furniture/themes, Google Calendar, billing & plans, AI summaries.
+  - ✅ Google Calendar: ICS subscription feed ("Add to calendar", `docs/api/calendar-contract.md`);
+    API sync later. Chat: UI only until the backend arrives.
 
 ## 3. Git flow
 

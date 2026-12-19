@@ -1,29 +1,34 @@
 import { useTranslation } from 'react-i18next'
 import { initialsOf } from '@/shared/components/atoms'
-import { cn } from '@/shared/utils/cn'
 import type { CallParticipant } from '@/shared/types/office'
+import { cn } from '@/shared/utils/cn'
 
-/** Video tiles of the people in your proximity call (placeholders until LiveKit is connected). */
+/** Video tiles of the people in your call: their video when on, else their initials. */
 export function CallTiles({ participants }: { participants: CallParticipant[] }) {
   const { t } = useTranslation()
+  if (!participants.length) return null
   return (
     <ul
       aria-label={t('office.call')}
-      className="flex gap-3 rounded-16 border border-line-strong/40 bg-brand-night p-2"
+      className="flex max-w-full gap-3 overflow-x-auto rounded-16 border border-line-strong/40 bg-brand-night p-2"
     >
       {participants.map((person) => (
         <li
-          key={person.name}
+          key={person.id ?? person.name}
           className={cn(
-            'relative flex h-24 w-36 items-center justify-center rounded-12',
+            'relative flex h-24 w-36 shrink-0 items-center justify-center overflow-hidden rounded-12',
             person.gradient,
+            person.speaking && 'ring-2 ring-success',
           )}
         >
-          <span aria-hidden="true" className="text-h5 font-bold text-white">
-            {initialsOf(person.name)}
-          </span>
+          {person.video ?? (
+            <span aria-hidden="true" className="text-h5 font-bold text-white">
+              {initialsOf(person.name)}
+            </span>
+          )}
           <span className="absolute end-2 bottom-2 rounded-4 bg-brand-night/80 px-1.5 py-0.5 text-body-4 text-white">
             {person.isYou ? t('office.you') : person.name}
+            {person.muted && ` · ${t('office.muted')}`}
           </span>
         </li>
       ))}

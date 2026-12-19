@@ -4,6 +4,7 @@ import { StatusBadge, type StatusTone } from '@/shared/components/molecules'
 import type { RecordingUpload, UploadState } from '@/shared/types/recordings'
 
 const TONES: Record<UploadState, StatusTone> = {
+  recording: 'error',
   uploaded: 'success',
   uploading: 'info',
   retrying: 'warning',
@@ -37,6 +38,9 @@ export function UploadStatus({ upload }: { upload: RecordingUpload }) {
       )}
       {upload.state === 'failed' && upload.errorKey && (
         <span className="text-body-4 text-fg-error">{t(upload.errorKey)}</span>
+      )}
+      {upload.state === 'queued' && upload.errorKey && (
+        <span className="text-body-3 text-fg-slate">{t(upload.errorKey)}</span>
       )}
     </div>
   )
