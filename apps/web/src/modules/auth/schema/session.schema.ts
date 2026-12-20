@@ -13,15 +13,29 @@ export const organizationSchema = z.object({
   timezone: z.string(),
 })
 
+/** Backend `OrgRole` (docs/api/backend/07-API-REFERENCE.md) → the app's role names. */
+const apiRole = z
+  .enum(['admin', 'mentor', 'student'])
+  .transform((role): (typeof ROLES)[number] => (role === 'admin' ? 'org_admin' : role))
+
 export const membershipSchema = z.object({
   organization: organizationSchema,
-  role: z.enum(ROLES),
+  role: apiRole,
+  /** `invited` | `active` | `suspended` | `deactivated`; only active ones open a dashboard. */
+  status: z.string().default('active'),
 })
 
-/** `GET /auth/me` — the signed-in user and every organization they belong to. */
-export const sessionUserSchema = z.object({
-  id,
-  name: z.string(),
-  phone: z.string().optional(),
-  memberships: z.array(membershipSchema),
-})
+/** `GET /me` — the signed-in user and every organization they belong to. */
+export const sessionUserSchema = z
+  .object({
+    id,
+    name: z.string(),
+    phone: z.string().nullish(),
+    memberships: z.array(membershipSchema),
+  })
+  .transform(({ memberships, ...user }) => ({
+    ...user,
+    memberships: memberships
+      .filter((membership) => membership.status === 'active')
+      .map(({ organization, role }) => ({ organization, role })),
+  }))

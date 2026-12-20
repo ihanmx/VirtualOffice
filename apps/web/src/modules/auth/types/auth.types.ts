@@ -1,17 +1,15 @@
 import type { z } from 'zod'
 import type { signInSchema } from '../schema/auth.schema'
-import type {
-  membershipSchema,
-  organizationSchema,
-  ROLES,
-  sessionUserSchema,
-} from '../schema/session.schema'
+import type { organizationSchema, ROLES, sessionUserSchema } from '../schema/session.schema'
 
 /* ---------- Session (from the API) ---------- */
 
 export type Role = (typeof ROLES)[number]
 export type Organization = z.infer<typeof organizationSchema>
-export type Membership = z.infer<typeof membershipSchema>
+export interface Membership {
+  organization: Organization
+  role: Role
+}
 export type SessionUser = z.infer<typeof sessionUserSchema>
 
 export type SessionStatus = 'loading' | 'authenticated' | 'guest' | 'error'

@@ -9,7 +9,7 @@ import type { SessionUser, SignInRequest } from '../types/auth.types'
 export const authEndpoints = {
   signIn: '/auth/login',
   signOut: '/auth/logout',
-  me: '/auth/me',
+  me: '/me',
 } as const
 
 /** TanStack Query keys for the session. Everything else is cleared on sign-out / org switch. */
