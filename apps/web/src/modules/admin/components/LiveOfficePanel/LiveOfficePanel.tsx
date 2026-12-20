@@ -4,10 +4,11 @@ import { paths } from '@/app/router/paths'
 import { Avatar } from '@/shared/components/atoms'
 import { Panel } from '@/shared/components/molecules'
 import { cn } from '@/shared/utils/cn'
-import { adminMock } from '../../utils/admin.mock'
+import { useLiveMembers } from '../../hooks/useOverview'
 
 /** Who is in the virtual office right now and where (mock until the world server exists). */
 export function LiveOfficePanel() {
+  const live = useLiveMembers()
   const { t } = useTranslation()
 
   return (
@@ -24,7 +25,7 @@ export function LiveOfficePanel() {
       className="h-full"
     >
       <ul className="flex flex-col gap-4">
-        {adminMock.live.map((member) => (
+        {live.map((member) => (
           <li key={member.name} className="flex items-center gap-2">
             <Avatar name={member.name} tone={member.tone} />
             <div className="min-w-0 flex-1">

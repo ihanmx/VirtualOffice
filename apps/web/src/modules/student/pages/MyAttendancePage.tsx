@@ -1,8 +1,9 @@
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useMyAttendance, useRequestReview } from '@/modules/attendance'
 import { useSession } from '@/modules/auth'
 import { Button } from '@/shared/components/atoms'
-import { PageHeader, SegmentedControl, StatCard } from '@/shared/components/molecules'
+import { Alert, PageHeader, SegmentedControl, StatCard } from '@/shared/components/molecules'
 import {
   AttendanceMonthCard,
   ExportButton,
@@ -11,18 +12,17 @@ import {
 import { monthAttendanceDocument } from '@/shared/utils/attendance'
 import { RequestReviewDialog } from '../components/RequestReviewDialog'
 import type { AttendanceMonth } from '../types/student.types'
-import { attendanceByMonth, recentSessions } from '../utils/attendance.mock'
 
 const MONTHS: AttendanceMonth[] = ['thisMonth', 'lastMonth']
 
-/** The student's own attendance — source: docs/ui/04-student-dashboard/My schedules-1.png (mock data). */
+/** The student's own attendance — source: docs/ui/04-student-dashboard/My schedules-1.png Data: own attendance rows + summary. */
 export function MyAttendancePage() {
   const { t, i18n } = useTranslation()
   const { organization } = useSession()
   const [period, setPeriod] = useState<AttendanceMonth>('thisMonth')
   const [requesting, setRequesting] = useState(false)
-  const [sessions, setSessions] = useState(recentSessions)
-  const { month, days, stats } = attendanceByMonth[period]
+  const { month, days, stats, sessions } = useMyAttendance(period === 'thisMonth' ? 0 : 1)
+  const review = useRequestReview()
   const exportDoc = useMemo(
     () =>
       monthAttendanceDocument({
@@ -43,13 +43,8 @@ export function MyAttendancePage() {
     ['excused', stats.excused],
   ] as const
 
-  // TODO(api): send the review request to the org admins.
-  const requestReview = (sessionId: string) =>
-    setSessions((current) =>
-      current.map((session) =>
-        session.id === sessionId ? { ...session, reviewRequested: true } : session,
-      ),
-    )
+  const requestReview = (attendanceId: string, reason: string) =>
+    review.mutate({ attendanceId, reason })
 
   return (
     <div className="flex flex-col gap-6">
@@ -76,6 +71,8 @@ export function MyAttendancePage() {
           </div>
         }
       />
+
+      {review.isError && <Alert tone="error">{review.error.message}</Alert>}
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
         <StatCard
@@ -110,7 +107,7 @@ export function MyAttendancePage() {
         open={requesting}
         onOpenChange={setRequesting}
         sessions={sessions}
-        onSubmit={(values) => requestReview(values.sessionId)}
+        onSubmit={(values) => requestReview(values.sessionId, values.reason)}
       />
     </div>
   )

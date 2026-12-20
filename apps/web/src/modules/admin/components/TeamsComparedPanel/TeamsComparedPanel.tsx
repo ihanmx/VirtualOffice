@@ -1,10 +1,11 @@
 import { useTranslation } from 'react-i18next'
 import { ProgressBar } from '@/shared/components/atoms'
 import { Panel } from '@/shared/components/molecules'
-import { adminMock } from '../../utils/admin.mock'
+import { useTeamsCompared } from '../../hooks/useOverview'
 
 /** Punctuality per team this week (mock) + the connected-time disclaimer. */
 export function TeamsComparedPanel() {
+  const teamsCompared = useTeamsCompared()
   const { t } = useTranslation()
 
   return (
@@ -16,7 +17,7 @@ export function TeamsComparedPanel() {
       className="h-full"
     >
       <ul className="flex flex-col gap-6">
-        {adminMock.teamsCompared.map((team) => (
+        {teamsCompared.map((team) => (
           <li key={team.team}>
             <p className="flex items-baseline gap-3 text-body-3 text-fg-default">
               <span className="flex-1">{team.team}</span>

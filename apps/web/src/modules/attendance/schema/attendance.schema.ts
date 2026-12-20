@@ -45,6 +45,7 @@ export const attendanceDtoSchema = z.object({
     id: z.string(),
     name: z.string(),
     role: z.enum(['admin', 'mentor', 'student']),
+    phone: z.string().nullish(),
   }),
   schedule_name: z.string().nullish(),
   local_date: z.string(),

@@ -17,6 +17,11 @@ export const membershipDtoSchema = z.object({
     phone: z.string().nullish(),
   }),
   teams: z.array(z.object({ id: z.string(), name: z.string() })).default([]),
+  /** Students in a list: the active mentors of their teams. */
+  mentors: z
+    .array(z.object({ name: z.string() }).loose())
+    .nullish()
+    .catch(null),
   last_seen_at: z.string().nullish(),
   created_at: z.string().nullish(),
 })

@@ -9,6 +9,11 @@
 export { authRoutes } from './routes'
 export { RedirectIfAuthenticated, RequireAuth, RequireRole } from './guards'
 export { useDashboardAccount } from './hooks/useDashboardAccount'
+export {
+  organizationKeys,
+  useOrganizationDetails,
+  type OrganizationDetails,
+} from './hooks/useOrganizationDetails'
 export { useSession } from './hooks/useSession'
 export { useSignOut } from './hooks/useSignOut'
 export { useSwitchOrganization } from './hooks/useSwitchOrganization'

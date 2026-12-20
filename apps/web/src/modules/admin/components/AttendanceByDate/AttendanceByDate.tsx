@@ -6,8 +6,8 @@ import { Avatar } from '@/shared/components/atoms'
 import { DatePicker, Panel, SegmentedControl } from '@/shared/components/molecules'
 import { useToday } from '@/shared/hooks/useToday'
 import { formatLongDate } from '@/shared/utils/greeting'
+import { useLateAndAbsent } from '../../hooks/useOverview'
 import type { ContactRow, DayFilter } from '../../types/admin.types'
-import { adminMock } from '../../utils/admin.mock'
 
 function ContactList({ title, rows }: { title: string; rows: ContactRow[] }) {
   const { t } = useTranslation()
@@ -44,7 +44,7 @@ function ContactList({ title, rows }: { title: string; rows: ContactRow[] }) {
   )
 }
 
-/** Late / absent people for a day, with their phone numbers. Mock data per day. */
+/** Late / absent people for a day, with their phone numbers. */
 export function AttendanceByDate() {
   const { t, i18n } = useTranslation()
   const today = useToday()
@@ -58,8 +58,7 @@ export function AttendanceByDate() {
       : undefined
   const selectDay = (value: DayFilter) => setDate(value === 'today' ? today : subDays(today, 1))
 
-  // Mock: any past date shows the "yesterday" sample.
-  const data = adminMock.attendanceByDate[day ?? 'yesterday']
+  const data = useLateAndAbsent(date)
 
   return (
     <Panel

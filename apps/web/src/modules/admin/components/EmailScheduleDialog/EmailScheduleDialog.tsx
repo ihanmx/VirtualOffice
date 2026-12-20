@@ -2,10 +2,12 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { Controller, useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { Button, Input, Select } from '@/shared/components/atoms'
-import { FormField, Modal } from '@/shared/components/molecules'
+import { Alert, FormField, Modal } from '@/shared/components/molecules'
+import { useSaveEmailSchedule } from '../../hooks/useReport'
 import {
   EMAIL_FREQUENCIES,
   emailScheduleSchema,
+  splitEmails,
   type EmailScheduleForm,
 } from '../../schema/emailSchedule.schema'
 
@@ -16,7 +18,7 @@ export interface EmailScheduleDialogProps {
 
 const DEFAULTS: EmailScheduleForm = { frequency: '', recipients: '' }
 
-/** "Email schedule": send this report automatically (UI only). */
+/** "Email schedule": send the daily or weekly summary to these addresses. */
 export function EmailScheduleDialog({ open, onOpenChange }: EmailScheduleDialogProps) {
   const { t } = useTranslation()
   const {
@@ -40,8 +42,16 @@ export function EmailScheduleDialog({ open, onOpenChange }: EmailScheduleDialogP
     onOpenChange(false)
   }
 
-  // TODO(api): save the email schedule when the backend is connected.
-  const submit = handleSubmit(close)
+  const save = useSaveEmailSchedule()
+  const submit = handleSubmit((values) =>
+    save.mutate(
+      {
+        frequency: values.frequency as 'daily' | 'weekly',
+        emails: splitEmails(values.recipients),
+      },
+      { onSuccess: close },
+    ),
+  )
 
   return (
     <Modal
@@ -61,6 +71,7 @@ export function EmailScheduleDialog({ open, onOpenChange }: EmailScheduleDialogP
       }
     >
       <form id="email-schedule" noValidate onSubmit={submit} className="flex flex-col gap-6">
+        {save.isError && <Alert tone="error">{save.error.message}</Alert>}
         <FormField
           id="email-frequency"
           label={t('admin.reports.email.frequency')}

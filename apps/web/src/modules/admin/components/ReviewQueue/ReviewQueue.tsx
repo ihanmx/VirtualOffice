@@ -3,10 +3,11 @@ import { Link } from 'react-router'
 import { paths } from '@/app/router/paths'
 import { Avatar } from '@/shared/components/atoms'
 import { AttendanceBadge, Panel } from '@/shared/components/molecules'
-import { adminMock } from '../../utils/admin.mock'
+import { useReviewQueue } from '../../hooks/useOverview'
 
 /** "Needs your review": attendance records waiting for an admin decision (mock). */
 export function ReviewQueue() {
+  const review = useReviewQueue()
   const { t } = useTranslation()
 
   return (
@@ -23,7 +24,7 @@ export function ReviewQueue() {
       className="h-full"
     >
       <ul className="flex flex-col gap-5">
-        {adminMock.review.map((item) => (
+        {review.map((item) => (
           <li key={item.name} className="flex items-center gap-2">
             <Avatar name={item.name} tone={item.tone} />
             <div className="min-w-0">

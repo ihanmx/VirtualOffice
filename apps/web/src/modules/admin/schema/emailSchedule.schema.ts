@@ -1,6 +1,7 @@
 import { z } from 'zod'
 
-export const EMAIL_FREQUENCIES = ['daily', 'weekly', 'monthly'] as const
+/** The backend sends daily and weekly summaries (no monthly email). */
+export const EMAIL_FREQUENCIES = ['daily', 'weekly'] as const
 
 /** "a@x.com, b@y.com" → ["a@x.com", "b@y.com"]. */
 export const splitEmails = (value: string) =>
@@ -9,7 +10,7 @@ export const splitEmails = (value: string) =>
     .map((email) => email.trim())
     .filter(Boolean)
 
-/** Email schedule for a report (UI only). Messages are i18n keys. */
+/** Email schedule for a report. Messages are i18n keys. */
 export const emailScheduleSchema = z.object({
   frequency: z
     .string()

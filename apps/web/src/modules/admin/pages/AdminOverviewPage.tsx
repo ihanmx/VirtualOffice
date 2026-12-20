@@ -12,16 +12,16 @@ import { ReviewQueue } from '../components/ReviewQueue'
 import { TeamsComparedPanel } from '../components/TeamsComparedPanel'
 import type { TeamFilter } from '../types/admin.types'
 import { useTeamFilterOptions } from '../hooks/useMembers'
-import { adminMock } from '../utils/admin.mock'
+import { useOverviewStats } from '../hooks/useOverview'
 
-/** Admin overview — source: docs/ui/02-admin-dashboard/Admin (overview).png. Mock data (UI only). */
+/** Admin overview — source: docs/ui/02-admin-dashboard/Admin (overview).png. Data: the attendance dashboard, presence and review requests. */
 export function AdminOverviewPage() {
   const { firstName } = useSession()
   const { t, i18n } = useTranslation()
   const [team, setTeam] = useState<TeamFilter>('all')
   const today = useToday()
   const teamOptions = useTeamFilterOptions()
-  const stats = adminMock.stats[team] ?? adminMock.stats.all!
+  const stats = useOverviewStats(team)
 
   return (
     <div className="flex flex-col gap-6">
