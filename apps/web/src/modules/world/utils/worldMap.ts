@@ -1,47 +1,39 @@
-import { ROLES, type Role } from '@/modules/auth'
-import { tiledMapSchema } from '../schema/world.schema'
+import type { Role } from '@/modules/auth'
+import type { BackendMap, BackendRoom } from '../schema/world.schema'
 import type { Tile, WorldMap, WorldRoom } from '../types/world.types'
 
-const slug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-')
+const TILE = 32
+const ROOM_COLORS = { public: '#4f8cff', private: '#f59e0b' } as const
 
-/** The Tiled map from the world server → what the client draws and predicts with. */
-export function parseWorldMap(json: unknown): WorldMap {
-  const tiled = tiledMapSchema.parse(json)
-  const tile = tiled.tilewidth
-  const layer = (name: string) => tiled.layers.find((l) => l.name === name)
+/**
+ * The backend's map and rooms (welcome / layout) → what the client draws and predicts with.
+ * Walls are the `obstacles` rectangles plus solid furniture. A room you may not enter
+ * (`can_enter: false`) is private with no roles, so you never walk into it.
+ */
+export function parseWorldMap(map: BackendMap, rooms: BackendRoom[]): WorldMap {
+  const blocked = new Uint8Array(map.width * map.height)
+  const fill = ({ x, y, w, h }: { x: number; y: number; w: number; h: number }) => {
+    for (let ty = y; ty < y + h; ty++)
+      for (let tx = x; tx < x + w; tx++)
+        if (tx >= 0 && ty >= 0 && tx < map.width && ty < map.height)
+          blocked[ty * map.width + tx] = 1
+  }
+  map.obstacles.forEach(fill)
+  map.furniture.filter((item) => item.solid).forEach(fill)
 
-  const walls = layer('walls')
-  const blocked =
-    walls?.type === 'tilelayer'
-      ? Uint8Array.from(walls.data, (gid) => (gid === 0 ? 0 : 1))
-      : new Uint8Array(tiled.width * tiled.height)
+  const worldRooms: WorldRoom[] = rooms.map((room) => ({
+    id: room.id,
+    name: room.name,
+    x: room.bounds.x,
+    y: room.bounds.y,
+    w: room.bounds.w,
+    h: room.bounds.h,
+    color: ROOM_COLORS[room.privacy],
+    access: room.can_enter ? (room.privacy === 'private' ? 'members' : 'public') : 'private',
+    roles: [],
+  }))
 
-  const roomLayer = layer('rooms')
-  const rooms: WorldRoom[] =
-    roomLayer?.type === 'objectgroup'
-      ? roomLayer.objects.map((object) => {
-          const props = Object.fromEntries(
-            (object.properties ?? []).map((p) => [p.name, String(p.value)]),
-          )
-          return {
-            id: props.area ?? slug(object.name),
-            name: object.name,
-            x: Math.round(object.x / tile),
-            y: Math.round(object.y / tile),
-            w: Math.round(object.width / tile),
-            h: Math.round(object.height / tile),
-            color: props.color ?? '#9aa3b5',
-            access: ACCESS.includes(props.access as WorldRoom['access'])
-              ? (props.access as WorldRoom['access'])
-              : 'public',
-            roles: (props.roles ?? '')
-              .split(',')
-              .filter((r): r is Role => (ROLES as readonly string[]).includes(r)),
-          }
-        })
-      : []
-
-  return { width: tiled.width, height: tiled.height, tileSize: tile, blocked, rooms }
+  return { width: map.width, height: map.height, tileSize: TILE, blocked, rooms: worldRooms }
 }
 
 export const isBlocked = (map: WorldMap, { x, y }: Tile) =>
@@ -49,8 +41,6 @@ export const isBlocked = (map: WorldMap, { x, y }: Tile) =>
 
 export const roomAt = (map: WorldMap, { x, y }: Tile): WorldRoom | null =>
   map.rooms.find((r) => x >= r.x && x < r.x + r.w && y >= r.y && y < r.y + r.h) ?? null
-
-const ACCESS: WorldRoom['access'][] = ['public', 'members', 'guests', 'private']
 
 /**
  * The same rule the server applies (apps/world mayEnter): public / members = every member,

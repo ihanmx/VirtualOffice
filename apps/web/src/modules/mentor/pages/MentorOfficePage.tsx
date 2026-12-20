@@ -16,7 +16,7 @@ export function MentorOfficePage() {
   const navigate = useNavigate()
   const tracker = useAttendanceTracker()
   const world = useLiveOffice(officeMock)
-  const call = useOfficeCall(world.audience)
+  const call = useOfficeCall(world.audience, world.workspaceId, world.room.id)
   const recording = useOfficeRecording(world.room, world.recordingHere)
   const live = world.status === 'connected'
   return (

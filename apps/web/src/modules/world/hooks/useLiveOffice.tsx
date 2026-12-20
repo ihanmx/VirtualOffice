@@ -1,3 +1,4 @@
+import { useQuery } from '@tanstack/react-query'
 import { useEffect, useMemo, useRef, useSyncExternalStore } from 'react'
 import { env } from '@/config/env'
 import { useSession } from '@/modules/auth'
@@ -32,17 +33,29 @@ export function useLiveOffice(base: OfficeSnapshot) {
   const handle = useRef<OfficeWorldHandle>(null)
   const organizationId = organization?.id
 
+  // The organization's first office (workspace); the backend allows several.
+  const workspaces = useQuery({
+    queryKey: ['workspaces', organizationId],
+    queryFn: () => worldApi.workspaces(),
+    enabled: !!organizationId,
+    staleTime: 5 * 60_000,
+  })
+  const workspace = workspaces.data?.[0]
+  const workspaceId = workspace?.id
+
   const client = useMemo(
     () =>
-      organizationId && role
+      workspaceId && role
         ? new WorldClient({
-            url: env.worldWsUrl,
-            organizationId,
+            workspaceId,
             role,
-            getToken: () => worldApi.token().then((response) => response.token),
+            getConnection: () =>
+              worldApi
+                .token(workspaceId)
+                .then(({ token, url }) => ({ token, url: env.worldWsUrl ?? url })),
           })
         : null,
-    [organizationId, role],
+    [workspaceId, role],
   )
 
   useEffect(() => {
@@ -91,6 +104,7 @@ export function useLiveOffice(base: OfficeSnapshot) {
       : null
 
   return {
+    workspaceId: workspaceId ?? null,
     office,
     audience,
     room,

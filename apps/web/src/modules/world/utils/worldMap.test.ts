@@ -9,57 +9,56 @@ import { isWalkable, parseWorldMap, roomAt } from './worldMap'
  *                     row 3  #..#..#
  *                     row 4  #######
  */
-const rows = ['#######', '#..#..#', '#.....#', '#..#..#', '#######']
-const T = 32
-const fixture = {
+const backendMap = {
   width: 7,
   height: 5,
-  tilewidth: T,
-  layers: [
-    {
-      type: 'tilelayer',
-      name: 'walls',
-      data: rows
-        .join('')
-        .split('')
-        .map((c) => (c === '#' ? 2 : 0)),
-    },
-    {
-      type: 'objectgroup',
-      name: 'rooms',
-      objects: [
-        { name: 'Open', x: T, y: T, width: 2 * T, height: 3 * T, properties: [] },
-        {
-          name: 'Desks',
-          x: 4 * T,
-          y: T,
-          width: 2 * T,
-          height: 3 * T,
-          properties: [
-            { name: 'access', value: 'private' },
-            { name: 'roles', value: 'mentor,org_admin' },
-          ],
-        },
-      ],
-    },
+  obstacles: [
+    { x: 0, y: 0, w: 7, h: 1 },
+    { x: 0, y: 4, w: 7, h: 1 },
+    { x: 0, y: 1, w: 1, h: 3 },
+    { x: 6, y: 1, w: 1, h: 3 },
+  ],
+  furniture: [
+    { x: 3, y: 1, w: 1, h: 1, kind: 'plant', solid: true },
+    { x: 3, y: 3, w: 1, h: 1, kind: 'plant', solid: true },
+    { x: 1, y: 3, w: 1, h: 1, kind: 'rug', solid: false },
   ],
 }
+const rooms = (deskAccess: boolean) => [
+  {
+    id: 'open',
+    name: 'Open',
+    privacy: 'public' as const,
+    bounds: { x: 1, y: 1, w: 2, h: 3 },
+    can_enter: true,
+  },
+  {
+    id: 'desks',
+    name: 'Desks',
+    privacy: 'private' as const,
+    bounds: { x: 4, y: 1, w: 2, h: 3 },
+    can_enter: deskAccess,
+  },
+]
 
-const map = parseWorldMap(fixture)
+const map = parseWorldMap(backendMap, rooms(true))
+const locked = parseWorldMap(backendMap, rooms(false))
 
 describe('parseWorldMap', () => {
-  it('reads walls and rooms from the Tiled layers', () => {
-    expect(map.rooms.map((r) => [r.id, r.access, r.roles])).toEqual([
-      ['open', 'public', []],
-      ['desks', 'private', ['mentor', 'org_admin']],
+  it('reads walls, solid furniture and rooms', () => {
+    expect(map.rooms.map((r) => [r.id, r.access])).toEqual([
+      ['open', 'public'],
+      ['desks', 'members'],
     ])
     expect(roomAt(map, { x: 4, y: 2 })?.name).toBe('Desks')
     expect(isWalkable(map, { x: 0, y: 0 }, 'student')).toBe(false)
+    expect(isWalkable(map, { x: 3, y: 1 }, 'student')).toBe(false)
+    expect(isWalkable(map, { x: 1, y: 3 }, 'student')).toBe(true)
   })
 
-  it('applies room access like the server', () => {
-    expect(isWalkable(map, { x: 4, y: 2 }, 'student')).toBe(false)
-    expect(isWalkable(map, { x: 4, y: 2 }, 'mentor')).toBe(true)
+  it('keeps you out of rooms the server says you may not enter', () => {
+    expect(isWalkable(locked, { x: 4, y: 2 }, 'student')).toBe(false)
+    expect(isWalkable(map, { x: 4, y: 2 }, 'student')).toBe(true)
   })
 })
 
@@ -75,6 +74,6 @@ describe('findPath', () => {
   })
 
   it('finds no way into a room the role may not enter', () => {
-    expect(findPath(map, 'student', { x: 1, y: 1 }, { x: 5, y: 3 })).toEqual([])
+    expect(findPath(locked, 'student', { x: 1, y: 1 }, { x: 5, y: 3 })).toEqual([])
   })
 })

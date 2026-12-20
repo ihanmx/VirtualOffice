@@ -30,17 +30,21 @@ const noSubscription = () => () => {}
  * audience (from the world: same meeting room or nearby), and gives the page the call tiles and the
  * toolbar state. Without a media server the tiles still show who you're with (initials).
  */
-export function useOfficeCall(audience: { userId: string; name: string }[]) {
-  const { organization, user } = useSession()
-  const organizationId = organization?.id
+export function useOfficeCall(
+  audience: { userId: string; name: string }[],
+  workspaceId: string | null,
+  /** Meeting room id; "" = the open area (proximity voice). A new room is a new LiveKit room. */
+  roomId: string,
+) {
+  const { user } = useSession()
   const [session, setSession] = useState<MediaSession | null>(null)
 
   // livekit-client is loaded only when the office opens (its own chunk, not the main bundle).
   useEffect(() => {
-    if (!organizationId) return
+    if (!workspaceId) return
     let active = true
     let current: MediaSession | null = null
-    void Promise.all([import('../utils/MediaSession'), mediaApi.token()])
+    void Promise.all([import('../utils/MediaSession'), mediaApi.token(workspaceId, roomId || null)])
       .then(([{ MediaSession: Session }, { token, url }]) => {
         if (!active) return
         current = new Session()
@@ -53,7 +57,7 @@ export function useOfficeCall(audience: { userId: string; name: string }[]) {
       current?.disconnect()
       setSession(null)
     }
-  }, [organizationId])
+  }, [workspaceId, roomId])
 
   const ids = audience.map((person) => person.userId).join(',')
   useEffect(() => {

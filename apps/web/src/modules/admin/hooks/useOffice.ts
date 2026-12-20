@@ -1,21 +1,31 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { officeApi, officeKeys, type OfficeSettings } from '../api/office.api'
+import { officeApi, officeKeys, type OfficeRoomInput } from '../api/office.api'
 
-/** Templates, the organization's office settings, and saving them (Rooms page). */
-export function useOffice() {
+/** The organization's offices, the chosen one with its rooms, and room changes (Rooms page). */
+export function useOffice(officeId: string | undefined) {
   const queryClient = useQueryClient()
-  const templates = useQuery({ queryKey: officeKeys.templates, queryFn: officeApi.templates })
-  const settings = useQuery({ queryKey: officeKeys.settings, queryFn: officeApi.settings })
-  const save = useMutation({
-    mutationFn: officeApi.save,
-    onMutate: (next: OfficeSettings) => {
-      const previous = queryClient.getQueryData<OfficeSettings>(officeKeys.settings)
-      queryClient.setQueryData(officeKeys.settings, next)
-      return { previous }
-    },
-    onError: (_error, _next, context) =>
-      queryClient.setQueryData(officeKeys.settings, context?.previous),
-    onSuccess: (saved) => queryClient.setQueryData(officeKeys.settings, saved),
+  const offices = useQuery({ queryKey: officeKeys.list(), queryFn: officeApi.list })
+  const id = officeId ?? offices.data?.[0]?.id
+  const office = useQuery({
+    queryKey: officeKeys.one(id ?? ''),
+    queryFn: () => officeApi.get(id!),
+    enabled: !!id,
   })
-  return { templates, settings, save }
+  const onSuccess = () => void queryClient.invalidateQueries({ queryKey: officeKeys.all })
+
+  const create = useMutation({
+    mutationFn: (room: OfficeRoomInput) => officeApi.createRoom(id!, room),
+    onSuccess,
+  })
+  const update = useMutation({
+    mutationFn: ({ roomId, room }: { roomId: string; room: OfficeRoomInput }) =>
+      officeApi.updateRoom(id!, roomId, room),
+    onSuccess,
+  })
+  const remove = useMutation({
+    mutationFn: (roomId: string) => officeApi.deleteRoom(id!, roomId),
+    onSuccess,
+  })
+
+  return { offices, office, officeId: id, create, update, remove }
 }

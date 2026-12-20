@@ -992,6 +992,14 @@
         "title": "Switch to the “{{name}}” layout?",
         "description": "Rooms are reset to the ones of this layout. Everyone in the office sees the new map at once.",
         "confirm": "Switch layout"
+      },
+      "office": "Office",
+      "areas": {
+        "topLeft": "Top left",
+        "topRight": "Top right",
+        "bottomLeft": "Bottom left",
+        "bottomRight": "Bottom right",
+        "middle": "Middle"
       }
     },
     "accessLinks": {

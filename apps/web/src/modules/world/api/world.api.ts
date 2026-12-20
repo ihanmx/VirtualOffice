@@ -1,9 +1,32 @@
-import { ApiClient } from '@/services/api'
-import { worldTokenSchema } from '../schema/world.schema'
+import { z } from 'zod'
+import { ApiClient, organizationContext } from '@/services/api'
+import { backendMapSchema, backendRoomSchema, worldTokenSchema } from '../schema/world.schema'
 
-/** The world token (docs/api/world-contract.md): Laravel signs it, the world server checks it. */
+/** An office (workspace) with its map and rooms (docs/api/backend/07-API-REFERENCE.md). */
+export const workspaceSchema = z
+  .object({
+    id: z.string(),
+    name: z.string(),
+    map: backendMapSchema.nullish().catch(null),
+    rooms: z.array(backendRoomSchema).nullish().catch(null),
+  })
+  .loose()
+
+export type Workspace = z.infer<typeof workspaceSchema>
+
 export const worldApi = {
-  token(): Promise<{ token: string; expires_in: number }> {
-    return ApiClient.post('/world/token', undefined, { schema: worldTokenSchema })
+  workspaces(): Promise<Workspace[]> {
+    return ApiClient.getAll(organizationContext.path('/workspaces'), {
+      schema: workspaceSchema,
+    })
+  },
+
+  /** Single-use token (120 s) and the world server URL for one office. */
+  token(workspaceId: string): Promise<z.infer<typeof worldTokenSchema>> {
+    return ApiClient.post(
+      organizationContext.path(`/workspaces/${encodeURIComponent(workspaceId)}/world-token`),
+      undefined,
+      { schema: worldTokenSchema },
+    )
   },
 }
