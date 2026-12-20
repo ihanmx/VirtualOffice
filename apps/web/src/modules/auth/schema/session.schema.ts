@@ -19,6 +19,8 @@ const apiRole = z
   .transform((role): (typeof ROLES)[number] => (role === 'admin' ? 'org_admin' : role))
 
 export const membershipSchema = z.object({
+  /** Membership id (backend); used to tell your own records from others'. */
+  id: z.string().optional(),
   organization: organizationSchema,
   role: apiRole,
   /** `invited` | `active` | `suspended` | `deactivated`; only active ones open a dashboard. */
@@ -37,5 +39,5 @@ export const sessionUserSchema = z
     ...user,
     memberships: memberships
       .filter((membership) => membership.status === 'active')
-      .map(({ organization, role }) => ({ organization, role })),
+      .map(({ id, organization, role }) => ({ membershipId: id, organization, role })),
   }))

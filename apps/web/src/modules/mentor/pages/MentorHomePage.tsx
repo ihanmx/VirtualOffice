@@ -10,15 +10,15 @@ import { SCORE_TEXT, scoreTone } from '@/shared/utils/attendance'
 import { cn } from '@/shared/utils/cn'
 import { greetingKey } from '@/shared/utils/greeting'
 import { FollowUpPanel } from '../components/FollowUpPanel'
-import { cohort, followUps, mentorStats, nextSession, todaySessions } from '../utils/home.mock'
+import { useMentorHome } from '../hooks/useMentorHome'
 
-/** Mentor home ("My day") — source: docs/ui/03-mentor-dashboard/Home.png (mock data). */
+/** Mentor home ("My day") — source: docs/ui/03-mentor-dashboard/Home.png Data: sessions, attendance, presence, mentorship. */
 export function MentorHomePage() {
   const { firstName } = useSession()
   const { t } = useTranslation()
   const navigate = useNavigate()
   const today = useToday()
-  const stats = mentorStats
+  const { cohort, nextSession, todaySessions, stats, followUps } = useMentorHome()
 
   return (
     <div className="flex flex-col gap-6">
@@ -31,32 +31,37 @@ export function MentorHomePage() {
         })}
       />
 
-      <NextSessionCard
-        {...nextSession}
-        detail={t('mentor.home.nextDetail', {
-          place: nextSession.place,
-          count: nextSession.expected,
-          grace: nextSession.graceMin,
-        })}
-        actions={
-          <>
-            <Button
-              size="md"
-              className="px-4 text-body-1"
-              // TODO(realtime): join the session's room once the office world is live.
-              onClick={() => void navigate(paths.mentor.office)}
-            >
-              {t('mentor.home.join')}
-            </Button>
-            <Link
-              to={paths.mentor.studentAttendance}
-              className={cn(buttonVariants({ variant: 'inverse', size: 'md' }), 'px-4 text-body-1')}
-            >
-              {t('mentor.home.viewStudents')}
-            </Link>
-          </>
-        }
-      />
+      {nextSession && (
+        <NextSessionCard
+          {...nextSession}
+          detail={t('mentor.home.nextDetail', {
+            place: nextSession.place,
+            count: nextSession.expected,
+            grace: nextSession.graceMin,
+          })}
+          actions={
+            <>
+              <Button
+                size="md"
+                className="px-4 text-body-1"
+                // TODO(realtime): join the session's room once the office world is live.
+                onClick={() => void navigate(paths.mentor.office)}
+              >
+                {t('mentor.home.join')}
+              </Button>
+              <Link
+                to={paths.mentor.studentAttendance}
+                className={cn(
+                  buttonVariants({ variant: 'inverse', size: 'md' }),
+                  'px-4 text-body-1',
+                )}
+              >
+                {t('mentor.home.viewStudents')}
+              </Link>
+            </>
+          }
+        />
+      )}
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard

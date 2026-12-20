@@ -18,3 +18,17 @@ export const STANDING_TONES: Record<StudentStanding, StatusTone> = {
 
 /** Late count from which it is highlighted. */
 export const LATE_WARNING_AT = 5
+
+/** Time zones offered for schedules (IANA). */
+export const TIMEZONES = [
+  'Africa/Cairo',
+  'Asia/Riyadh',
+  'Asia/Dubai',
+  'Asia/Kuwait',
+  'Asia/Qatar',
+  'Asia/Bahrain',
+  'Asia/Muscat',
+  'Asia/Amman',
+  'Europe/London',
+  'UTC',
+]

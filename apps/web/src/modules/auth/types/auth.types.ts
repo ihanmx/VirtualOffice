@@ -7,10 +7,14 @@ import type { organizationSchema, ROLES, sessionUserSchema } from '../schema/ses
 export type Role = (typeof ROLES)[number]
 export type Organization = z.infer<typeof organizationSchema>
 export interface Membership {
+  /** Membership id in the backend. */
+  membershipId?: string
   organization: Organization
   role: Role
 }
-export type SessionUser = z.infer<typeof sessionUserSchema>
+export type SessionUser = Omit<z.infer<typeof sessionUserSchema>, 'memberships'> & {
+  memberships: Membership[]
+}
 
 export type SessionStatus = 'loading' | 'authenticated' | 'guest' | 'error'
 

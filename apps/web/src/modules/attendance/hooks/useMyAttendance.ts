@@ -95,6 +95,7 @@ export function useMyAttendance(monthsBack: 0 | 1 = 0) {
         scheduled: now?.expected ?? 0,
         avgLatenessMin: Math.round((now?.avg_counted_late_seconds ?? 0) / 60),
         connectedHours: Math.round((now?.connected_seconds ?? 0) / 3600),
+        scheduledHours: Math.round((now?.scheduled_seconds ?? 0) / 3600),
       },
     }
   }, [rows.data, summary.data, previousSummary.data, requests.data, details.data, range, timeZone])

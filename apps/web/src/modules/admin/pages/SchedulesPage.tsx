@@ -1,28 +1,22 @@
 import { Plus } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useSession } from '@/modules/auth'
 import { Button } from '@/shared/components/atoms'
-import { PageHeader, SegmentedControl } from '@/shared/components/molecules'
+import { Alert, PageHeader, SegmentedControl } from '@/shared/components/molecules'
 import { WeekCalendar } from '@/shared/components/organisms'
-import type { SessionColor } from '@/shared/types/schedule'
 import { NewScheduleDialog } from '../components/NewScheduleDialog'
-import type { ScheduleForm } from '../schema/schedule.schema'
-import type { ScheduleAudience, ScheduleSession } from '../types/admin.types'
-import { ORGANIZATION_TIMEZONE, scheduleClosures, scheduleSessions } from '../utils/schedules.mock'
+import { useCreateSchedule, useSchedules } from '../hooks/useSchedules'
+import type { ScheduleAudience } from '../types/admin.types'
 
 type AudienceFilter = 'everyone' | ScheduleAudience
 
-const TARGET_COLORS: Record<ScheduleForm['target'], SessionColor> = {
-  frontend: 'purple',
-  backend: 'blue',
-  uiux: 'teal',
-  mentors: 'pink',
-}
-
-/** Schedules — source: docs/ui/02-admin-dashboard/Schedules(-1).png. Weekly recurring sessions (mock). */
+/** Schedules — source: docs/ui/02-admin-dashboard/Schedules(-1).png. Weekly schedules from the API. */
 export function SchedulesPage() {
   const { t } = useTranslation()
-  const [sessions, setSessions] = useState(scheduleSessions)
+  const { organization } = useSession()
+  const { sessions } = useSchedules()
+  const create = useCreateSchedule()
   const [audience, setAudience] = useState<AudienceFilter>('everyone')
   const [creating, setCreating] = useState(false)
 
@@ -31,26 +25,11 @@ export function SchedulesPage() {
     [sessions, audience],
   )
 
-  // TODO(api): create the schedule on the server (changes apply forward only).
-  const create = (values: ScheduleForm) => {
-    const session: ScheduleSession = {
-      id: crypto.randomUUID(),
-      title: t(`admin.schedules.targets.${values.target}`),
-      audience: values.target === 'mentors' ? 'mentors' : 'students',
-      daysOfWeek: values.days,
-      startTime: values.start,
-      endTime: values.end,
-      graceMin: values.graceMin,
-      color: TARGET_COLORS[values.target] ?? 'amber',
-    }
-    setSessions((current) => [...current, session])
-  }
-
   return (
     <div className="flex flex-col gap-6">
       <PageHeader
         title={t('admin.nav.schedules')}
-        subtitle={t('admin.schedules.subtitle', { timezone: ORGANIZATION_TIMEZONE })}
+        subtitle={t('admin.schedules.subtitle', { timezone: organization?.timezone ?? 'UTC' })}
       />
 
       <div className="flex flex-wrap items-center gap-6">
@@ -71,9 +50,16 @@ export function SchedulesPage() {
         </Button>
       </div>
 
-      <WeekCalendar sessions={visible} closures={scheduleClosures} />
+      {create.isError && <Alert tone="error">{create.error.message}</Alert>}
 
-      <NewScheduleDialog open={creating} onOpenChange={setCreating} onCreate={create} />
+      {/* Holidays are dated exceptions, not weekly blocks: the calendar shows none. */}
+      <WeekCalendar sessions={visible} closures={[]} />
+
+      <NewScheduleDialog
+        open={creating}
+        onOpenChange={setCreating}
+        onCreate={(values, name) => create.mutate({ values, name })}
+      />
     </div>
   )
 }

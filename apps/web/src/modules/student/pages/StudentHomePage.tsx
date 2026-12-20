@@ -8,20 +8,20 @@ import { NextSessionCard, TodaySessionsPanel } from '@/shared/components/organis
 import { cn } from '@/shared/utils/cn'
 import { MentorNotePanel } from '../components/MentorNotePanel'
 import { NewRecordingsPanel } from '../components/NewRecordingsPanel'
-import {
-  cohort,
-  homeStats as stats,
-  mentorNote,
-  newRecordings,
-  nextSession,
-  todaySessions,
-} from '../utils/home.mock'
+import { useStudentHome } from '../hooks/useStudentHome'
+import type { MentorNote } from '../types/student.types'
+import type { Recording } from '@/shared/types/recordings'
 
-/** Student home ("My day") — source: docs/ui/04-student-dashboard/Home (1).png (mock data). */
+/** No backend source for a mentor note yet; the panel shows only when there is one. */
+const mentorNote: MentorNote | null = null
+const newRecordings: Recording[] = []
+
+/** Student home ("My day") — source: docs/ui/04-student-dashboard/Home (1).png Data: own sessions, attendance and mentorship. */
 export function StudentHomePage() {
   const { firstName } = useSession()
   const { t } = useTranslation()
   const navigate = useNavigate()
+  const { cohort, nextSession, todaySessions, stats } = useStudentHome()
   const aboveMinimum = stats.attendanceRate >= stats.minimum
 
   return (
@@ -31,24 +31,26 @@ export function StudentHomePage() {
         subtitle={t('student.home.subtitle', { cohort: cohort.name, mentor: cohort.mentor })}
       />
 
-      <NextSessionCard
-        {...nextSession}
-        detail={t('student.home.nextDetail', {
-          place: nextSession.place,
-          mentor: nextSession.mentor,
-          grace: nextSession.graceMin,
-        })}
-        actions={
-          <Button
-            size="md"
-            className="px-4 text-body-1"
-            // TODO(realtime): join the session's room once the office world is live.
-            onClick={() => void navigate(paths.student.office)}
-          >
-            {t('student.home.enterOffice')}
-          </Button>
-        }
-      />
+      {nextSession && (
+        <NextSessionCard
+          {...nextSession}
+          detail={t('student.home.nextDetail', {
+            place: nextSession.place,
+            mentor: nextSession.mentor,
+            grace: nextSession.graceMin,
+          })}
+          actions={
+            <Button
+              size="md"
+              className="px-4 text-body-1"
+              // TODO(realtime): join the session's room once the office world is live.
+              onClick={() => void navigate(paths.student.office)}
+            >
+              {t('student.home.enterOffice')}
+            </Button>
+          }
+        />
+      )}
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
@@ -106,7 +108,7 @@ export function StudentHomePage() {
             </p>
           }
         />
-        <MentorNotePanel note={mentorNote} />
+        {mentorNote && <MentorNotePanel note={mentorNote} />}
         <NewRecordingsPanel recordings={newRecordings} />
       </div>
     </div>

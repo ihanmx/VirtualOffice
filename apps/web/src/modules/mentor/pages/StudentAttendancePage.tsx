@@ -15,7 +15,7 @@ import type { ExportDocument } from '@/shared/utils/export'
 import { useToday } from '@/shared/hooks/useToday'
 import { attendanceLabelKey } from '@/shared/utils/attendance'
 import { formatMinutes } from '@/shared/utils/duration'
-import { useMentorship } from '../api/mentorship.api'
+import { useMentorship } from '@/modules/schedule'
 
 /**
  * Students' attendance — source: docs/ui/03-mentor-dashboard/Student attendance.png.

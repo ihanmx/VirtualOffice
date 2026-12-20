@@ -4,18 +4,16 @@ import { useTranslation } from 'react-i18next'
 import { Button, Checkbox, Input, Select } from '@/shared/components/atoms'
 import { FormField, Modal, NumberStepper } from '@/shared/components/molecules'
 import { WEEK_FROM_SATURDAY, weekdayShort } from '@/shared/utils/dates'
-import {
-  GRACE_LIMITS,
-  SCHEDULE_TARGETS,
-  scheduleSchema,
-  type ScheduleForm,
-} from '../../schema/schedule.schema'
-import { ORGANIZATION_TIMEZONE, TIMEZONES } from '../../utils/schedules.mock'
+import { GRACE_LIMITS, scheduleSchema, type ScheduleForm } from '../../schema/schedule.schema'
+import { useSession } from '@/modules/auth'
+import { useMemberships, useTeams } from '../../hooks/useMembers'
+import { TIMEZONES } from '../../utils/admin.constants'
 
 export interface NewScheduleDialogProps {
   open: boolean
   onOpenChange: (open: boolean) => void
-  onCreate: (values: ScheduleForm) => void
+  /** `name` = the chosen team's or member's name. */
+  onCreate: (values: ScheduleForm, name: string) => void
 }
 
 const DEFAULTS: ScheduleForm = {
@@ -23,20 +21,33 @@ const DEFAULTS: ScheduleForm = {
   start: '18:00',
   end: '22:00',
   graceMin: 10,
-  timezone: ORGANIZATION_TIMEZONE,
+  timezone: '',
   days: [],
 }
 
-/** "New schedule" dialog — repeats every week until changed (UI only). */
+/** "New schedule" dialog — a team or one member, repeats every week until changed. */
 export function NewScheduleDialog({ open, onOpenChange, onCreate }: NewScheduleDialogProps) {
   const { t, i18n } = useTranslation()
+  const { organization } = useSession()
+  const teams = useTeams()
+  const memberships = useMemberships()
+  const targets = [
+    ...(teams.data ?? []).map((team) => ({ value: `team:${team.id}`, label: team.name })),
+    ...(memberships.data ?? [])
+      .filter((m) => m.status === 'active' && m.role !== 'admin')
+      .map((m) => ({
+        value: `member:${m.id}`,
+        label: `${m.user.name} · ${t(`roles.${m.role}`)}`,
+      })),
+  ]
+  const defaults = { ...DEFAULTS, timezone: organization?.timezone ?? 'UTC' }
   const {
     register,
     control,
     handleSubmit,
     reset,
     formState: { errors },
-  } = useForm<ScheduleForm>({ resolver: zodResolver(scheduleSchema), defaultValues: DEFAULTS })
+  } = useForm<ScheduleForm>({ resolver: zodResolver(scheduleSchema), defaultValues: defaults })
 
   const error = (key: keyof ScheduleForm) => {
     const message = errors[key]?.message
@@ -44,12 +55,13 @@ export function NewScheduleDialog({ open, onOpenChange, onCreate }: NewScheduleD
   }
 
   const close = () => {
-    reset(DEFAULTS)
+    reset(defaults)
     onOpenChange(false)
   }
 
   const submit = handleSubmit((values) => {
-    onCreate(values)
+    const name = targets.find((target) => target.value === values.target)?.label ?? ''
+    onCreate(values, name.split(' · ')[0] ?? name)
     close()
   })
 
@@ -82,10 +94,7 @@ export function NewScheduleDialog({ open, onOpenChange, onCreate }: NewScheduleD
                 aria-invalid={!!errors.target}
                 value={field.value}
                 onValueChange={field.onChange}
-                options={SCHEDULE_TARGETS.map((target) => ({
-                  value: target,
-                  label: t(`admin.schedules.targets.${target}`),
-                }))}
+                options={targets}
               />
             )}
           />
