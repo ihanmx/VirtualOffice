@@ -1054,14 +1054,21 @@
       "changedFrom": "تغيّر من",
       "changedTo": "إلى",
       "actions": {
-        "attendanceEdited": "عدّل {{actor}} حضور {{target}}",
-        "recordingStarted": "بدأ {{actor}} تسجيلًا في {{room}}",
-        "scheduleChanged": "غيّر {{actor}} جدول {{schedule}}",
-        "driveReconnected": "أعاد {{actor}} ربط Google Drive",
-        "promoted": "تمت ترقية {{target}} إلى مرشد",
-        "linkExpired": "انتهت صلاحية رابط الضيف {{url}}",
-        "sessionsRevoked": "ألغى {{actor}} جلسات {{target}} على كل الأجهزة"
-      }
+        "attendance_corrected": "صحّح {{actor}} سجل حضور",
+        "schedule_created": "أنشأ {{actor}} جدول {{name}}",
+        "schedule_updated": "عدّل {{actor}} جدول {{name}}",
+        "schedule_deleted": "حذف {{actor}} جدول {{name}}",
+        "membership_updated": "غيّر {{actor}} دور عضو أو حالته",
+        "access_link_created": "أنشأ {{actor}} رابط وصول",
+        "access_link_revoked": "ألغى {{actor}} رابط وصول",
+        "recording_started": "بدأ {{actor}} تسجيلًا",
+        "recording_stopped": "أوقف {{actor}} تسجيلًا",
+        "drive_connected": "ربط {{actor}} Google Drive",
+        "drive_disconnected": "فصل {{actor}} Google Drive"
+      },
+      "generic": "{{actor}}: {{action}}",
+      "loading": "جارٍ تحميل سجل التدقيق…",
+      "loadFailed": "تعذّر تحميل سجل التدقيق."
     },
     "billing": {
       "subtitle": "أنت على خطة {{name}}.",

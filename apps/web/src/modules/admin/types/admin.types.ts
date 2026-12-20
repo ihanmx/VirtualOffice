@@ -165,14 +165,8 @@ export interface AccessLink {
   status: AccessLinkStatus
 }
 
-export type AuditAction =
-  | 'attendanceEdited'
-  | 'recordingStarted'
-  | 'scheduleChanged'
-  | 'driveReconnected'
-  | 'promoted'
-  | 'linkExpired'
-  | 'sessionsRevoked'
+/** Backend action, e.g. "schedule.deleted" (texts: admin.audit.actions, else a generic one). */
+export type AuditAction = string
 
 /** One append-only audit entry: who changed what, when, and why. */
 export interface AuditEntry {

@@ -1052,14 +1052,21 @@
       "changedFrom": "Changed from",
       "changedTo": "to",
       "actions": {
-        "attendanceEdited": "{{actor}} edited {{target}}’s attendance",
-        "recordingStarted": "{{actor}} started a recording in {{room}}",
-        "scheduleChanged": "{{actor}} changed the {{schedule}} schedule",
-        "driveReconnected": "{{actor}} reconnected Google Drive",
-        "promoted": "{{target}} was promoted to mentor",
-        "linkExpired": "Guest link {{url}} expired",
-        "sessionsRevoked": "{{actor}} revoked {{target}}’s sessions on all devices"
-      }
+        "attendance_corrected": "{{actor}} corrected an attendance record",
+        "schedule_created": "{{actor}} created the {{name}} schedule",
+        "schedule_updated": "{{actor}} changed the {{name}} schedule",
+        "schedule_deleted": "{{actor}} deleted the {{name}} schedule",
+        "membership_updated": "{{actor}} changed a member’s role or status",
+        "access_link_created": "{{actor}} created an access link",
+        "access_link_revoked": "{{actor}} revoked an access link",
+        "recording_started": "{{actor}} started a recording",
+        "recording_stopped": "{{actor}} stopped a recording",
+        "drive_connected": "{{actor}} connected Google Drive",
+        "drive_disconnected": "{{actor}} disconnected Google Drive"
+      },
+      "generic": "{{actor}}: {{action}}",
+      "loading": "Loading the audit log…",
+      "loadFailed": "We couldn’t load the audit log."
     },
     "billing": {
       "subtitle": "You’re on the {{name}} plan.",

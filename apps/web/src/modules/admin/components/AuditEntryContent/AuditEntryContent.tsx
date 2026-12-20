@@ -18,7 +18,13 @@ export function AuditEntryContent({ entry }: { entry: AuditEntry }) {
   return (
     <article>
       <h3 className="text-body-2 text-fg-default">
-        {t(`admin.audit.actions.${entry.action}`, entry.params)}
+        {t(`admin.audit.actions.${entry.action.replaceAll('.', '_')}`, {
+          ...entry.params,
+          defaultValue: t('admin.audit.generic', {
+            ...entry.params,
+            action: entry.action.replaceAll(/[._]/g, ' '),
+          }),
+        })}
       </h3>
       <p className="mt-1 text-body-3 text-fg-slate">
         <time dateTime={entry.at.toISOString()}>{when}</time>
