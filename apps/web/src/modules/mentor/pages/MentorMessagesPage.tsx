@@ -1,15 +1,17 @@
-import { useSession } from '@/modules/auth'
-import { chatConversations, chatMessages } from '@/mocks/chat.mock'
+import { useChat } from '@/modules/chat'
 import { MessagesView } from '@/shared/components/organisms'
 
-/** Messages — source: docs/ui/03-mentor-dashboard/Message (1).png (shared view). */
+/** Messages — source: docs/ui/03-mentor-dashboard/Message (1).png. */
 export function MentorMessagesPage() {
-  const { user } = useSession()
+  const chat = useChat()
   return (
     <MessagesView
-      conversations={chatConversations}
-      initialMessages={chatMessages}
-      author={user?.name ?? ''}
+      conversations={chat.conversations}
+      activeId={chat.activeId}
+      onSelect={chat.setActiveId}
+      messages={chat.messages}
+      onSend={chat.send}
+      error={chat.error?.message}
     />
   )
 }

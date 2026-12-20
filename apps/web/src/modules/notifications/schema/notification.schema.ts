@@ -1,19 +1,43 @@
 import { z } from 'zod'
 
+/** Backend attendance status → the app's status key (for `{{status}}` in texts). */
+const APP_STATUS: Record<string, string> = {
+  on_time: 'onTime',
+  pending_review: 'pending',
+}
+
 /**
- * Laravel database notification (`GET /notifications`). `data.kind` is the stable type the app
- * reads; `type` (the PHP class) is ignored. Contract: docs/api/realtime-contract.md.
+ * `GET /orgs/{org}/notifications` item. The backend's `type` (e.g. "schedule.changed") becomes
+ * `data.kind`, the stable key the app reads; message sender and statuses are flattened for texts.
  */
-export const notificationSchema = z.object({
-  id: z.union([z.string(), z.number()]).transform(String),
-  data: z.looseObject({ kind: z.string() }),
-  read_at: z.iso.datetime().nullable(),
-  created_at: z.iso.datetime(),
-})
+export const notificationSchema = z
+  .object({
+    id: z.union([z.string(), z.number()]).transform(String),
+    type: z.string(),
+    data: z.record(z.string(), z.unknown()).default({}),
+    read_at: z.string().nullable(),
+    created_at: z.string(),
+  })
+  .transform(({ id, type, data, read_at, created_at }) => {
+    const status =
+      typeof data.status === 'string' ? (APP_STATUS[data.status] ?? data.status) : undefined
+    const from = data.from as { name?: string } | undefined
+    return {
+      id,
+      data: {
+        ...data,
+        kind: type,
+        ...(status ? { status } : {}),
+        ...(from?.name ? { from: from.name } : {}),
+      },
+      read_at,
+      created_at,
+    }
+  })
 
 export const notificationListSchema = z.array(notificationSchema)
 
-/** Broadcast payload on `App.Models.User.{id}`: the notification data plus id and type. */
+/** Broadcast payload (when a realtime server is added): the notification data plus id and type. */
 export const broadcastNotificationSchema = z.looseObject({
   id: z.union([z.string(), z.number()]).transform(String),
   kind: z.string(),

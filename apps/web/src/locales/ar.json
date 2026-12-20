@@ -1562,7 +1562,7 @@
       },
       "attendance_corrected": {
         "title": "تم تغيير حضورك إلى {{status}}",
-        "body": "{{by}}: «{{reason}}»"
+        "body": "{{schedule_name}} · {{local_date}}"
       },
       "attendance_review_requested": {
         "title": "طلب {{member}} مراجعة الحضور",
@@ -1573,8 +1573,28 @@
         "body": "{{recording}} — أعد المحاولة من التسجيلات."
       },
       "schedule_changed": {
-        "title": "تغيّر موعد {{session}}",
-        "body": "أصبح يوم {{day}}. راجع جدولك."
+        "title": "تم تغيير الجدول «{{name}}» ({{change}})",
+        "body": "راجع جدولك."
+      },
+      "correction_request_created": {
+        "title": "{{requested_by}} طلب مراجعة الحضور",
+        "body": "{{student}} · {{local_date}}"
+      },
+      "correction_request_applied": {
+        "title": "تم تطبيق مراجعة حضور {{student}}",
+        "body": "{{local_date}}"
+      },
+      "correction_request_dismissed": {
+        "title": "تم إغلاق مراجعة حضور {{student}}",
+        "body": "{{local_date}}"
+      },
+      "guest_waiting": {
+        "title": "{{guest}} ينتظر الدخول",
+        "body": "{{room}} · {{link}}"
+      },
+      "message": {
+        "title": "رسالة جديدة من {{from}}",
+        "body": "{{preview}}"
       }
     }
   },

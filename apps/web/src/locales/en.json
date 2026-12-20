@@ -1524,7 +1524,7 @@
       },
       "attendance_corrected": {
         "title": "Your attendance was changed to {{status}}",
-        "body": "{{by}}: “{{reason}}”"
+        "body": "{{schedule_name}} · {{local_date}}"
       },
       "attendance_review_requested": {
         "title": "{{member}} asked for an attendance review",
@@ -1535,8 +1535,28 @@
         "body": "{{recording}} — retry it from Recording."
       },
       "schedule_changed": {
-        "title": "{{session}} moved",
-        "body": "Now on {{day}}. Check My schedule."
+        "title": "Schedule “{{name}}” was {{change}}",
+        "body": "Check your schedule."
+      },
+      "correction_request_created": {
+        "title": "{{requested_by}} asked for an attendance review",
+        "body": "{{student}} · {{local_date}}"
+      },
+      "correction_request_applied": {
+        "title": "Attendance review for {{student}} was applied",
+        "body": "{{local_date}}"
+      },
+      "correction_request_dismissed": {
+        "title": "Attendance review for {{student}} was closed",
+        "body": "{{local_date}}"
+      },
+      "guest_waiting": {
+        "title": "{{guest}} is waiting to come in",
+        "body": "{{room}} · {{link}}"
+      },
+      "message": {
+        "title": "New message from {{from}}",
+        "body": "{{preview}}"
       }
     }
   },
