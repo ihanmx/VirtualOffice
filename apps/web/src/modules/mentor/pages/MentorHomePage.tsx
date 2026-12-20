@@ -1,7 +1,9 @@
-import { useSession } from '@/modules/auth'
+import { format, startOfWeek } from 'date-fns'
 import { useTranslation } from 'react-i18next'
 import { Link, useNavigate } from 'react-router'
 import { paths } from '@/app/router/paths'
+import { useSession } from '@/modules/auth'
+import { useRecordingList } from '@/modules/recordings'
 import { Button, buttonVariants } from '@/shared/components/atoms'
 import { PageHeader, StatCard } from '@/shared/components/molecules'
 import { NextSessionCard, TodaySessionsPanel } from '@/shared/components/organisms'
@@ -18,7 +20,11 @@ export function MentorHomePage() {
   const { t } = useTranslation()
   const navigate = useNavigate()
   const today = useToday()
-  const { cohort, nextSession, todaySessions, stats, followUps } = useMentorHome()
+  const recordings = useRecordingList().data
+  const weekStart = format(startOfWeek(today), 'yyyy-MM-dd')
+  const { cohort, nextSession, todaySessions, stats, followUps } = useMentorHome(
+    recordings?.filter((recording) => recording.date >= weekStart).length ?? 0,
+  )
 
   return (
     <div className="flex flex-col gap-6">

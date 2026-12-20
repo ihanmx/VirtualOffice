@@ -1,6 +1,9 @@
 import { useQuery } from '@tanstack/react-query'
+import { addDays, format } from 'date-fns'
 import { useMemo } from 'react'
 import { useSession } from '@/modules/auth'
+import { useNow } from '@/shared/hooks/useNow'
+import { useToday } from '@/shared/hooks/useToday'
 import type { SessionColor, WeeklySession } from '@/shared/types/schedule'
 import { sessionsApi, sessionsKeys, type ScheduledSessionDto } from '../api/sessions.api'
 
@@ -24,6 +27,27 @@ export function useOwnSessions(from: string, to: string) {
     [query.data, membership?.membershipId],
   )
   return { ...query, own }
+}
+
+const ymd = (date: Date) => format(date, 'yyyy-MM-dd')
+
+/** Your next session that has not ended (this week): its local start clock, minutes until it. */
+export function useNextSession() {
+  const today = useToday()
+  const now = useNow().getTime()
+  const { own } = useOwnSessions(ymd(today), ymd(addDays(today, 7)))
+  return useMemo(() => {
+    const next = [...own]
+      .sort((a, b) => a.starts_at.localeCompare(b.starts_at))
+      .find((session) => Date.parse(session.ends_at) > now)
+    if (!next) return null
+    const timeZone = next.timezone ?? Intl.DateTimeFormat().resolvedOptions().timeZone
+    return {
+      clock: hhmm(null, next.starts_at, timeZone),
+      startsInMin: Math.max(0, Math.round((Date.parse(next.starts_at) - now) / 60_000)),
+      isToday: ymd(new Date(next.starts_at)) === ymd(today),
+    }
+  }, [own, now, today])
 }
 
 const COLORS: SessionColor[] = ['purple', 'blue', 'teal', 'pink', 'amber']

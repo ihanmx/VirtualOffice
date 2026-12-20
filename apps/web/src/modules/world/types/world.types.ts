@@ -58,14 +58,4 @@ export interface WorldSnapshot {
   self: Tile | null
   /** The room you are in, or the last one (doorways belong to no room). */
   selfRoom: string | null
-  /** Recordings running in the office now. */
-  recordings: WorldRecording[]
-}
-
-export interface WorldRecording {
-  id: string
-  /** Room id it was started in ("" = open space). */
-  room: string
-  /** Host name. */
-  by: string
 }

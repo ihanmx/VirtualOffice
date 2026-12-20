@@ -26,8 +26,8 @@ export interface DashboardAccount {
 export interface MemberDashboardLayoutProps {
   navGroups: NavGroup[]
   account: DashboardAccount
-  /** Drive folder recordings upload to (sidebar card). */
-  driveFolder: string
+  /** Drive folder recordings upload to (sidebar card); only admins may read it. */
+  driveFolder?: string
   /** Where "Enter office" goes. */
   officePath: string
   /** The notifications bell (module component). */

@@ -53,7 +53,6 @@ export class WorldClient {
     selfId: null,
     self: null,
     selfRoom: null,
-    recordings: [],
   }
   private readonly listeners = new Set<() => void>()
   private disposed = false

@@ -1,8 +1,9 @@
 import { useTranslation } from 'react-i18next'
 
-/** Google Drive connection status shown at the bottom of the dashboard sidebar. */
-export function DriveStatusCard({ folder }: { folder: string }) {
+/** Google Drive connection status shown at the bottom of the dashboard sidebar (hidden without a folder). */
+export function DriveStatusCard({ folder }: { folder?: string }) {
   const { t } = useTranslation()
+  if (!folder) return null
   return (
     <div className="rounded-12 border border-line-strong bg-background p-3.5">
       <p className="flex items-center gap-2 text-body-3 font-semibold text-fg-default">

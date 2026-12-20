@@ -1,7 +1,9 @@
-import { useSession } from '@/modules/auth'
+import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useNavigate } from 'react-router'
 import { paths } from '@/app/router/paths'
+import { useSession } from '@/modules/auth'
+import { useRecordingList } from '@/modules/recordings'
 import { Button, buttonVariants } from '@/shared/components/atoms'
 import { PageHeader, StatCard } from '@/shared/components/molecules'
 import { NextSessionCard, TodaySessionsPanel } from '@/shared/components/organisms'
@@ -10,11 +12,9 @@ import { MentorNotePanel } from '../components/MentorNotePanel'
 import { NewRecordingsPanel } from '../components/NewRecordingsPanel'
 import { useStudentHome } from '../hooks/useStudentHome'
 import type { MentorNote } from '../types/student.types'
-import type { Recording } from '@/shared/types/recordings'
 
 /** No backend source for a mentor note yet; the panel shows only when there is one. */
 const mentorNote: MentorNote | null = null
-const newRecordings: Recording[] = []
 
 /** Student home ("My day") — source: docs/ui/04-student-dashboard/Home (1).png Data: own sessions, attendance and mentorship. */
 export function StudentHomePage() {
@@ -22,6 +22,16 @@ export function StudentHomePage() {
   const { t } = useTranslation()
   const navigate = useNavigate()
   const { cohort, nextSession, todaySessions, stats } = useStudentHome()
+  const recordings = useRecordingList().data
+  // The latest recordings already in Drive.
+  const newRecordings = useMemo(
+    () =>
+      (recordings ?? [])
+        .filter((recording) => recording.upload.state === 'uploaded')
+        .sort((a, b) => b.date.localeCompare(a.date))
+        .slice(0, 3),
+    [recordings],
+  )
   const aboveMinimum = stats.attendanceRate >= stats.minimum
 
   return (
