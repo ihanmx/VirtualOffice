@@ -8,13 +8,15 @@ import {
   splitLines,
   type InviteMembersForm,
 } from '../../schema/inviteMembers.schema'
-import type { MemberRole, TeamKey } from '../../types/admin.types'
-import { ROLES, TEAMS } from '../../utils/admin.constants'
+import { useTeams } from '../../hooks/useMembers'
+import type { OrgMemberRole } from '../../types/admin.types'
+import { ORG_ROLES, roleLabelKey } from '../../utils/admin.constants'
 
 export interface InviteRequest {
   phones: string[]
-  team: TeamKey
-  role: MemberRole
+  /** Team id; empty = no team. */
+  teamId: string
+  role: OrgMemberRole
 }
 
 export interface InviteMembersDialogProps {
@@ -22,11 +24,11 @@ export interface InviteMembersDialogProps {
   onOpenChange: (open: boolean) => void
   organization: string
   /** Fix the role (Students page invites students only) and hide its picker. */
-  role?: MemberRole
+  role?: OrgMemberRole
   onInvite: (request: InviteRequest) => void
 }
 
-/** "Invite members": phone numbers (one per line) + team + role. Sends SMS invites (UI only). */
+/** "Invite members": phone numbers (one per line) + optional team + role. Sends SMS invites. */
 export function InviteMembersDialog({
   open,
   onOpenChange,
@@ -35,6 +37,7 @@ export function InviteMembersDialog({
   onInvite,
 }: InviteMembersDialogProps) {
   const { t } = useTranslation()
+  const teams = useTeams()
   const defaults: InviteMembersForm = { phones: '', team: '', role: role ?? '' }
   const {
     register,
@@ -60,8 +63,8 @@ export function InviteMembersDialog({
   const submit = handleSubmit((values) => {
     onInvite({
       phones: splitLines(values.phones),
-      team: values.team as TeamKey,
-      role: values.role as MemberRole,
+      teamId: values.team,
+      role: values.role as OrgMemberRole,
     })
     close()
   })
@@ -115,7 +118,7 @@ export function InviteMembersDialog({
                   aria-invalid={!!errors.team}
                   value={field.value}
                   onValueChange={field.onChange}
-                  options={TEAMS.map((value) => ({ value, label: t(`admin.teams.${value}`) }))}
+                  options={(teams.data ?? []).map((team) => ({ value: team.id, label: team.name }))}
                 />
               )}
             />
@@ -136,7 +139,7 @@ export function InviteMembersDialog({
                     aria-invalid={!!errors.role}
                     value={field.value}
                     onValueChange={field.onChange}
-                    options={ROLES.map((value) => ({ value, label: t(`roles.${value}`) }))}
+                    options={ORG_ROLES.map((value) => ({ value, label: t(roleLabelKey(value)) }))}
                   />
                 )}
               />

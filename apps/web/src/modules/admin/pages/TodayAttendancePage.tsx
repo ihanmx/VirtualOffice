@@ -21,7 +21,8 @@ import type { ExportDocument } from '@/shared/utils/export'
 import { formatLongDate } from '@/shared/utils/greeting'
 import { AttendanceSummary } from '../components/AttendanceSummary'
 import type { AttendanceRecord, MemberRole, TeamFilter, TeamKey } from '../types/admin.types'
-import { ROLES, TEAM_FILTERS } from '../utils/admin.constants'
+import { useTeamFilterOptions, useTeamLabel, useTeamOf } from '../hooks/useMembers'
+import { ROLES } from '../utils/admin.constants'
 
 const ALL = 'all'
 const NO_RECORDS: AttendanceRecord[] = []
@@ -36,10 +37,15 @@ export function TodayAttendancePage() {
   const today = useToday()
   const [date, setDate] = useState(today)
   const [team, setTeam] = useState<TeamFilter>(ALL)
+  const teamOptions = useTeamFilterOptions()
   const [role, setRole] = useState<MemberRole | typeof ALL>(ALL)
   const [status, setStatus] = useState<AttendanceStatus | typeof ALL>(ALL)
   const [adjusting, setAdjusting] = useState<AttendanceRecord | null>(null)
-  const list = useAttendanceList<TeamKey>({ date: format(date, 'yyyy-MM-dd') })
+  const day = format(date, 'yyyy-MM-dd')
+  const filters = useMemo(() => ({ from: day, to: day }), [day])
+  const list = useAttendanceList<TeamKey>(filters, useTeamOf())
+  const [noRecord, setNoRecord] = useState(false)
+  const nameOfTeam = useTeamLabel()
   const records = list.data ?? NO_RECORDS
   const correction = useCorrectAttendance()
 
@@ -79,7 +85,7 @@ export function TodayAttendancePage() {
         {
           key: 'team',
           label: t('attendance.columns.team'),
-          value: (r) => t(`admin.teams.${r.team}`),
+          value: (r) => nameOfTeam(r.team),
         },
         {
           key: 'disconnects',
@@ -88,14 +94,16 @@ export function TodayAttendancePage() {
         },
       ],
     }),
-    [visible, date, organization, t, i18n.language],
+    [visible, date, organization, t, i18n.language, nameOfTeam],
   )
 
-  const teamLabel = useCallback((record: AttendanceRecord) => t(`admin.teams.${record.team}`), [t])
+  const teamLabel = useCallback((record: AttendanceRecord) => nameOfTeam(record.team), [nameOfTeam])
   const adjust = useMemo(
     () => ({
       label: t('admin.attendance.adjust'),
-      onClick: (record: AttendanceRecord) => setAdjusting(record),
+      // No attendance record yet (e.g. not joined): there is nothing to correct.
+      onClick: (record: AttendanceRecord) =>
+        record.attendanceId ? setAdjusting(record) : setNoRecord(true),
     }),
     [t],
   )
@@ -126,7 +134,7 @@ export function TodayAttendancePage() {
             className="w-auto min-w-30"
             value={team}
             onValueChange={(value) => setTeam(value as TeamFilter)}
-            options={TEAM_FILTERS.map((value) => ({ value, label: t(`admin.teams.${value}`) }))}
+            options={teamOptions}
           />
           <Select
             aria-label={t('admin.attendance.role')}
@@ -153,6 +161,11 @@ export function TodayAttendancePage() {
           />
         </div>
 
+        {noRecord && (
+          <Alert tone="warning" className="mb-4">
+            {t('admin.attendance.noRecord')}
+          </Alert>
+        )}
         {correction.isError && (
           <Alert tone="error" className="mb-4">
             {correction.error.message}
@@ -185,7 +198,7 @@ export function TodayAttendancePage() {
           onClose={() => setAdjusting(null)}
           onSubmit={({ status: next, reason }) => {
             setAdjusting(null)
-            correction.mutate({ id: adjusting.id, status: next, reason })
+            correction.mutate({ id: adjusting.attendanceId ?? adjusting.id, status: next, reason })
           }}
         />
       )}

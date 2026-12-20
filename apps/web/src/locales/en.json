@@ -746,7 +746,8 @@
       "all": "All teams",
       "frontend": "Frontend",
       "backend": "Backend",
-      "uiux": "UI/UX"
+      "uiux": "UI/UX",
+      "none": "No team"
     },
     "overview": {
       "teamFilter": "Team",
@@ -800,7 +801,8 @@
       "adjustDialog": {
         "title": "Adjust attendance — {{name}}",
         "description": "Every correction needs a reason and is recorded in the audit log."
-      }
+      },
+      "noRecord": "There is no attendance record for this session yet, so it cannot be corrected."
     },
     "schedules": {
       "subtitle": "Recurring weekly sessions in {{timezone}}. Changes apply forward; past reports keep their original policy.",
@@ -885,7 +887,9 @@
       },
       "membership": {
         "active": "Active",
-        "invited": "Invite pending"
+        "invited": "Invite pending",
+        "suspended": "Suspended",
+        "deactivated": "Removed"
       },
       "changeRole": "Role for {{name}}",
       "revoke": "Revoke sessions",

@@ -11,11 +11,15 @@ import { toAttendanceRecord } from '../utils/attendance.mappers'
 const FALLBACK_REFRESH_MS = 15_000
 
 /**
- * Attendance rows of a day in the active organization, as table rows (times in the
+ * Attendance rows of a date range in the active organization, as table rows (times in the
  * organization's time zone, the user's language). Statuses are computed by the server.
- * Live: the server announces `attendance.updated` on the organization's channel.
+ * `teamOf` adds each member's team (rows have none). Live updates when a realtime server
+ * announces `attendance.updated`; otherwise refreshed every 15 s.
  */
-export function useAttendanceList<Team extends string = string>(filters: AttendanceFilters) {
+export function useAttendanceList<Team extends string = string>(
+  filters: AttendanceFilters,
+  teamOf?: (memberId: string) => Team,
+) {
   const { i18n } = useTranslation()
   const queryClient = useQueryClient()
   const { organization } = useSession()
@@ -34,8 +38,10 @@ export function useAttendanceList<Team extends string = string>(filters: Attenda
 
   const select = useCallback(
     (rows: AttendanceDto[]) =>
-      rows.map((row) => toAttendanceRecord<Team>(row, { locale, timeZone })),
-    [locale, timeZone],
+      rows.map((row) =>
+        toAttendanceRecord<Team>(row, { locale, timeZone, team: teamOf?.(row.membership.id) }),
+      ),
+    [locale, timeZone, teamOf],
   )
 
   return useQuery({

@@ -9,7 +9,7 @@ import { InviteMembersDialog } from '../components/InviteMembersDialog'
 import { StudentDetailCard } from '../components/StudentDetailCard'
 import { StudentsTable } from '../components/StudentsTable'
 import type { TeamFilter } from '../types/admin.types'
-import { TEAM_FILTERS } from '../utils/admin.constants'
+import { useTeamFilterOptions } from '../hooks/useMembers'
 import { studentStats, students } from '../utils/students.mock'
 
 /** Students — source: docs/ui/02-admin-dashboard/Student.png (mock data). */
@@ -17,6 +17,7 @@ export function StudentsPage() {
   const { organization } = useSession()
   const { t } = useTranslation()
   const [team, setTeam] = useState<TeamFilter>('all')
+  const teamOptions = useTeamFilterOptions()
   const [query, setQuery] = useState('')
   const [selectedId, setSelectedId] = useState(students[0]?.id)
   const [inviteOpen, setInviteOpen] = useState(false)
@@ -133,10 +134,7 @@ export function StudentsPage() {
               onChange={setTeam}
               className="border border-line-strong"
               itemClassName="flex-none px-4 py-1.5 text-body-3"
-              options={TEAM_FILTERS.map((value) => ({
-                value,
-                label: value === 'all' ? t('admin.members.filters.all') : t(`admin.teams.${value}`),
-              }))}
+              options={teamOptions}
             />
             <SearchField
               aria-label={t('admin.students.search')}

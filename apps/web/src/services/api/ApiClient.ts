@@ -73,4 +73,21 @@ export const ApiClient = {
     const page = responseService.unwrapPaginated<unknown>(await axiosInstance.get(url, config))
     return { items: page.items.map((item) => validate(item, schema)), meta: page.meta }
   },
+
+  /** Every item of a paginated list (Laravel: 50 per page), following `?page=` to the end. */
+  async getAll<T>(url: string, options: RequestOptions<T> = {}): Promise<T[]> {
+    const items: T[] = []
+    for (let page = 1; page <= MAX_PAGES; page++) {
+      const result = await ApiClient.getPaginated(url, {
+        ...options,
+        params: { ...options.params, page },
+      })
+      items.push(...result.items)
+      if (!result.meta.last_page || page >= result.meta.last_page) break
+    }
+    return items
+  },
 }
+
+/** Safety limit for getAll (50 × 40 = 2000 items). */
+const MAX_PAGES = 40

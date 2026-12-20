@@ -3,12 +3,11 @@ import { Plus } from 'lucide-react'
 import { useCallback, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button, Select } from '@/shared/components/atoms'
-import { ConfirmDialog, PageHeader, SegmentedControl } from '@/shared/components/molecules'
+import { Alert, ConfirmDialog, PageHeader, SegmentedControl } from '@/shared/components/molecules'
 import { InviteMembersDialog, type InviteRequest } from '../components/InviteMembersDialog'
 import { MembersTable } from '../components/MembersTable'
-import type { Member, MemberFilter, MemberRole, TeamFilter } from '../types/admin.types'
-import { TEAM_FILTERS } from '../utils/admin.constants'
-import { members as memberMock } from '../utils/members.mock'
+import { useMemberActions, useMembers, useTeamFilterOptions } from '../hooks/useMembers'
+import type { Member, MemberFilter, OrgMemberRole, TeamFilter } from '../types/admin.types'
 
 const FILTERS: MemberFilter[] = ['all', 'mentors', 'students', 'invited']
 
@@ -18,44 +17,34 @@ const matchesFilter = (member: Member, filter: MemberFilter) =>
   (filter === 'mentors' && member.role === 'mentor') ||
   (filter === 'students' && member.role === 'student')
 
-/** Members — source: docs/ui/02-admin-dashboard/Members(-1).png (mock data). */
+/** Members — source: docs/ui/02-admin-dashboard/Members(-1).png. Data: GET /orgs/{org}/members. */
 export function MembersPage() {
   const { organization } = useSession()
   const { t } = useTranslation()
-  const [members, setMembers] = useState(memberMock)
+  const { members } = useMembers()
+  const teamOptions = useTeamFilterOptions()
+  const { changeRole, revokeSessions, invite } = useMemberActions()
   const [filter, setFilter] = useState<MemberFilter>('all')
   const [team, setTeam] = useState<TeamFilter>('all')
   const [inviteOpen, setInviteOpen] = useState(false)
   const [revoking, setRevoking] = useState<Member | null>(null)
+  const [error, setError] = useState<string | null>(null)
 
   const visible = useMemo(
     () => members.filter((m) => matchesFilter(m, filter) && (team === 'all' || m.team === team)),
     [members, filter, team],
   )
-  const teamCount = useMemo(() => new Set(members.map((m) => m.team)).size, [members])
+  const teamCount = teamOptions.length - 1
 
-  // TODO(api): PATCH the member's role.
-  const changeRole = useCallback(
-    (member: Member, role: MemberRole) =>
-      setMembers((current) => current.map((m) => (m.id === member.id ? { ...m, role } : m))),
-    [],
+  const onError = useCallback((cause: Error) => setError(cause.message), [])
+  const { mutate: mutateRole } = changeRole
+  const onRoleChange = useCallback(
+    (member: Member, role: OrgMemberRole) => mutateRole({ id: member.id, role }, { onError }),
+    [mutateRole, onError],
   )
   const onRevoke = useCallback((member: Member) => setRevoking(member), [])
 
-  // TODO(api): send SMS invitations; invited people show as "Invite pending" until they join.
-  const invite = ({ phones, team: inviteTeam, role }: InviteRequest) =>
-    setMembers((current) => [
-      ...current,
-      ...phones.map<Member>((phone) => ({
-        id: crypto.randomUUID(),
-        name: phone,
-        phone,
-        role,
-        team: inviteTeam,
-        presence: 'offline',
-        membership: 'invited',
-      })),
-    ])
+  const onInvite = (request: InviteRequest) => invite.mutate(request, { onError })
 
   return (
     <div className="flex flex-col gap-6">
@@ -69,6 +58,8 @@ export function MembersPage() {
           </Button>
         }
       />
+
+      {error && <Alert tone="error">{error}</Alert>}
 
       <section className="rounded-24 bg-surface p-4 sm:p-5">
         <div className="mb-4 flex flex-wrap gap-2">
@@ -87,19 +78,19 @@ export function MembersPage() {
             aria-label={t('attendance.columns.team')}
             className="h-auto min-h-10 w-auto min-w-30"
             value={team}
-            onValueChange={(value) => setTeam(value as TeamFilter)}
-            options={TEAM_FILTERS.map((value) => ({ value, label: t(`admin.teams.${value}`) }))}
+            onValueChange={setTeam}
+            options={teamOptions}
           />
         </div>
 
-        <MembersTable members={visible} onRoleChange={changeRole} onRevoke={onRevoke} />
+        <MembersTable members={visible} onRoleChange={onRoleChange} onRevoke={onRevoke} />
       </section>
 
       <InviteMembersDialog
         open={inviteOpen}
         onOpenChange={setInviteOpen}
         organization={organization?.name ?? ''}
-        onInvite={invite}
+        onInvite={onInvite}
       />
       <ConfirmDialog
         open={revoking !== null}
@@ -108,8 +99,10 @@ export function MembersPage() {
         title={t('admin.members.revokeDialog.title', { name: revoking?.name ?? '' })}
         description={t('admin.members.revokeDialog.description')}
         confirmLabel={t('admin.members.revoke')}
-        // TODO(api): revoke all of the member's sessions (signs them out everywhere).
-        onConfirm={() => setRevoking(null)}
+        onConfirm={() => {
+          if (revoking) revokeSessions.mutate(revoking.id, { onError })
+          setRevoking(null)
+        }}
       />
     </div>
   )

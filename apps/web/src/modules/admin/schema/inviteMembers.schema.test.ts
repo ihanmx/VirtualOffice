@@ -17,8 +17,8 @@ describe('inviteMembersSchema', () => {
     expect(result.success).toBe(false)
   })
 
-  it('requires a team and a role', () => {
+  it('requires a role (the team is optional)', () => {
     const result = inviteMembersSchema.safeParse({ ...valid, team: '', role: '' })
-    expect(result.error?.issues.map((issue) => issue.path[0])).toEqual(['team', 'role'])
+    expect(result.error?.issues.map((issue) => issue.path[0])).toEqual(['role'])
   })
 })

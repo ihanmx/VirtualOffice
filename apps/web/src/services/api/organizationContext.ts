@@ -1,10 +1,8 @@
 /**
  * The organization the user is working in (SRS §11 tenant isolation).
- * Sent as a header on every request; the server must still check membership.
- * Only an id is stored — it is not a secret.
+ * The backend scopes data by URL: `/orgs/{organization}/…` (see `orgPath`); the server still
+ * checks membership. Only an id is stored — it is not a secret.
  */
-
-export const ORGANIZATION_HEADER = 'X-Organization-Id'
 
 const STORAGE_KEY = 'vo.activeOrganization'
 
@@ -37,6 +35,12 @@ export const organizationContext = {
       // Storage unavailable: the in-memory value still works for this tab.
     }
     listeners.forEach((listener) => listener(current))
+  },
+
+  /** `/orgs/{active organization}{path}` — every organization endpoint lives under it. */
+  path(path = ''): string {
+    if (!current) throw new Error('No active organization.')
+    return `/orgs/${encodeURIComponent(current)}${path}`
   },
 
   /** Subscribe to changes. Returns an unsubscribe function. */

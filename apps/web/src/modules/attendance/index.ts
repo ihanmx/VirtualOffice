@@ -6,5 +6,22 @@
 export { TrackerStatusBadge } from './components/TrackerStatusBadge'
 export { useAttendanceList } from './hooks/useAttendanceList'
 export { useAttendanceTracker } from './hooks/useAttendanceTracker'
+export {
+  useAttendanceDashboard,
+  useAttendanceRows,
+  useAttendanceSummary,
+  useCorrectionRequests,
+  useRequestReview,
+} from './hooks/useAttendanceReports'
 export { useCorrectAttendance } from './hooks/useCorrectAttendance'
-export type { AttendanceFilters, TrackerStatus } from './types/attendance.types'
+export { attendanceApi } from './api/attendance.api'
+export { toAppStatus } from './schema/attendance.schema'
+export type {
+  AttendanceDashboard,
+  AttendanceDto,
+  AttendanceFilters,
+  AttendanceStats,
+  AttendanceSummaryRow,
+  CorrectionRequestDto,
+  TrackerStatus,
+} from './types/attendance.types'

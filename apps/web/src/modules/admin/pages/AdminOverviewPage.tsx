@@ -11,7 +11,7 @@ import { PunctualityPanel } from '../components/PunctualityPanel'
 import { ReviewQueue } from '../components/ReviewQueue'
 import { TeamsComparedPanel } from '../components/TeamsComparedPanel'
 import type { TeamFilter } from '../types/admin.types'
-import { TEAM_FILTERS } from '../utils/admin.constants'
+import { useTeamFilterOptions } from '../hooks/useMembers'
 import { adminMock } from '../utils/admin.mock'
 
 /** Admin overview — source: docs/ui/02-admin-dashboard/Admin (overview).png. Mock data (UI only). */
@@ -20,7 +20,8 @@ export function AdminOverviewPage() {
   const { t, i18n } = useTranslation()
   const [team, setTeam] = useState<TeamFilter>('all')
   const today = useToday()
-  const stats = adminMock.stats[team]
+  const teamOptions = useTeamFilterOptions()
+  const stats = adminMock.stats[team] ?? adminMock.stats.all!
 
   return (
     <div className="flex flex-col gap-6">
@@ -33,7 +34,7 @@ export function AdminOverviewPage() {
             label={t('admin.overview.teamFilter')}
             value={team}
             onChange={setTeam}
-            options={TEAM_FILTERS.map((value) => ({ value, label: t(`admin.teams.${value}`) }))}
+            options={teamOptions}
             className="w-full p-2 sm:w-auto"
           />
         }
