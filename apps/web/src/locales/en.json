@@ -1093,7 +1093,9 @@
         "failed": "Failed"
       },
       "pdf": "PDF",
-      "downloadPdf": "Download the {{month}} invoice PDF"
+      "downloadPdf": "Download the {{month}} invoice PDF",
+      "loading": "Loading your plan…",
+      "loadFailed": "We couldn’t load billing."
     }
   },
   "presence": {

@@ -1099,7 +1099,9 @@
         "failed": "فشلت"
       },
       "pdf": "PDF",
-      "downloadPdf": "تنزيل فاتورة {{month}} بصيغة PDF"
+      "downloadPdf": "تنزيل فاتورة {{month}} بصيغة PDF",
+      "loading": "جارٍ تحميل خطتك…",
+      "loadFailed": "تعذّر تحميل الفوترة."
     }
   },
   "presence": {
