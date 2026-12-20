@@ -1,6 +1,7 @@
 import { z } from 'zod'
 
-export const ACCESS_LINK_TYPES = ['private', 'guest', 'invitation', 'passwordless'] as const
+/** Links made in this dialog (invitations are sent from Members; sign-in links need a member). */
+export const ACCESS_LINK_TYPES = ['private', 'guest'] as const
 export const PARTICIPANT_CAP = { min: 1, max: 200 } as const
 
 /** Create access link (UI only; the server enforces the real rules). Messages are i18n keys. */

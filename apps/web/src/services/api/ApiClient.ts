@@ -46,6 +46,20 @@ export const ApiClient = {
     return handle(axiosInstance.post(url, body, config), schema)
   },
 
+  /** POST whose answer also carries `meta` (e.g. a secret shown only once). */
+  async postWithMeta<T, M>(
+    url: string,
+    body: unknown,
+    { schema, meta, ...config }: RequestOptions<T> & { meta: z.ZodType<M> },
+  ): Promise<{ data: T; meta: M }> {
+    const response = await axiosInstance.post(url, body, config)
+    const envelope = (response.data ?? {}) as { meta?: unknown }
+    return {
+      data: validate(responseService.unwrap<unknown>(response), schema),
+      meta: validate(envelope.meta, meta),
+    }
+  },
+
   put<T, B = unknown>(
     url: string,
     body?: B,

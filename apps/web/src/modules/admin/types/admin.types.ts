@@ -165,11 +165,6 @@ export interface AccessLink {
   status: AccessLinkStatus
 }
 
-export interface AccessLinkStats {
-  guestsThisMonth: number
-  revoked: number
-}
-
 export type AuditAction =
   | 'attendanceEdited'
   | 'recordingStarted'

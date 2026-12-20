@@ -1040,7 +1040,10 @@
       "revokeDialog": {
         "title": "Revoke this link?",
         "description": "{{url}} stops working right away. People already inside are not removed."
-      }
+      },
+      "loading": "Loading access links…",
+      "loadFailed": "We couldn’t load the access links.",
+      "created": "Link created. Copy it now, it is shown only once:"
     },
     "audit": {
       "subtitle": "Append-only. Shows who changed what, when, and why.",
