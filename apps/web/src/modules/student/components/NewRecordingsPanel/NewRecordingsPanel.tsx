@@ -57,7 +57,7 @@ export function NewRecordingsPanel({ recordings }: { recordings: Recording[] }) 
                   rel="noopener noreferrer"
                   className={cn(
                     buttonVariants({ variant: 'neutral', size: 'md' }),
-                    'border-line-strong px-4 text-body-1 text-fg-slate',
+                    'border-line-strong px-4 text-fg-slate',
                   )}
                 >
                   {t('student.home.watch')}

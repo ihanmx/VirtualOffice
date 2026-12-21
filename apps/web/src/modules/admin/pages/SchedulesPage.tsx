@@ -75,7 +75,7 @@ export function SchedulesPage() {
             { value: 'students', label: t('admin.schedules.students') },
           ]}
         />
-        <Button className="px-4" onClick={() => setCreating(true)}>
+        <Button size="md" className="px-4" onClick={() => setCreating(true)}>
           <Plus aria-hidden="true" />
           {t('admin.schedules.new')}
         </Button>
@@ -115,8 +115,8 @@ export function SchedulesPage() {
                     {schedule.kind === 'weekly' && (
                       <Button
                         variant="neutral"
-                        size="sm"
-                        className="border-line-strong px-3"
+                        size="md"
+                        className="border-line-strong px-4"
                         onClick={() => setEditing(schedule)}
                       >
                         {t('admin.schedules.editShort')}
@@ -124,8 +124,8 @@ export function SchedulesPage() {
                     )}
                     <Button
                       variant="neutral"
-                      size="sm"
-                      className="border-line-strong px-3"
+                      size="md"
+                      className="border-line-strong px-4"
                       onClick={() => setEnding(schedule)}
                     >
                       {t('admin.schedules.endSchedule')}
@@ -140,7 +140,7 @@ export function SchedulesPage() {
         <Panel
           title={<span className="text-body-1">{t('admin.schedules.exceptions.title')}</span>}
           action={
-            <Button size="sm" className="px-3" onClick={() => setAddingException(true)}>
+            <Button size="md" className="px-4" onClick={() => setAddingException(true)}>
               <Plus aria-hidden="true" />
               {t('admin.schedules.exceptions.add')}
             </Button>
@@ -170,8 +170,8 @@ export function SchedulesPage() {
                   </div>
                   <Button
                     variant="neutral"
-                    size="sm"
-                    className="border-line-strong px-3"
+                    size="md"
+                    className="border-line-strong px-4"
                     disabled={exceptions.remove.isPending}
                     onClick={() => exceptions.remove.mutate(item.id)}
                   >

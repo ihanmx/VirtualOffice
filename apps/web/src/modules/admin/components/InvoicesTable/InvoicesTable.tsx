@@ -77,7 +77,7 @@ export function InvoicesTable({ invoices, onDownload, onPay }: InvoicesTableProp
               aria-label={t('admin.billing.downloadPdf', {
                 month: month.format(parseISO(row.original.month)),
               })}
-              className="border-line-strong px-4 text-body-1 text-fg-slate"
+              className="border-line-strong px-4 text-fg-slate"
               onClick={() => onDownload(row.original)}
             >
               {t('admin.billing.pdf')}

@@ -30,7 +30,7 @@ export function SessionRow({ session, onJoin, onRecording, onDetails }: SessionR
     }
   }
 
-  const neutral = 'border-line-strong px-4 text-body-1 text-fg-slate'
+  const neutral = 'border-line-strong px-4 text-fg-slate'
   const live = session.state === 'today' || session.state === 'next'
 
   return (
@@ -43,7 +43,7 @@ export function SessionRow({ session, onJoin, onRecording, onDetails }: SessionR
           {t(`session.state.${session.state}`)}
         </StatusBadge>
         {live ? (
-          <Button size="md" className="px-4 text-body-1" onClick={() => onJoin(session)}>
+          <Button size="md" className="px-4" onClick={() => onJoin(session)}>
             {t('mentor.sessions.join')}
           </Button>
         ) : session.state === 'done' ? (

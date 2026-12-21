@@ -55,7 +55,7 @@ export function PreferencesView({
           onSave && (
             <Button
               size="md"
-              className="px-4 text-body-1"
+              className="px-4"
               type="submit"
               form="preferences"
               disabled={form.formState.isSubmitting}

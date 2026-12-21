@@ -28,7 +28,7 @@ export function DangerZoneCard({ onDeleteOldData }: DangerZoneCardProps) {
         <Button
           variant="neutral"
           size="md"
-          className="border-line-strong px-4 text-body-1 text-fg-slate"
+          className="border-line-strong px-4 text-fg-slate"
           onClick={() => setConfirming(true)}
         >
           {t('preferences.deleteData')}

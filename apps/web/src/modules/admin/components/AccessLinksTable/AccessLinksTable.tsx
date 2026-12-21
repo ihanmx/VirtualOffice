@@ -78,7 +78,7 @@ export function AccessLinksTable({ links, onRevoke }: AccessLinksTableProps) {
             <Button
               variant="neutral"
               size="md"
-              className="border-line-strong px-4 text-body-1 text-fg-slate"
+              className="border-line-strong px-4 text-fg-slate"
               onClick={() => onRevoke(row.original)}
             >
               {t('admin.accessLinks.revoke')}

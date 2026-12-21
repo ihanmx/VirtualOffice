@@ -52,7 +52,7 @@ export function MembersPage() {
         title={t('admin.nav.members')}
         subtitle={t('admin.members.subtitle', { count: members.length, teams: teamCount })}
         actions={
-          <Button className="px-4" onClick={() => setInviteOpen(true)}>
+          <Button size="md" className="px-4" onClick={() => setInviteOpen(true)}>
             <Plus aria-hidden="true" />
             {t('admin.members.invite')}
           </Button>

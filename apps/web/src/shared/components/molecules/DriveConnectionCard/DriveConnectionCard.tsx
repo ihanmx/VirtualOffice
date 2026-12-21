@@ -4,7 +4,7 @@ import { Button } from '../../atoms'
 import { StatusBadge, type StatusTone } from '../StatusBadge'
 import type { DriveConnection, DriveState } from '@/shared/types/recordings'
 
-const outline = 'border-line-strong px-4 text-body-1 text-fg-slate'
+const outline = 'border-line-strong px-4 text-fg-slate'
 
 const BADGE: Record<DriveState, { tone: StatusTone; key: string }> = {
   connected: { tone: 'success', key: 'recordings.drive.connected' },
@@ -84,7 +84,7 @@ export function DriveConnectionCard({
               </Button>
             </>
           ) : (
-            <Button size="md" className="px-4 text-body-1" disabled={busy} onClick={onConnect}>
+            <Button size="md" className="px-4" disabled={busy} onClick={onConnect}>
               {t(reconnect ? 'recordings.drive.reconnect' : 'recordings.drive.connect')}
             </Button>
           ))}

@@ -58,7 +58,7 @@ export function ExportButton<R>({ document: doc, className }: ExportButtonProps<
       <DropdownMenu.Root>
         <DropdownMenu.Trigger
           className={cn(
-            buttonVariants({ variant: 'neutral' }),
+            buttonVariants({ variant: 'neutral', size: 'md' }),
             'border-line-strong px-4 text-fg-slate',
             className,
           )}

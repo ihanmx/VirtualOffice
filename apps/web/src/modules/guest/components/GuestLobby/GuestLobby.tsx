@@ -40,16 +40,16 @@ export function GuestLobby() {
             <div className="flex gap-2">
               <Button
                 variant="neutral"
-                size="sm"
-                className="border-line-strong px-3"
+                size="md"
+                className="border-line-strong px-4"
                 disabled={busy}
                 onClick={() => deny.mutate(guest.id)}
               >
                 {t('guests.deny')}
               </Button>
               <Button
-                size="sm"
-                className="px-3"
+                size="md"
+                className="px-4"
                 disabled={busy}
                 onClick={() => admit.mutate(guest.id)}
               >

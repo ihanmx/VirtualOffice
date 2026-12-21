@@ -7,7 +7,7 @@ import { cn } from '@/shared/utils/cn'
 import type { Room } from '../../types/admin.types'
 import { ROOM_ACCESS_TONES } from '../../utils/rooms'
 
-const actionClass = 'border-line-strong px-4 text-body-1 text-fg-slate'
+const actionClass = 'border-line-strong px-4 text-fg-slate'
 
 export interface RoomCardProps {
   room: Room

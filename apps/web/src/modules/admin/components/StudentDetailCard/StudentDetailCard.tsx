@@ -97,10 +97,7 @@ export function StudentDetailCard({
       <AttendanceHeatmap days={student.recent} />
 
       <div className="mt-6 flex flex-col gap-3">
-        <Link
-          to={paths.admin.reports}
-          className={cn(buttonVariants({ size: 'md' }), 'text-body-1')}
-        >
+        <Link to={paths.admin.reports} className={buttonVariants({ size: 'md' })}>
           {t('admin.students.openReport')}
         </Link>
         <Link
