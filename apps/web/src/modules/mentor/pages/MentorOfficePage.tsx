@@ -27,6 +27,7 @@ export function MentorOfficePage() {
       callControls={recording.withRecordControl(call.controls)}
       scene={world.scene}
       onResetView={world.resetView}
+      onZoom={world.zoomBy}
       status={
         <>
           <RecordingNotice recording={recording.recordingHere} failed={recording.failed} />
@@ -38,15 +39,17 @@ export function MentorOfficePage() {
       aside={
         <>
           <GuestLobby />
-          <div className="grid items-start gap-6 lg:grid-cols-2">
-            <MeetingHostPanel
-              workspaceId={world.workspaceId}
-              room={world.room}
-              people={world.audience}
-            />
-            <RoomChat workspaceId={world.workspaceId} room={world.room} />
-          </div>
+          <RoomChat workspaceId={world.workspaceId} room={world.room} />
         </>
+      }
+      hostControls={
+        live && (
+          <MeetingHostPanel
+            workspaceId={world.workspaceId}
+            room={world.room}
+            people={world.audience}
+          />
+        )
       }
       onLeave={() => void navigate(paths.mentor.home)}
     />

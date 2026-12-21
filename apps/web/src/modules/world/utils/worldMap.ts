@@ -33,7 +33,15 @@ export function parseWorldMap(map: BackendMap, rooms: BackendRoom[]): WorldMap {
     roles: [],
   }))
 
-  return { width: map.width, height: map.height, tileSize: TILE, blocked, rooms: worldRooms }
+  return {
+    width: map.width,
+    height: map.height,
+    tileSize: TILE,
+    blocked,
+    rooms: worldRooms,
+    walls: map.obstacles.map(({ x, y, w, h }) => ({ x, y, w, h })),
+    furniture: map.furniture.map(({ x, y, w, h, kind, solid }) => ({ x, y, w, h, kind, solid })),
+  }
 }
 
 export const isBlocked = (map: WorldMap, { x, y }: Tile) =>

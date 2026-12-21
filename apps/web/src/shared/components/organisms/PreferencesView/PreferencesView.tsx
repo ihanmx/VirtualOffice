@@ -4,7 +4,7 @@ import { FormProvider, useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { preferencesSchema, type PreferencesForm } from '@/shared/schema/preferences.schema'
 import { Button } from '../../atoms'
-import { Alert, PageHeader } from '../../molecules'
+import { PageHeader } from '../../molecules'
 import {
   AppearanceSecurityPanel,
   type AppearanceSecurityPanelProps,
@@ -19,8 +19,8 @@ export interface PreferencesViewProps {
   /** Save the organization's settings; without it (mentors, students) the page is read-only. */
   onSave?: (values: PreferencesForm) => Promise<unknown>
   onDeleteOldData?: () => void
-  /** Error from saving or deleting, shown above the form. */
-  error?: string
+  /** Deleting old data is running. */
+  deleting?: boolean
   /** Personal settings outside the organization form (e.g. your account's security). */
   children?: ReactNode
 }
@@ -31,7 +31,7 @@ export function PreferencesView({
   summary,
   onSave,
   onDeleteOldData,
-  error,
+  deleting,
   children,
 }: PreferencesViewProps) {
   const { t } = useTranslation()
@@ -42,8 +42,12 @@ export function PreferencesView({
 
   const save = form.handleSubmit(async (values) => {
     if (!onSave) return
-    await onSave(values)
-    form.reset(values)
+    try {
+      await onSave(values)
+      form.reset(values)
+    } catch {
+      // The failure is shown as a notice (app-wide mutation feedback); keep the edits.
+    }
   })
 
   return (
@@ -58,15 +62,13 @@ export function PreferencesView({
               className="px-4"
               type="submit"
               form="preferences"
-              disabled={form.formState.isSubmitting}
+              loading={form.formState.isSubmitting}
             >
               {t('preferences.save')}
             </Button>
           )
         }
       />
-
-      {error && <Alert tone="error">{error}</Alert>}
 
       <FormProvider {...form}>
         <form
@@ -84,7 +86,7 @@ export function PreferencesView({
 
       {children}
 
-      {onDeleteOldData && <DangerZoneCard onDeleteOldData={onDeleteOldData} />}
+      {onDeleteOldData && <DangerZoneCard onDeleteOldData={onDeleteOldData} deleting={deleting} />}
     </div>
   )
 }

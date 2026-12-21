@@ -3,7 +3,7 @@ import { useCallback, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useSession } from '@/modules/auth'
 import { Button, Select } from '@/shared/components/atoms'
-import { Alert, AsyncContent, ConfirmDialog, PageHeader } from '@/shared/components/molecules'
+import { AsyncContent, ConfirmDialog, PageHeader } from '@/shared/components/molecules'
 import { roomVisual } from '@/shared/utils/roomVisual'
 import { NewRoomDialog } from '../components/NewRoomDialog'
 import { OfficeNameDialog } from '../components/OfficeNameDialog'
@@ -22,7 +22,7 @@ export function RoomsPage() {
   const { t } = useTranslation()
   const { organization } = useSession()
   const [chosen, setChosen] = useState<string>()
-  const { offices, office, officeId, create, update, remove } = useOffice(chosen)
+  const { offices, office, officeId, create, update, remove, pending } = useOffice(chosen)
   const officeActions = useOfficeActions()
   /** Office name dialog: a new office or renaming the chosen one. */
   const [naming, setNaming] = useState<'new' | 'rename' | null>(null)
@@ -37,13 +37,6 @@ export function RoomsPage() {
     () => (office.data ? freeAreas(office.data.map, rooms) : []),
     [office.data, rooms],
   )
-  const failed =
-    create.error ??
-    update.error ??
-    remove.error ??
-    officeActions.create.error ??
-    officeActions.rename.error ??
-    officeActions.remove.error
 
   return (
     <div className="flex flex-col gap-6">
@@ -100,7 +93,8 @@ export function RoomsPage() {
                 variant="neutral"
                 size="md"
                 className="border-line-strong px-4 text-error hover:bg-error-subtle hover:text-error"
-                disabled={!officeId || officeActions.remove.isPending}
+                loading={officeActions.remove.isPending}
+                disabled={!officeId}
                 onClick={() => setDeletingOffice(true)}
               >
                 <Trash2 aria-hidden="true" />
@@ -117,8 +111,6 @@ export function RoomsPage() {
           </p>
         </section>
 
-        {failed && <Alert tone="error">{failed.message}</Alert>}
-
         <ul className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
           {rooms.map((room, index) => (
             <li key={room.id}>
@@ -126,6 +118,34 @@ export function RoomsPage() {
                 room={toRoomCard(room)}
                 visual={roomVisual(index)}
                 onEditRules={onEditRules}
+                pending={
+                  pending.deleting.includes(room.id)
+                    ? 'deleting'
+                    : pending.saving.includes(room.id)
+                      ? 'saving'
+                      : undefined
+                }
+              />
+            </li>
+          ))}
+          {/* New rooms appear at once, see-through, until the server has saved them. */}
+          {pending.creating.map((input, index) => (
+            <li key={`creating-${index}`}>
+              <RoomCard
+                room={toRoomCard({
+                  id: `creating-${index}`,
+                  name: input.name ?? '',
+                  privacy: input.privacy ?? 'public',
+                  bounds: input.bounds ?? { x: 0, y: 0, w: 0, h: 0 },
+                  guests_allowed: !!input.guests_allowed,
+                  microphone_allowed: !!input.microphone_allowed,
+                  camera_allowed: !!input.camera_allowed,
+                  screen_share_allowed: !!input.screen_share_allowed,
+                  recording_allowed: !!input.recording_allowed,
+                })}
+                visual={roomVisual(rooms.length + index)}
+                onEditRules={onEditRules}
+                pending="creating"
               />
             </li>
           ))}

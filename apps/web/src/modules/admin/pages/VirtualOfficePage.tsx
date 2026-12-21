@@ -32,6 +32,7 @@ export function VirtualOfficePage() {
       callControls={recording.withRecordControl(call.controls)}
       scene={world.scene}
       onResetView={world.resetView}
+      onZoom={world.zoomBy}
       onCreateLink={(values) =>
         create.mutate(values, { onSuccess: ({ meta }) => setCreatedUrl(meta.url) })
       }
@@ -52,15 +53,17 @@ export function VirtualOfficePage() {
           )}
           {create.isError && <Alert tone="error">{create.error.message}</Alert>}
           <GuestLobby />
-          <div className="grid items-start gap-6 lg:grid-cols-2">
-            <MeetingHostPanel
-              workspaceId={world.workspaceId}
-              room={world.room}
-              people={world.audience}
-            />
-            <RoomChat workspaceId={world.workspaceId} room={world.room} />
-          </div>
+          <RoomChat workspaceId={world.workspaceId} room={world.room} />
         </>
+      }
+      hostControls={
+        live && (
+          <MeetingHostPanel
+            workspaceId={world.workspaceId}
+            room={world.room}
+            people={world.audience}
+          />
+        )
       }
       onLeave={() => void navigate(paths.admin.overview)}
     />

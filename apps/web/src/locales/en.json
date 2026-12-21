@@ -708,6 +708,8 @@
     "search": "Search pages and people…",
     "enterOffice": "Enter office",
     "switchOrganization": "Switch organization",
+    "organizationMenu": "Organization menu",
+    "accountMenu": "Account menu",
     "drive": {
       "connected": "Google Drive connected",
       "body": "Recordings upload automatically to {{folder}}."
@@ -727,6 +729,9 @@
     "organizations": "Your organizations"
   },
   "admin": {
+    "orgMenu": {
+      "settings": "Organization settings"
+    },
     "nav": {
       "attendanceToday": "Today’s attendance",
       "schedules": "Schedules",
@@ -839,9 +844,10 @@
       "save": "Save changes",
       "all": "All schedules",
       "none": "No schedules yet.",
-      "endSchedule": "End",
+      "endSchedule": "Delete",
+      "deleteSchedule": "Delete schedule",
       "endDialog": {
-        "title": "End “{{name}}”?",
+        "title": "Delete “{{name}}”?",
         "description": "Sessions that haven’t started are removed. Past sessions and their attendance are kept."
       },
       "exceptions": {
@@ -900,6 +906,11 @@
         "typeHint": "Press Enter or a comma to add a typed address.",
         "removeRecipient": "Remove {{name}}",
         "submit": "Schedule report",
+        "submitting": "Scheduling…",
+        "failed": "The report wasn't scheduled.",
+        "scheduled_one": "Scheduled. {{email}} will get the {{period}} report by email — see Report emails below.",
+        "scheduled_other": "Scheduled. {{count}} people will get the {{period}} report by email — see Report emails below.",
+        "dismiss": "Dismiss",
         "errors": {
           "frequency": "Choose how often",
           "recipientsRequired": "Add at least one email",
@@ -915,6 +926,7 @@
         "recipients": "Recipients",
         "noRecipients": "No one receives the reports yet. Use Email schedule to add addresses.",
         "remove": "Remove",
+        "removing": "Removing…",
         "daily": "Daily",
         "weekly": "Weekly",
         "alerts": "Alerts",
@@ -1445,7 +1457,16 @@
     "youAreIn": "You are in",
     "you": "You",
     "call": "People in your conversation",
-    "hint": "Move with WASD or click the floor. Drag to rotate, scroll to zoom.",
+    "hint": "Move with WASD or click the floor. Drag to look around, scroll to zoom.",
+    "expand": "Show {{name}} full size",
+    "closeExpanded": "Close full size view",
+    "map": {
+      "label": "Map view",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "fullScreen": "Full screen",
+      "exitFullScreen": "Exit full screen"
+    },
     "controls": {
       "label": "Call controls",
       "leave": "Leave",
@@ -1453,7 +1474,9 @@
       "hand": "Raise hand",
       "screen": "Share screen",
       "record": "Record",
-      "mic": "Microphone"
+      "mic": "Microphone",
+      "lowerHand": "Lower hand",
+      "handRoomOnly": "Raise hand works inside a meeting room"
     },
     "roomChat": "{{room}} chat",
     "handRaised": "Hand raised",
@@ -1467,7 +1490,10 @@
       "lowerHand": "Lower hand",
       "stopScreen": "Stop sharing",
       "empty": "No one else is in this room.",
-      "unmuteAll": "Unmute everyone"
+      "unmuteAll": "Unmute everyone",
+      "open": "Host controls",
+      "close": "Close host controls",
+      "done": "Done: {{action}}"
     }
   },
   "commandSearch": {
@@ -1795,5 +1821,91 @@
     "endedTitle": "Your visit has ended",
     "denied": "A host didn’t let you in this time.",
     "ended": "This guest visit is over or has expired."
+  },
+  "feedback": {
+    "saving": "Saving…",
+    "saved": "Saved",
+    "sending": "Sending…",
+    "deleting": "Deleting…",
+    "failed": "Something went wrong. Please try again.",
+    "signingOut": "Signing out…",
+    "rooms": {
+      "creating": "Creating room…",
+      "created": "Room “{{name}}” created",
+      "updated": "Room saved",
+      "deleted": "Room deleted",
+      "pending": {
+        "creating": "Creating…",
+        "saving": "Saving…",
+        "deleting": "Deleting…"
+      }
+    },
+    "offices": {
+      "creating": "Creating office…",
+      "created": "Office “{{name}}” created",
+      "renamed": "Office renamed",
+      "deleted": "Office deleted"
+    },
+    "links": {
+      "revoked": "Link revoked"
+    },
+    "billing": {
+      "openingCheckout": "Opening the payment page…",
+      "preparingInvoice": "Preparing the invoice…",
+      "downloaded": "Invoice downloaded",
+      "cancelled": "Renewal cancelled",
+      "resumed": "Renewal turned back on"
+    },
+    "members": {
+      "roleChanged": "Role changed",
+      "signedOut": "Member signed out of every device",
+      "inviting": "Sending invitations…",
+      "invited_one": "Invitation sent",
+      "invited_other": "{{count}} invitations sent"
+    },
+    "reports": {
+      "recipientRemoved": "Recipient removed"
+    },
+    "schedules": {
+      "created": "Schedule created",
+      "updated": "Schedule saved",
+      "ended": "Schedule ended",
+      "exceptionAdded": "Exception added",
+      "exceptionRemoved": "Exception removed"
+    },
+    "attendance": {
+      "corrected": "Attendance corrected",
+      "reviewRequested": "Review request sent"
+    },
+    "auth": {
+      "codeSent": "A new code was sent"
+    },
+    "account": {
+      "signedOut": "Signed out",
+      "twoStepOn": "Two-step verification turned on",
+      "twoStepOff": "Two-step verification turned off"
+    },
+    "preferences": {
+      "saved": "Preferences saved",
+      "oldDataDeleted": "Old data deleted"
+    },
+    "calendar": {
+      "disconnected": "Google Calendar disconnected"
+    },
+    "drive": {
+      "opening": "Opening Google…",
+      "disconnected": "Google Drive disconnected"
+    },
+    "recordings": {
+      "retrying": "Retrying the upload…",
+      "retried": "Upload started again",
+      "deleted": "Recording deleted",
+      "started": "Recording started",
+      "stopped": "Recording stopped"
+    },
+    "guests": {
+      "admitted": "Guest let in",
+      "denied": "Guest turned away"
+    }
   }
 }

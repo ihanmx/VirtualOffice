@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next'
 import { useSearchParams } from 'react-router'
 import { Button, buttonVariants, Select } from '@/shared/components/atoms'
 import { cn } from '@/shared/utils/cn'
-import { Alert, ConfirmDialog, PageHeader, SegmentedControl } from '@/shared/components/molecules'
+import { ConfirmDialog, PageHeader, SegmentedControl } from '@/shared/components/molecules'
 import { InviteMembersDialog, type InviteRequest } from '../components/InviteMembersDialog'
 import { MembersTable } from '../components/MembersTable'
 import { useMemberActions, useMembers, useTeamFilterOptions } from '../hooks/useMembers'
@@ -25,15 +25,25 @@ export function MembersPage() {
   const { t } = useTranslation()
   const { members } = useMembers()
   const teamOptions = useTeamFilterOptions()
-  const { changeRole, revokeSessions, invite } = useMemberActions()
+  const { changeRole, revokeSessions, invite, pendingIds } = useMemberActions()
   const [filter, setFilter] = useState<MemberFilter>('all')
   const [team, setTeam] = useState<TeamFilter>('all')
-  const [inviteOpen, setInviteOpen] = useState(false)
   const [revoking, setRevoking] = useState<Member | null>(null)
-  const [error, setError] = useState<string | null>(null)
-  // `?search=` comes from the top-bar search (a picked person).
+  // `?search=` comes from the top-bar search (a picked person); `?invite=1` from the organization
+  // menu (Invite members) opens the invite dialog. Each changes only its own parameter.
   const [searchParams, setSearchParams] = useSearchParams()
   const search = searchParams.get('search')?.trim().toLowerCase() ?? ''
+  const setParam = (name: string, value: string | null) =>
+    setSearchParams(
+      (params) => {
+        if (value === null) params.delete(name)
+        else params.set(name, value)
+        return params
+      },
+      { replace: true },
+    )
+  const inviteOpen = searchParams.has('invite')
+  const setInviteOpen = (open: boolean) => setParam('invite', open ? '1' : null)
 
   const visible = useMemo(
     () =>
@@ -47,15 +57,14 @@ export function MembersPage() {
   )
   const teamCount = teamOptions.length - 1
 
-  const onError = useCallback((cause: Error) => setError(cause.message), [])
   const { mutate: mutateRole } = changeRole
   const onRoleChange = useCallback(
-    (member: Member, role: OrgMemberRole) => mutateRole({ id: member.id, role }, { onError }),
-    [mutateRole, onError],
+    (member: Member, role: OrgMemberRole) => mutateRole({ id: member.id, role }),
+    [mutateRole],
   )
   const onRevoke = useCallback((member: Member) => setRevoking(member), [])
 
-  const onInvite = (request: InviteRequest) => invite.mutate(request, { onError })
+  const onInvite = (request: InviteRequest) => invite.mutate(request)
 
   return (
     <div className="flex flex-col gap-6">
@@ -69,8 +78,6 @@ export function MembersPage() {
           </Button>
         }
       />
-
-      {error && <Alert tone="error">{error}</Alert>}
 
       <section className="rounded-24 bg-surface p-4 sm:p-5">
         <div className="mb-4 flex flex-wrap gap-2">
@@ -99,7 +106,7 @@ export function MembersPage() {
             {t('admin.members.searchResults', { search: searchParams.get('search') })}
             <button
               type="button"
-              onClick={() => setSearchParams({}, { replace: true })}
+              onClick={() => setParam('search', null)}
               className={cn(buttonVariants({ variant: 'link' }), 'text-body-3')}
             >
               {t('admin.members.clearSearch')}
@@ -107,7 +114,12 @@ export function MembersPage() {
           </p>
         )}
 
-        <MembersTable members={visible} onRoleChange={onRoleChange} onRevoke={onRevoke} />
+        <MembersTable
+          members={visible}
+          onRoleChange={onRoleChange}
+          onRevoke={onRevoke}
+          pendingIds={pendingIds}
+        />
       </section>
 
       <InviteMembersDialog
@@ -124,7 +136,7 @@ export function MembersPage() {
         description={t('admin.members.revokeDialog.description')}
         confirmLabel={t('admin.members.revoke')}
         onConfirm={() => {
-          if (revoking) revokeSessions.mutate(revoking.id, { onError })
+          if (revoking) revokeSessions.mutate(revoking.id)
           setRevoking(null)
         }}
       />

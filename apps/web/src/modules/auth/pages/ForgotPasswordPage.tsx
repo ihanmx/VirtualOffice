@@ -43,8 +43,10 @@ export function ForgotPasswordPage() {
     resend.startCountdown()
   }
 
-  const requestCode = useMutation({ mutationFn: authApi.requestPasswordCode })
-  const reset = useMutation({ mutationFn: authApi.resetPassword })
+  // Buttons spin, errors show in the form, and each step's screen is the success.
+  const quiet = { pending: false, success: false, error: false } as const
+  const requestCode = useMutation({ mutationFn: authApi.requestPasswordCode, meta: quiet })
+  const reset = useMutation({ mutationFn: authApi.resetPassword, meta: quiet })
 
   const sendCode = requestForm.handleSubmit((phone) =>
     requestCode.mutate(phone, {
@@ -145,7 +147,7 @@ export function ForgotPasswordPage() {
               {reset.error.message}
             </Alert>
           )}
-          <Button type="submit" fullWidth className="mt-8" disabled={reset.isPending}>
+          <Button type="submit" fullWidth className="mt-8" loading={reset.isPending}>
             Verify
           </Button>
 
@@ -197,7 +199,7 @@ export function ForgotPasswordPage() {
             {requestCode.error.message}
           </Alert>
         )}
-        <Button type="submit" fullWidth className="mt-8" disabled={requestCode.isPending}>
+        <Button type="submit" fullWidth className="mt-8" loading={requestCode.isPending}>
           Send code
         </Button>
       </form>

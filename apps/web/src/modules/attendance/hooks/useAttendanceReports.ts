@@ -52,5 +52,6 @@ export function useRequestReview() {
     mutationFn: ({ attendanceId, reason }: { attendanceId: string; reason: string }) =>
       attendanceApi.requestReview(attendanceId, reason),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: attendanceKeys.all }),
+    meta: { pending: 'feedback.sending', success: 'feedback.attendance.reviewRequested' },
   })
 }

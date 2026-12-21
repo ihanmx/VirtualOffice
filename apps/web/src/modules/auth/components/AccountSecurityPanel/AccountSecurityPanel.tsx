@@ -95,6 +95,7 @@ export function AccountSecurityPanel() {
                 variant="neutral"
                 size="md"
                 className="border-line-strong px-4"
+                loading={signOutDevice.isPending && signOutDevice.variables === device.id}
                 disabled={signOutDevice.isPending}
                 onClick={() => signOutDevice.mutate(device.id)}
               >
@@ -109,6 +110,7 @@ export function AccountSecurityPanel() {
           variant="neutral"
           size="md"
           className="mt-3 border-line-strong px-4"
+          loading={signOutDevice.isPending && signOutDevice.variables === undefined}
           disabled={signOutDevice.isPending}
           onClick={() => signOutDevice.mutate(undefined)}
         >
@@ -136,7 +138,8 @@ export function AccountSecurityPanel() {
               className="px-4"
               type="submit"
               form="two-step"
-              disabled={!password || setTwoFactor.isPending}
+              loading={setTwoFactor.isPending}
+              disabled={!password}
             >
               {t('common.confirm')}
             </Button>

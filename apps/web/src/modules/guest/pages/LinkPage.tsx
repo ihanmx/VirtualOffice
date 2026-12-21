@@ -76,7 +76,8 @@ export function LinkPage() {
           type="submit"
           fullWidth
           className="mt-8"
-          disabled={!name.trim() || accept.isPending}
+          loading={accept.isPending}
+          disabled={!name.trim()}
         >
           {t('link.guest.enter')}
         </Button>
@@ -88,7 +89,7 @@ export function LinkPage() {
         <Button
           fullWidth
           className="mt-8"
-          disabled={sendCode.isPending}
+          loading={sendCode.isPending}
           onClick={() => sendCode.mutate()}
         >
           {t('link.invite.sendCode')}
@@ -123,7 +124,8 @@ export function LinkPage() {
           type="submit"
           fullWidth
           className="mt-8"
-          disabled={code.length !== OTP_LENGTH || password.length < 8 || accept.isPending}
+          loading={accept.isPending}
+          disabled={code.length !== OTP_LENGTH || password.length < 8}
         >
           {t('link.invite.join')}
         </Button>
@@ -137,7 +139,7 @@ export function LinkPage() {
       <Button
         fullWidth
         className="mt-8"
-        disabled={accept.isPending}
+        loading={accept.isPending}
         onClick={() => accept.mutate(undefined)}
       >
         {t(

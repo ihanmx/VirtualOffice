@@ -76,6 +76,8 @@ export function useOfficeCall(
         : mediaApi.hand(workspaceId ?? '', roomId, raised),
     onMutate: (raised) => setHandRoom(raised ? roomId : ''),
     onError: (_error, raised) => setHandRoom(raised ? '' : roomId),
+    // The hand button spins, then shows up / down; a failure becomes a notice.
+    meta: { pending: false, success: false },
   })
 
   const ids = audience.map((person) => person.userId).join(',')
@@ -95,6 +97,7 @@ export function useOfficeCall(
       isYou: true,
       gradient: GRADIENTS[0]!,
       muted: !media.mic,
+      hand,
       video: media.localCamera ? <VideoTrack track={media.localCamera} mirror /> : undefined,
     },
     ...audience.map((person, index): CallParticipant => {
@@ -117,6 +120,7 @@ export function useOfficeCall(
     state: { mic: media.mic, camera: media.camera, screen: media.screen, hand },
     // Hands go up in meeting rooms only.
     disabled: { mic: offline, camera: offline, screen: offline, record: true, hand: !roomId },
+    pending: { hand: raiseHand.isPending },
     onToggle: (control: CallControl, on: boolean) => {
       if (control === 'hand' && workspaceId && roomId) raiseHand.mutate(on)
       if (control === 'mic') void session?.setMic(on)

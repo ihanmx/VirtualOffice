@@ -30,7 +30,11 @@ const EMPTY: ContactForm = {
 /** Contact page — source: docs/ui/01-web/Contact.png. Sends the message to the platform team. */
 export function ContactPage() {
   const { t, i18n } = useTranslation()
-  const send = useMutation({ mutationFn: websiteApi.contact })
+  // The button spins and the form shows "sent" or the error.
+  const send = useMutation({
+    mutationFn: websiteApi.contact,
+    meta: { pending: false, success: false, error: false },
+  })
   const {
     register,
     control,
@@ -155,7 +159,7 @@ export function ContactPage() {
               />
             </FormField>
           </div>
-          <Button type="submit" fullWidth className="mt-6" disabled={send.isPending}>
+          <Button type="submit" fullWidth className="mt-6" loading={send.isPending}>
             {t('contact.form.submit')}
           </Button>
         </form>

@@ -9,5 +9,6 @@ export function useCorrectAttendance() {
     mutationFn: ({ id, ...body }: AttendanceCorrectionRequest & { id: string }) =>
       attendanceApi.correct(id, body),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: attendanceKeys.all }),
+    meta: { success: 'feedback.attendance.corrected' },
   })
 }

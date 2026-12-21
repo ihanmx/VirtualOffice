@@ -166,11 +166,6 @@ export function TodayAttendancePage() {
             {t('admin.attendance.noRecord')}
           </Alert>
         )}
-        {correction.isError && (
-          <Alert tone="error" className="mb-4">
-            {correction.error.message}
-          </Alert>
-        )}
 
         <AsyncContent
           isPending={list.isPending}

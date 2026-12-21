@@ -30,6 +30,8 @@ export function useGuestVisit() {
       queryClient.removeQueries({ queryKey: guestKeys.visit })
       void navigate(paths.home, { replace: true })
     },
+    // The button spins; leaving the page is the result.
+    meta: { pending: false, success: false },
   })
   return { visit, leave }
 }
@@ -45,8 +47,17 @@ export function useWaitingGuests(organizationId: string | undefined) {
   })
   const onSettled = () =>
     void queryClient.invalidateQueries({ queryKey: guestKeys.waiting(organizationId) })
-  const admit = useMutation({ mutationFn: guestApi.admit, onSettled })
-  const deny = useMutation({ mutationFn: guestApi.deny, onSettled })
+  // The guest's buttons spin and the lobby shows any error.
+  const admit = useMutation({
+    mutationFn: guestApi.admit,
+    onSettled,
+    meta: { pending: false, success: 'feedback.guests.admitted', error: false },
+  })
+  const deny = useMutation({
+    mutationFn: guestApi.deny,
+    onSettled,
+    meta: { pending: false, success: 'feedback.guests.denied', error: false },
+  })
   return { waiting, admit, deny }
 }
 
@@ -66,6 +77,7 @@ export function useGuestRoomChat(roomId: string, guestId: string, enabled: boole
     mutationFn: (body: string) => guestApi.send(roomId, body),
     // Returned so the message stays "sending" until the refreshed thread shows it.
     onSettled: () => queryClient.invalidateQueries({ queryKey: key }),
+    meta: { pending: false, success: false, error: false },
   })
   const pending = usePendingMessages(sendKey)
   return {

@@ -81,6 +81,8 @@ export function useChat() {
     mutationKey: sendKey,
     mutationFn: (body: string) => chatApi.send(activeId, body),
     onSettled: () => queryClient.invalidateQueries({ queryKey: chatKeys.messages(activeId) }),
+    // The message shows "Sending…" and the chat any error.
+    meta: { pending: false, success: false, error: false },
   })
   const pending = usePendingMessages(sendKey)
   const messages = useMemo(
@@ -132,6 +134,8 @@ export function useRoomChat(workspaceId: string | null, roomId: string) {
     mutationKey: sendKey,
     mutationFn: (body: string) => chatApi.send(conversationId, body),
     onSettled: () => queryClient.invalidateQueries({ queryKey: chatKeys.messages(conversationId) }),
+    // The message shows "Sending…" and the chat any error.
+    meta: { pending: false, success: false, error: false },
   })
   const pending = usePendingMessages(sendKey)
   const messages = useMemo(

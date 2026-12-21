@@ -47,8 +47,13 @@ export function useLink(token: string) {
       if (type === 'guest') void navigate(paths.guest, { replace: true })
       else void openOrganization(type === 'private')
     },
+    // The button spins, the page shows any error, and the next page is the success.
+    meta: { pending: false, success: false, error: false },
   })
-  const sendCode = useMutation({ mutationFn: () => guestApi.sendCode(token) })
+  const sendCode = useMutation({
+    mutationFn: () => guestApi.sendCode(token),
+    meta: { pending: false, success: 'feedback.auth.codeSent', error: false },
+  })
 
   return { info, signedIn: session.status === 'authenticated', accept, sendCode }
 }

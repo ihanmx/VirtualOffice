@@ -80,6 +80,7 @@ export function useBilling() {
       })
     },
     onSuccess: goToCheckout,
+    meta: { pending: 'feedback.billing.openingCheckout', success: false },
   })
 
   const download = useMutation({
@@ -92,20 +93,31 @@ export function useBilling() {
       link.click()
       URL.revokeObjectURL(url)
     },
+    meta: { pending: 'feedback.billing.preparingInvoice', success: 'feedback.billing.downloaded' },
   })
 
   /** Subscribe or change plan, seats or period (the provider's checkout page). */
   const changePlan = useMutation({
     mutationFn: billingApi.checkout,
     onSuccess: goToCheckout,
+    meta: { pending: 'feedback.billing.openingCheckout', success: false },
   })
   const pay = useMutation({
     mutationFn: (invoice: Invoice) => billingApi.pay(invoice.id),
     onSuccess: goToCheckout,
+    meta: { pending: 'feedback.billing.openingCheckout', success: false },
   })
-  const refresh = () => void queryClient.invalidateQueries({ queryKey: billingKeys.all })
-  const cancel = useMutation({ mutationFn: billingApi.cancel, onSettled: refresh })
-  const resume = useMutation({ mutationFn: billingApi.resume, onSettled: refresh })
+  const refresh = () => queryClient.invalidateQueries({ queryKey: billingKeys.all })
+  const cancel = useMutation({
+    mutationFn: billingApi.cancel,
+    onSettled: refresh,
+    meta: { success: 'feedback.billing.cancelled' },
+  })
+  const resume = useMutation({
+    mutationFn: billingApi.resume,
+    onSettled: refresh,
+    meta: { success: 'feedback.billing.resumed' },
+  })
 
   return {
     summary,

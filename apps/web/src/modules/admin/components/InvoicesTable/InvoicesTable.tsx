@@ -20,10 +20,12 @@ export interface InvoicesTableProps {
   onDownload: (invoice: Invoice) => void
   /** Pay a due invoice at the payment provider. */
   onPay?: (invoice: Invoice) => void
+  /** The invoice being paid or downloaded (spinner on its button). */
+  busy?: { id: string; action: 'pay' | 'download' }
 }
 
 /** Monthly invoices with plan change, amount, status and PDF download. */
-export function InvoicesTable({ invoices, onDownload, onPay }: InvoicesTableProps) {
+export function InvoicesTable({ invoices, onDownload, onPay, busy }: InvoicesTableProps) {
   const { t, i18n } = useTranslation()
 
   const columns = useMemo<ColumnDef<Invoice, unknown>[]>(() => {
@@ -67,7 +69,12 @@ export function InvoicesTable({ invoices, onDownload, onPay }: InvoicesTableProp
         cell: ({ row }) => (
           <div className="flex justify-end gap-2">
             {onPay && row.original.status === 'due' && (
-              <Button size="md" className="px-4" onClick={() => onPay(row.original)}>
+              <Button
+                size="md"
+                className="px-4"
+                loading={busy?.id === row.original.id && busy.action === 'pay'}
+                onClick={() => onPay(row.original)}
+              >
                 {t('admin.billing.pay')}
               </Button>
             )}
@@ -78,6 +85,7 @@ export function InvoicesTable({ invoices, onDownload, onPay }: InvoicesTableProp
                 month: month.format(parseISO(row.original.month)),
               })}
               className="border-line-strong px-4 text-fg-slate"
+              loading={busy?.id === row.original.id && busy.action === 'download'}
               onClick={() => onDownload(row.original)}
             >
               {t('admin.billing.pdf')}
@@ -86,7 +94,7 @@ export function InvoicesTable({ invoices, onDownload, onPay }: InvoicesTableProp
         ),
       },
     ]
-  }, [t, i18n.language, onDownload, onPay])
+  }, [t, i18n.language, onDownload, onPay, busy])
 
   return (
     <DataTable

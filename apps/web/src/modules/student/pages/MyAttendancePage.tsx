@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { useMyAttendance, useRequestReview } from '@/modules/attendance'
 import { useSession } from '@/modules/auth'
 import { Button } from '@/shared/components/atoms'
-import { Alert, PageHeader, SegmentedControl, StatCard } from '@/shared/components/molecules'
+import { PageHeader, SegmentedControl, StatCard } from '@/shared/components/molecules'
 import {
   AttendanceMonthCard,
   ExportButton,
@@ -71,8 +71,6 @@ export function MyAttendancePage() {
           </div>
         }
       />
-
-      {review.isError && <Alert tone="error">{review.error.message}</Alert>}
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
         <StatCard

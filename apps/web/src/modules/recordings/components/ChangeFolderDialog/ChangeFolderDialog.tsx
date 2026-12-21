@@ -39,7 +39,7 @@ export function ChangeFolderDialog({ folder, saving, onClose, onSave }: ChangeFo
           <Button variant="neutral" size="md" className="border-line-strong px-4" onClick={onClose}>
             {t('common.cancel')}
           </Button>
-          <Button size="md" className="px-4" type="submit" form="drive-folder" disabled={saving}>
+          <Button size="md" className="px-4" type="submit" form="drive-folder" loading={saving}>
             {t('recordings.folderDialog.save')}
           </Button>
         </>

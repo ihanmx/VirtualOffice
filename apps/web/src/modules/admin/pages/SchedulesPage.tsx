@@ -3,13 +3,7 @@ import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useSession } from '@/modules/auth'
 import { Button } from '@/shared/components/atoms'
-import {
-  Alert,
-  ConfirmDialog,
-  PageHeader,
-  Panel,
-  SegmentedControl,
-} from '@/shared/components/molecules'
+import { ConfirmDialog, PageHeader, Panel, SegmentedControl } from '@/shared/components/molecules'
 import { WeekCalendar } from '@/shared/components/organisms'
 import { useToday } from '@/shared/hooks/useToday'
 import { cn } from '@/shared/utils/cn'
@@ -53,8 +47,6 @@ export function SchedulesPage() {
     () => sessions.filter((s) => s.pending || audience === 'everyone' || s.audience === audience),
     [sessions, audience],
   )
-  const failed =
-    create.error ?? update.error ?? end.error ?? exceptions.add.error ?? exceptions.remove.error
   const day = (iso: string) => new Date(`${iso}T00:00:00`).toLocaleDateString(i18n.language)
 
   return (
@@ -82,9 +74,11 @@ export function SchedulesPage() {
         </Button>
       </div>
 
-      {failed && <Alert tone="error">{failed.message}</Alert>}
-
-      <WeekCalendar sessions={visible} closures={[]} />
+      <WeekCalendar
+        sessions={visible}
+        closures={[]}
+        onSessionClick={(id) => setEditing(schedules.find((s) => s.id === id) ?? null)}
+      />
 
       <div className="grid items-start gap-6 lg:grid-cols-2">
         <Panel title={<span className="text-body-1">{t('admin.schedules.all')}</span>}>
@@ -123,8 +117,8 @@ export function SchedulesPage() {
                       {schedule.kind === 'weekly' && (
                         <Button
                           variant="neutral"
-                          size="sm"
-                          className="border-line-strong px-3"
+                          size="md"
+                          className="border-line-strong px-4"
                           onClick={() => setEditing(schedule)}
                         >
                           {t('admin.schedules.editShort')}
@@ -134,19 +128,28 @@ export function SchedulesPage() {
                         variant="neutral"
                         size="md"
                         className="border-line-strong px-4"
-                        onClick={() => setEditing(schedule)}
+                        onClick={() => setEnding(schedule)}
                       >
                         {t('admin.schedules.endSchedule')}
                       </Button>
-                    )}
-                    <Button
-                      variant="neutral"
-                      size="md"
-                      className="border-line-strong px-4"
-                      onClick={() => setEnding(schedule)}
-                    >
-                      {t('admin.schedules.endSchedule')}
-                    </Button>
+                    </div>
+                  )}
+                </li>
+              ))}
+              {adding.map(({ name, values }, i) => (
+                <li
+                  key={`adding-${i}`}
+                  aria-busy
+                  className={cn(rowClass, 'animate-pulse opacity-60')}
+                >
+                  <div className="min-w-0">
+                    <p className="text-body-3 font-semibold text-fg-default">{name}</p>
+                    <p className="text-body-4 text-fg-muted">
+                      {[
+                        values.days.map((d) => weekdayShort(d, i18n.language)).join(' '),
+                        formatClockRange(values.start, values.end, i18n.language),
+                      ].join(' · ')}
+                    </p>
                   </div>
                   <span className="text-body-4 text-fg-slate">{t('schedule.saving')}</span>
                 </li>
@@ -222,6 +225,7 @@ export function SchedulesPage() {
           initial={toScheduleForm(editing)}
           onOpenChange={(open) => !open && setEditing(null)}
           onCreate={(values) => update.mutate({ id: editing.id, values })}
+          onDelete={() => setEnding(editing)}
         />
       )}
       {addingException && (

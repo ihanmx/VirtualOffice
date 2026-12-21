@@ -98,12 +98,15 @@ export function useAccessLinks() {
     },
     // Returned, so the "Creating…" row stays until the refreshed list shows the new link.
     onSettled: () => queryClient.invalidateQueries({ queryKey: accessLinksKeys.all }),
+    // The page shows the "Creating…" row, the new address and any error.
+    meta: { pending: false, success: false, error: false },
   })
   const revoke = useMutation({
     mutationKey: REVOKE_KEY,
     mutationFn: accessLinksApi.revoke,
     // Returned, so the row stays "Revoking…" until the refreshed list shows it revoked.
     onSettled: () => queryClient.invalidateQueries({ queryKey: accessLinksKeys.all }),
+    meta: { pending: false, success: 'feedback.links.revoked', error: false },
   })
   /**
    * "Get new link" for a private or guest link whose address is hidden: a new link with the same
@@ -131,6 +134,7 @@ export function useAccessLinks() {
       return created
     },
     onSettled: () => queryClient.invalidateQueries({ queryKey: accessLinksKeys.all }),
+    meta: { pending: false, success: false, error: false },
   })
 
   /** Ids of links being revoked or replaced. */

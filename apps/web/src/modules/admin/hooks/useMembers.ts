@@ -1,4 +1,5 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useMutation, useMutationState, useQuery, useQueryClient } from '@tanstack/react-query'
+import i18n from 'i18next'
 import { useCallback, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { avatarToneFor } from '@/shared/components/atoms/Avatar/avatar.utils'
@@ -99,18 +100,33 @@ export interface InviteMembersRequest {
   teamId: string
 }
 
+const MEMBER_CHANGE = ['members', 'change'] as const
+
 export function useMemberActions() {
   const queryClient = useQueryClient()
   const refresh = () => queryClient.invalidateQueries({ queryKey: membersKeys.all })
 
   const changeRole = useMutation({
+    mutationKey: MEMBER_CHANGE,
     mutationFn: ({ id, role }: { id: string; role: OrgRole }) => membersApi.update(id, { role }),
     onSettled: refresh,
+    meta: { pending: false, success: 'feedback.members.roleChanged' },
   })
 
   const revokeSessions = useMutation({
+    mutationKey: MEMBER_CHANGE,
     mutationFn: (id: string) => membersApi.revokeSessions(id),
     onSettled: refresh,
+    meta: { pending: false, success: 'feedback.members.signedOut' },
+  })
+
+  /** Members with a change being saved: their rows pulse until the list is refreshed. */
+  const pendingIds = useMutationState({
+    filters: { mutationKey: MEMBER_CHANGE, status: 'pending' },
+    select: (mutation) => {
+      const variables = mutation.state.variables
+      return typeof variables === 'string' ? variables : (variables as { id: string }).id
+    },
   })
 
   /** One invitation (SMS) per phone; the backend needs a name, the phone stands in for it. */
@@ -126,7 +142,14 @@ export function useMemberActions() {
       }
     },
     onSettled: refresh,
+    meta: {
+      pending: 'feedback.members.inviting',
+      success: (_data, request) =>
+        i18n.t('feedback.members.invited', {
+          count: (request as InviteMembersRequest).phones.length,
+        }),
+    },
   })
 
-  return { changeRole, revokeSessions, invite }
+  return { changeRole, revokeSessions, invite, pendingIds }
 }

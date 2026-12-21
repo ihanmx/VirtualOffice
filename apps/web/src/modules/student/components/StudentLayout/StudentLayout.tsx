@@ -24,6 +24,7 @@ export function StudentLayout() {
       navGroups={withNavBadges(studentNavigation, { [paths.student.messages]: unread })}
       account={account}
       officePath={paths.student.office}
+      preferencesPath={paths.student.preferences}
       notifications={<NotificationsBell />}
       status={
         next && next.startsInMin > 0 && next.startsInMin <= SOON_MIN ? (

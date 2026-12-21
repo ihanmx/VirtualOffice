@@ -698,6 +698,8 @@
     "search": "ابحث عن الصفحات والأشخاص…",
     "enterOffice": "ادخل المكتب",
     "switchOrganization": "تبديل المؤسسة",
+    "organizationMenu": "قائمة المؤسسة",
+    "accountMenu": "قائمة الحساب",
     "drive": {
       "connected": "Google Drive متصل",
       "body": "تُرفع التسجيلات تلقائيًا إلى {{folder}}."
@@ -717,6 +719,9 @@
     "organizations": "مؤسساتك"
   },
   "admin": {
+    "orgMenu": {
+      "settings": "إعدادات المؤسسة"
+    },
     "nav": {
       "attendanceToday": "حضور اليوم",
       "schedules": "الجداول",
@@ -829,9 +834,10 @@
       "save": "حفظ التغييرات",
       "all": "كل الجداول",
       "none": "لا توجد جداول بعد.",
-      "endSchedule": "إنهاء",
+      "endSchedule": "حذف",
+      "deleteSchedule": "حذف الجدول",
       "endDialog": {
-        "title": "إنهاء «{{name}}»؟",
+        "title": "حذف «{{name}}»؟",
         "description": "تُحذف الجلسات التي لم تبدأ. وتبقى الجلسات السابقة وحضورها."
       },
       "exceptions": {
@@ -890,6 +896,14 @@
         "typeHint": "اضغط Enter أو فاصلة لإضافة البريد المكتوب.",
         "removeRecipient": "إزالة {{name}}",
         "submit": "جدولة التقرير",
+        "submitting": "جارٍ الجدولة…",
+        "failed": "لم تتم جدولة التقرير.",
+        "scheduled_one": "تمت الجدولة. سيصل التقرير ({{period}}) إلى {{email}} بالبريد — راجع رسائل التقارير بالأسفل.",
+        "scheduled_two": "تمت الجدولة. سيصل التقرير ({{period}}) إلى شخصين بالبريد — راجع رسائل التقارير بالأسفل.",
+        "scheduled_few": "تمت الجدولة. سيصل التقرير ({{period}}) إلى {{count}} أشخاص بالبريد — راجع رسائل التقارير بالأسفل.",
+        "scheduled_many": "تمت الجدولة. سيصل التقرير ({{period}}) إلى {{count}} شخصًا بالبريد — راجع رسائل التقارير بالأسفل.",
+        "scheduled_other": "تمت الجدولة. سيصل التقرير ({{period}}) إلى {{count}} شخص بالبريد — راجع رسائل التقارير بالأسفل.",
+        "dismiss": "إغلاق",
         "errors": {
           "frequency": "اختر عدد مرات الإرسال",
           "recipientsRequired": "أضف بريدًا واحدًا على الأقل",
@@ -905,6 +919,7 @@
         "recipients": "المستلمون",
         "noRecipients": "لا أحد يستلم التقارير بعد. استخدم جدول البريد لإضافة عناوين.",
         "remove": "إزالة",
+        "removing": "جارٍ الإزالة…",
         "daily": "يومي",
         "weekly": "أسبوعي",
         "alerts": "تنبيهات",
@@ -1471,7 +1486,16 @@
     "youAreIn": "أنت في",
     "you": "أنت",
     "call": "الأشخاص في محادثتك",
-    "hint": "تحرك بـ WASD أو انقر على الأرض. اسحب للتدوير، ومرّر للتكبير.",
+    "hint": "تحرك بـ WASD أو انقر على الأرض. اسحب للتنقل في المكتب، ومرّر للتكبير.",
+    "expand": "عرض {{name}} بالحجم الكامل",
+    "closeExpanded": "إغلاق العرض بالحجم الكامل",
+    "map": {
+      "label": "عرض الخريطة",
+      "zoomIn": "تكبير",
+      "zoomOut": "تصغير",
+      "fullScreen": "ملء الشاشة",
+      "exitFullScreen": "الخروج من ملء الشاشة"
+    },
     "controls": {
       "label": "أدوات المكالمة",
       "leave": "مغادرة",
@@ -1479,7 +1503,9 @@
       "hand": "رفع اليد",
       "screen": "مشاركة الشاشة",
       "record": "تسجيل",
-      "mic": "الميكروفون"
+      "mic": "الميكروفون",
+      "lowerHand": "إنزال اليد",
+      "handRoomOnly": "رفع اليد متاح داخل غرفة الاجتماعات"
     },
     "roomChat": "دردشة {{room}}",
     "handRaised": "يد مرفوعة",
@@ -1493,7 +1519,10 @@
       "lowerHand": "إنزال اليد",
       "stopScreen": "إيقاف المشاركة",
       "empty": "لا أحد غيرك في هذه الغرفة.",
-      "unmuteAll": "إلغاء كتم الجميع"
+      "unmuteAll": "إلغاء كتم الجميع",
+      "open": "أدوات المضيف",
+      "close": "إغلاق أدوات المضيف",
+      "done": "تم: {{action}}"
     }
   },
   "commandSearch": {
@@ -1837,5 +1866,91 @@
     "endedTitle": "انتهت زيارتك",
     "denied": "لم يسمح لك المضيف بالدخول هذه المرة.",
     "ended": "انتهت زيارة الضيف هذه أو انتهت صلاحيتها."
+  },
+  "feedback": {
+    "saving": "جارٍ الحفظ…",
+    "saved": "تم الحفظ",
+    "sending": "جارٍ الإرسال…",
+    "deleting": "جارٍ الحذف…",
+    "failed": "حدث خطأ ما. يرجى المحاولة مرة أخرى.",
+    "signingOut": "جارٍ تسجيل الخروج…",
+    "rooms": {
+      "creating": "جارٍ إنشاء الغرفة…",
+      "created": "تم إنشاء الغرفة «{{name}}»",
+      "updated": "تم حفظ الغرفة",
+      "deleted": "تم حذف الغرفة",
+      "pending": {
+        "creating": "جارٍ الإنشاء…",
+        "saving": "جارٍ الحفظ…",
+        "deleting": "جارٍ الحذف…"
+      }
+    },
+    "offices": {
+      "creating": "جارٍ إنشاء المكتب…",
+      "created": "تم إنشاء المكتب «{{name}}»",
+      "renamed": "تمت إعادة تسمية المكتب",
+      "deleted": "تم حذف المكتب"
+    },
+    "links": {
+      "revoked": "تم إلغاء الرابط"
+    },
+    "billing": {
+      "openingCheckout": "جارٍ فتح صفحة الدفع…",
+      "preparingInvoice": "جارٍ تجهيز الفاتورة…",
+      "downloaded": "تم تنزيل الفاتورة",
+      "cancelled": "تم إلغاء التجديد",
+      "resumed": "تمت إعادة تفعيل التجديد"
+    },
+    "members": {
+      "roleChanged": "تم تغيير الدور",
+      "signedOut": "تم تسجيل خروج العضو من كل الأجهزة",
+      "inviting": "جارٍ إرسال الدعوات…",
+      "invited_one": "تم إرسال الدعوة",
+      "invited_other": "تم إرسال {{count}} دعوات"
+    },
+    "reports": {
+      "recipientRemoved": "تمت إزالة المستلم"
+    },
+    "schedules": {
+      "created": "تم إنشاء الجدول",
+      "updated": "تم حفظ الجدول",
+      "ended": "تم إنهاء الجدول",
+      "exceptionAdded": "تمت إضافة الاستثناء",
+      "exceptionRemoved": "تمت إزالة الاستثناء"
+    },
+    "attendance": {
+      "corrected": "تم تصحيح الحضور",
+      "reviewRequested": "تم إرسال طلب المراجعة"
+    },
+    "auth": {
+      "codeSent": "تم إرسال رمز جديد"
+    },
+    "account": {
+      "signedOut": "تم تسجيل الخروج",
+      "twoStepOn": "تم تفعيل التحقق بخطوتين",
+      "twoStepOff": "تم إيقاف التحقق بخطوتين"
+    },
+    "preferences": {
+      "saved": "تم حفظ التفضيلات",
+      "oldDataDeleted": "تم حذف البيانات القديمة"
+    },
+    "calendar": {
+      "disconnected": "تم فصل تقويم Google"
+    },
+    "drive": {
+      "opening": "جارٍ فتح Google…",
+      "disconnected": "تم فصل Google Drive"
+    },
+    "recordings": {
+      "retrying": "جارٍ إعادة محاولة الرفع…",
+      "retried": "بدأ الرفع من جديد",
+      "deleted": "تم حذف التسجيل",
+      "started": "بدأ التسجيل",
+      "stopped": "توقف التسجيل"
+    },
+    "guests": {
+      "admitted": "تم إدخال الضيف",
+      "denied": "تم رفض الضيف"
+    }
   }
 }

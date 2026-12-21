@@ -1,1 +1,6 @@
-export { CallControls, type CallControl, type CallControlsProps } from './CallControls'
+export {
+  CallControls,
+  callButtonClass,
+  type CallControl,
+  type CallControlsProps,
+} from './CallControls'
