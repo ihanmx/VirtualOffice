@@ -1203,7 +1203,8 @@
     "conversations": "Conversations",
     "messages": "Messages",
     "placeholder": "Write a message",
-    "send": "Send"
+    "send": "Send",
+    "sending": "Sending…"
   },
   "attendance": {
     "status": {

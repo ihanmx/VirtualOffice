@@ -3,6 +3,7 @@ import { ScrollArea } from 'radix-ui'
 import { useEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { ChatMessage } from '@/shared/types/chat'
+import { cn } from '@/shared/utils/cn'
 import { Avatar } from '../../atoms'
 
 /** Message list (Radix ScrollArea), keeps the newest message in view. */
@@ -20,10 +21,18 @@ export function MessageThread({ messages }: { messages: ChatMessage[] }) {
         <ol aria-label={t('chat.messages')} aria-live="polite" className="flex flex-col gap-4 p-5">
           {messages.map((message) =>
             message.mine ? (
-              <li key={message.id} className="flex justify-end">
-                <p className="max-w-[75%] rounded-12 bg-brand-to px-3.5 py-2.5 text-body-2 text-white">
+              <li key={message.id} className="flex flex-col items-end gap-1">
+                <p
+                  className={cn(
+                    'max-w-[75%] rounded-12 bg-brand-to px-3.5 py-2.5 text-body-2 text-white',
+                    message.pending && 'opacity-60',
+                  )}
+                >
                   {message.body}
                 </p>
+                {message.pending && (
+                  <span className="text-body-4 text-fg-slate">{t('chat.sending')}</span>
+                )}
               </li>
             ) : (
               <li key={message.id} className="flex gap-2.5">
