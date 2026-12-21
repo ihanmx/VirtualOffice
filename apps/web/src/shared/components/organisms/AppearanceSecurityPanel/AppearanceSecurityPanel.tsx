@@ -48,16 +48,6 @@ export function AppearanceSecurityPanel({ summary }: AppearanceSecurityPanelProp
             count: summary.recipients,
           })}
         />
-        {/* TODO(auth): enable once two-step verification ships. */}
-        <SwitchRow
-          id="pref-twoStep"
-          label={t('preferences.twoStep')}
-          description={t('preferences.soon')}
-          checked={false}
-          onCheckedChange={() => undefined}
-          disabled
-          className="border-b-0 pb-0"
-        />
       </ul>
     </Panel>
   )

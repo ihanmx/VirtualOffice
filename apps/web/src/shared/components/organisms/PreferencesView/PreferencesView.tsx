@@ -1,4 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod'
+import type { ReactNode } from 'react'
 import { FormProvider, useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { preferencesSchema, type PreferencesForm } from '@/shared/schema/preferences.schema'
@@ -20,6 +21,8 @@ export interface PreferencesViewProps {
   onDeleteOldData?: () => void
   /** Error from saving or deleting, shown above the form. */
   error?: string
+  /** Personal settings outside the organization form (e.g. your account's security). */
+  children?: ReactNode
 }
 
 /** The whole Preferences page (header + save, policy, appearance & security, danger zone). */
@@ -29,6 +32,7 @@ export function PreferencesView({
   onSave,
   onDeleteOldData,
   error,
+  children,
 }: PreferencesViewProps) {
   const { t } = useTranslation()
   const form = useForm<PreferencesForm>({
@@ -77,6 +81,8 @@ export function PreferencesView({
           </fieldset>
         </form>
       </FormProvider>
+
+      {children}
 
       {onDeleteOldData && <DangerZoneCard onDeleteOldData={onDeleteOldData} />}
     </div>

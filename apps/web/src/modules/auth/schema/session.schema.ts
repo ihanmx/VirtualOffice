@@ -33,11 +33,20 @@ export const sessionUserSchema = z
     id,
     name: z.string(),
     phone: z.string().nullish(),
+    is_platform_admin: z.boolean().default(false),
+    two_factor_enabled: z.boolean().default(false),
+    /** The organization requires two-step verification: it can't be turned off. */
+    two_factor_required: z.boolean().default(false),
     memberships: z.array(membershipSchema),
   })
-  .transform(({ memberships, ...user }) => ({
-    ...user,
-    memberships: memberships
-      .filter((membership) => membership.status === 'active')
-      .map(({ id, organization, role }) => ({ membershipId: id, organization, role })),
-  }))
+  .transform(
+    ({ memberships, is_platform_admin, two_factor_enabled, two_factor_required, ...user }) => ({
+      ...user,
+      isPlatformAdmin: is_platform_admin,
+      twoFactorEnabled: two_factor_enabled,
+      twoFactorRequired: two_factor_required,
+      memberships: memberships
+        .filter((membership) => membership.status === 'active')
+        .map(({ id, organization, role }) => ({ membershipId: id, organization, role })),
+    }),
+  )

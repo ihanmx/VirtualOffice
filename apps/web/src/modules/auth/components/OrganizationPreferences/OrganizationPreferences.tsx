@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { AsyncContent } from '@/shared/components/molecules'
 import { PreferencesView } from '@/shared/components/organisms'
 import { useOrganizationPreferences } from '../../hooks/useOrganizationPreferences'
+import { AccountSecurityPanel } from '../AccountSecurityPanel'
 
 /** The Preferences page for every role: admins edit and save, others read. */
 export function OrganizationPreferences() {
@@ -26,7 +27,11 @@ export function OrganizationPreferences() {
           onSave={canEdit ? save.mutateAsync : undefined}
           onDeleteOldData={canEdit ? () => deleteOldData.mutate() : undefined}
           error={(save.error ?? deleteOldData.error)?.message}
-        />
+        >
+          <div className="grid items-start gap-6 lg:grid-cols-2">
+            <AccountSecurityPanel />
+          </div>
+        </PreferencesView>
       )}
     </AsyncContent>
   )

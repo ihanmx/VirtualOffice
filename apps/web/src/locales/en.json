@@ -699,7 +699,8 @@
     "save": "Save",
     "minutes": "{{count}} min",
     "hours": "{{count}}h",
-    "retry": "Try again"
+    "retry": "Try again",
+    "confirm": "Confirm"
   },
   "dashboard": {
     "navLabel": "Dashboard navigation",
@@ -1433,7 +1434,20 @@
       "minAttendance": "Enter a whole percentage from 1 to 100."
     },
     "loading": "Loading preferences…",
-    "loadFailed": "We couldn’t load the preferences."
+    "loadFailed": "We couldn’t load the preferences.",
+    "account": {
+      "title": "Your account",
+      "twoStepHint": "Ask for an SMS code each time you sign in",
+      "required": "Required by your organization",
+      "devices": "Signed-in devices",
+      "thisDevice": "This device",
+      "signOut": "Sign out",
+      "signOutOthers": "Sign out all other devices",
+      "turnOn": "Turn on two-step verification?",
+      "turnOff": "Turn off two-step verification?",
+      "confirmPassword": "Enter your current password to confirm.",
+      "password": "Current password"
+    }
   },
   "student": {
     "sessionStartsIn": "Session starts in {{count}} min",
