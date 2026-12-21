@@ -53,6 +53,8 @@ export interface VirtualOfficeViewProps {
   onResetView?: () => void
   /** Live call state and actions (media session); without it the toolbar is local only. */
   callControls?: Omit<CallControlsProps, 'onLeave'>
+  /** At the end of the call toolbar, over the office: host controls (admins, mentors). */
+  hostControls?: ReactNode
   /** Below the office: e.g. guests waiting to be let in, the room chat. */
   aside?: ReactNode
 }
@@ -71,6 +73,7 @@ export function VirtualOfficeView({
   scene,
   onResetView,
   callControls,
+  hostControls,
   aside,
 }: VirtualOfficeViewProps) {
   const { t } = useTranslation()
@@ -117,12 +120,15 @@ export function VirtualOfficeView({
           <span className="block text-h6">{office.currentRoom}</span>
         </p>
 
-        <div className="absolute inset-x-0 bottom-4 flex flex-col items-center gap-3 sm:bottom-6">
+        {/* Full width for centring only: the canvas behind stays clickable and draggable. */}
+        <div className="pointer-events-none absolute inset-x-0 bottom-4 flex flex-col items-center gap-3 sm:bottom-6 [&>*]:pointer-events-auto">
           <CallTiles participants={office.call} />
-          <CallControls onLeave={onLeave} {...callControls} />
+          <CallControls onLeave={onLeave} {...callControls}>
+            {hostControls}
+          </CallControls>
         </div>
 
-        <p className="absolute end-6 bottom-6 hidden max-w-63 rounded-16 bg-brand-night/95 p-4 text-body-3 text-fg-muted xl:block">
+        <p className="absolute end-6 bottom-6 hidden max-w-56 rounded-12 bg-brand-night/90 px-3 py-2 text-body-4 text-fg-muted 2xl:block">
           {t('office.hint')}
         </p>
       </OfficeStage>

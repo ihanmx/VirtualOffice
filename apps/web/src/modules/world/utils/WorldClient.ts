@@ -287,6 +287,7 @@ function toPlayer(player: BackendPlayer, map: WorldMap): WorldPlayer {
     userId: player.id,
     name: player.name,
     role: player.role,
+    color: player.avatar?.color ?? undefined,
     x: player.x,
     y: player.y,
     dir: player.dir,

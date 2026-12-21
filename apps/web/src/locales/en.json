@@ -1457,7 +1457,9 @@
     "youAreIn": "You are in",
     "you": "You",
     "call": "People in your conversation",
-    "hint": "Move with WASD or click the floor. Drag to rotate, scroll to zoom.",
+    "hint": "Move with WASD or click the floor. Drag to look around, scroll to zoom.",
+    "expand": "Show {{name}} full size",
+    "closeExpanded": "Close full size view",
     "controls": {
       "label": "Call controls",
       "leave": "Leave",
@@ -1465,7 +1467,9 @@
       "hand": "Raise hand",
       "screen": "Share screen",
       "record": "Record",
-      "mic": "Microphone"
+      "mic": "Microphone",
+      "lowerHand": "Lower hand",
+      "handRoomOnly": "Raise hand works inside a meeting room"
     },
     "roomChat": "{{room}} chat",
     "handRaised": "Hand raised",
@@ -1479,7 +1483,10 @@
       "lowerHand": "Lower hand",
       "stopScreen": "Stop sharing",
       "empty": "No one else is in this room.",
-      "unmuteAll": "Unmute everyone"
+      "unmuteAll": "Unmute everyone",
+      "open": "Host controls",
+      "close": "Close host controls",
+      "done": "Done: {{action}}"
     }
   },
   "commandSearch": {

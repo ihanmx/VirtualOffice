@@ -51,6 +51,7 @@ export function useOfficeRecording(workspaceId: string | null, room: { id: strin
     ...controls,
     state: { ...controls.state, record: !!recordingHere },
     disabled: { ...controls.disabled, record: !canRecord || pending },
+    pending: { ...controls.pending, record: pending },
     onToggle: (control: CallControl, on: boolean) =>
       control === 'record' ? toggle(on) : controls.onToggle?.(control, on),
   })
