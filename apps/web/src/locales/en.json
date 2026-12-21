@@ -705,7 +705,7 @@
   "dashboard": {
     "navLabel": "Dashboard navigation",
     "title": "Dashboard",
-    "search": "Search members, sessions…",
+    "search": "Search pages and people…",
     "enterOffice": "Enter office",
     "switchOrganization": "Switch organization",
     "drive": {
@@ -948,6 +948,8 @@
       },
       "changeRole": "Role for {{name}}",
       "revoke": "Revoke sessions",
+      "searchResults": "Showing results for “{{search}}”",
+      "clearSearch": "Show everyone",
       "revokeDialog": {
         "title": "Revoke {{name}}’s sessions?",
         "description": "They are signed out on every device and need to sign in again."
@@ -1455,6 +1457,11 @@
       "empty": "No one else is in this room.",
       "unmuteAll": "Unmute everyone"
     }
+  },
+  "commandSearch": {
+    "pages": "Pages",
+    "people": "People",
+    "empty": "Nothing found."
   },
   "roles": {
     "mentor": "Mentor",

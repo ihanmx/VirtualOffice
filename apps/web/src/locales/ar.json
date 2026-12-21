@@ -695,7 +695,7 @@
   "dashboard": {
     "navLabel": "تنقل لوحة التحكم",
     "title": "لوحة التحكم",
-    "search": "ابحث عن الأعضاء والجلسات…",
+    "search": "ابحث عن الصفحات والأشخاص…",
     "enterOffice": "ادخل المكتب",
     "switchOrganization": "تبديل المؤسسة",
     "drive": {
@@ -938,6 +938,8 @@
       },
       "changeRole": "دور {{name}}",
       "revoke": "إلغاء الجلسات",
+      "searchResults": "نتائج البحث عن «{{search}}»",
+      "clearSearch": "عرض الجميع",
       "revokeDialog": {
         "title": "إلغاء جلسات {{name}}؟",
         "description": "سيُسجَّل خروجه من كل الأجهزة وعليه تسجيل الدخول من جديد."
@@ -1481,6 +1483,11 @@
       "empty": "لا أحد غيرك في هذه الغرفة.",
       "unmuteAll": "إلغاء كتم الجميع"
     }
+  },
+  "commandSearch": {
+    "pages": "الصفحات",
+    "people": "الأشخاص",
+    "empty": "لا توجد نتائج."
   },
   "roles": {
     "mentor": "مرشد",

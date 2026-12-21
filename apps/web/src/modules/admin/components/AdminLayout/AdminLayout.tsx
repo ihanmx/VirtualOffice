@@ -11,7 +11,6 @@ import { buttonVariants } from '@/shared/components/atoms'
 import {
   DriveStatusCard,
   OrgSwitcher,
-  SearchField,
   SidebarAccount,
   ThemeToggle,
   UserChip,
@@ -19,6 +18,7 @@ import {
 import { DashboardLayout } from '@/shared/components/templates'
 import { withNavBadges } from '@/shared/utils/navigation'
 import { adminNavigation } from '../../utils/admin.navigation'
+import { AdminSearch } from '../AdminSearch'
 
 /** Admin dashboard shell: shared DashboardLayout configured with the admin menu and actions. */
 export function AdminLayout() {
@@ -50,12 +50,7 @@ export function AdminLayout() {
       }
       topbarActions={
         <>
-          <SearchField
-            aria-label={t('dashboard.search')}
-            placeholder={t('dashboard.search')}
-            shortcut="⌘K"
-            className="hidden w-75 xl:flex"
-          />
+          <AdminSearch className="hidden w-75 xl:flex" />
           <Link
             to={paths.admin.office}
             className={buttonVariants({
