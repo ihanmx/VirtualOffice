@@ -5,7 +5,7 @@ import { paths } from '@/app/router/paths'
 import { useSession } from '@/modules/auth'
 import { useRecordingList } from '@/modules/recordings'
 import { Button, buttonVariants } from '@/shared/components/atoms'
-import { PageHeader, StatCard } from '@/shared/components/molecules'
+import { PageHeader, PageSkeleton, StatCard } from '@/shared/components/molecules'
 import { NextSessionCard, TodaySessionsPanel } from '@/shared/components/organisms'
 import { cn } from '@/shared/utils/cn'
 import { MentorNotePanel } from '../components/MentorNotePanel'
@@ -21,7 +21,8 @@ export function StudentHomePage() {
   const { firstName } = useSession()
   const { t } = useTranslation()
   const navigate = useNavigate()
-  const { cohort, nextSession, todaySessions, stats } = useStudentHome()
+  const home = useStudentHome()
+  const { cohort, nextSession, todaySessions, stats } = home
   const recordings = useRecordingList().data
   // The latest recordings already in Drive.
   const newRecordings = useMemo(
@@ -33,6 +34,8 @@ export function StudentHomePage() {
     [recordings],
   )
   const aboveMinimum = stats.attendanceRate >= stats.minimum
+
+  if (home.loading) return <PageSkeleton header layout="dashboard" />
 
   return (
     <div className="flex flex-col gap-6">

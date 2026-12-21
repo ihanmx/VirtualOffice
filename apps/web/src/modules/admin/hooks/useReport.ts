@@ -19,7 +19,7 @@ const hours = (seconds: number) => Math.round((seconds / 3600) * 10) / 10
 const percent = (rate: number | null | undefined) => Math.round((rate ?? 0) * 100)
 
 /** The Reports page: hours and punctuality per bucket, totals per member. */
-export function useReport(period: ReportPeriod): ReportData {
+export function useReport(period: ReportPeriod): ReportData & { loading: boolean } {
   const today = useToday()
   const { days, bucket, label } = RANGE[period]
   const range = useMemo(
@@ -33,7 +33,7 @@ export function useReport(period: ReportPeriod): ReportData {
   const summary = useAttendanceSummary(range)
   const teamOf = useTeamOf()
 
-  return useMemo(() => {
+  const result = useMemo((): ReportData => {
     const groups = new Map<
       string,
       { label: string; scheduled: number; connected: number; expected: number; punctual: number }
@@ -84,6 +84,7 @@ export function useReport(period: ReportPeriod): ReportData {
         })),
     }
   }, [dashboard.data, summary.data, bucket, label, teamOf])
+  return { ...result, loading: dashboard.isLoading }
 }
 
 /** Send the daily or weekly summary email to these addresses (adds or updates recipients). */

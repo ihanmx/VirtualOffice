@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router'
 import { useSession } from '@/modules/auth'
-import { buttonVariants, Spinner } from '@/shared/components/atoms'
+import { buttonVariants, Skeleton } from '@/shared/components/atoms'
 import { NotificationsPopover } from '@/shared/components/organisms'
 import { useNow } from '@/shared/hooks/useNow'
 import { cn } from '@/shared/utils/cn'
@@ -24,8 +24,17 @@ export function NotificationsBell() {
   const [askDesktop, setAskDesktop] = useState(canAskDesktop)
 
   const status = query.isPending ? (
-    <div className="flex justify-center py-10">
-      <Spinner className="text-fg-primary" label={t('notifications.loading')} />
+    <div role="status" aria-busy="true" className="flex flex-col gap-4 p-4">
+      <span className="sr-only">{t('notifications.loading')}</span>
+      {[0, 1, 2].map((i) => (
+        <div key={i} className="flex gap-3">
+          <Skeleton className="size-8 shrink-0 rounded-full" />
+          <div className="flex flex-1 flex-col gap-2">
+            <Skeleton className="h-4 w-3/4" />
+            <Skeleton className="h-3 w-1/3" />
+          </div>
+        </div>
+      ))}
     </div>
   ) : query.isError ? (
     <p role="alert" className="px-4 py-10 text-center text-body-2 text-fg-slate">

@@ -5,7 +5,7 @@ import { paths } from '@/app/router/paths'
 import { useSession } from '@/modules/auth'
 import { useRecordingList } from '@/modules/recordings'
 import { Button, buttonVariants } from '@/shared/components/atoms'
-import { PageHeader, StatCard } from '@/shared/components/molecules'
+import { PageHeader, PageSkeleton, StatCard } from '@/shared/components/molecules'
 import { NextSessionCard, TodaySessionsPanel } from '@/shared/components/organisms'
 import { useToday } from '@/shared/hooks/useToday'
 import { SCORE_TEXT, scoreTone } from '@/shared/utils/attendance'
@@ -22,9 +22,12 @@ export function MentorHomePage() {
   const today = useToday()
   const recordings = useRecordingList().data
   const weekStart = format(startOfWeek(today), 'yyyy-MM-dd')
-  const { cohort, nextSession, todaySessions, stats, followUps } = useMentorHome(
+  const home = useMentorHome(
     recordings?.filter((recording) => recording.date >= weekStart).length ?? 0,
   )
+  const { cohort, nextSession, todaySessions, stats, followUps } = home
+
+  if (home.loading) return <PageSkeleton header layout="dashboard" />
 
   return (
     <div className="flex flex-col gap-6">

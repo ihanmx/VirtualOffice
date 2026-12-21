@@ -52,7 +52,7 @@ export function useMyAttendance(monthsBack: 0 | 1 = 0) {
   const details = useOrganizationDetails()
   const timeZone = organization?.timezone ?? 'UTC'
 
-  return useMemo(() => {
+  const result = useMemo(() => {
     const clock = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone })
     const requested = new Set((requests.data ?? []).map((r) => r.attendance.id))
     const finals = (rows.data ?? []).filter((row) => toDay(row) !== null)
@@ -99,4 +99,5 @@ export function useMyAttendance(monthsBack: 0 | 1 = 0) {
       },
     }
   }, [rows.data, summary.data, previousSummary.data, requests.data, details.data, range, timeZone])
+  return { ...result, loading: rows.isLoading }
 }

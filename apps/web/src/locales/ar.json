@@ -670,6 +670,7 @@
     }
   },
   "common": {
+    "loading": "جارٍ التحميل…",
     "switchLanguage": "تغيير اللغة",
     "toggleTheme": "تبديل الوضع الداكن",
     "openMenu": "فتح القائمة",

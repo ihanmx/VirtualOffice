@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Button, Spinner } from '../../atoms'
+import { Button } from '../../atoms'
+import { PageSkeleton, type SkeletonLayout } from '../PageSkeleton'
 
 export interface AsyncContentProps {
   isPending: boolean
@@ -9,25 +10,24 @@ export interface AsyncContentProps {
   /** What failed to load, e.g. "We couldn't load attendance." */
   errorMessage: string
   loadingLabel: string
+  /** The shape of the placeholder while loading (default: a table). */
+  skeleton?: SkeletonLayout
   children: ReactNode
 }
 
-/** Loading spinner / error with retry / content — for any block filled from the API. */
+/** Loading skeleton / error with retry / content — for any block filled from the API. */
 export function AsyncContent({
   isPending,
   isError,
   onRetry,
   errorMessage,
   loadingLabel,
+  skeleton = 'table',
   children,
 }: AsyncContentProps) {
   const { t } = useTranslation()
   if (isPending) {
-    return (
-      <div className="flex justify-center py-16">
-        <Spinner size="lg" className="text-fg-primary" label={loadingLabel} />
-      </div>
-    )
+    return <PageSkeleton layout={skeleton} label={loadingLabel} />
   }
   if (isError) {
     return (

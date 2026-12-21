@@ -4,7 +4,7 @@ import { toWeekCalendar, useOwnSessions } from '@/modules/schedule'
 import { addWeeks, endOfWeek, format, startOfWeek } from 'date-fns'
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { PageHeader, SegmentedControl } from '@/shared/components/molecules'
+import { PageHeader, PageSkeleton, SegmentedControl } from '@/shared/components/molecules'
 import { WeekCalendar } from '@/shared/components/organisms'
 import { useToday } from '@/shared/hooks/useToday'
 import type { ScheduleWeek } from '../types/student.types'
@@ -18,13 +18,15 @@ export function MySchedulePage() {
   const today = useToday()
   const [week, setWeek] = useState<ScheduleWeek>('thisWeek')
   const date = useMemo(() => (week === 'thisWeek' ? today : addWeeks(today, 1)), [week, today])
-  const { own } = useOwnSessions(
+  const { own, isLoading: scheduleLoading } = useOwnSessions(
     format(startOfWeek(date), 'yyyy-MM-dd'),
     format(endOfWeek(date), 'yyyy-MM-dd'),
   )
   const sessions = useMemo(() => toWeekCalendar(own), [own])
   // "Asia/Riyadh" → "Riyadh"
   const city = (organization?.timezone ?? '').split('/').at(-1)?.replaceAll('_', ' ')
+
+  if (scheduleLoading) return <PageSkeleton header layout="calendar" />
 
   return (
     <div className="flex flex-col gap-6">

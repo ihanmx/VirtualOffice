@@ -7,11 +7,12 @@ import {
   Alert,
   BarChart,
   ChartLegend,
+  type ChartSeries,
   PageHeader,
+  PageSkeleton,
   Panel,
   SegmentedControl,
   TrendChart,
-  type ChartSeries,
 } from '@/shared/components/molecules'
 import { ExportButton } from '@/shared/components/organisms'
 import type { ExportDocument } from '@/shared/utils/export'
@@ -96,6 +97,8 @@ export function ReportsPage() {
     { key: 'connected', label: t('admin.reports.connected'), color: 'var(--vo-brand-gradient-to)' },
     { key: 'scheduled', label: t('admin.reports.scheduled'), color: 'var(--vo-web-night-card)' },
   ]
+
+  if (report.loading) return <PageSkeleton header layout="dashboard" />
 
   return (
     <div className="flex flex-col gap-6">

@@ -680,6 +680,7 @@
     }
   },
   "common": {
+    "loading": "Loading…",
     "switchLanguage": "Switch language",
     "toggleTheme": "Toggle dark mode",
     "openMenu": "Open menu",

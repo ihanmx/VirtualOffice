@@ -5,7 +5,12 @@ import { useTranslation } from 'react-i18next'
 import { useSearchParams } from 'react-router'
 import { Button, buttonVariants, Select } from '@/shared/components/atoms'
 import { cn } from '@/shared/utils/cn'
-import { ConfirmDialog, PageHeader, SegmentedControl } from '@/shared/components/molecules'
+import {
+  ConfirmDialog,
+  PageHeader,
+  PageSkeleton,
+  SegmentedControl,
+} from '@/shared/components/molecules'
 import { InviteMembersDialog, type InviteRequest } from '../components/InviteMembersDialog'
 import { MembersTable } from '../components/MembersTable'
 import { useMemberActions, useMembers, useTeamFilterOptions } from '../hooks/useMembers'
@@ -23,7 +28,7 @@ const matchesFilter = (member: Member, filter: MemberFilter) =>
 export function MembersPage() {
   const { organization } = useSession()
   const { t } = useTranslation()
-  const { members } = useMembers()
+  const { members, isLoading: membersLoading } = useMembers()
   const teamOptions = useTeamFilterOptions()
   const { changeRole, revokeSessions, invite, pendingIds } = useMemberActions()
   const [filter, setFilter] = useState<MemberFilter>('all')
@@ -65,6 +70,8 @@ export function MembersPage() {
   const onRevoke = useCallback((member: Member) => setRevoking(member), [])
 
   const onInvite = (request: InviteRequest) => invite.mutate(request)
+
+  if (membersLoading) return <PageSkeleton header layout="table" />
 
   return (
     <div className="flex flex-col gap-6">

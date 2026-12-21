@@ -3,7 +3,13 @@ import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useSession } from '@/modules/auth'
 import { Button } from '@/shared/components/atoms'
-import { ConfirmDialog, PageHeader, Panel, SegmentedControl } from '@/shared/components/molecules'
+import {
+  ConfirmDialog,
+  PageHeader,
+  PageSkeleton,
+  Panel,
+  SegmentedControl,
+} from '@/shared/components/molecules'
 import { WeekCalendar } from '@/shared/components/organisms'
 import { useToday } from '@/shared/hooks/useToday'
 import { cn } from '@/shared/utils/cn'
@@ -33,7 +39,7 @@ const rowClass =
 export function SchedulesPage() {
   const { t, i18n } = useTranslation()
   const { organization } = useSession()
-  const { sessions, schedules, adding, busyIds } = useSchedules()
+  const { sessions, schedules, adding, busyIds, isLoading: schedulesLoading } = useSchedules()
   const create = useCreateSchedule()
   const { update, end } = useScheduleActions()
   const exceptions = useScheduleExceptions(useToday())
@@ -48,6 +54,8 @@ export function SchedulesPage() {
     [sessions, audience],
   )
   const day = (iso: string) => new Date(`${iso}T00:00:00`).toLocaleDateString(i18n.language)
+
+  if (schedulesLoading) return <PageSkeleton header layout="calendar" />
 
   return (
     <div className="flex flex-col gap-6">

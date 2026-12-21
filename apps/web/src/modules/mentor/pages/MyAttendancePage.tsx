@@ -2,7 +2,7 @@ import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useMyAttendance } from '@/modules/attendance'
 import { useSession } from '@/modules/auth'
-import { PageHeader, StatCard } from '@/shared/components/molecules'
+import { PageHeader, PageSkeleton, StatCard } from '@/shared/components/molecules'
 import {
   AttendanceMonthCard,
   ExportButton,
@@ -14,12 +14,13 @@ import { monthAttendanceDocument } from '@/shared/utils/attendance'
 export function MyAttendancePage() {
   const { t, i18n } = useTranslation()
   const { organization } = useSession()
+  const attendance = useMyAttendance()
   const {
     month: attendanceMonth,
     days: attendanceDays,
     stats,
     sessions: recentSessions,
-  } = useMyAttendance()
+  } = attendance
   const trend = stats.punctualityTrend
   const exportDoc = useMemo(
     () =>
@@ -33,6 +34,8 @@ export function MyAttendancePage() {
       }),
     [t, i18n.language, organization, attendanceMonth, attendanceDays],
   )
+
+  if (attendance.loading) return <PageSkeleton header layout="dashboard" />
 
   return (
     <div className="flex flex-col gap-6">

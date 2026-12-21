@@ -20,7 +20,7 @@ export function useStudentHome() {
   const week = useOwnSessions(todayKey, ymd(endOfWeek(today)))
   const mine = useMyAttendance()
 
-  return useMemo(() => {
+  const result = useMemo(() => {
     const mentor = (mentorship.data?.mentors ?? []).map((m) => m.name).join(', ')
     const sorted = [...week.own].sort((a, b) => a.starts_at.localeCompare(b.starts_at))
     const next = sorted.find((s) => new Date(s.ends_at).getTime() > now)
@@ -78,4 +78,5 @@ export function useStudentHome() {
       stats,
     }
   }, [now, mentorship.data, week.own, mine.stats, organization, todayKey])
+  return { ...result, loading: mentorship.isLoading || week.isLoading || mine.loading }
 }

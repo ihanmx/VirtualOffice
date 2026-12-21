@@ -16,6 +16,7 @@ export function OrganizationPreferences() {
       isError={details.isError}
       onRetry={() => void details.refetch()}
       loadingLabel={t('preferences.loading')}
+      skeleton="dashboard"
       errorMessage={details.error?.message ?? t('preferences.loadFailed')}
     >
       {preferences && (

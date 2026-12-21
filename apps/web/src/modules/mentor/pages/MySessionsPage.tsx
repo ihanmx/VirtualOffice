@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router'
 import { paths } from '@/app/router/paths'
 import { AddToCalendar } from '@/modules/calendar'
-import { PageHeader, SegmentedControl } from '@/shared/components/molecules'
+import { PageHeader, PageSkeleton, SegmentedControl } from '@/shared/components/molecules'
 import { SessionRow } from '../components/SessionRow'
 import { useMentorSessions, type SessionsWeek } from '../hooks/useMentorSessions'
 
@@ -14,7 +14,9 @@ export function MySessionsPage() {
   const { t } = useTranslation()
   const navigate = useNavigate()
   const [week, setWeek] = useState<SessionsWeek>('thisWeek')
-  const sessions = useMentorSessions(week)
+  const { sessions, loading } = useMentorSessions(week)
+
+  if (loading) return <PageSkeleton header layout="table" />
 
   return (
     <div className="flex flex-col gap-6">

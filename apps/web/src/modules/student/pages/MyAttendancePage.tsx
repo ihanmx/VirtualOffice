@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { useMyAttendance, useRequestReview } from '@/modules/attendance'
 import { useSession } from '@/modules/auth'
 import { Button } from '@/shared/components/atoms'
-import { PageHeader, SegmentedControl, StatCard } from '@/shared/components/molecules'
+import { PageHeader, PageSkeleton, SegmentedControl, StatCard } from '@/shared/components/molecules'
 import {
   AttendanceMonthCard,
   ExportButton,
@@ -21,7 +21,8 @@ export function MyAttendancePage() {
   const { organization } = useSession()
   const [period, setPeriod] = useState<AttendanceMonth>('thisMonth')
   const [requesting, setRequesting] = useState(false)
-  const { month, days, stats, sessions } = useMyAttendance(period === 'thisMonth' ? 0 : 1)
+  const attendance = useMyAttendance(period === 'thisMonth' ? 0 : 1)
+  const { month, days, stats, sessions } = attendance
   const review = useRequestReview()
   const exportDoc = useMemo(
     () =>
@@ -45,6 +46,8 @@ export function MyAttendancePage() {
 
   const requestReview = (attendanceId: string, reason: string) =>
     review.mutate({ attendanceId, reason })
+
+  if (attendance.loading) return <PageSkeleton header layout="dashboard" />
 
   return (
     <div className="flex flex-col gap-6">
