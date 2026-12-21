@@ -1439,7 +1439,9 @@
       "gracePeriod": "Enter whole minutes from 0 to 60.",
       "heartbeat": "Enter whole seconds from 10 to 300.",
       "minAttendance": "Enter a whole percentage from 1 to 100."
-    }
+    },
+    "loading": "Loading preferences…",
+    "loadFailed": "We couldn’t load the preferences."
   },
   "student": {
     "sessionStartsIn": "Session starts in {{count}} min",

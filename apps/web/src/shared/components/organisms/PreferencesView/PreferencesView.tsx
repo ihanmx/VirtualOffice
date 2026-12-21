@@ -3,7 +3,7 @@ import { FormProvider, useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { preferencesSchema, type PreferencesForm } from '@/shared/schema/preferences.schema'
 import { Button } from '../../atoms'
-import { PageHeader } from '../../molecules'
+import { Alert, PageHeader } from '../../molecules'
 import {
   AppearanceSecurityPanel,
   type AppearanceSecurityPanelProps,
@@ -15,18 +15,30 @@ export interface PreferencesViewProps {
   /** The organization's saved preferences (form defaults). */
   preferences: PreferencesForm
   summary: AppearanceSecurityPanelProps['summary']
+  /** Save the organization's settings; without it (mentors, students) the page is read-only. */
+  onSave?: (values: PreferencesForm) => Promise<unknown>
+  onDeleteOldData?: () => void
+  /** Error from saving or deleting, shown above the form. */
+  error?: string
 }
 
 /** The whole Preferences page (header + save, policy, appearance & security, danger zone). */
-export function PreferencesView({ preferences, summary }: PreferencesViewProps) {
+export function PreferencesView({
+  preferences,
+  summary,
+  onSave,
+  onDeleteOldData,
+  error,
+}: PreferencesViewProps) {
   const { t } = useTranslation()
   const form = useForm<PreferencesForm>({
     resolver: zodResolver(preferencesSchema),
     defaultValues: preferences,
   })
 
-  const save = form.handleSubmit((values) => {
-    // TODO(api): PUT /org/preferences; the change is written to the audit log.
+  const save = form.handleSubmit(async (values) => {
+    if (!onSave) return
+    await onSave(values)
     form.reset(values)
   })
 
@@ -36,11 +48,21 @@ export function PreferencesView({ preferences, summary }: PreferencesViewProps) 
         title={t('dashboard.nav.preferences')}
         subtitle={t('preferences.subtitle')}
         actions={
-          <Button size="md" className="px-4 text-body-1" type="submit" form="preferences">
-            {t('preferences.save')}
-          </Button>
+          onSave && (
+            <Button
+              size="md"
+              className="px-4 text-body-1"
+              type="submit"
+              form="preferences"
+              disabled={form.formState.isSubmitting}
+            >
+              {t('preferences.save')}
+            </Button>
+          )
         }
       />
+
+      {error && <Alert tone="error">{error}</Alert>}
 
       <FormProvider {...form}>
         <form
@@ -49,15 +71,14 @@ export function PreferencesView({ preferences, summary }: PreferencesViewProps) 
           onSubmit={save}
           className="grid items-start gap-6 lg:grid-cols-2"
         >
-          <AttendancePolicyPanel />
-          <AppearanceSecurityPanel summary={summary} />
+          <fieldset disabled={!onSave} className="contents">
+            <AttendancePolicyPanel />
+            <AppearanceSecurityPanel summary={summary} />
+          </fieldset>
         </form>
       </FormProvider>
 
-      <DangerZoneCard
-        // TODO(api): delete attendance records older than one year (audit-logged).
-        onDeleteOldData={() => undefined}
-      />
+      {onDeleteOldData && <DangerZoneCard onDeleteOldData={onDeleteOldData} />}
     </div>
   )
 }

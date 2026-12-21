@@ -14,6 +14,8 @@ export {
   useOrganizationDetails,
   type OrganizationDetails,
 } from './hooks/useOrganizationDetails'
+export { useOrganizationPreferences } from './hooks/useOrganizationPreferences'
+export { OrganizationPreferences } from './components/OrganizationPreferences'
 export { useSession } from './hooks/useSession'
 export { useSignOut } from './hooks/useSignOut'
 export { useSwitchOrganization } from './hooks/useSwitchOrganization'

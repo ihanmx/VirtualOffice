@@ -1,0 +1,33 @@
+import { useTranslation } from 'react-i18next'
+import { AsyncContent } from '@/shared/components/molecules'
+import { PreferencesView } from '@/shared/components/organisms'
+import { useOrganizationPreferences } from '../../hooks/useOrganizationPreferences'
+
+/** The Preferences page for every role: admins edit and save, others read. */
+export function OrganizationPreferences() {
+  const { t } = useTranslation()
+  const { details, preferences, summary, canEdit, save, deleteOldData } =
+    useOrganizationPreferences()
+
+  return (
+    <AsyncContent
+      isPending={details.isPending}
+      isError={details.isError}
+      onRetry={() => void details.refetch()}
+      loadingLabel={t('preferences.loading')}
+      errorMessage={details.error?.message ?? t('preferences.loadFailed')}
+    >
+      {preferences && (
+        <PreferencesView
+          // New defaults once the saved settings (or the daily summary) arrive.
+          key={JSON.stringify(preferences)}
+          preferences={preferences}
+          summary={summary}
+          onSave={canEdit ? save.mutateAsync : undefined}
+          onDeleteOldData={canEdit ? () => deleteOldData.mutate() : undefined}
+          error={(save.error ?? deleteOldData.error)?.message}
+        />
+      )}
+    </AsyncContent>
+  )
+}
