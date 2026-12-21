@@ -27,6 +27,7 @@ export function MentorLayout() {
       })}
       account={account}
       officePath={paths.mentor.office}
+      preferencesPath={paths.mentor.preferences}
       notifications={<NotificationsBell />}
       status={
         next?.isToday ? (

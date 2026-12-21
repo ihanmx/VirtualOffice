@@ -708,6 +708,8 @@
     "search": "Search members, sessions…",
     "enterOffice": "Enter office",
     "switchOrganization": "Switch organization",
+    "organizationMenu": "Organization menu",
+    "accountMenu": "Account menu",
     "drive": {
       "connected": "Google Drive connected",
       "body": "Recordings upload automatically to {{folder}}."
@@ -727,6 +729,9 @@
     "organizations": "Your organizations"
   },
   "admin": {
+    "orgMenu": {
+      "settings": "Organization settings"
+    },
     "nav": {
       "attendanceToday": "Today’s attendance",
       "schedules": "Schedules",

@@ -2,6 +2,7 @@ import { useSession } from '@/modules/auth'
 import { Plus } from 'lucide-react'
 import { useCallback, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useSearchParams } from 'react-router'
 import { Button, Select } from '@/shared/components/atoms'
 import { Alert, ConfirmDialog, PageHeader, SegmentedControl } from '@/shared/components/molecules'
 import { InviteMembersDialog, type InviteRequest } from '../components/InviteMembersDialog'
@@ -26,7 +27,11 @@ export function MembersPage() {
   const { changeRole, revokeSessions, invite } = useMemberActions()
   const [filter, setFilter] = useState<MemberFilter>('all')
   const [team, setTeam] = useState<TeamFilter>('all')
-  const [inviteOpen, setInviteOpen] = useState(false)
+  // `?invite=1` (organization menu → Invite members) opens the invite dialog.
+  const [searchParams, setSearchParams] = useSearchParams()
+  const inviteOpen = searchParams.has('invite')
+  const setInviteOpen = (open: boolean) =>
+    setSearchParams(open ? { invite: '1' } : {}, { replace: true })
   const [revoking, setRevoking] = useState<Member | null>(null)
   const [error, setError] = useState<string | null>(null)
 
