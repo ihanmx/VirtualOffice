@@ -71,7 +71,8 @@ export function WeekCalendar({
         endTime: session.endTime,
         backgroundColor: SESSION_COLORS[session.color],
         textColor: 'var(--vo-white)',
-        extendedProps: { graceMin: session.graceMin },
+        classNames: session.pending ? ['vo-event-pending'] : [],
+        extendedProps: { graceMin: session.graceMin, pending: session.pending },
       })),
       ...closures.map((closure) => ({
         id: closure.id,
@@ -121,10 +122,14 @@ export function WeekCalendar({
                 {info.event.start && fmt.time.format(info.event.start)} –{' '}
                 {info.event.end && fmt.time.format(info.event.end)}
               </span>
-              {showGrace && (
-                <span className="opacity-80">
-                  {t('schedule.grace', { count: info.event.extendedProps.graceMin as number })}
-                </span>
+              {info.event.extendedProps.pending ? (
+                <span className="font-medium">{t('schedule.saving')}</span>
+              ) : (
+                showGrace && (
+                  <span className="opacity-80">
+                    {t('schedule.grace', { count: info.event.extendedProps.graceMin as number })}
+                  </span>
+                )
               )}
             </span>
           )

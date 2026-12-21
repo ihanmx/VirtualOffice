@@ -25,6 +25,8 @@ export interface WeeklySession {
   endTime: string
   graceMin: number
   color: SessionColor
+  /** Being saved (added, changed or ended): shown faded with "Saving…". */
+  pending?: boolean
 }
 
 /** A non-working block shown in gray (public holiday…). */

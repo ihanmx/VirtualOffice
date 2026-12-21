@@ -52,6 +52,24 @@
   bottom: 2px;
 }
 
+/* A session being saved: faded and pulsing until the server answers. */
+.vo-week-calendar .fc .vo-event-pending {
+  opacity: 0.55;
+  animation: vo-event-pending 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes vo-event-pending {
+  to {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vo-week-calendar .fc .vo-event-pending {
+    animation: none;
+  }
+}
+
 .vo-week-calendar .fc .fc-bg-event {
   display: flex;
   align-items: center;

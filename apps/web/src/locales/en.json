@@ -1260,6 +1260,7 @@
   },
   "schedule": {
     "grace": "{{count}} min grace",
+    "saving": "Saving…",
     "weeks": {
       "thisWeek": "This week",
       "nextWeek": "Next week",
