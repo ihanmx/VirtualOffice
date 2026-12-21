@@ -10,6 +10,8 @@ export const splitEmails = (value: string) =>
     .map((email) => email.trim())
     .filter(Boolean)
 
+export const isEmail = (value: string) => z.email().safeParse(value).success
+
 /** Email schedule for a report. Messages are i18n keys. */
 export const emailScheduleSchema = z.object({
   frequency: z
@@ -18,11 +20,9 @@ export const emailScheduleSchema = z.object({
       error: 'admin.reports.email.errors.frequency',
     }),
   recipients: z
-    .string()
-    .refine((value) => splitEmails(value).length > 0, {
-      error: 'admin.reports.email.errors.recipientsRequired',
-    })
-    .refine((value) => splitEmails(value).every((email) => z.email().safeParse(email).success), {
+    .array(z.string())
+    .min(1, { error: 'admin.reports.email.errors.recipientsRequired' })
+    .refine((emails) => emails.every(isEmail), {
       error: 'admin.reports.email.errors.recipientsInvalid',
     }),
 })

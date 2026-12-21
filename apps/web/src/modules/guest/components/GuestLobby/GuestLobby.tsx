@@ -3,6 +3,7 @@ import { useSession } from '@/modules/auth'
 import { Button } from '@/shared/components/atoms'
 import { Alert, Panel } from '@/shared/components/molecules'
 import { useWaitingGuests } from '../../hooks/useGuestVisit'
+import { GuestWaitingPopups } from './GuestWaitingPopups'
 
 /** Hosts (admins, mentors) in the office: guests waiting at the door, to let in or refuse. */
 export function GuestLobby() {

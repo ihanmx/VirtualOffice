@@ -2,7 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useMemo } from 'react'
 import { useNavigate } from 'react-router'
 import { paths } from '@/app/router/paths'
-import { toChatMessages } from '@/modules/chat'
+import { toChatMessages, usePendingMessages } from '@/modules/chat'
 import { guestApi, guestKeys } from '../api/guest.api'
 
 /** While waiting for a host, check this often. */
@@ -60,12 +60,19 @@ export function useGuestRoomChat(roomId: string, guestId: string, enabled: boole
     enabled,
     refetchInterval: 5_000,
   })
+  const sendKey = ['guest', 'send', roomId]
   const send = useMutation({
+    mutationKey: sendKey,
     mutationFn: (body: string) => guestApi.send(roomId, body),
-    onSettled: () => void queryClient.invalidateQueries({ queryKey: key }),
+    // Returned so the message stays "sending" until the refreshed thread shows it.
+    onSettled: () => queryClient.invalidateQueries({ queryKey: key }),
   })
+  const pending = usePendingMessages(sendKey)
   return {
-    messages: useMemo(() => toChatMessages(messages.data ?? [], guestId), [messages.data, guestId]),
+    messages: useMemo(
+      () => [...toChatMessages(messages.data ?? [], guestId), ...pending],
+      [messages.data, guestId, pending],
+    ),
     send: (body: string) => send.mutate(body),
     error: send.error?.message,
   }
