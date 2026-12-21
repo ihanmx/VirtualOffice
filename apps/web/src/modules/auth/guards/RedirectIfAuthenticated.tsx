@@ -1,5 +1,5 @@
 import { Navigate, Outlet } from 'react-router'
-import { authContent } from '../utils/auth.content'
+import { AuthLayoutSkeleton } from '../components/AuthLayout'
 import { useSession } from '../hooks/useSession'
 import { homeForRole } from '../utils/roles'
 
@@ -9,13 +9,8 @@ import { homeForRole } from '../utils/roles'
  */
 export function RedirectIfAuthenticated() {
   const { status, role } = useSession()
-  // A plain page while the session is checked: the app-shaped skeleton doesn't fit a sign-in form.
-  if (status === 'loading')
-    return (
-      <main role="status" aria-busy="true" className="min-h-dvh bg-background">
-        <span className="sr-only">{authContent.session.loading}</span>
-      </main>
-    )
+  // The sign-in shape (not the app's) while the session is checked.
+  if (status === 'loading') return <AuthLayoutSkeleton />
   if (status === 'authenticated' && role) return <Navigate to={homeForRole(role)} replace />
   return <Outlet />
 }

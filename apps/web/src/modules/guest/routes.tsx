@@ -1,6 +1,6 @@
 import { Outlet, type RouteObject } from 'react-router'
 import { paths } from '@/app/router/paths'
-import { AuthLayout, authContent } from '@/modules/auth'
+import { AuthLayout } from '@/modules/auth'
 import { GuestOfficePage } from './pages/GuestOfficePage'
 import { LinkPage } from './pages/LinkPage'
 
@@ -8,7 +8,7 @@ import { LinkPage } from './pages/LinkPage'
 export const guestRoutes: RouteObject[] = [
   {
     element: (
-      <AuthLayout quote={authContent.testimonial.quote} author={authContent.testimonial.author}>
+      <AuthLayout>
         <Outlet />
       </AuthLayout>
     ),

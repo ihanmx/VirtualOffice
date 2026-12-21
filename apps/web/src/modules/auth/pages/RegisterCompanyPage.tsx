@@ -2,6 +2,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useMutation } from '@tanstack/react-query'
 import { ArrowLeft, Check } from 'lucide-react'
 import { Controller, useForm } from 'react-hook-form'
+import { useTranslation } from 'react-i18next'
 import type { z } from 'zod'
 import { paths } from '@/app/router/paths'
 import { Button, Checkbox, Input, Select, TextLink } from '@/shared/components/atoms'
@@ -9,12 +10,13 @@ import { Alert, FormField, PhoneInputField } from '@/shared/components/molecules
 import { DEFAULT_PHONE_COUNTRY } from '@/shared/utils/phone'
 import { authApi } from '../api/auth.api'
 import { registerCompanySchema } from '../schema/auth.schema'
-import { authContent } from '../utils/auth.content'
+import { STUDENT_RANGES } from '../utils/auth.constants'
 
 type RegisterForm = z.infer<typeof registerCompanySchema>
 
 /** Register your company — source: docs/ui/00-auth/authantication 2.png. */
 export function RegisterCompanyPage() {
+  const { t } = useTranslation()
   const {
     register,
     control,
@@ -59,12 +61,10 @@ export function RegisterCompanyPage() {
         <span className="flex size-10 items-center justify-center rounded-full bg-success-subtle text-success">
           <Check aria-hidden="true" className="size-5" />
         </span>
-        <h1 className="mt-6 text-h4 font-bold text-fg-default">Request sent</h1>
-        <p className="mt-4 text-body-2 text-fg-muted">
-          We’ll review your company. You can sign in as soon as it’s approved.
-        </p>
+        <h1 className="mt-6 text-h4 font-bold text-fg-default">{t('auth.register.sentTitle')}</h1>
+        <p className="mt-4 text-body-2 text-fg-muted">{t('auth.register.sentBody')}</p>
         <TextLink to={paths.auth.signIn} className="mt-8">
-          Back to sign in
+          {t('auth.backToSignIn')}
         </TextLink>
       </section>
     )
@@ -73,18 +73,19 @@ export function RegisterCompanyPage() {
   return (
     <section>
       <TextLink to={paths.auth.signIn} tone="muted">
-        <ArrowLeft aria-hidden="true" />
-        Back to sign in
+        <ArrowLeft aria-hidden="true" className="rtl:rotate-180" />
+        {t('auth.backToSignIn')}
       </TextLink>
 
-      <h1 className="mt-6 text-h4 font-bold text-fg-default">Register your company</h1>
-      <p className="mt-4 max-w-99 text-body-2 text-fg-muted">
-        Send a request. Once an admin approves it, you can sign in and create accounts for your
-        students.
-      </p>
+      <h1 className="mt-6 text-h4 font-bold text-fg-default">{t('auth.register.title')}</h1>
+      <p className="mt-4 max-w-99 text-body-2 text-fg-muted">{t('auth.register.subtitle')}</p>
 
       <form className="mt-8 flex flex-col gap-8" onSubmit={onSubmit} noValidate>
-        <FormField id="register-company" label="Company name" error={errors.companyName?.message}>
+        <FormField
+          id="register-company"
+          label={t('auth.register.company')}
+          error={errors.companyName?.message}
+        >
           <Input
             id="register-company"
             autoComplete="organization"
@@ -93,7 +94,11 @@ export function RegisterCompanyPage() {
           />
         </FormField>
 
-        <FormField id="register-name" label="Your full name" error={errors.fullName?.message}>
+        <FormField
+          id="register-name"
+          label={t('auth.register.fullName')}
+          error={errors.fullName?.message}
+        >
           <Input
             id="register-name"
             autoComplete="name"
@@ -102,7 +107,7 @@ export function RegisterCompanyPage() {
           />
         </FormField>
 
-        <FormField id="register-phone" label="Phone number" error={errors.phone?.message}>
+        <FormField id="register-phone" label={t('auth.phone')} error={errors.phone?.message}>
           <PhoneInputField
             control={control}
             name="phone"
@@ -111,7 +116,11 @@ export function RegisterCompanyPage() {
           />
         </FormField>
 
-        <FormField id="register-password" label="Password" error={errors.password?.message}>
+        <FormField
+          id="register-password"
+          label={t('auth.password')}
+          error={errors.password?.message}
+        >
           <Input
             id="register-password"
             type="password"
@@ -123,7 +132,7 @@ export function RegisterCompanyPage() {
 
         <FormField
           id="register-confirm"
-          label="Confirm Password"
+          label={t('auth.register.confirmPassword')}
           error={errors.confirmPassword?.message}
         >
           <Input
@@ -137,7 +146,7 @@ export function RegisterCompanyPage() {
 
         <FormField
           id="register-students"
-          label="Number of students"
+          label={t('auth.register.students')}
           error={errors.studentsRange?.message}
         >
           <Controller
@@ -147,8 +156,12 @@ export function RegisterCompanyPage() {
               <Select
                 id="register-students"
                 aria-invalid={!!errors.studentsRange}
-                options={authContent.studentsRangeOptions}
-                placeholder="Select"
+                options={STUDENT_RANGES.map((value) => ({
+                  value,
+                  label:
+                    value === '201+' ? t('auth.register.moreThan200') : value.replace('-', '–'),
+                }))}
+                placeholder={t('auth.register.select')}
                 value={field.value}
                 onValueChange={field.onChange}
               />
@@ -164,7 +177,7 @@ export function RegisterCompanyPage() {
               render={({ field }) => (
                 <Checkbox
                   id="register-terms"
-                  label="I agree to the Terms and Privacy policy"
+                  label={t('auth.register.terms')}
                   checked={field.value}
                   onCheckedChange={field.onChange}
                   aria-invalid={!!errors.acceptTerms}
@@ -180,7 +193,7 @@ export function RegisterCompanyPage() {
 
           {send.isError && <Alert tone="error">{send.error.message}</Alert>}
           <Button type="submit" fullWidth loading={send.isPending}>
-            Send request
+            {t('auth.register.submit')}
           </Button>
         </div>
       </form>

@@ -1909,5 +1909,84 @@
       "admitted": "Guest let in",
       "denied": "Guest turned away"
     }
+  },
+  "auth": {
+    "testimonial": {
+      "quote": "We stopped chasing attendance sheets. The report is ready before the session ends.",
+      "author": "Mona Adel, Program lead at Masar Bootcamp"
+    },
+    "session": {
+      "loading": "Checking your session…",
+      "failed": "We couldn’t reach the server to check your session.",
+      "retry": "Try again"
+    },
+    "fallback": {
+      "companyPending": "Your company is still waiting for admin approval. You can sign in as soon as it’s approved.",
+      "companyRejected": "Your company’s registration wasn’t approved. Contact support if you think this is a mistake.",
+      "wrongCredentials": "The phone number or password is incorrect.",
+      "tooManyAttempts": "Too many attempts. Try again in {{seconds}} seconds.",
+      "unexpected": "An unexpected error occurred. Please try again.",
+      "noOrganization": "Your account is not part of any organization yet."
+    },
+    "validation": {
+      "enterPhone": "Enter your phone number",
+      "invalidPhone": "Enter a valid phone number",
+      "minPassword": "Use at least {{count}} characters",
+      "passwordTooLong": "Password is too long",
+      "enterPassword": "Enter your password",
+      "enterCompany": "Enter your company name",
+      "enterFullName": "Enter your full name",
+      "confirmPassword": "Confirm your password",
+      "selectStudents": "Select the number of students",
+      "acceptTerms": "You must accept the Terms and Privacy policy",
+      "passwordsMismatch": "Passwords do not match",
+      "enterCode": "Enter the {{count}}-digit code"
+    },
+    "phone": "Phone number",
+    "password": "Password",
+    "back": "Back",
+    "backToSignIn": "Back to sign in",
+    "verify": "Verify",
+    "didntGetIt": "Didn’t get it?",
+    "resendIn": "Resend in {{seconds}}s",
+    "resendCode": "Resend code",
+    "or": "or",
+    "codeLabel": "Verification code",
+    "signIn": {
+      "title": "Sign in",
+      "subtitle": "Students and companies sign in with their phone number and password.",
+      "passwordPlaceholder": "password",
+      "forgot": "Forgot password?",
+      "submit": "sign in",
+      "register": "Register your company",
+      "studentsNote": "Students don’t register. Sign in with the account your company created for you.",
+      "codeTitle": "Enter the code",
+      "codeSubtitle": "Two-step verification is on. We texted a 6-digit code to your phone."
+    },
+    "register": {
+      "title": "Register your company",
+      "subtitle": "Send a request. Once an admin approves it, you can sign in and create accounts for your students.",
+      "company": "Company name",
+      "fullName": "Your full name",
+      "confirmPassword": "Confirm Password",
+      "students": "Number of students",
+      "select": "Select",
+      "moreThan200": "More than 200",
+      "terms": "I agree to the Terms and Privacy policy",
+      "submit": "Send request",
+      "sentTitle": "Request sent",
+      "sentBody": "We’ll review your company. You can sign in as soon as it’s approved."
+    },
+    "reset": {
+      "title": "Reset your password",
+      "subtitle": "Enter the phone number on your account. We’ll text you a 6-digit code.",
+      "changeNumber": "Change number",
+      "newPassword": "New password",
+      "newPasswordPlaceholder": "At least 8 characters",
+      "sendCode": "Send code",
+      "doneTitle": "Password reset",
+      "doneBody": "You can now sign in with your new password.",
+      "backToSignIn": "back to sign in"
+    }
   }
 }

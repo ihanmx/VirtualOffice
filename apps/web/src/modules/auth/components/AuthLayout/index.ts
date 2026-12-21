@@ -1,1 +1,1 @@
-export { AuthLayout, type AuthLayoutProps } from './AuthLayout'
+export { AuthLayout, AuthLayoutSkeleton, type AuthLayoutProps } from './AuthLayout'
