@@ -11,6 +11,8 @@ export interface RecordingsViewProps {
   /** Drive settings and manual retry (admins). Others see the state only. */
   canManage: boolean
   onRetry?: (recording: Recording) => void
+  /** Delete a recording (admins); asks first. */
+  onDelete?: (recording: Recording) => void
   onConnect: () => void
   onChangeFolder: () => void
   onDisconnect: () => void
@@ -29,6 +31,7 @@ export function RecordingsView({
   recordings,
   canManage,
   onRetry,
+  onDelete,
   onConnect,
   onChangeFolder,
   onDisconnect,
@@ -37,6 +40,7 @@ export function RecordingsView({
 }: RecordingsViewProps) {
   const { t } = useTranslation()
   const [confirmDisconnect, setConfirmDisconnect] = useState(false)
+  const [deleting, setDeleting] = useState<Recording | null>(null)
 
   return (
     <div className="flex flex-col gap-6">
@@ -55,7 +59,11 @@ export function RecordingsView({
       {error && <Alert tone="error">{error}</Alert>}
 
       <section className="rounded-24 border border-line-strong bg-surface p-4 sm:p-5">
-        <RecordingsTable recordings={recordings} onRetry={canManage ? onRetry : undefined} />
+        <RecordingsTable
+          recordings={recordings}
+          onRetry={canManage ? onRetry : undefined}
+          onDelete={canManage && onDelete ? setDeleting : undefined}
+        />
       </section>
 
       <ConfirmDialog
@@ -67,6 +75,16 @@ export function RecordingsView({
         cancelLabel={t('recordings.disconnectDialog.keep')}
         confirmLabel={t('recordings.drive.disconnect')}
         onConfirm={onDisconnect}
+      />
+      <ConfirmDialog
+        open={deleting !== null}
+        onOpenChange={(open) => !open && setDeleting(null)}
+        tone="danger"
+        title={t('recordings.deleteDialog.title', { name: deleting?.title ?? '' })}
+        description={t('recordings.deleteDialog.description')}
+        cancelLabel={t('common.cancel')}
+        confirmLabel={t('recordings.delete')}
+        onConfirm={() => deleting && onDelete?.(deleting)}
       />
     </div>
   )

@@ -3,14 +3,18 @@ import { endOfDay, format } from 'date-fns'
 import { useMemo } from 'react'
 import { useToday } from '@/shared/hooks/useToday'
 import type { AccessLinkValues } from '@/shared/schema/accessLink.schema'
+import { toE164 } from '@/shared/utils/phone'
 import { accessLinksApi, accessLinksKeys, type AccessLinkDto } from '../api/accessLinks.api'
 import type { AccessLink } from '../types/admin.types'
 import { useOffice } from './useOffice'
 
+/** How long a passwordless sign-in link lives (SRS §4.3: short-lived). */
+const PASSWORDLESS_MINUTES = 15
+
 const toAccessLink = (dto: AccessLinkDto): AccessLink => ({
   id: dto.id,
   // The link itself is shown only once, when it is created; the list has its label.
-  url: dto.label || dto.phone || '—',
+  url: dto.label || dto.phone || dto.user?.name || '—',
   type: dto.type === 'invite' ? 'invitation' : dto.type,
   destination: dto.room?.name ?? '—',
   expiresAt: dto.expires_at?.slice(0, 10),
@@ -30,6 +34,21 @@ export function useAccessLinks() {
 
   const create = useMutation({
     mutationFn: (values: AccessLinkValues) => {
+      if (values.type === 'invitation') {
+        return accessLinksApi.create({
+          type: 'invite',
+          name: values.name,
+          phone: toE164(values.country, values.phone) ?? values.phone,
+          role: values.role || 'student',
+        })
+      }
+      if (values.type === 'passwordless') {
+        return accessLinksApi.create({
+          type: 'passwordless',
+          membership_id: values.member,
+          expires_in_minutes: PASSWORDLESS_MINUTES,
+        })
+      }
       const guest = values.type === 'guest'
       return accessLinksApi.create({
         type: values.type,

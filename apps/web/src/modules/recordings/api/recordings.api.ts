@@ -38,6 +38,10 @@ export const recordingsApi = {
   retry(id: string): Promise<RecordingDto> {
     return ApiClient.post(recording(id, '/retry'), undefined, { schema: recordingDtoSchema })
   },
+  /** Delete a recording (the file already in Drive stays there). */
+  async remove(id: string): Promise<void> {
+    await ApiClient.delete(recording(id, ''))
+  },
 }
 
 export const driveApi = {

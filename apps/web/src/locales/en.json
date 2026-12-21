@@ -1098,7 +1098,8 @@
       },
       "loading": "Loading access links…",
       "loadFailed": "We couldn’t load the access links.",
-      "created": "Link created. Copy it now, it is shown only once:"
+      "created": "Link created. Copy it now, it is shown only once:",
+      "createdNoUrl": "Sign-in link created. The server doesn't show the address of passwordless links."
     },
     "audit": {
       "subtitle": "Append-only. Shows who changed what, when, and why.",
@@ -1157,7 +1158,35 @@
       "pdf": "PDF",
       "downloadPdf": "Download the {{month}} invoice PDF",
       "loading": "Loading your plan…",
-      "loadFailed": "We couldn’t load billing."
+      "loadFailed": "We couldn’t load billing.",
+      "pay": "Pay",
+      "subscription": {
+        "title": "Subscription",
+        "plan": "Plan",
+        "interval": "Billing period",
+        "month": "Monthly",
+        "year": "Yearly",
+        "seats": "Seats",
+        "checkout": "Go to checkout",
+        "renews": "Renews automatically on {{date}}.",
+        "ends": "Renewal is off: the plan ends on {{date}}, then the free plan applies.",
+        "cancel": "Cancel renewal",
+        "resume": "Resume renewal"
+      }
+    },
+    "offices": {
+      "new": "New office",
+      "rename": "Rename office",
+      "delete": "Delete office",
+      "name": "Office name",
+      "save": "Save",
+      "errors": {
+        "name": "Enter a name for the office"
+      },
+      "deleteDialog": {
+        "title": "Delete {{name}}?",
+        "description": "Its rooms and map are deleted too. This can't be undone."
+      }
     }
   },
   "presence": {
@@ -1343,7 +1372,19 @@
     "errors": {
       "type": "Choose a link type",
       "room": "Choose a room",
-      "expires": "Choose an expiry date"
+      "expires": "Choose an expiry date",
+      "name": "Enter the person's name",
+      "phone": "Enter a valid phone number",
+      "role": "Choose a role",
+      "member": "Choose a member"
+    },
+    "name": "Name",
+    "phone": "Phone number",
+    "role": "Role",
+    "member": "Member",
+    "notes": {
+      "invitation": "Single use. The invited person opens the link, gets an SMS code and sets a password. It expires in 7 days.",
+      "passwordless": "Single use. Signs this member in without a password. It expires in 15 minutes."
     }
   },
   "calendar": {
@@ -1463,7 +1504,12 @@
       "description": "New recordings will wait as Pending until you reconnect. Files already in Drive stay there.",
       "keep": "Keep connected"
     },
-    "subtitle": "Finished recordings upload to Google Drive automatically."
+    "subtitle": "Finished recordings upload to Google Drive automatically.",
+    "delete": "Delete",
+    "deleteDialog": {
+      "title": "Delete {{name}}?",
+      "description": "The recording is removed from the list. This can't be undone."
+    }
   },
   "preferences": {
     "subtitle": "Organization rules that shape attendance and access.",

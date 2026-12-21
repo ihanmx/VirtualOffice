@@ -29,3 +29,17 @@ export function useOffice(officeId: string | undefined) {
 
   return { offices, office, officeId: id, create, update, remove }
 }
+
+/** Creating, renaming and deleting offices (workspaces). */
+export function useOfficeActions() {
+  const queryClient = useQueryClient()
+  const onSuccess = () => void queryClient.invalidateQueries({ queryKey: officeKeys.all })
+  return {
+    create: useMutation({ mutationFn: officeApi.create, onSuccess }),
+    rename: useMutation({
+      mutationFn: ({ id, name }: { id: string; name: string }) => officeApi.rename(id, name),
+      onSuccess,
+    }),
+    remove: useMutation({ mutationFn: officeApi.remove, onSuccess }),
+  }
+}

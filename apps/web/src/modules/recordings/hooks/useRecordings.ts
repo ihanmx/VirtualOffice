@@ -84,6 +84,7 @@ export function useRecordings() {
     onSuccess: goToGoogle,
   })
   const disconnect = useMutation({ mutationFn: driveApi.disconnect, onSettled })
+  const remove = useMutation({ mutationFn: recordingsApi.remove, onSettled })
 
-  return { recordings, drive, canManage, retry, connect, setFolder, disconnect }
+  return { recordings, drive, canManage, retry, connect, setFolder, disconnect, remove }
 }

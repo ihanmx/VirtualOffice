@@ -64,6 +64,20 @@ export const officeApi = {
   get(id: string): Promise<Office> {
     return ApiClient.get(workspace(id), { schema: officeSchema })
   },
+  /** A new office; without a map the server gives it its default map. */
+  create(name: string): Promise<Office> {
+    return ApiClient.post(
+      organizationContext.path('/workspaces'),
+      { name },
+      { schema: officeSchema },
+    )
+  },
+  rename(id: string, name: string): Promise<Office> {
+    return ApiClient.put(workspace(id), { name }, { schema: officeSchema })
+  },
+  remove(id: string): Promise<void> {
+    return ApiClient.delete(workspace(id))
+  },
   createRoom(officeId: string, room: OfficeRoomInput): Promise<OfficeRoom> {
     return ApiClient.post(workspace(officeId, '/rooms'), room, { schema: officeRoomSchema })
   },

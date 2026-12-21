@@ -17,10 +17,12 @@ export interface RecordingsTableProps {
   recordings: Recording[]
   /** Omit to hide the retry button (only admins may retry). */
   onRetry?: (recording: Recording) => void
+  /** Omit to hide delete (admins only). */
+  onDelete?: (recording: Recording) => void
 }
 
 /** Finished sessions and their Drive upload state. */
-export function RecordingsTable({ recordings, onRetry }: RecordingsTableProps) {
+export function RecordingsTable({ recordings, onRetry, onDelete }: RecordingsTableProps) {
   const { t, i18n } = useTranslation()
 
   const columns = useMemo<ColumnDef<Recording, unknown>[]>(() => {
@@ -72,8 +74,8 @@ export function RecordingsTable({ recordings, onRetry }: RecordingsTableProps) {
         header: () => <span className="sr-only">{t('recordings.columns.actions')}</span>,
         cell: ({ row }) => {
           const { upload, driveUrl } = row.original
-          if (upload.state === 'uploaded' && driveUrl) {
-            return (
+          const main =
+            upload.state === 'uploaded' && driveUrl ? (
               <a
                 href={driveUrl}
                 target="_blank"
@@ -82,20 +84,33 @@ export function RecordingsTable({ recordings, onRetry }: RecordingsTableProps) {
               >
                 {t('recordings.openInDrive')}
               </a>
-            )
-          }
-          if (upload.state === 'failed' && onRetry) {
-            return (
+            ) : upload.state === 'failed' && onRetry ? (
               <Button size="md" className="px-4 text-body-1" onClick={() => onRetry(row.original)}>
                 {t('recordings.retry')}
               </Button>
-            )
-          }
-          return null
+            ) : null
+          // A running recording is stopped from the office, not deleted.
+          const remove = onDelete && upload.state !== 'recording' && (
+            <Button
+              variant="neutral"
+              size="md"
+              className={outline}
+              onClick={() => onDelete(row.original)}
+            >
+              {t('recordings.delete')}
+            </Button>
+          )
+          if (!main && !remove) return null
+          return (
+            <div className="flex justify-end gap-2">
+              {main}
+              {remove}
+            </div>
+          )
         },
       },
     ]
-  }, [t, i18n.language, onRetry])
+  }, [t, i18n.language, onRetry, onDelete])
 
   return (
     <DataTable

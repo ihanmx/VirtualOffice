@@ -1,14 +1,15 @@
-import { Plus } from 'lucide-react'
+import { Pencil, Plus, Trash2 } from 'lucide-react'
 import { useCallback, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useSession } from '@/modules/auth'
 import { Button, Select } from '@/shared/components/atoms'
-import { Alert, AsyncContent, PageHeader } from '@/shared/components/molecules'
+import { Alert, AsyncContent, ConfirmDialog, PageHeader } from '@/shared/components/molecules'
 import { roomVisual } from '@/shared/utils/roomVisual'
 import { NewRoomDialog } from '../components/NewRoomDialog'
+import { OfficeNameDialog } from '../components/OfficeNameDialog'
 import { RoomCard } from '../components/RoomCard'
 import { RoomRulesDialog } from '../components/RoomRulesDialog'
-import { useOffice } from '../hooks/useOffice'
+import { useOffice, useOfficeActions } from '../hooks/useOffice'
 import type { Room } from '../types/admin.types'
 import { freeAreas, rulesFor, toRoomCard, toRoomInput } from '../utils/rooms'
 
@@ -22,6 +23,11 @@ export function RoomsPage() {
   const { organization } = useSession()
   const [chosen, setChosen] = useState<string>()
   const { offices, office, officeId, create, update, remove } = useOffice(chosen)
+  const officeActions = useOfficeActions()
+  /** Office name dialog: a new office or renaming the chosen one. */
+  const [naming, setNaming] = useState<'new' | 'rename' | null>(null)
+  const [deletingOffice, setDeletingOffice] = useState(false)
+  const officeName = offices.data?.find((item) => item.id === officeId)?.name ?? ''
   const [creating, setCreating] = useState(false)
   const [editing, setEditing] = useState<Room | null>(null)
   const onEditRules = useCallback((room: Room) => setEditing(room), [])
@@ -31,7 +37,13 @@ export function RoomsPage() {
     () => (office.data ? freeAreas(office.data.map, rooms) : []),
     [office.data, rooms],
   )
-  const failed = create.error ?? update.error ?? remove.error
+  const failed =
+    create.error ??
+    update.error ??
+    remove.error ??
+    officeActions.create.error ??
+    officeActions.rename.error ??
+    officeActions.remove.error
 
   return (
     <div className="flex flex-col gap-6">
@@ -68,6 +80,32 @@ export function RoomsPage() {
               options={(offices.data ?? []).map((item) => ({ value: item.id, label: item.name }))}
             />
           </div>
+          <div className="flex flex-wrap gap-2">
+            <Button variant="outline" size="md" className="px-4" onClick={() => setNaming('new')}>
+              <Plus aria-hidden="true" />
+              {t('admin.offices.new')}
+            </Button>
+            <Button
+              variant="outline"
+              size="md"
+              className="px-4"
+              disabled={!officeId}
+              onClick={() => setNaming('rename')}
+            >
+              <Pencil aria-hidden="true" />
+              {t('admin.offices.rename')}
+            </Button>
+            <Button
+              variant="danger"
+              size="md"
+              className="px-4"
+              disabled={!officeId || officeActions.remove.isPending}
+              onClick={() => setDeletingOffice(true)}
+            >
+              <Trash2 aria-hidden="true" />
+              {t('admin.offices.delete')}
+            </Button>
+          </div>
           <p className="min-w-60 flex-1 text-body-2 text-fg-slate">
             {t('admin.rooms.areasFree', { count: areas.length })}
           </p>
@@ -96,6 +134,35 @@ export function RoomsPage() {
           const bounds = areas.find((item) => item.id === area)?.bounds
           if (bounds) create.mutate({ name, bounds, ...toRoomInput(rulesFor(access)) })
         }}
+      />
+
+      {naming && (
+        <OfficeNameDialog
+          title={t(naming === 'new' ? 'admin.offices.new' : 'admin.offices.rename')}
+          initialName={naming === 'rename' ? officeName : ''}
+          onClose={() => setNaming(null)}
+          onSave={(name) => {
+            if (naming === 'new') {
+              officeActions.create.mutate(name, { onSuccess: (created) => setChosen(created.id) })
+            } else if (officeId) {
+              officeActions.rename.mutate({ id: officeId, name })
+            }
+            setNaming(null)
+          }}
+        />
+      )}
+
+      <ConfirmDialog
+        open={deletingOffice}
+        onOpenChange={setDeletingOffice}
+        tone="danger"
+        title={t('admin.offices.deleteDialog.title', { name: officeName })}
+        description={t('admin.offices.deleteDialog.description')}
+        confirmLabel={t('admin.offices.delete')}
+        onConfirm={() =>
+          officeId &&
+          officeActions.remove.mutate(officeId, { onSuccess: () => setChosen(undefined) })
+        }
       />
 
       {editing && (
