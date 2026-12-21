@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, type RefObject } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useResizeObserver } from 'usehooks-ts'
 import type { CalendarClosure, WeeklySession } from '@/shared/types/schedule'
+import { Spinner } from '../../atoms'
 import { cn } from '@/shared/utils/cn'
 import { SESSION_COLORS } from '@/shared/utils/sessionColors'
 import './week-calendar.css'
@@ -92,6 +93,7 @@ export function WeekCalendar({
       className={cn(
         'vo-week-calendar rounded-24 border border-line-subtle bg-surface',
         highlightToday && 'vo-week-calendar--today',
+        onSessionClick && 'vo-week-calendar--clickable',
       )}
     >
       <FullCalendar
@@ -123,7 +125,10 @@ export function WeekCalendar({
                 {info.event.end && fmt.time.format(info.event.end)}
               </span>
               {info.event.extendedProps.pending ? (
-                <span className="font-medium">{t('schedule.saving')}</span>
+                <span className="flex items-center gap-1 font-medium">
+                  <Spinner size="sm" className="size-3" />
+                  {t('schedule.saving')}
+                </span>
               ) : (
                 showGrace && (
                   <span className="opacity-80">

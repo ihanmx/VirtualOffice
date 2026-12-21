@@ -829,9 +829,10 @@
       "save": "حفظ التغييرات",
       "all": "كل الجداول",
       "none": "لا توجد جداول بعد.",
-      "endSchedule": "إنهاء",
+      "endSchedule": "حذف",
+      "deleteSchedule": "حذف الجدول",
       "endDialog": {
-        "title": "إنهاء «{{name}}»؟",
+        "title": "حذف «{{name}}»؟",
         "description": "تُحذف الجلسات التي لم تبدأ. وتبقى الجلسات السابقة وحضورها."
       },
       "exceptions": {

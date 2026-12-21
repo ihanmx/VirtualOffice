@@ -16,6 +16,8 @@ export interface NewScheduleDialogProps {
   onCreate: (values: ScheduleForm, name: string) => void
   /** Editing a schedule: its values (the member or team can't change). */
   initial?: ScheduleForm
+  /** Editing: a "Delete schedule" button that closes this dialog and calls this. */
+  onDelete?: () => void
 }
 
 const DEFAULTS: ScheduleForm = {
@@ -33,6 +35,7 @@ export function NewScheduleDialog({
   onOpenChange,
   onCreate,
   initial,
+  onDelete,
 }: NewScheduleDialogProps) {
   const { t, i18n } = useTranslation()
   const { organization } = useSession()
@@ -80,6 +83,19 @@ export function NewScheduleDialog({
       description={t('admin.schedules.dialogDescription')}
       footer={
         <>
+          {onDelete && (
+            <Button
+              variant="danger"
+              size="md"
+              className="me-auto px-4"
+              onClick={() => {
+                close()
+                onDelete()
+              }}
+            >
+              {t('admin.schedules.deleteSchedule')}
+            </Button>
+          )}
           <Button variant="neutral" size="md" className="border-line-strong px-4" onClick={close}>
             {t('common.cancel')}
           </Button>

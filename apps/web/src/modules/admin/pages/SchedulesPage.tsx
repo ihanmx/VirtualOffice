@@ -84,7 +84,11 @@ export function SchedulesPage() {
 
       {failed && <Alert tone="error">{failed.message}</Alert>}
 
-      <WeekCalendar sessions={visible} closures={[]} />
+      <WeekCalendar
+        sessions={visible}
+        closures={[]}
+        onSessionClick={(id) => setEditing(schedules.find((s) => s.id === id) ?? null)}
+      />
 
       <div className="grid items-start gap-6 lg:grid-cols-2">
         <Panel title={<span className="text-body-1">{t('admin.schedules.all')}</span>}>
@@ -231,6 +235,7 @@ export function SchedulesPage() {
           initial={toScheduleForm(editing)}
           onOpenChange={(open) => !open && setEditing(null)}
           onCreate={(values) => update.mutate({ id: editing.id, values })}
+          onDelete={() => setEnding(editing)}
         />
       )}
       {addingException && (
