@@ -29,4 +29,13 @@ export const worldApi = {
       { schema: worldTokenSchema },
     )
   },
+
+  /** Guests (once admitted): a token for the office of their link. */
+  guestToken(workspaceId: string): Promise<z.infer<typeof worldTokenSchema>> {
+    return ApiClient.post(
+      '/guest/world-token',
+      { workspace_id: workspaceId },
+      { schema: worldTokenSchema },
+    )
+  },
 }

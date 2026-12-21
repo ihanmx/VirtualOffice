@@ -7,6 +7,7 @@ import {
   RequireAuth,
   RequireRole,
 } from '@/modules/auth'
+import { guestRoutes } from '@/modules/guest'
 import { mentorRoutes } from '@/modules/mentor'
 import { studentRoutes } from '@/modules/student'
 import { systemRoutes } from '@/modules/system'
@@ -19,6 +20,8 @@ import { websiteRoutes } from '@/modules/website'
  */
 export const router = createBrowserRouter([
   ...websiteRoutes,
+  // Links work signed in or not (invitations, private rooms, guests).
+  ...guestRoutes,
   { element: <RedirectIfAuthenticated />, children: authRoutes },
   {
     element: <RequireAuth />,

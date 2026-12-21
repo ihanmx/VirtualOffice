@@ -18,4 +18,13 @@ export const mediaApi = {
       { schema: mediaTokenSchema },
     )
   },
+
+  /** Guests: a token limited to what their link allows (the server picks the room). */
+  guestToken(workspaceId: string): Promise<z.infer<typeof mediaTokenSchema>> {
+    return ApiClient.post(
+      '/guest/media-token',
+      { workspace_id: workspaceId },
+      { schema: mediaTokenSchema },
+    )
+  },
 }

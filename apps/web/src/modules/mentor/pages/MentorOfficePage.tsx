@@ -2,6 +2,7 @@ import { useNavigate } from 'react-router'
 import { paths } from '@/app/router/paths'
 import { officeMock } from '@/mocks/office.mock'
 import { TrackerStatusBadge, useAttendanceTracker } from '@/modules/attendance'
+import { GuestLobby } from '@/modules/guest'
 import { MediaStatusBadge, useOfficeCall } from '@/modules/media'
 import { RecordingNotice, useOfficeRecording } from '@/modules/recordings'
 import { useLiveOffice, WorldStatusBadge } from '@/modules/world'
@@ -33,6 +34,7 @@ export function MentorOfficePage() {
           <TrackerStatusBadge status={tracker} />
         </>
       }
+      aside={<GuestLobby />}
       onLeave={() => void navigate(paths.mentor.home)}
     />
   )

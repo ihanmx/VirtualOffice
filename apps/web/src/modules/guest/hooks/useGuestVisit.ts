@@ -1,0 +1,49 @@
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useNavigate } from 'react-router'
+import { paths } from '@/app/router/paths'
+import { guestApi, guestKeys } from '../api/guest.api'
+
+/** While waiting for a host, check this often. */
+const WAITING_REFRESH_MS = 3_000
+const ADMITTED_REFRESH_MS = 30_000
+
+/** A guest's visit: waiting for a host, admitted (the office), or refused/ended. */
+export function useGuestVisit() {
+  const navigate = useNavigate()
+  const queryClient = useQueryClient()
+  const visit = useQuery({
+    queryKey: guestKeys.visit,
+    queryFn: guestApi.visit,
+    retry: false,
+    refetchInterval: (query) =>
+      query.state.data?.status === 'waiting'
+        ? WAITING_REFRESH_MS
+        : query.state.data?.status === 'admitted'
+          ? ADMITTED_REFRESH_MS
+          : false,
+  })
+  const leave = useMutation({
+    mutationFn: guestApi.leave,
+    onSettled: () => {
+      queryClient.removeQueries({ queryKey: guestKeys.visit })
+      void navigate(paths.home, { replace: true })
+    },
+  })
+  return { visit, leave }
+}
+
+/** Hosts: guests waiting to be let in, checked every few seconds. */
+export function useWaitingGuests(organizationId: string | undefined) {
+  const queryClient = useQueryClient()
+  const waiting = useQuery({
+    queryKey: guestKeys.waiting(organizationId),
+    queryFn: guestApi.waiting,
+    enabled: !!organizationId,
+    refetchInterval: 5_000,
+  })
+  const onSettled = () =>
+    void queryClient.invalidateQueries({ queryKey: guestKeys.waiting(organizationId) })
+  const admit = useMutation({ mutationFn: guestApi.admit, onSettled })
+  const deny = useMutation({ mutationFn: guestApi.deny, onSettled })
+  return { waiting, admit, deny }
+}

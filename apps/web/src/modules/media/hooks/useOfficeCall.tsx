@@ -35,16 +35,22 @@ export function useOfficeCall(
   workspaceId: string | null,
   /** Meeting room id; "" = the open area (proximity voice). A new room is a new LiveKit room. */
   roomId: string,
+  /** A guest (no account): their display name; tokens come from the guest endpoints. */
+  guest?: { name: string },
 ) {
   const { user } = useSession()
   const [session, setSession] = useState<MediaSession | null>(null)
+  const isGuest = !!guest
 
   // livekit-client is loaded only when the office opens (its own chunk, not the main bundle).
   useEffect(() => {
     if (!workspaceId) return
     let active = true
     let current: MediaSession | null = null
-    void Promise.all([import('../utils/MediaSession'), mediaApi.token(workspaceId, roomId || null)])
+    const token = isGuest
+      ? mediaApi.guestToken(workspaceId)
+      : mediaApi.token(workspaceId, roomId || null)
+    void Promise.all([import('../utils/MediaSession'), token])
       .then(([{ MediaSession: Session }, { token, url }]) => {
         if (!active) return
         current = new Session()
@@ -57,7 +63,7 @@ export function useOfficeCall(
       current?.disconnect()
       setSession(null)
     }
-  }, [workspaceId, roomId])
+  }, [workspaceId, roomId, isGuest])
 
   const ids = audience.map((person) => person.userId).join(',')
   useEffect(() => {
@@ -72,7 +78,7 @@ export function useOfficeCall(
   const call: CallParticipant[] = [
     {
       id: 'you',
-      name: user?.name ?? '',
+      name: guest?.name ?? user?.name ?? '',
       isYou: true,
       gradient: GRADIENTS[0]!,
       muted: !media.mic,

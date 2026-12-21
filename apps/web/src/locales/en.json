@@ -1595,5 +1595,54 @@
       "offline": "Office world offline — retrying",
       "replaced": "Office open in another tab"
     }
+  },
+  "link": {
+    "loading": "Opening the link…",
+    "invalidTitle": "This link doesn’t work",
+    "invalid": "It may have expired, been used up, or been revoked. Ask whoever sent it for a new one.",
+    "home": "Go to the home page",
+    "signIn": "Sign in to continue",
+    "title": {
+      "guest": "Join {{organization}} as a guest",
+      "invite": "Join {{organization}}",
+      "private": "Open a room at {{organization}}",
+      "passwordless": "Sign in to {{organization}}"
+    },
+    "subtitle": {
+      "guest": "You’ll go to {{room}}. Enter the name others will see.",
+      "invite": "You’re invited as {{role}}.",
+      "private": "This link opens {{room}} for members of the organization.",
+      "passwordless": "This one-time link signs you in without a password."
+    },
+    "guest": {
+      "name": "Your name",
+      "enter": "Enter"
+    },
+    "invite": {
+      "sendCode": "Text me a code",
+      "haveAccount": "Already have an account on this phone number?",
+      "codeSent": "Enter the 6-digit code we texted you and choose a password.",
+      "password": "New password",
+      "passwordHint": "At least 8 characters",
+      "join": "Join"
+    },
+    "private": {
+      "open": "Open the room"
+    },
+    "passwordless": {
+      "signIn": "Sign in"
+    }
+  },
+  "guests": {
+    "waitingTitle_one": "{{count}} guest waiting",
+    "waitingTitle_other": "{{count}} guests waiting",
+    "admit": "Let in",
+    "deny": "Refuse",
+    "waiting": "Waiting for a host",
+    "waitingBody": "A host at {{organization}} will let you into {{room}} soon. Keep this page open.",
+    "leave": "Leave",
+    "endedTitle": "Your visit has ended",
+    "denied": "A host didn’t let you in this time.",
+    "ended": "This guest visit is over or has expired."
   }
 }

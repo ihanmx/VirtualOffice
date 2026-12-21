@@ -28,10 +28,16 @@ const noSubscription = () => () => {}
  * While the world server can't be reached, `scene` is undefined (the page keeps the picture) and
  * `base` data is shown.
  */
-export function useLiveOffice(base: OfficeSnapshot) {
-  const { organization, role } = useSession()
+export function useLiveOffice(
+  base: OfficeSnapshot,
+  /** A guest (no account): the office of their link, entered with guest tokens. */
+  guest?: { workspaceId: string; organizationName: string },
+) {
+  const session = useSession()
+  const organizationName = guest ? guest.organizationName : session.organization?.name
+  const role = guest ? 'guest' : session.role
   const handle = useRef<OfficeWorldHandle>(null)
-  const organizationId = organization?.id
+  const organizationId = guest ? undefined : session.organization?.id
 
   // The organization's first office (workspace); the backend allows several.
   const workspaces = useQuery({
@@ -40,8 +46,8 @@ export function useLiveOffice(base: OfficeSnapshot) {
     enabled: !!organizationId,
     staleTime: 5 * 60_000,
   })
-  const workspace = workspaces.data?.[0]
-  const workspaceId = workspace?.id
+  const workspaceId = guest?.workspaceId ?? workspaces.data?.[0]?.id
+  const isGuest = !!guest
 
   const client = useMemo(
     () =>
@@ -50,12 +56,12 @@ export function useLiveOffice(base: OfficeSnapshot) {
             workspaceId,
             role,
             getConnection: () =>
-              worldApi
-                .token(workspaceId)
-                .then(({ token, url }) => ({ token, url: env.worldWsUrl ?? url })),
+              (isGuest ? worldApi.guestToken(workspaceId) : worldApi.token(workspaceId)).then(
+                ({ token, url }) => ({ token, url: env.worldWsUrl ?? url }),
+              ),
           })
         : null,
-    [workspaceId, role],
+    [workspaceId, role, isGuest],
   )
 
   useEffect(() => {
@@ -71,7 +77,7 @@ export function useLiveOffice(base: OfficeSnapshot) {
   const map = snapshot.status === 'connected' ? snapshot.map : null
 
   const office = useMemo((): OfficeSnapshot => {
-    const name = organization?.name ?? base.name
+    const name = organizationName ?? base.name
     if (!map) return { ...base, name }
     const roomName = (id: string) => map.rooms.find((room) => room.id === id)?.name
     return {
@@ -85,7 +91,7 @@ export function useLiveOffice(base: OfficeSnapshot) {
       })),
       rooms: map.rooms.map((room) => room.name),
     }
-  }, [base, map, organization, snapshot.players, snapshot.selfRoom])
+  }, [base, map, organizationName, snapshot.players, snapshot.selfRoom])
 
   /** People in your call now (same meeting room, or nearby in open space). */
   const audience = useMemo(() => {

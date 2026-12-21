@@ -43,7 +43,7 @@ export interface VirtualOfficeViewProps {
   office: OfficeSnapshot
   /** "Leave" in the call toolbar. */
   onLeave: () => void
-  /** "Invite" → create access link. */
+  /** "Invite" → create access link (admins; hidden without it). */
   onCreateLink?: (link: AccessLinkValues) => void
   /** Shown first in the header, e.g. the attendance tracker status. */
   status?: ReactNode
@@ -53,6 +53,8 @@ export interface VirtualOfficeViewProps {
   onResetView?: () => void
   /** Live call state and actions (media session); without it the toolbar is local only. */
   callControls?: Omit<CallControlsProps, 'onLeave'>
+  /** Below the office: e.g. guests waiting to be let in, the room chat. */
+  aside?: ReactNode
 }
 
 /**
@@ -69,6 +71,7 @@ export function VirtualOfficeView({
   scene,
   onResetView,
   callControls,
+  aside,
 }: VirtualOfficeViewProps) {
   const { t } = useTranslation()
   const [inviteOpen, setInviteOpen] = useState(false)
@@ -91,10 +94,12 @@ export function VirtualOfficeView({
               <RotateCcw aria-hidden="true" />
               {t('office.resetView')}
             </Button>
-            <Button className="px-4" onClick={() => setInviteOpen(true)}>
-              <UserPlus aria-hidden="true" />
-              {t('office.invite')}
-            </Button>
+            {onCreateLink && (
+              <Button className="px-4" onClick={() => setInviteOpen(true)}>
+                <UserPlus aria-hidden="true" />
+                {t('office.invite')}
+              </Button>
+            )}
           </>
         }
       />
@@ -120,6 +125,8 @@ export function VirtualOfficeView({
           {t('office.hint')}
         </p>
       </OfficeStage>
+
+      {aside}
 
       <CreateAccessLinkDialog
         open={inviteOpen}
