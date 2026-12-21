@@ -1209,7 +1209,8 @@
     "conversations": "المحادثات",
     "messages": "الرسائل",
     "placeholder": "اكتب رسالة",
-    "send": "إرسال"
+    "send": "إرسال",
+    "sending": "جارٍ الإرسال…"
   },
   "attendance": {
     "status": {

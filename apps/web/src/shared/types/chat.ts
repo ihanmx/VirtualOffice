@@ -16,4 +16,6 @@ export interface ChatMessage {
   body: string
   /** Sent by the signed-in user (right-aligned, blue bubble). */
   mine?: boolean
+  /** Sent but not yet confirmed by the server. */
+  pending?: boolean
 }
