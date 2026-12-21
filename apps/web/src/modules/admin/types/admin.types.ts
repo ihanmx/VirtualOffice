@@ -163,6 +163,16 @@ export interface AccessLink {
   /** Participant cap; absent = no cap. */
   cap?: number
   status: AccessLinkStatus
+  /** Being created: shown faded with "Creating…" until the server answers. */
+  pending?: boolean
+  /** Being revoked: faded with "Revoking…". */
+  revoking?: boolean
+  /** Being replaced by a new link: faded with "Creating new link…". */
+  replacing?: boolean
+  /** A private or guest link that "Get new link" can replace (same settings, new address). */
+  replaceable?: boolean
+  /** The full address, only for links created in this browser session (shown once by the server). */
+  address?: string
 }
 
 /** Backend action, e.g. "schedule.deleted" (texts: admin.audit.actions, else a generic one). */
