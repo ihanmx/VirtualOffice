@@ -1,4 +1,4 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useMutation, useMutationState, useQuery, useQueryClient } from '@tanstack/react-query'
 import { endOfDay, format } from 'date-fns'
 import { useMemo } from 'react'
 import { useToday } from '@/shared/hooks/useToday'
@@ -10,6 +10,8 @@ import { useOffice } from './useOffice'
 
 /** How long a passwordless sign-in link lives (SRS §4.3: short-lived). */
 const PASSWORDLESS_MINUTES = 15
+
+const CREATE_KEY = ['access-links', 'create'] as const
 
 const toAccessLink = (dto: AccessLinkDto): AccessLink => ({
   id: dto.id,
@@ -33,6 +35,7 @@ export function useAccessLinks() {
   const onSuccess = () => void queryClient.invalidateQueries({ queryKey: accessLinksKeys.all })
 
   const create = useMutation({
+    mutationKey: CREATE_KEY,
     mutationFn: (values: AccessLinkValues) => {
       if (values.type === 'invitation') {
         return accessLinksApi.create({
@@ -66,9 +69,34 @@ export function useAccessLinks() {
         }),
       })
     },
-    onSuccess,
+    // Returned, so the "Creating…" row stays until the refreshed list shows the new link.
+    onSettled: () => queryClient.invalidateQueries({ queryKey: accessLinksKeys.all }),
   })
   const revoke = useMutation({ mutationFn: accessLinksApi.revoke, onSuccess })
+
+  /** Links being created, shown at the top of the table until the server answers. */
+  const creating = useMutationState({
+    filters: { mutationKey: CREATE_KEY, status: 'pending' },
+    select: (mutation) => mutation.state.variables as AccessLinkValues,
+  })
+  const pendingRows = useMemo<AccessLink[]>(
+    () =>
+      creating.map((values, i) => ({
+        id: `pending-${i}`,
+        url: values.name || '—',
+        type: values.type,
+        destination: values.type === 'private' || values.type === 'guest' ? values.room : '—',
+        expiresAt:
+          values.type === 'private' || values.type === 'guest'
+            ? format(values.expires, 'yyyy-MM-dd')
+            : undefined,
+        uses: 0,
+        cap: values.type === 'guest' ? values.participantCap : undefined,
+        status: 'active',
+        pending: true,
+      })),
+    [creating],
+  )
 
   const stats = useMemo(() => {
     const rows = query.data ?? []
@@ -83,7 +111,10 @@ export function useAccessLinks() {
   }, [query.data, month])
 
   return {
-    links: useMemo(() => (query.data ?? []).map(toAccessLink), [query.data]),
+    links: useMemo(
+      () => [...pendingRows, ...(query.data ?? []).map(toAccessLink)],
+      [pendingRows, query.data],
+    ),
     query,
     stats,
     rooms: useMemo(() => (rooms ?? []).map((room) => room.name), [rooms]),

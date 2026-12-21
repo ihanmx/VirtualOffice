@@ -1,6 +1,7 @@
-import { Plus } from 'lucide-react'
+import { Check, Copy, Plus } from 'lucide-react'
 import { useCallback, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useCopyToClipboard } from 'usehooks-ts'
 import { Button } from '@/shared/components/atoms'
 import {
   Alert,
@@ -31,7 +32,14 @@ export function AccessLinksPage() {
   const [creating, setCreating] = useState(false)
   const [revoking, setRevoking] = useState<AccessLink | null>(null)
   /** The new link: the server shows its address only once (never for passwordless links). */
-  const [created, setCreated] = useState<{ url: string | null } | null>(null)
+  const [created, setCreated] = useState<{ url: string | null; copied: boolean } | null>(null)
+  const [, copy] = useCopyToClipboard()
+
+  /** New link: copy it straight away (browsers may refuse; then the Copy button is there). */
+  const onCreated = async ({ url }: { url: string | null }) => {
+    setCreated({ url, copied: false })
+    if (url) setCreated({ url, copied: await copy(url) })
+  }
 
   const onRevoke = useCallback((link: AccessLink) => setRevoking(link), [])
   const failed = create.error ?? revoke.error
@@ -63,14 +71,48 @@ export function AccessLinksPage() {
 
       {created && (
         <Alert tone="success">
-          {created.url ? (
-            <>
-              {t('admin.accessLinks.created')}{' '}
-              <span className="break-all select-all">{created.url}</span>
-            </>
-          ) : (
-            t('admin.accessLinks.createdNoUrl')
-          )}
+          <div className="flex flex-col gap-2">
+            {created.url ? (
+              <>
+                <span>
+                  {t(
+                    created.copied
+                      ? 'admin.accessLinks.createdCopied'
+                      : 'admin.accessLinks.created',
+                  )}
+                </span>
+                <span dir="ltr" className="font-medium break-all select-all">
+                  {created.url}
+                </span>
+              </>
+            ) : (
+              <span>{t('admin.accessLinks.createdNoUrl')}</span>
+            )}
+            <span className="flex flex-wrap gap-2">
+              {created.url && (
+                <Button
+                  size="sm"
+                  className="px-3"
+                  onClick={() =>
+                    void copy(created.url ?? '').then((copied) =>
+                      setCreated({ ...created, copied }),
+                    )
+                  }
+                >
+                  {created.copied ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}
+                  {t(created.copied ? 'admin.accessLinks.copied' : 'admin.accessLinks.copy')}
+                </Button>
+              )}
+              <Button
+                variant="neutral"
+                size="sm"
+                className="border-line-strong px-3"
+                onClick={() => setCreated(null)}
+              >
+                {t('admin.accessLinks.dismiss')}
+              </Button>
+            </span>
+          </div>
         </Alert>
       )}
       {failed && <Alert tone="error">{failed.message}</Alert>}
@@ -95,7 +137,10 @@ export function AccessLinksPage() {
         rooms={rooms}
         types={ACCESS_LINK_TYPES}
         members={members}
-        onCreate={(values) => create.mutate(values, { onSuccess: ({ meta }) => setCreated(meta) })}
+        onCreate={(values) => {
+          setCreated(null)
+          create.mutate(values, { onSuccess: ({ meta }) => void onCreated(meta) })
+        }}
       />
       <ConfirmDialog
         open={revoking !== null}

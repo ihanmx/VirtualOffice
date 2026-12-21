@@ -163,6 +163,8 @@ export interface AccessLink {
   /** Participant cap; absent = no cap. */
   cap?: number
   status: AccessLinkStatus
+  /** Being created: shown faded with "Creating…" until the server answers. */
+  pending?: boolean
 }
 
 /** Backend action, e.g. "schedule.deleted" (texts: admin.audit.actions, else a generic one). */

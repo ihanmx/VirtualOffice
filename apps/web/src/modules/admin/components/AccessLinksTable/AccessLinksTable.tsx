@@ -2,7 +2,7 @@ import type { ColumnDef } from '@tanstack/react-table'
 import { parseISO } from 'date-fns'
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Button } from '@/shared/components/atoms'
+import { Button, Spinner } from '@/shared/components/atoms'
 import { StatusBadge, type StatusTone } from '@/shared/components/molecules'
 import { DataTable } from '@/shared/components/organisms'
 import type { AccessLink, AccessLinkStatus } from '../../types/admin.types'
@@ -64,17 +64,24 @@ export function AccessLinksTable({ links, onRevoke }: AccessLinksTableProps) {
       {
         id: 'status',
         header: t('attendance.columns.status'),
-        cell: ({ row }) => (
-          <StatusBadge tone={STATUS_TONES[row.original.status]}>
-            {t(`admin.accessLinks.status.${row.original.status}`)}
-          </StatusBadge>
-        ),
+        cell: ({ row }) =>
+          row.original.pending ? (
+            <span className="inline-flex items-center gap-1.5 text-body-3 text-fg-slate">
+              <Spinner size="sm" className="size-4" />
+              {t('admin.accessLinks.creating')}
+            </span>
+          ) : (
+            <StatusBadge tone={STATUS_TONES[row.original.status]}>
+              {t(`admin.accessLinks.status.${row.original.status}`)}
+            </StatusBadge>
+          ),
       },
       {
         id: 'actions',
         header: () => <span className="sr-only">{t('admin.accessLinks.revoke')}</span>,
         cell: ({ row }) =>
-          row.original.status === 'active' && (
+          row.original.status === 'active' &&
+          !row.original.pending && (
             <Button
               variant="neutral"
               size="md"
@@ -95,6 +102,7 @@ export function AccessLinksTable({ links, onRevoke }: AccessLinksTableProps) {
       data={links}
       columns={columns}
       getRowId={(link) => link.id}
+      rowClassName={(link) => (link.pending ? 'animate-pulse opacity-60' : undefined)}
       empty={t('admin.accessLinks.empty')}
     />
   )
