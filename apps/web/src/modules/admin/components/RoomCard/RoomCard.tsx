@@ -14,12 +14,14 @@ export interface RoomCardProps {
   /** Header image (see roomVisual). */
   visual: string
   onEditRules: (room: Room) => void
+  /** The office the room is in: "Go to" opens that office. */
+  officeId?: string
   /** Waiting for the server: drawn see-through and pulsing, with what is happening. */
   pending?: 'creating' | 'saving' | 'deleting'
 }
 
 /** Room tile: colour header, access badge, who is inside, go / access rules. */
-export function RoomCard({ room, visual, onEditRules, pending }: RoomCardProps) {
+export function RoomCard({ room, visual, onEditRules, pending, officeId }: RoomCardProps) {
   const { t } = useTranslation()
   const inside = t('admin.rooms.inside', { count: room.inside.length })
 
@@ -52,7 +54,11 @@ export function RoomCard({ room, visual, onEditRules, pending }: RoomCardProps) 
         </div>
         <div className="mt-4 flex flex-wrap gap-2">
           <Link
-            to={paths.admin.office}
+            to={
+              officeId
+                ? `${paths.admin.office}?office=${encodeURIComponent(officeId)}`
+                : paths.admin.office
+            }
             className={cn(buttonVariants({ variant: 'neutral', size: 'md' }), actionClass)}
             tabIndex={pending ? -1 : undefined}
           >

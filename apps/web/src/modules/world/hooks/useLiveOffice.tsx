@@ -1,5 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { useEffect, useMemo, useRef, useSyncExternalStore } from 'react'
+import { useSearchParams } from 'react-router'
 import { env } from '@/config/env'
 import { useSession } from '@/modules/auth'
 import type { OfficeSnapshot } from '@/shared/types/office'
@@ -39,14 +40,26 @@ export function useLiveOffice(
   const handle = useRef<OfficeWorldHandle>(null)
   const organizationId = guest ? undefined : session.organization?.id
 
-  // The organization's first office (workspace); the backend allows several.
+  // The organization's offices (workspaces): the one in `?office=`, else the first. Switching
+  // changes the address, so a refresh or a shared link opens the same office.
   const workspaces = useQuery({
     queryKey: ['workspaces', organizationId],
     queryFn: () => worldApi.workspaces(),
     enabled: !!organizationId,
     staleTime: 5 * 60_000,
   })
-  const workspaceId = guest?.workspaceId ?? workspaces.data?.[0]?.id
+  const [searchParams, setSearchParams] = useSearchParams()
+  const chosen = searchParams.get('office')
+  const list = workspaces.data ?? []
+  const workspaceId = guest?.workspaceId ?? (list.find((item) => item.id === chosen) ?? list[0])?.id
+  const chooseOffice = (id: string) =>
+    setSearchParams(
+      (params) => {
+        params.set('office', id)
+        return params
+      },
+      { replace: true },
+    )
   const isGuest = !!guest
 
   const client = useMemo(
@@ -118,6 +131,14 @@ export function useLiveOffice(
       map && client ? (
         <LazyOfficeWorld ref={handle} client={client} snapshot={snapshot} />
       ) : undefined,
+    /** Members: pick which office to be in (only shown with more than one). */
+    officePicker: guest
+      ? undefined
+      : {
+          offices: list.map((item) => ({ id: item.id, name: item.name })),
+          value: workspaceId ?? '',
+          onChange: chooseOffice,
+        },
     resetView: () => handle.current?.resetView(),
     zoomBy: (factor: number) => handle.current?.zoomBy(factor),
   }

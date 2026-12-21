@@ -33,6 +33,7 @@ export function VirtualOfficePage() {
       scene={world.scene}
       onResetView={world.resetView}
       onZoom={world.zoomBy}
+      officePicker={world.officePicker}
       onCreateLink={(values) =>
         create.mutate(values, { onSuccess: ({ meta }) => setCreatedUrl(meta.url) })
       }
