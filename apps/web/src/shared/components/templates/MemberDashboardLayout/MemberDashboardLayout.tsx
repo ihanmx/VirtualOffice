@@ -1,15 +1,15 @@
-import { LogIn } from 'lucide-react'
+import { LogIn, Settings } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link } from 'react-router'
+import { Link, useNavigate } from 'react-router'
 import type { NavGroup } from '@/shared/types/navigation'
 import { buttonVariants } from '../../atoms'
 import {
+  AccountMenu,
   DriveStatusCard,
   OrgSwitcher,
   SidebarAccount,
   ThemeToggle,
-  UserChip,
   type OrgOption,
 } from '../../molecules'
 import { DashboardLayout } from '../DashboardLayout'
@@ -30,6 +30,8 @@ export interface MemberDashboardLayoutProps {
   driveFolder?: string
   /** Where "Enter office" goes. */
   officePath: string
+  /** Your Preferences page (account menu). */
+  preferencesPath: string
   /** The notifications bell (module component). */
   notifications: ReactNode
   /** Top bar status before "Enter office", e.g. a TopbarPill. */
@@ -42,10 +44,12 @@ export function MemberDashboardLayout({
   account,
   driveFolder,
   officePath,
+  preferencesPath,
   notifications,
   status,
 }: MemberDashboardLayoutProps) {
   const { t } = useTranslation()
+  const navigate = useNavigate()
   const { user } = account
 
   return (
@@ -56,6 +60,13 @@ export function MemberDashboardLayout({
           organizations={account.organizations}
           activeId={account.activeOrganizationId}
           onSwitch={account.onSwitchOrganization}
+          actions={[
+            {
+              label: t('dashboard.enterOffice'),
+              icon: LogIn,
+              onSelect: () => void navigate(officePath),
+            },
+          ]}
         />
       }
       sidebarFooter={
@@ -79,7 +90,18 @@ export function MemberDashboardLayout({
           </Link>
           <ThemeToggle />
           {notifications}
-          <UserChip name={user.name} caption={user.role} className="hidden md:flex" />
+          <AccountMenu
+            name={user.name}
+            caption={user.role}
+            onSignOut={account.onSignOut}
+            actions={[
+              {
+                label: t('dashboard.nav.preferences'),
+                icon: Settings,
+                onSelect: () => void navigate(preferencesPath),
+              },
+            ]}
+          />
         </>
       }
     />

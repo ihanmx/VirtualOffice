@@ -28,12 +28,23 @@ export function MembersPage() {
   const { changeRole, revokeSessions, invite } = useMemberActions()
   const [filter, setFilter] = useState<MemberFilter>('all')
   const [team, setTeam] = useState<TeamFilter>('all')
-  const [inviteOpen, setInviteOpen] = useState(false)
   const [revoking, setRevoking] = useState<Member | null>(null)
   const [error, setError] = useState<string | null>(null)
-  // `?search=` comes from the top-bar search (a picked person).
+  // `?search=` comes from the top-bar search (a picked person); `?invite=1` from the organization
+  // menu (Invite members) opens the invite dialog. Each changes only its own parameter.
   const [searchParams, setSearchParams] = useSearchParams()
   const search = searchParams.get('search')?.trim().toLowerCase() ?? ''
+  const setParam = (name: string, value: string | null) =>
+    setSearchParams(
+      (params) => {
+        if (value === null) params.delete(name)
+        else params.set(name, value)
+        return params
+      },
+      { replace: true },
+    )
+  const inviteOpen = searchParams.has('invite')
+  const setInviteOpen = (open: boolean) => setParam('invite', open ? '1' : null)
 
   const visible = useMemo(
     () =>
@@ -99,7 +110,7 @@ export function MembersPage() {
             {t('admin.members.searchResults', { search: searchParams.get('search') })}
             <button
               type="button"
-              onClick={() => setSearchParams({}, { replace: true })}
+              onClick={() => setParam('search', null)}
               className={cn(buttonVariants({ variant: 'link' }), 'text-body-3')}
             >
               {t('admin.members.clearSearch')}

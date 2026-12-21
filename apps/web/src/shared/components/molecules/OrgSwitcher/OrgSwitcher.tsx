@@ -3,6 +3,12 @@ import { DropdownMenu } from 'radix-ui'
 import { useTranslation } from 'react-i18next'
 import { Avatar } from '@/shared/components/atoms'
 import { cn } from '@/shared/utils/cn'
+import {
+  menuContentClass,
+  menuItemClass,
+  menuSeparatorClass,
+  type MenuAction,
+} from '../AccountMenu'
 
 export interface OrgOption {
   id: string
@@ -16,6 +22,8 @@ export interface OrgSwitcherProps {
   organizations: OrgOption[]
   activeId: string
   onSwitch: (organizationId: string) => void
+  /** Rows under the organizations, e.g. Organization settings, Members. */
+  actions?: MenuAction[]
 }
 
 function OrgSummary({ org }: { org: OrgOption }) {
@@ -34,13 +42,17 @@ function OrgSummary({ org }: { org: OrgOption }) {
 
 const box = 'flex w-full items-center gap-2.5 rounded-12 border border-line-strong p-2.5 text-start'
 
-/** Active organization; opens a menu to switch when you belong to more than one. */
-export function OrgSwitcher({ organizations, activeId, onSwitch }: OrgSwitcherProps) {
+/**
+ * Active organization; opens a menu to switch organization (when you belong to more than one)
+ * and with the organization's actions.
+ */
+export function OrgSwitcher({ organizations, activeId, onSwitch, actions = [] }: OrgSwitcherProps) {
   const { t } = useTranslation()
   const active = organizations.find((org) => org.id === activeId) ?? organizations[0]
   if (!active) return null
+  const canSwitch = organizations.length > 1
 
-  if (organizations.length < 2) {
+  if (!canSwitch && actions.length === 0) {
     return (
       <div className={box}>
         <OrgSummary org={active} />
@@ -51,7 +63,7 @@ export function OrgSwitcher({ organizations, activeId, onSwitch }: OrgSwitcherPr
   return (
     <DropdownMenu.Root>
       <DropdownMenu.Trigger
-        aria-label={t('dashboard.switchOrganization')}
+        aria-label={t(canSwitch ? 'dashboard.switchOrganization' : 'dashboard.organizationMenu')}
         className={cn(box, 'cursor-pointer transition-colors hover:bg-background')}
       >
         <OrgSummary org={active} />
@@ -61,25 +73,36 @@ export function OrgSwitcher({ organizations, activeId, onSwitch }: OrgSwitcherPr
         <DropdownMenu.Content
           align="start"
           sideOffset={6}
-          className="z-50 w-(--radix-dropdown-menu-trigger-width) rounded-12 border border-line-strong bg-surface p-1 shadow-lg"
+          className={cn(menuContentClass, 'w-(--radix-dropdown-menu-trigger-width)')}
         >
-          <DropdownMenu.Label className="px-2.5 py-1.5 text-body-4 text-fg-slate">
-            {t('dashboard.organizations')}
-          </DropdownMenu.Label>
-          <DropdownMenu.RadioGroup value={active.id} onValueChange={onSwitch}>
-            {organizations.map((org) => (
-              <DropdownMenu.RadioItem
-                key={org.id}
-                value={org.id}
-                className="flex cursor-pointer items-center gap-2.5 rounded-8 p-2 outline-none data-highlighted:bg-background"
-              >
-                <OrgSummary org={org} />
-                <DropdownMenu.ItemIndicator>
-                  <Check aria-hidden="true" className="size-4 text-fg-primary" />
-                </DropdownMenu.ItemIndicator>
-              </DropdownMenu.RadioItem>
-            ))}
-          </DropdownMenu.RadioGroup>
+          {canSwitch && (
+            <>
+              <DropdownMenu.Label className="px-2.5 py-1.5 text-body-4 text-fg-slate">
+                {t('dashboard.organizations')}
+              </DropdownMenu.Label>
+              <DropdownMenu.RadioGroup value={active.id} onValueChange={onSwitch}>
+                {organizations.map((org) => (
+                  <DropdownMenu.RadioItem
+                    key={org.id}
+                    value={org.id}
+                    className="flex cursor-pointer items-center gap-2.5 rounded-8 p-2 outline-none data-highlighted:bg-background"
+                  >
+                    <OrgSummary org={org} />
+                    <DropdownMenu.ItemIndicator>
+                      <Check aria-hidden="true" className="size-4 text-fg-primary" />
+                    </DropdownMenu.ItemIndicator>
+                  </DropdownMenu.RadioItem>
+                ))}
+              </DropdownMenu.RadioGroup>
+              {actions.length > 0 && <DropdownMenu.Separator className={menuSeparatorClass} />}
+            </>
+          )}
+          {actions.map(({ label, icon: Icon, onSelect }) => (
+            <DropdownMenu.Item key={label} className={menuItemClass} onSelect={onSelect}>
+              <Icon aria-hidden="true" />
+              {label}
+            </DropdownMenu.Item>
+          ))}
         </DropdownMenu.Content>
       </DropdownMenu.Portal>
     </DropdownMenu.Root>

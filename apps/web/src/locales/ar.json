@@ -698,6 +698,8 @@
     "search": "ابحث عن الصفحات والأشخاص…",
     "enterOffice": "ادخل المكتب",
     "switchOrganization": "تبديل المؤسسة",
+    "organizationMenu": "قائمة المؤسسة",
+    "accountMenu": "قائمة الحساب",
     "drive": {
       "connected": "Google Drive متصل",
       "body": "تُرفع التسجيلات تلقائيًا إلى {{folder}}."
@@ -717,6 +719,9 @@
     "organizations": "مؤسساتك"
   },
   "admin": {
+    "orgMenu": {
+      "settings": "إعدادات المؤسسة"
+    },
     "nav": {
       "attendanceToday": "حضور اليوم",
       "schedules": "الجداول",

@@ -1,6 +1,6 @@
-import { LogIn } from 'lucide-react'
+import { LogIn, Settings, Tag, UserPlus, Users } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { Link } from 'react-router'
+import { Link, useNavigate } from 'react-router'
 import { paths } from '@/app/router/paths'
 import { useCorrectionRequests } from '@/modules/attendance'
 import { useDashboardAccount } from '@/modules/auth'
@@ -9,11 +9,11 @@ import { NotificationsBell } from '@/modules/notifications'
 import { useDriveFolder } from '@/modules/recordings'
 import { buttonVariants } from '@/shared/components/atoms'
 import {
+  AccountMenu,
   DriveStatusCard,
   OrgSwitcher,
   SidebarAccount,
   ThemeToggle,
-  UserChip,
 } from '@/shared/components/molecules'
 import { DashboardLayout } from '@/shared/components/templates'
 import { withNavBadges } from '@/shared/utils/navigation'
@@ -28,6 +28,8 @@ export function AdminLayout() {
   const driveFolder = useDriveFolder()
   const unread = useUnreadMessages()
   const pendingReviews = useCorrectionRequests('pending').data?.length
+  const navigate = useNavigate()
+  const go = (to: string) => () => void navigate(to)
 
   return (
     <DashboardLayout
@@ -40,6 +42,20 @@ export function AdminLayout() {
           organizations={account.organizations}
           activeId={account.activeOrganizationId}
           onSwitch={account.onSwitchOrganization}
+          actions={[
+            {
+              label: t('admin.orgMenu.settings'),
+              icon: Settings,
+              onSelect: go(paths.admin.preferences),
+            },
+            { label: t('admin.nav.members'), icon: Users, onSelect: go(paths.admin.members) },
+            {
+              label: t('admin.members.invite'),
+              icon: UserPlus,
+              onSelect: go(`${paths.admin.members}?invite=1`),
+            },
+            { label: t('admin.nav.billing'), icon: Tag, onSelect: go(paths.admin.billing) },
+          ]}
         />
       }
       sidebarFooter={
@@ -63,7 +79,18 @@ export function AdminLayout() {
           </Link>
           <ThemeToggle />
           <NotificationsBell />
-          <UserChip name={user.name} caption={user.role} className="hidden md:flex" />
+          <AccountMenu
+            name={user.name}
+            caption={user.role}
+            onSignOut={account.onSignOut}
+            actions={[
+              {
+                label: t('dashboard.nav.preferences'),
+                icon: Settings,
+                onSelect: go(paths.admin.preferences),
+              },
+            ]}
+          />
         </>
       }
     />
