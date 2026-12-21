@@ -1,25 +1,39 @@
 import { z } from 'zod'
-import { ApiClient } from '@/services/api'
+import { ApiClient, organizationContext } from '@/services/api'
 
-/** docs/api/calendar-contract.md: the user's private calendar subscription feed. */
-const feedSchema = z.object({ url: z.url() })
+/**
+ * The member's Google Calendar connection (docs/api/backend/07-API-REFERENCE.md): the backend
+ * writes the member's sessions into an app calendar in their Google account.
+ */
+const connectionSchema = z
+  .object({
+    state: z.string(),
+    account_email: z.string().nullish(),
+    last_error: z.string().nullish(),
+  })
+  .loose()
+
+export type CalendarConnection = z.infer<typeof connectionSchema>
 
 export const calendarKeys = {
-  feed: (organizationId: string | undefined) => ['calendar', 'feed', organizationId] as const,
+  connection: (organizationId: string | undefined) =>
+    ['calendar', 'connection', organizationId] as const,
 }
 
 export const calendarApi = {
-  feed(): Promise<{ url: string }> {
-    return ApiClient.get('/calendar/feed', { schema: feedSchema })
+  connection(): Promise<CalendarConnection> {
+    return ApiClient.get(organizationContext.path('/calendar'), { schema: connectionSchema })
   },
-  /** New secret link; the old one stops working. */
-  reset(): Promise<{ url: string }> {
-    return ApiClient.post('/calendar/feed/reset', undefined, { schema: feedSchema })
+  /** Google's consent URL; the backend's callback brings the browser back to `return_path`. */
+  connect(): Promise<{ authorization_url: string }> {
+    return ApiClient.post(
+      organizationContext.path('/calendar/connect'),
+      { return_path: window.location.pathname },
+      { schema: z.object({ authorization_url: z.string() }).loose() },
+    )
   },
-  /** The .ics file itself (public URL, the token is the credential). */
-  async download(url: string): Promise<Blob> {
-    const response = await fetch(url)
-    if (!response.ok) throw new Error(`Calendar feed: ${response.status}`)
-    return response.blob()
+  /** Removes the app's calendar from the member's Google account. */
+  disconnect(): Promise<void> {
+    return ApiClient.delete(organizationContext.path('/calendar'))
   },
 }

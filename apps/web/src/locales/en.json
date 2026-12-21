@@ -1293,25 +1293,17 @@
   },
   "calendar": {
     "add": "Add to calendar",
-    "title": "Add your sessions to your calendar",
-    "description": "Subscribe once: your scheduled sessions appear in your calendar and stay up to date.",
-    "link": "Your private calendar link",
-    "private": "Keep it private: anyone with this link can see your schedule.",
+    "title": "Add your sessions to Google Calendar",
+    "description": "Connect once: your scheduled sessions appear in a calendar in your Google account and stay up to date.",
     "loading": "Loading…",
-    "copy": "Copy",
-    "copied": "Copied",
-    "download": "Download .ics",
-    "apps": {
-      "google": "Google Calendar",
-      "outlook": "Outlook",
-      "apple": "Apple Calendar"
-    },
-    "refreshNote": "Google Calendar refreshes subscribed calendars every few hours; changes can take that long to show.",
-    "error": "Couldn't load your calendar link. Try again later.",
-    "reset": "Reset link",
-    "resetDialog": {
-      "title": "Reset your calendar link?",
-      "description": "The current link stops working. Calendars subscribed to it stop updating until you add the new link."
+    "connect": "Connect Google Calendar",
+    "connected": "Connected to Google Calendar ({{account}}).",
+    "disconnect": "Disconnect",
+    "refreshNote": "Changes to your schedule reach Google Calendar automatically.",
+    "error": "Couldn't load your calendar connection. Try again later.",
+    "disconnectDialog": {
+      "title": "Disconnect Google Calendar?",
+      "description": "The app's calendar is removed from your Google account. You can connect again any time."
     }
   },
   "media": {

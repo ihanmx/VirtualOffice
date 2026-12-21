@@ -1,5 +1,5 @@
 /**
- * Calendar module public API: the private calendar subscription feed (SRS FR-VO-10).
- * Contract: docs/api/calendar-contract.md.
+ * Calendar module public API: connect Google Calendar so scheduled sessions appear there
+ * (SRS FR-VO-10). Backend: /orgs/{org}/calendar.
  */
 export { AddToCalendar } from './components/AddToCalendar/AddToCalendar'
