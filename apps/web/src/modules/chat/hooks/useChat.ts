@@ -1,5 +1,6 @@
 import { useMutation, useMutationState, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useMemo, useState } from 'react'
+import { useSearchParams } from 'react-router'
 import { useSession } from '@/modules/auth'
 import { avatarToneFor } from '@/shared/components/atoms/Avatar/avatar.utils'
 import type { ChatMessage, Conversation } from '@/shared/types/chat'
@@ -60,8 +61,14 @@ export function useChat() {
       })),
     [conversationsQuery.data],
   )
-  const [picked, setActiveId] = useState<string>()
-  const activeId = picked ?? conversations[0]?.id ?? ''
+  // `?conversation=<id>` (from a message notification) opens that conversation; a pick made on the
+  // page wins until the link changes again.
+  const [searchParams] = useSearchParams()
+  const linked = searchParams.get('conversation') ?? undefined
+  const [picked, setPicked] = useState<{ id: string; link?: string }>()
+  const activeId =
+    (picked?.link === linked ? picked?.id : undefined) ?? linked ?? conversations[0]?.id ?? ''
+  const setActiveId = (id: string) => setPicked({ id, link: linked })
 
   const messagesQuery = useQuery({
     queryKey: chatKeys.messages(activeId),

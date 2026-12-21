@@ -1,5 +1,5 @@
 import { Popover } from 'radix-ui'
-import type { ReactNode } from 'react'
+import { type ReactNode, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { cn } from '@/shared/utils/cn'
 import { buttonVariants } from '../../atoms'
@@ -12,12 +12,15 @@ export interface NotificationItem {
   /** Already formatted, e.g. "5 minutes ago". */
   time: string
   unread: boolean
+  /** The page it is about; clicking the notification goes there. */
+  href?: string
 }
 
 export interface NotificationsPopoverProps {
   items: NotificationItem[]
   unread: number
-  onMarkRead: (id: string) => void
+  /** A notification was clicked (mark it read, go to its page); the panel closes. */
+  onOpen: (item: NotificationItem) => void
   onMarkAllRead: () => void
   /** Under the list, e.g. "Turn on desktop alerts". */
   footer?: ReactNode
@@ -25,19 +28,20 @@ export interface NotificationsPopoverProps {
   status?: ReactNode
 }
 
-/** The bell and its panel: latest notifications, newest first; click one to mark it read. */
+/** The bell and its panel: latest notifications, newest first; click one to open what it's about. */
 export function NotificationsPopover({
   items,
   unread,
-  onMarkRead,
+  onOpen,
   onMarkAllRead,
   footer,
   status,
 }: NotificationsPopoverProps) {
   const { t } = useTranslation()
+  const [open, setOpen] = useState(false)
 
   return (
-    <Popover.Root>
+    <Popover.Root open={open} onOpenChange={setOpen}>
       <Popover.Trigger asChild>
         <NotificationButton unread={unread} />
       </Popover.Trigger>
@@ -75,7 +79,10 @@ export function NotificationsPopover({
                     <li key={item.id} className="border-b border-line-subtle last:border-b-0">
                       <button
                         type="button"
-                        onClick={() => item.unread && onMarkRead(item.id)}
+                        onClick={() => {
+                          if (item.href) setOpen(false)
+                          onOpen(item)
+                        }}
                         className={cn(
                           'flex w-full cursor-pointer gap-3 px-4 py-3 text-start transition-colors hover:bg-background',
                           item.unread && 'bg-background-primary/40',

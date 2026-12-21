@@ -37,9 +37,10 @@ export function useNotifications() {
     onEvent: (payload) => {
       const parsed = broadcastNotificationSchema.safeParse(payload)
       if (!parsed.success) return
-      const { id, type: _type, ...data } = parsed.data
+      const { id, type: _type, subject_id, ...data } = parsed.data
       const notification: AppNotification = {
         id,
+        subjectId: typeof subject_id === 'string' ? subject_id : undefined,
         data: data as AppNotification['data'],
         read_at: null,
         created_at: new Date().toISOString(),

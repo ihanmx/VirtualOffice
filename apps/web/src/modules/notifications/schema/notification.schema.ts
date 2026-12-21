@@ -14,16 +14,19 @@ export const notificationSchema = z
   .object({
     id: z.union([z.string(), z.number()]).transform(String),
     type: z.string(),
+    /** What it is about, e.g. the conversation of a message. */
+    subject_id: z.string().nullish(),
     data: z.record(z.string(), z.unknown()).default({}),
     read_at: z.string().nullable(),
     created_at: z.string(),
   })
-  .transform(({ id, type, data, read_at, created_at }) => {
+  .transform(({ id, type, subject_id, data, read_at, created_at }) => {
     const status =
       typeof data.status === 'string' ? (APP_STATUS[data.status] ?? data.status) : undefined
     const from = data.from as { name?: string } | undefined
     return {
       id,
+      subjectId: subject_id ?? undefined,
       data: {
         ...data,
         kind: type,
