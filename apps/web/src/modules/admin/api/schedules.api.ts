@@ -32,7 +32,39 @@ export interface CreateScheduleRequest {
   grace_minutes: number
 }
 
-export const schedulesKeys = { all: ['schedules'] as const }
+/** Same fields as create, all optional; the target (member/team) can't change. */
+export type UpdateScheduleRequest = Partial<
+  Omit<CreateScheduleRequest, 'kind' | 'membership_id' | 'team_id'>
+>
+
+/** Leave or absence for one member, or an organization-wide holiday (whole days). */
+export const scheduleExceptionSchema = z
+  .object({
+    id: z.string(),
+    kind: z.enum(['holiday', 'leave', 'absence']),
+    membership: z
+      .object({ id: z.string(), user: z.object({ name: z.string() }).loose().nullish() })
+      .loose()
+      .nullish(),
+    starts_on: z.string(),
+    ends_on: z.string().nullish(),
+    reason: z.string().nullish(),
+  })
+  .loose()
+export type ScheduleExceptionDto = z.infer<typeof scheduleExceptionSchema>
+
+export interface CreateExceptionRequest {
+  kind: ScheduleExceptionDto['kind']
+  membership_id: string | null
+  starts_on: string
+  ends_on: string
+  reason: string | null
+}
+
+export const schedulesKeys = {
+  all: ['schedules'] as const,
+  exceptions: ['schedules', 'exceptions'] as const,
+}
 
 const org = (path: string) => organizationContext.path(path)
 
@@ -42,6 +74,24 @@ export const schedulesApi = {
   },
   create(body: CreateScheduleRequest): Promise<ScheduleDto> {
     return ApiClient.post(org('/schedules'), body, { schema: scheduleDtoSchema })
+  },
+  /** Change a schedule; future sessions are regenerated. */
+  update(id: string, body: UpdateScheduleRequest): Promise<ScheduleDto> {
+    return ApiClient.put(org(`/schedules/${encodeURIComponent(id)}`), body, {
+      schema: scheduleDtoSchema,
+    })
+  },
+  exceptions(range: { from: string; to: string }): Promise<ScheduleExceptionDto[]> {
+    return ApiClient.getAll(org('/schedule-exceptions'), {
+      schema: scheduleExceptionSchema,
+      params: range,
+    })
+  },
+  addException(body: CreateExceptionRequest): Promise<ScheduleExceptionDto> {
+    return ApiClient.post(org('/schedule-exceptions'), body, { schema: scheduleExceptionSchema })
+  },
+  removeException(id: string): Promise<void> {
+    return ApiClient.delete(org(`/schedule-exceptions/${encodeURIComponent(id)}`))
   },
   /** Ends the schedule: sessions not started yet are removed. */
   end(id: string): Promise<void> {

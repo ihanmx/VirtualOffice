@@ -833,6 +833,35 @@
         "endAfterStart": "End must be after start",
         "timezone": "Choose a timezone",
         "days": "Pick at least one day"
+      },
+      "edit": "Edit schedule",
+      "editShort": "Edit",
+      "save": "Save changes",
+      "all": "All schedules",
+      "none": "No schedules yet.",
+      "endSchedule": "End",
+      "endDialog": {
+        "title": "End “{{name}}”?",
+        "description": "Sessions that haven’t started are removed. Past sessions and their attendance are kept."
+      },
+      "exceptions": {
+        "title": "Holidays and leave",
+        "add": "Add exception",
+        "description": "Sessions on these days count as Excused.",
+        "save": "Add",
+        "none": "No holidays, leave or absences in the next 90 days.",
+        "remove": "Remove",
+        "kind": "Type",
+        "member": "Member",
+        "from": "From",
+        "to": "To",
+        "pick": "Pick a date",
+        "reason": "Reason (optional)",
+        "kinds": {
+          "holiday": "Holiday (everyone)",
+          "leave": "Leave",
+          "absence": "Approved absence"
+        }
       }
     },
     "reports": {

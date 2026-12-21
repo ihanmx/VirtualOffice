@@ -14,6 +14,8 @@ export interface NewScheduleDialogProps {
   onOpenChange: (open: boolean) => void
   /** `name` = the chosen team's or member's name. */
   onCreate: (values: ScheduleForm, name: string) => void
+  /** Editing a schedule: its values (the member or team can't change). */
+  initial?: ScheduleForm
 }
 
 const DEFAULTS: ScheduleForm = {
@@ -25,8 +27,13 @@ const DEFAULTS: ScheduleForm = {
   days: [],
 }
 
-/** "New schedule" dialog — a team or one member, repeats every week until changed. */
-export function NewScheduleDialog({ open, onOpenChange, onCreate }: NewScheduleDialogProps) {
+/** "New schedule" dialog — a team or one member, repeats every week until changed. Also edits. */
+export function NewScheduleDialog({
+  open,
+  onOpenChange,
+  onCreate,
+  initial,
+}: NewScheduleDialogProps) {
   const { t, i18n } = useTranslation()
   const { organization } = useSession()
   const teams = useTeams()
@@ -40,7 +47,7 @@ export function NewScheduleDialog({ open, onOpenChange, onCreate }: NewScheduleD
         label: `${m.user.name} · ${t(`roles.${m.role}`)}`,
       })),
   ]
-  const defaults = { ...DEFAULTS, timezone: organization?.timezone ?? 'UTC' }
+  const defaults = initial ?? { ...DEFAULTS, timezone: organization?.timezone ?? 'UTC' }
   const {
     register,
     control,
@@ -69,7 +76,7 @@ export function NewScheduleDialog({ open, onOpenChange, onCreate }: NewScheduleD
     <Modal
       open={open}
       onOpenChange={(next) => (next ? onOpenChange(true) : close())}
-      title={t('admin.schedules.new')}
+      title={t(initial ? 'admin.schedules.edit' : 'admin.schedules.new')}
       description={t('admin.schedules.dialogDescription')}
       footer={
         <>
@@ -77,7 +84,7 @@ export function NewScheduleDialog({ open, onOpenChange, onCreate }: NewScheduleD
             {t('common.cancel')}
           </Button>
           <Button size="md" className="px-4" type="submit" form="new-schedule">
-            {t('admin.schedules.create')}
+            {t(initial ? 'admin.schedules.save' : 'admin.schedules.create')}
           </Button>
         </>
       }
@@ -92,6 +99,7 @@ export function NewScheduleDialog({ open, onOpenChange, onCreate }: NewScheduleD
                 id="schedule-target"
                 placeholder={t('admin.schedules.target')}
                 aria-invalid={!!errors.target}
+                disabled={!!initial}
                 value={field.value}
                 onValueChange={field.onChange}
                 options={targets}
