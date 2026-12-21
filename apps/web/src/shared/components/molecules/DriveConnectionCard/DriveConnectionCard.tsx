@@ -20,6 +20,8 @@ export interface DriveConnectionCardProps {
   onChangeFolder: () => void
   onDisconnect: () => void
   onConnect: () => void
+  /** A Drive action is running: the buttons wait. */
+  busy?: boolean
 }
 
 /** Google Drive destination for finished recordings: account → folder, change or disconnect. */
@@ -29,6 +31,7 @@ export function DriveConnectionCard({
   onChangeFolder,
   onDisconnect,
   onConnect,
+  busy = false,
 }: DriveConnectionCardProps) {
   const { t } = useTranslation()
   const state = drive.state ?? (drive.connected ? 'connected' : 'disconnected')
@@ -61,15 +64,27 @@ export function DriveConnectionCard({
         {canManage &&
           (drive.connected ? (
             <>
-              <Button variant="neutral" size="md" className={outline} onClick={onChangeFolder}>
+              <Button
+                variant="neutral"
+                size="md"
+                className={outline}
+                disabled={busy}
+                onClick={onChangeFolder}
+              >
                 {t('recordings.drive.changeFolder')}
               </Button>
-              <Button variant="neutral" size="md" className={outline} onClick={onDisconnect}>
+              <Button
+                variant="neutral"
+                size="md"
+                className={outline}
+                disabled={busy}
+                onClick={onDisconnect}
+              >
                 {t('recordings.drive.disconnect')}
               </Button>
             </>
           ) : (
-            <Button size="md" className="px-4 text-body-1" onClick={onConnect}>
+            <Button size="md" className="px-4 text-body-1" disabled={busy} onClick={onConnect}>
               {t(reconnect ? 'recordings.drive.reconnect' : 'recordings.drive.connect')}
             </Button>
           ))}

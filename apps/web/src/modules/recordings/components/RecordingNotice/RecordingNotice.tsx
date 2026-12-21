@@ -10,7 +10,8 @@ export function RecordingNotice({
   failed,
 }: {
   recording: { by: string } | null
-  failed?: boolean
+  /** Why starting or stopping failed; "" shows the generic message. */
+  failed?: string | null
 }) {
   const { t } = useTranslation()
   return (
@@ -20,9 +21,9 @@ export function RecordingNotice({
           {t('recordings.notice', { name: recording.by })}
         </StatusBadge>
       )}
-      {failed && (
+      {failed != null && (
         <StatusBadge tone="warning" className="text-body-3">
-          {t('recordings.actionFailed')}
+          {failed || t('recordings.actionFailed')}
         </StatusBadge>
       )}
     </span>

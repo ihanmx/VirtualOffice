@@ -18,6 +18,10 @@ export function RecordingsPanel() {
         onConnect={() => connect.mutate()}
         onChangeFolder={() => setChangingFolder(true)}
         onDisconnect={() => disconnect.mutate()}
+        busy={connect.isPending || disconnect.isPending}
+        error={
+          (connect.error ?? setFolder.error ?? disconnect.error ?? retry.error)?.message ?? null
+        }
       />
       {changingFolder && drive.data && (
         <ChangeFolderDialog

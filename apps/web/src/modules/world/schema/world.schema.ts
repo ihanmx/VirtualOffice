@@ -58,10 +58,10 @@ export const welcomeSchema = z.object({
   players: z.array(backendPlayerSchema).default([]),
 })
 
-/** One position change in a `state` message. */
+/** One position change in a `state` message: the server sends `[id, x, y, dir]`. */
 export const moveSchema = z
-  .object({ id: z.string(), x: z.number().int(), y: z.number().int(), dir: z.string().optional() })
-  .loose()
+  .tuple([z.string(), z.number().int(), z.number().int(), z.string().optional()])
+  .transform(([id, x, y, dir]) => ({ id, x, y, dir }))
 
 export type BackendMap = z.infer<typeof backendMapSchema>
 export type BackendRoom = z.infer<typeof backendRoomSchema>

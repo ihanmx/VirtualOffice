@@ -58,6 +58,7 @@ export function useOfficeRecording(workspaceId: string | null, room: { id: strin
   return {
     recordingHere,
     withRecordControl,
-    failed: start.isError || stop.isError,
+    /** The backend's reason when starting or stopping failed (e.g. Google Drive not connected). */
+    failed: (start.error ?? stop.error)?.message ?? null,
   }
 }

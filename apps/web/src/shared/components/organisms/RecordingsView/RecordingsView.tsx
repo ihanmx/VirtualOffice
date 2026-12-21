@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { DriveConnection, Recording } from '@/shared/types/recordings'
-import { ConfirmDialog, DriveConnectionCard, PageHeader } from '../../molecules'
+import { Alert, ConfirmDialog, DriveConnectionCard, PageHeader } from '../../molecules'
 import { RecordingsTable } from '../RecordingsTable'
 
 export interface RecordingsViewProps {
@@ -14,6 +14,10 @@ export interface RecordingsViewProps {
   onConnect: () => void
   onChangeFolder: () => void
   onDisconnect: () => void
+  /** A Drive action is running (buttons wait). */
+  busy?: boolean
+  /** Why the last Drive action failed (e.g. Google Drive not configured on the server). */
+  error?: string | null
 }
 
 /**
@@ -28,6 +32,8 @@ export function RecordingsView({
   onConnect,
   onChangeFolder,
   onDisconnect,
+  busy,
+  error,
 }: RecordingsViewProps) {
   const { t } = useTranslation()
   const [confirmDisconnect, setConfirmDisconnect] = useState(false)
@@ -43,8 +49,10 @@ export function RecordingsView({
           onChangeFolder={onChangeFolder}
           onDisconnect={() => setConfirmDisconnect(true)}
           onConnect={onConnect}
+          busy={busy}
         />
       )}
+      {error && <Alert tone="error">{error}</Alert>}
 
       <section className="rounded-24 border border-line-strong bg-surface p-4 sm:p-5">
         <RecordingsTable recordings={recordings} onRetry={canManage ? onRetry : undefined} />
