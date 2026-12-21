@@ -1329,6 +1329,20 @@
       "screen": "Share screen",
       "record": "Record",
       "mic": "Microphone"
+    },
+    "roomChat": "{{room}} chat",
+    "handRaised": "Hand raised",
+    "host": {
+      "title": "Host controls · {{room}}",
+      "muteAll": "Mute everyone",
+      "lowerHands": "Lower all hands",
+      "stopScreens": "Stop screen sharing",
+      "allowScreens": "Allow screen sharing",
+      "mute": "Mute",
+      "lowerHand": "Lower hand",
+      "stopScreen": "Stop sharing",
+      "empty": "No one else is in this room.",
+      "unmuteAll": "Unmute everyone"
     }
   },
   "roles": {

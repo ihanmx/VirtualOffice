@@ -1,6 +1,8 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useMemo } from 'react'
 import { useNavigate } from 'react-router'
 import { paths } from '@/app/router/paths'
+import { toChatMessages } from '@/modules/chat'
 import { guestApi, guestKeys } from '../api/guest.api'
 
 /** While waiting for a host, check this often. */
@@ -46,4 +48,25 @@ export function useWaitingGuests(organizationId: string | undefined) {
   const admit = useMutation({ mutationFn: guestApi.admit, onSettled })
   const deny = useMutation({ mutationFn: guestApi.deny, onSettled })
   return { waiting, admit, deny }
+}
+
+/** A guest's room chat (only when their link allows chat). */
+export function useGuestRoomChat(roomId: string, guestId: string, enabled: boolean) {
+  const queryClient = useQueryClient()
+  const key = ['guest', 'messages', roomId]
+  const messages = useQuery({
+    queryKey: key,
+    queryFn: () => guestApi.messages(roomId),
+    enabled,
+    refetchInterval: 5_000,
+  })
+  const send = useMutation({
+    mutationFn: (body: string) => guestApi.send(roomId, body),
+    onSettled: () => void queryClient.invalidateQueries({ queryKey: key }),
+  })
+  return {
+    messages: useMemo(() => toChatMessages(messages.data ?? [], guestId), [messages.data, guestId]),
+    send: (body: string) => send.mutate(body),
+    error: send.error?.message,
+  }
 }

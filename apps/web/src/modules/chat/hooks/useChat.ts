@@ -3,10 +3,22 @@ import { useMemo, useState } from 'react'
 import { useSession } from '@/modules/auth'
 import { avatarToneFor } from '@/shared/components/atoms/Avatar/avatar.utils'
 import type { ChatMessage, Conversation } from '@/shared/types/chat'
-import { chatApi, chatKeys } from '../api/chat.api'
+import { chatApi, chatKeys, type MessageDto } from '../api/chat.api'
 
 /** No realtime chat channel in the backend: the open conversation is refreshed this often. */
 const REFRESH_MS = 5_000
+
+/** Backend messages → the chat thread; `myId` marks your own (membership or guest id). */
+export function toChatMessages(rows: MessageDto[], myId: string | undefined): ChatMessage[] {
+  return rows.map((m) => ({
+    id: m.id,
+    author: m.sender?.name ?? '',
+    tone: m.sender ? avatarToneFor(m.sender.name) : undefined,
+    sentAt: new Date(m.created_at),
+    body: m.body,
+    mine: !!m.sender && m.sender.id === myId,
+  }))
+}
 
 /** The organization chat for the signed-in member: conversations, the open one's messages, send. */
 export function useChat() {
@@ -37,16 +49,8 @@ export function useChat() {
     enabled: !!activeId,
     refetchInterval: REFRESH_MS,
   })
-  const messages = useMemo<ChatMessage[]>(
-    () =>
-      (messagesQuery.data ?? []).map((m) => ({
-        id: m.id,
-        author: m.sender?.name ?? '',
-        tone: m.sender ? avatarToneFor(m.sender.name) : undefined,
-        sentAt: new Date(m.created_at),
-        body: m.body,
-        mine: !!m.sender && m.sender.id === membership?.membershipId,
-      })),
+  const messages = useMemo(
+    () => toChatMessages(messagesQuery.data ?? [], membership?.membershipId),
     [messagesQuery.data, membership?.membershipId],
   )
 
@@ -75,4 +79,37 @@ export function useUnreadMessages(): number {
     refetchInterval: 30_000,
   })
   return (query.data ?? []).reduce((sum, conversation) => sum + conversation.unread_count, 0)
+}
+
+/** The chat of the office room you're in ("" = open area: none). */
+export function useRoomChat(workspaceId: string | null, roomId: string) {
+  const { membership } = useSession()
+  const queryClient = useQueryClient()
+  const conversation = useQuery({
+    queryKey: ['chat', 'room', workspaceId, roomId],
+    queryFn: () => chatApi.roomConversation(workspaceId ?? '', roomId),
+    enabled: !!workspaceId && !!roomId,
+    staleTime: Infinity,
+  })
+  const conversationId = conversation.data?.id ?? ''
+  const messagesQuery = useQuery({
+    queryKey: chatKeys.messages(conversationId),
+    queryFn: () => chatApi.messages(conversationId),
+    enabled: !!conversationId,
+    refetchInterval: REFRESH_MS,
+  })
+  const send = useMutation({
+    mutationFn: (body: string) => chatApi.send(conversationId, body),
+    onSettled: () => queryClient.invalidateQueries({ queryKey: chatKeys.messages(conversationId) }),
+  })
+  const messages = useMemo(
+    () => toChatMessages(messagesQuery.data ?? [], membership?.membershipId),
+    [messagesQuery.data, membership?.membershipId],
+  )
+  return {
+    available: !!conversationId,
+    messages,
+    send: (body: string) => send.mutate(body),
+    error: send.error?.message,
+  }
 }

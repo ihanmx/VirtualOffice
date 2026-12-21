@@ -16,6 +16,23 @@ export interface MediaPeer {
   /** Subscribed video tracks (only for people in your audience). */
   camera?: Track
   screen?: Track
+  /** Raised hand, as the server marks it on the participant (meeting rooms). */
+  hand: boolean
+}
+
+/**
+ * The backend sets a raised hand on the LiveKit participant (attributes or metadata JSON); the exact
+ * key isn't documented, so the common spellings are accepted.
+ */
+function handRaised(participant: Participant): boolean {
+  const attributes = participant.attributes ?? {}
+  if (['hand', 'hand_raised', 'raised'].some((key) => attributes[key] === 'true')) return true
+  try {
+    const meta = JSON.parse(participant.metadata || '{}') as Record<string, unknown>
+    return meta.hand === true || meta.hand_raised === true || meta.raised === true
+  } catch {
+    return false
+  }
 }
 
 export interface MediaSnapshot {
@@ -64,6 +81,8 @@ export class MediaSession {
         refresh()
       })
       .on(RoomEvent.ActiveSpeakersChanged, refresh)
+      .on(RoomEvent.ParticipantMetadataChanged, refresh)
+      .on(RoomEvent.ParticipantAttributesChanged, refresh)
       .on(RoomEvent.TrackMuted, refresh)
       .on(RoomEvent.TrackUnmuted, refresh)
       .on(RoomEvent.LocalTrackPublished, refresh)
@@ -166,6 +185,7 @@ export class MediaSession {
         micMuted: !participant.isMicrophoneEnabled,
         camera: track(Track.Source.Camera),
         screen: track(Track.Source.ScreenShare),
+        hand: handRaised(participant),
       })
     })
     this.update({

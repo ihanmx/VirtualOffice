@@ -3,8 +3,9 @@ import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router'
 import { paths } from '@/app/router/paths'
 import { officeMock } from '@/mocks/office.mock'
+import { RoomChat } from '@/modules/chat'
 import { GuestLobby } from '@/modules/guest'
-import { MediaStatusBadge, useOfficeCall } from '@/modules/media'
+import { MediaStatusBadge, MeetingHostPanel, useOfficeCall } from '@/modules/media'
 import { RecordingNotice, useOfficeRecording } from '@/modules/recordings'
 import { useLiveOffice, WorldStatusBadge } from '@/modules/world'
 import { Alert } from '@/shared/components/molecules'
@@ -51,6 +52,14 @@ export function VirtualOfficePage() {
           )}
           {create.isError && <Alert tone="error">{create.error.message}</Alert>}
           <GuestLobby />
+          <div className="grid items-start gap-6 lg:grid-cols-2">
+            <MeetingHostPanel
+              workspaceId={world.workspaceId}
+              room={world.room}
+              people={world.audience}
+            />
+            <RoomChat workspaceId={world.workspaceId} room={world.room} />
+          </div>
         </>
       }
       onLeave={() => void navigate(paths.admin.overview)}

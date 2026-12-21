@@ -47,6 +47,15 @@ export const chatApi = {
       { schema: messageSchema },
     )
   },
+  /** The chat of an office room you may enter. */
+  roomConversation(workspaceId: string, roomId: string): Promise<ConversationDto> {
+    return ApiClient.get(
+      org(
+        `/workspaces/${encodeURIComponent(workspaceId)}/rooms/${encodeURIComponent(roomId)}/conversation`,
+      ),
+      { schema: conversationSchema },
+    )
+  },
   /** Open (or create) the direct conversation with another member. */
   direct(membershipId: string): Promise<ConversationDto> {
     return ApiClient.post(

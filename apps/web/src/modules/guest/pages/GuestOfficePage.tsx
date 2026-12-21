@@ -5,12 +5,14 @@ import { officeMock } from '@/mocks/office.mock'
 import { MediaStatusBadge, useOfficeCall } from '@/modules/media'
 import { useLiveOffice, WorldStatusBadge } from '@/modules/world'
 import { Button, buttonVariants, Spinner } from '@/shared/components/atoms'
-import { VirtualOfficeView } from '@/shared/components/organisms'
-import { useGuestVisit } from '../hooks/useGuestVisit'
+import { RoomChatPanel, VirtualOfficeView } from '@/shared/components/organisms'
+import { useGuestRoomChat, useGuestVisit } from '../hooks/useGuestVisit'
 import type { GuestVisit } from '../schema/guest.schema'
 
 /** The office for an admitted guest: world and call with guest tokens (what the link allows). */
 function GuestOffice({ visit, onLeave }: { visit: GuestVisit; onLeave: () => void }) {
+  const { t } = useTranslation()
+  const chat = useGuestRoomChat(visit.room.id, visit.id, visit.permissions.chat)
   const world = useLiveOffice(officeMock, {
     workspaceId: visit.room.workspace_id,
     organizationName: visit.organization.name,
@@ -30,6 +32,16 @@ function GuestOffice({ visit, onLeave }: { visit: GuestVisit; onLeave: () => voi
           <WorldStatusBadge status={world.status} />
           <MediaStatusBadge status={call.status} error={call.error} />
         </>
+      }
+      aside={
+        visit.permissions.chat && (
+          <RoomChatPanel
+            title={t('office.roomChat', { room: visit.room.name })}
+            messages={chat.messages}
+            onSend={chat.send}
+            error={chat.error}
+          />
+        )
       }
       onLeave={onLeave}
     />

@@ -4,3 +4,4 @@
  */
 export { MediaStatusBadge } from './components/MediaStatusBadge/MediaStatusBadge'
 export { useOfficeCall } from './hooks/useOfficeCall'
+export { MeetingHostPanel } from './components/MeetingHostPanel/MeetingHostPanel'

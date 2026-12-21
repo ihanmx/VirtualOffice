@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { messageSchema } from '@/modules/chat'
 import { ApiClient, organizationContext, sessionStrategy } from '@/services/api'
 import {
   guestVisitSchema,
@@ -50,6 +51,17 @@ export const guestApi = {
 
   async leave(): Promise<void> {
     await ApiClient.post('/guest/leave')
+  },
+
+  /** The room chat (when the guest's link allows chat), oldest first. */
+  messages(roomId: string): Promise<z.infer<typeof messageSchema>[]> {
+    return ApiClient.get(`/guest/rooms/${encodeURIComponent(roomId)}/messages`, {
+      schema: z.array(messageSchema),
+    })
+  },
+
+  async send(roomId: string, body: string): Promise<void> {
+    await ApiClient.post(`/guest/rooms/${encodeURIComponent(roomId)}/messages`, { body })
   },
 
   /** Hosts (admins, mentors): guests waiting to be let in, oldest first. */
