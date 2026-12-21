@@ -64,3 +64,15 @@ export function useChat() {
     error: sendMutation.error,
   }
 }
+
+/** Unread messages across your conversations (sidebar badge). */
+export function useUnreadMessages(): number {
+  const { organization } = useSession()
+  const query = useQuery({
+    queryKey: chatKeys.conversations,
+    queryFn: chatApi.conversations,
+    enabled: !!organization,
+    refetchInterval: 30_000,
+  })
+  return (query.data ?? []).reduce((sum, conversation) => sum + conversation.unread_count, 0)
+}

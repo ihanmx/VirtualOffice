@@ -1,9 +1,11 @@
 import { useTranslation } from 'react-i18next'
 import { paths } from '@/app/router/paths'
 import { useDashboardAccount } from '@/modules/auth'
+import { useUnreadMessages } from '@/modules/chat'
 import { NotificationsBell } from '@/modules/notifications'
 import { TopbarPill } from '@/shared/components/molecules'
 import { MemberDashboardLayout } from '@/shared/components/templates'
+import { withNavBadges } from '@/shared/utils/navigation'
 import { useNextSession } from '@/modules/schedule'
 import { studentNavigation } from '../../utils/student.navigation'
 
@@ -15,10 +17,11 @@ export function StudentLayout() {
   const { t } = useTranslation()
   const account = useDashboardAccount()
   const next = useNextSession()
+  const unread = useUnreadMessages()
 
   return (
     <MemberDashboardLayout
-      navGroups={studentNavigation}
+      navGroups={withNavBadges(studentNavigation, { [paths.student.messages]: unread })}
       account={account}
       officePath={paths.student.office}
       notifications={<NotificationsBell />}
