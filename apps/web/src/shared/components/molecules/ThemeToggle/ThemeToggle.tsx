@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { useTheme } from '@/shared/hooks/useTheme'
 import { IconButton } from '../../atoms'
 
-/** Light/dark switch (dark styles are not designed yet; the class still toggles). */
+/** Light/dark switch; the choice is saved in this browser. */
 export function ThemeToggle({ className }: { className?: string }) {
   const { t } = useTranslation()
   const { resolvedTheme, setTheme } = useTheme()

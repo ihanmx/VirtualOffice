@@ -1,7 +1,8 @@
 /*
  * Semantic theme — source: docs/ui/design-system "Semantic Themes" board (Light Mode).
  * Mapping verified by sampling every swatch against the primitives (exact matches).
- * Dark mode is not designed yet: add a `.dark { ... }` block overriding these variables when it is.
+ * Dark mode is not in the designs: the `.dark` block below overrides these variables in a neutral
+ * dark-grey tone (like Chrome's dark settings pages). Components need no changes.
  * Name mapping Figma → Tailwind utility is documented in docs/DESIGN_SYSTEM.md.
  */
 :root {
@@ -114,6 +115,67 @@
   --vo-web-night-card: #1b1f4a;
   /* Pale blue fill: table header/rows, chat bubbles and composer (dashboard designs) */
   --vo-surface-tint: #f7f9fe;
+}
+
+/*
+ * Dark mode (not designed: a simple neutral dark-grey tone). Only the semantic variables change;
+ * brand colours, gradients and status hues stay. Turned on by the `dark` class on <html>.
+ */
+.dark {
+  color-scheme: dark;
+
+  /* Text */
+  --vo-text-black: #e3e3e3;
+  --vo-text-muted: #9aa0a6;
+  --vo-text-disabled: #6f7378;
+  --vo-text-inverse: #f1f3f4;
+  --vo-text-primary: var(--vo-primary-300);
+  --vo-text-secondary: var(--vo-secondary-300);
+  --vo-text-link: #a8c7fa;
+  --vo-text-link-hover: #c2d7fb;
+  --vo-icon-primary: var(--vo-primary-300);
+  --vo-icon-disabled: #5f6368;
+
+  /* Page, cards, fills */
+  --vo-bg-default: #1f1f1f;
+  --vo-bg-subtle: #1f1f1f;
+  --vo-bg-primary: #262a3d;
+  --vo-bg-secondary: #1f3135;
+  --vo-surface-default: #292a2d;
+  --vo-surface-primary: #2e3350;
+  --vo-surface-secondary: #24393d;
+  --vo-surface-inverse: #e3e3e3;
+  --vo-surface-elevated: #303134;
+  --vo-surface-sunken: #1b1b1c;
+  --vo-surface-tint: #2f3034;
+
+  /* Buttons that are not filled */
+  --vo-action-ghost: #3c4043;
+  --vo-action-ghost-hover: #35363a;
+  --vo-action-ghost-pressed: #4a4d51;
+  --vo-action-primary-disabled: #4a4d51;
+  --vo-action-secondary-disabled: #4a4d51;
+
+  /* Borders */
+  --vo-border-default: #3c4043;
+  --vo-border-strong: #474a4f;
+  --vo-border-subtle: #35363a;
+  --vo-border-disabled: #35363a;
+
+  /* Soft status fills behind badges and alerts */
+  --vo-success-subtle: #1d3326;
+  --vo-error-subtle: #3a2020;
+  --vo-warning-subtle: #3a301a;
+  --vo-info-subtle: #1c2d42;
+  --vo-presence-offline: #5f6368;
+  --vo-attendance-pending: #80868b;
+
+  /* Website colours */
+  --vo-web-text: #bdc1c6;
+  --vo-web-heading: #e8eaed;
+  --vo-web-line: #3c4043;
+  --vo-web-hero-from: #1f1f1f;
+  --vo-web-hero-to: #232a3b;
 }
 
 @theme inline {
@@ -403,4 +465,18 @@
   background-color: rgb(255 255 255 / 0.4);
   backdrop-filter: blur(24px);
   border: 1px solid rgb(255 255 255 / 0.35);
+}
+
+/* Dark mode: website panels and glass in dark grey instead of pastel / white. */
+.dark .bg-web-panel-lavender,
+.dark .bg-web-panel-sky,
+.dark .bg-web-panel-violet {
+  background-image: linear-gradient(135deg, #2a2c3a 0%, #292a2d 100%);
+}
+.dark .glass-sm,
+.dark .glass-md,
+.dark .glass-lg,
+.dark .glass-xl {
+  background-color: rgb(41 42 45 / 0.7);
+  border-color: rgb(255 255 255 / 0.08);
 }
