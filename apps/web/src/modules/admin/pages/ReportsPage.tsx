@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { useSession } from '@/modules/auth'
 import { Button } from '@/shared/components/atoms'
 import {
+  Alert,
   BarChart,
   ChartLegend,
   PageHeader,
@@ -29,6 +30,8 @@ export function ReportsPage() {
   const { organization } = useSession()
   const [period, setPeriod] = useState<ReportPeriod>('monthly')
   const [emailOpen, setEmailOpen] = useState(false)
+  /** Confirmation after an email schedule is saved. */
+  const [scheduled, setScheduled] = useState<string | null>(null)
   const report = useReport(period)
   const teamLabel = useTeamLabel()
 
@@ -111,11 +114,27 @@ export function ReportsPage() {
           itemClassName="px-8"
           options={PERIODS.map((value) => ({ value, label: t(`admin.reports.periods.${value}`) }))}
         />
-        <Button size="md" className="h-10 px-4" onClick={() => setEmailOpen(true)}>
+        <Button size="md" className="px-4" onClick={() => setEmailOpen(true)}>
           <Mail aria-hidden="true" />
           {t('admin.reports.email.title')}
         </Button>
       </div>
+
+      {scheduled && (
+        <Alert tone="success">
+          <span className="flex flex-wrap items-center justify-between gap-3">
+            {scheduled}
+            <Button
+              variant="neutral"
+              size="md"
+              className="border-line-strong px-4"
+              onClick={() => setScheduled(null)}
+            >
+              {t('admin.reports.email.dismiss')}
+            </Button>
+          </span>
+        </Alert>
+      )}
 
       <div className="grid gap-6 lg:grid-cols-2">
         <Panel
@@ -151,7 +170,19 @@ export function ReportsPage() {
 
       <ReportEmailsPanel />
 
-      <EmailScheduleDialog open={emailOpen} onOpenChange={setEmailOpen} />
+      <EmailScheduleDialog
+        open={emailOpen}
+        onOpenChange={setEmailOpen}
+        onScheduled={({ frequency, emails }) =>
+          setScheduled(
+            t('admin.reports.email.scheduled', {
+              period: t(`admin.reports.periods.${frequency}`).toLowerCase(),
+              count: emails.length,
+              email: emails[0],
+            }),
+          )
+        }
+      />
     </div>
   )
 }
