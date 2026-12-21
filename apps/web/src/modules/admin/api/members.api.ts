@@ -15,6 +15,8 @@ export const membershipDtoSchema = z.object({
     id: z.string(),
     name: z.string(),
     phone: z.string().nullish(),
+    /** Not sent by the backend yet (members sign in by phone); the report recipient picker uses it. */
+    email: z.string().nullish(),
   }),
   teams: z.array(z.object({ id: z.string(), name: z.string() })).default([]),
   /** Students in a list: the active mentors of their teams. */

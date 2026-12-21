@@ -112,6 +112,11 @@ export function useSaveEmailSchedule() {
   })
 }
 
+/** Everyone who gets report emails already. */
+export function useReportRecipients() {
+  return useQuery({ queryKey: reportsKeys.recipients, queryFn: reportsApi.recipients })
+}
+
 /** Report emails: when they go out, who gets them, and what was sent. */
 export function useReportEmails() {
   const queryClient = useQueryClient()
