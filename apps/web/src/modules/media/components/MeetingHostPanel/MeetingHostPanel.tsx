@@ -31,6 +31,8 @@ export function MeetingHostPanel({ workspaceId, room, people }: MeetingHostPanel
     mutationFn: async ({ run }: { key: string; done: string; run: Run }) => {
       if (workspaceId && room.id) await run(workspaceId, room.id)
     },
+    // The pop-up shows the spinner, "Done: …" and any error.
+    meta: { pending: false, success: false, error: false },
   })
   if (!role || !HOST_ROLES.has(role) || !workspaceId || !room.id) return null
 

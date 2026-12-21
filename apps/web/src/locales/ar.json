@@ -1866,5 +1866,91 @@
     "endedTitle": "انتهت زيارتك",
     "denied": "لم يسمح لك المضيف بالدخول هذه المرة.",
     "ended": "انتهت زيارة الضيف هذه أو انتهت صلاحيتها."
+  },
+  "feedback": {
+    "saving": "جارٍ الحفظ…",
+    "saved": "تم الحفظ",
+    "sending": "جارٍ الإرسال…",
+    "deleting": "جارٍ الحذف…",
+    "failed": "حدث خطأ ما. يرجى المحاولة مرة أخرى.",
+    "signingOut": "جارٍ تسجيل الخروج…",
+    "rooms": {
+      "creating": "جارٍ إنشاء الغرفة…",
+      "created": "تم إنشاء الغرفة «{{name}}»",
+      "updated": "تم حفظ الغرفة",
+      "deleted": "تم حذف الغرفة",
+      "pending": {
+        "creating": "جارٍ الإنشاء…",
+        "saving": "جارٍ الحفظ…",
+        "deleting": "جارٍ الحذف…"
+      }
+    },
+    "offices": {
+      "creating": "جارٍ إنشاء المكتب…",
+      "created": "تم إنشاء المكتب «{{name}}»",
+      "renamed": "تمت إعادة تسمية المكتب",
+      "deleted": "تم حذف المكتب"
+    },
+    "links": {
+      "revoked": "تم إلغاء الرابط"
+    },
+    "billing": {
+      "openingCheckout": "جارٍ فتح صفحة الدفع…",
+      "preparingInvoice": "جارٍ تجهيز الفاتورة…",
+      "downloaded": "تم تنزيل الفاتورة",
+      "cancelled": "تم إلغاء التجديد",
+      "resumed": "تمت إعادة تفعيل التجديد"
+    },
+    "members": {
+      "roleChanged": "تم تغيير الدور",
+      "signedOut": "تم تسجيل خروج العضو من كل الأجهزة",
+      "inviting": "جارٍ إرسال الدعوات…",
+      "invited_one": "تم إرسال الدعوة",
+      "invited_other": "تم إرسال {{count}} دعوات"
+    },
+    "reports": {
+      "recipientRemoved": "تمت إزالة المستلم"
+    },
+    "schedules": {
+      "created": "تم إنشاء الجدول",
+      "updated": "تم حفظ الجدول",
+      "ended": "تم إنهاء الجدول",
+      "exceptionAdded": "تمت إضافة الاستثناء",
+      "exceptionRemoved": "تمت إزالة الاستثناء"
+    },
+    "attendance": {
+      "corrected": "تم تصحيح الحضور",
+      "reviewRequested": "تم إرسال طلب المراجعة"
+    },
+    "auth": {
+      "codeSent": "تم إرسال رمز جديد"
+    },
+    "account": {
+      "signedOut": "تم تسجيل الخروج",
+      "twoStepOn": "تم تفعيل التحقق بخطوتين",
+      "twoStepOff": "تم إيقاف التحقق بخطوتين"
+    },
+    "preferences": {
+      "saved": "تم حفظ التفضيلات",
+      "oldDataDeleted": "تم حذف البيانات القديمة"
+    },
+    "calendar": {
+      "disconnected": "تم فصل تقويم Google"
+    },
+    "drive": {
+      "opening": "جارٍ فتح Google…",
+      "disconnected": "تم فصل Google Drive"
+    },
+    "recordings": {
+      "retrying": "جارٍ إعادة محاولة الرفع…",
+      "retried": "بدأ الرفع من جديد",
+      "deleted": "تم حذف التسجيل",
+      "started": "بدأ التسجيل",
+      "stopped": "توقف التسجيل"
+    },
+    "guests": {
+      "admitted": "تم إدخال الضيف",
+      "denied": "تم رفض الضيف"
+    }
   }
 }

@@ -34,7 +34,11 @@ export function RegisterCompanyPage() {
     },
   })
 
-  const send = useMutation({ mutationFn: authApi.register })
+  // The button spins, the form shows any error, and a "Request sent" screen the success.
+  const send = useMutation({
+    mutationFn: authApi.register,
+    meta: { pending: false, success: false, error: false },
+  })
   const onSubmit = handleSubmit((values) =>
     send.mutate({
       company_name: values.companyName,
@@ -175,7 +179,7 @@ export function RegisterCompanyPage() {
           </div>
 
           {send.isError && <Alert tone="error">{send.error.message}</Alert>}
-          <Button type="submit" fullWidth disabled={send.isPending}>
+          <Button type="submit" fullWidth loading={send.isPending}>
             Send request
           </Button>
         </div>

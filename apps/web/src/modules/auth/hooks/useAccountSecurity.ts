@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import i18n from 'i18next'
 import { authApi, authKeys } from '../api/auth.api'
 import { useSession } from './useSession'
 
@@ -13,10 +14,23 @@ export function useAccountSecurity() {
   const signOutDevice = useMutation({
     mutationFn: (id?: string) => authApi.signOutDevice(id),
     onSettled: refreshDevices,
+    // The button spins and the panel shows any error.
+    meta: { pending: false, success: 'feedback.account.signedOut', error: false },
   })
   const setTwoFactor = useMutation({
     mutationFn: authApi.setTwoFactor,
     onSuccess: () => void queryClient.invalidateQueries({ queryKey: authKeys.me }),
+    // The dialog's button spins and its password field shows any error.
+    meta: {
+      pending: false,
+      error: false,
+      success: (_data, body) =>
+        i18n.t(
+          (body as { enabled: boolean }).enabled
+            ? 'feedback.account.twoStepOn'
+            : 'feedback.account.twoStepOff',
+        ),
+    },
   })
 
   return {

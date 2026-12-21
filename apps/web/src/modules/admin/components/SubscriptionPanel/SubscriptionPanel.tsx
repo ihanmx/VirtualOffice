@@ -75,7 +75,13 @@ export function SubscriptionPanel({
             onChange={(event) => setSeats(event.target.value)}
           />
         </FormField>
-        <Button type="submit" size="md" className="px-4" disabled={busy || !plan || seatCount < 1}>
+        <Button
+          type="submit"
+          size="md"
+          className="px-4"
+          loading={busy}
+          disabled={!plan || seatCount < 1}
+        >
           {t('admin.billing.subscription.checkout')}
         </Button>
       </form>
@@ -88,7 +94,7 @@ export function SubscriptionPanel({
               : t('admin.billing.subscription.renews', { date: periodEnd })}
           </p>
           {sub.cancel_at_period_end ? (
-            <Button size="md" className="px-4" disabled={busy} onClick={onResume}>
+            <Button size="md" className="px-4" loading={busy} onClick={onResume}>
               {t('admin.billing.subscription.resume')}
             </Button>
           ) : (
@@ -96,7 +102,7 @@ export function SubscriptionPanel({
               variant="neutral"
               size="md"
               className="border-line-strong px-4"
-              disabled={busy}
+              loading={busy}
               onClick={onCancel}
             >
               {t('admin.billing.subscription.cancel')}

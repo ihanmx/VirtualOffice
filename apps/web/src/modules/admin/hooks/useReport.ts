@@ -91,6 +91,8 @@ export function useSaveEmailSchedule() {
   const queryClient = useQueryClient()
   return useMutation({
     onSettled: () => queryClient.invalidateQueries({ queryKey: reportsKeys.recipients }),
+    // The dialog shows "Scheduling…", the error, and the page the success alert.
+    meta: { pending: false, success: false, error: false },
     mutationFn: async ({
       frequency,
       emails,
@@ -126,10 +128,12 @@ export function useReportEmails() {
   const saveSettings = useMutation({
     mutationFn: reportsApi.saveSettings,
     onSuccess: (data) => queryClient.setQueryData(reportsKeys.settings, data),
+    meta: { pending: false, success: false, error: false },
   })
   const removeRecipient = useMutation({
     mutationFn: reportsApi.removeRecipient,
     onSettled: () => queryClient.invalidateQueries({ queryKey: reportsKeys.recipients }),
+    meta: { pending: false, success: 'feedback.reports.recipientRemoved', error: false },
   })
   return { recipients, settings, deliveries, saveSettings, removeRecipient }
 }

@@ -5,10 +5,12 @@ import { ConfirmDialog } from '../../molecules'
 
 export interface DangerZoneCardProps {
   onDeleteOldData: () => void
+  /** The deletion is running (spinner on the button). */
+  deleting?: boolean
 }
 
 /** Red-bordered card for irreversible actions; each one asks for confirmation first. */
-export function DangerZoneCard({ onDeleteOldData }: DangerZoneCardProps) {
+export function DangerZoneCard({ onDeleteOldData, deleting }: DangerZoneCardProps) {
   const { t } = useTranslation()
   const [confirming, setConfirming] = useState(false)
 
@@ -29,6 +31,7 @@ export function DangerZoneCard({ onDeleteOldData }: DangerZoneCardProps) {
           variant="neutral"
           size="md"
           className="border-line-strong px-4 text-fg-slate"
+          loading={deleting}
           onClick={() => setConfirming(true)}
         >
           {t('preferences.deleteData')}

@@ -66,12 +66,16 @@ export function useNotifications() {
     mutationFn: notificationsApi.markRead,
     onMutate: (id) => setRead([id]),
     onError: () => void queryClient.invalidateQueries({ queryKey: notificationKeys.all }),
+    // Marked read at once; only a failure needs a notice.
+    meta: { pending: false, success: false },
   })
 
   const markAllRead = useMutation({
     mutationFn: notificationsApi.markAllRead,
     onMutate: () => setRead('all'),
     onError: () => void queryClient.invalidateQueries({ queryKey: notificationKeys.all }),
+    // Marked read at once; only a failure needs a notice.
+    meta: { pending: false, success: false },
   })
 
   const items = query.data ?? EMPTY

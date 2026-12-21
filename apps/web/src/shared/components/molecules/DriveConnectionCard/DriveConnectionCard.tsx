@@ -77,14 +77,14 @@ export function DriveConnectionCard({
                 variant="neutral"
                 size="md"
                 className={outline}
-                disabled={busy}
+                loading={busy}
                 onClick={onDisconnect}
               >
                 {t('recordings.drive.disconnect')}
               </Button>
             </>
           ) : (
-            <Button size="md" className="px-4" disabled={busy} onClick={onConnect}>
+            <Button size="md" className="px-4" loading={busy} onClick={onConnect}>
               {t(reconnect ? 'recordings.drive.reconnect' : 'recordings.drive.connect')}
             </Button>
           ))}

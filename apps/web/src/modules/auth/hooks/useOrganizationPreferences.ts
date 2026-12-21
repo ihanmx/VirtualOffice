@@ -66,11 +66,14 @@ export function useOrganizationPreferences() {
       }),
     onSuccess: () =>
       void queryClient.invalidateQueries({ queryKey: organizationKeys.details(organization?.id) }),
+    // The Save button spins meanwhile.
+    meta: { pending: false, success: 'feedback.preferences.saved' },
   })
 
   /** Sessions that ended more than a year ago, with their attendance (audit-logged). */
   const deleteOldData = useMutation({
     mutationFn: () => ApiClient.delete(organizationContext.path('/attendance/history')),
+    meta: { pending: 'feedback.deleting', success: 'feedback.preferences.oldDataDeleted' },
   })
 
   return {

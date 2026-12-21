@@ -75,7 +75,7 @@ export function GuestOfficePage() {
         <Button
           variant="neutral"
           className="mt-8 border-line-strong px-4"
-          disabled={leave.isPending}
+          loading={leave.isPending}
           onClick={() => leave.mutate()}
         >
           {t('guests.leave')}

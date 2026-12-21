@@ -53,6 +53,8 @@ export function useSignIn() {
       else openDashboard(result)
     },
     onError: (error) => setBanner(signInBanner(error)),
+    // The button spins and the banner shows any error.
+    meta: { pending: false, success: false, error: false },
   })
 
   const verify = useMutation({
@@ -62,10 +64,13 @@ export function useSignIn() {
     },
     onSuccess: openDashboard,
     onError: (error) => setBanner({ tone: 'error', message: error.message }),
+    // The button spins and the banner shows any error.
+    meta: { pending: false, success: false, error: false },
   })
   const resend = useMutation({
     mutationFn: authApi.resendSignInCode,
     onError: (error) => setBanner({ tone: 'error', message: error.message }),
+    meta: { pending: 'feedback.sending', success: 'feedback.auth.codeSent', error: false },
   })
 
   const onSubmit = form.handleSubmit((values) => {

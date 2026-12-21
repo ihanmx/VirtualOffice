@@ -26,7 +26,7 @@ export function OrganizationPreferences() {
           summary={summary}
           onSave={canEdit ? save.mutateAsync : undefined}
           onDeleteOldData={canEdit ? () => deleteOldData.mutate() : undefined}
-          error={(save.error ?? deleteOldData.error)?.message}
+          deleting={deleteOldData.isPending}
         >
           <div className="grid items-start gap-6 lg:grid-cols-2">
             <AccountSecurityPanel />

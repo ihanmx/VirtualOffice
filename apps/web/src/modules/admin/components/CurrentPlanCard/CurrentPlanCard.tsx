@@ -9,10 +9,12 @@ import type { CurrentPlan } from '../../types/admin.types'
 export interface CurrentPlanCardProps {
   plan: CurrentPlan
   onAddPayment: () => void
+  /** Opening the payment page. */
+  loading?: boolean
 }
 
 /** Dark card: current plan, trial days left and price after the trial. */
-export function CurrentPlanCard({ plan, onAddPayment }: CurrentPlanCardProps) {
+export function CurrentPlanCard({ plan, onAddPayment, loading }: CurrentPlanCardProps) {
   const { t, i18n } = useTranslation()
   const price = formatMoney(plan.pricePerSeat, plan.currency, i18n.language, {
     trailingZeroDisplay: 'stripIfInteger',
@@ -30,7 +32,7 @@ export function CurrentPlanCard({ plan, onAddPayment }: CurrentPlanCardProps) {
           : t('admin.billing.perSeat', { price })}
       </p>
       <div className="mt-6 flex flex-wrap gap-2">
-        <Button size="md" className="px-4" onClick={onAddPayment}>
+        <Button size="md" className="px-4" loading={loading} onClick={onAddPayment}>
           {t('admin.billing.addPayment')}
         </Button>
         <Link

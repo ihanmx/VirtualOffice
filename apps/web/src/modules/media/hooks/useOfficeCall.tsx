@@ -76,6 +76,8 @@ export function useOfficeCall(
         : mediaApi.hand(workspaceId ?? '', roomId, raised),
     onMutate: (raised) => setHandRoom(raised ? roomId : ''),
     onError: (_error, raised) => setHandRoom(raised ? '' : roomId),
+    // The hand button spins, then shows up / down; a failure becomes a notice.
+    meta: { pending: false, success: false },
   })
 
   const ids = audience.map((person) => person.userId).join(',')

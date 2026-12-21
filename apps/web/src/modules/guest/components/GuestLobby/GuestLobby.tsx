@@ -50,6 +50,7 @@ export function GuestLobby() {
                   variant="neutral"
                   size="md"
                   className="border-line-strong px-4"
+                  loading={deny.isPending && deny.variables === guest.id}
                   disabled={busy}
                   onClick={() => deny.mutate(guest.id)}
                 >
@@ -58,6 +59,7 @@ export function GuestLobby() {
                 <Button
                   size="md"
                   className="px-4"
+                  loading={admit.isPending && admit.variables === guest.id}
                   disabled={busy}
                   onClick={() => admit.mutate(guest.id)}
                 >

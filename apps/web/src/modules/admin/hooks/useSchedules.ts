@@ -130,11 +130,14 @@ export function useScheduleActions() {
         grace_minutes: values.graceMin,
       }),
     onSettled,
+    // The calendar shows the session pulsing with "Saving…" meanwhile.
+    meta: { pending: false, success: 'feedback.schedules.updated' },
   })
   const end = useMutation({
     mutationKey: mutationKeys.end,
     mutationFn: schedulesApi.end,
     onSettled,
+    meta: { pending: false, success: 'feedback.schedules.ended' },
   })
   return { update, end }
 }
@@ -152,8 +155,13 @@ export function useScheduleExceptions(today: Date) {
   const add = useMutation({
     mutationFn: (body: CreateExceptionRequest) => schedulesApi.addException(body),
     onSettled,
+    meta: { pending: false, success: 'feedback.schedules.exceptionAdded' },
   })
-  const remove = useMutation({ mutationFn: schedulesApi.removeException, onSettled })
+  const remove = useMutation({
+    mutationFn: schedulesApi.removeException,
+    onSettled,
+    meta: { pending: false, success: 'feedback.schedules.exceptionRemoved' },
+  })
   return { query, add, remove }
 }
 
@@ -177,5 +185,6 @@ export function useCreateSchedule() {
       })
     },
     onSettled: () => queryClient.invalidateQueries({ queryKey: schedulesKeys.all }),
+    meta: { pending: false, success: 'feedback.schedules.created' },
   })
 }

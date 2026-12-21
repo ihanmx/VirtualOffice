@@ -12,10 +12,12 @@ export interface MembersTableProps {
   members: Member[]
   onRoleChange: (member: Member, role: OrgMemberRole) => void
   onRevoke: (member: Member) => void
+  /** Members with a change being saved (row pulses). */
+  pendingIds?: string[]
 }
 
 /** Workspace members: contact, role (editable), team, presence and membership. */
-export function MembersTable({ members, onRoleChange, onRevoke }: MembersTableProps) {
+export function MembersTable({ members, onRoleChange, onRevoke, pendingIds }: MembersTableProps) {
   const { t } = useTranslation()
   const teamLabel = useTeamLabel()
 
@@ -109,6 +111,9 @@ export function MembersTable({ members, onRoleChange, onRevoke }: MembersTablePr
       variant="lines"
       data={members}
       columns={columns}
+      rowClassName={(member) =>
+        pendingIds?.includes(member.id) ? 'animate-pulse opacity-60' : undefined
+      }
       getRowId={(member) => member.id}
       empty={t('attendance.empty')}
     />

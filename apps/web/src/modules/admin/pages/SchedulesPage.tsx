@@ -3,13 +3,7 @@ import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useSession } from '@/modules/auth'
 import { Button } from '@/shared/components/atoms'
-import {
-  Alert,
-  ConfirmDialog,
-  PageHeader,
-  Panel,
-  SegmentedControl,
-} from '@/shared/components/molecules'
+import { ConfirmDialog, PageHeader, Panel, SegmentedControl } from '@/shared/components/molecules'
 import { WeekCalendar } from '@/shared/components/organisms'
 import { useToday } from '@/shared/hooks/useToday'
 import { cn } from '@/shared/utils/cn'
@@ -53,8 +47,6 @@ export function SchedulesPage() {
     () => sessions.filter((s) => s.pending || audience === 'everyone' || s.audience === audience),
     [sessions, audience],
   )
-  const failed =
-    create.error ?? update.error ?? end.error ?? exceptions.add.error ?? exceptions.remove.error
   const day = (iso: string) => new Date(`${iso}T00:00:00`).toLocaleDateString(i18n.language)
 
   return (
@@ -81,8 +73,6 @@ export function SchedulesPage() {
           {t('admin.schedules.new')}
         </Button>
       </div>
-
-      {failed && <Alert tone="error">{failed.message}</Alert>}
 
       <WeekCalendar
         sessions={visible}

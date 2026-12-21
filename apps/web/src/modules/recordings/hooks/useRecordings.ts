@@ -73,18 +73,36 @@ export function useRecordings() {
   })
 
   const onSettled = refresh
-  const retry = useMutation({ mutationFn: recordingsApi.retry, onSettled })
+  const retry = useMutation({
+    mutationFn: recordingsApi.retry,
+    onSettled,
+    meta: { pending: 'feedback.recordings.retrying', success: 'feedback.recordings.retried' },
+  })
   // Google's consent screen; the backend's callback brings the admin back to this page.
   const goToGoogle = ({ authorization_url }: { authorization_url: string }) =>
     window.location.assign(authorization_url)
-  const connect = useMutation({ mutationFn: () => driveApi.connect(), onSuccess: goToGoogle })
+  const toGoogle = { pending: 'feedback.drive.opening', success: false } as const
+  const connect = useMutation({
+    mutationFn: () => driveApi.connect(),
+    onSuccess: goToGoogle,
+    meta: toGoogle,
+  })
   /** Another folder means connecting again with that folder name. */
   const setFolder = useMutation({
     mutationFn: (folder: string) => driveApi.connect(folder),
     onSuccess: goToGoogle,
+    meta: toGoogle,
   })
-  const disconnect = useMutation({ mutationFn: driveApi.disconnect, onSettled })
-  const remove = useMutation({ mutationFn: recordingsApi.remove, onSettled })
+  const disconnect = useMutation({
+    mutationFn: driveApi.disconnect,
+    onSettled,
+    meta: { success: 'feedback.drive.disconnected' },
+  })
+  const remove = useMutation({
+    mutationFn: recordingsApi.remove,
+    onSettled,
+    meta: { pending: 'feedback.deleting', success: 'feedback.recordings.deleted' },
+  })
 
   return { recordings, drive, canManage, retry, connect, setFolder, disconnect, remove }
 }

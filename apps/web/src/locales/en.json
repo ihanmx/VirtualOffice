@@ -1821,5 +1821,91 @@
     "endedTitle": "Your visit has ended",
     "denied": "A host didn’t let you in this time.",
     "ended": "This guest visit is over or has expired."
+  },
+  "feedback": {
+    "saving": "Saving…",
+    "saved": "Saved",
+    "sending": "Sending…",
+    "deleting": "Deleting…",
+    "failed": "Something went wrong. Please try again.",
+    "signingOut": "Signing out…",
+    "rooms": {
+      "creating": "Creating room…",
+      "created": "Room “{{name}}” created",
+      "updated": "Room saved",
+      "deleted": "Room deleted",
+      "pending": {
+        "creating": "Creating…",
+        "saving": "Saving…",
+        "deleting": "Deleting…"
+      }
+    },
+    "offices": {
+      "creating": "Creating office…",
+      "created": "Office “{{name}}” created",
+      "renamed": "Office renamed",
+      "deleted": "Office deleted"
+    },
+    "links": {
+      "revoked": "Link revoked"
+    },
+    "billing": {
+      "openingCheckout": "Opening the payment page…",
+      "preparingInvoice": "Preparing the invoice…",
+      "downloaded": "Invoice downloaded",
+      "cancelled": "Renewal cancelled",
+      "resumed": "Renewal turned back on"
+    },
+    "members": {
+      "roleChanged": "Role changed",
+      "signedOut": "Member signed out of every device",
+      "inviting": "Sending invitations…",
+      "invited_one": "Invitation sent",
+      "invited_other": "{{count}} invitations sent"
+    },
+    "reports": {
+      "recipientRemoved": "Recipient removed"
+    },
+    "schedules": {
+      "created": "Schedule created",
+      "updated": "Schedule saved",
+      "ended": "Schedule ended",
+      "exceptionAdded": "Exception added",
+      "exceptionRemoved": "Exception removed"
+    },
+    "attendance": {
+      "corrected": "Attendance corrected",
+      "reviewRequested": "Review request sent"
+    },
+    "auth": {
+      "codeSent": "A new code was sent"
+    },
+    "account": {
+      "signedOut": "Signed out",
+      "twoStepOn": "Two-step verification turned on",
+      "twoStepOff": "Two-step verification turned off"
+    },
+    "preferences": {
+      "saved": "Preferences saved",
+      "oldDataDeleted": "Old data deleted"
+    },
+    "calendar": {
+      "disconnected": "Google Calendar disconnected"
+    },
+    "drive": {
+      "opening": "Opening Google…",
+      "disconnected": "Google Drive disconnected"
+    },
+    "recordings": {
+      "retrying": "Retrying the upload…",
+      "retried": "Upload started again",
+      "deleted": "Recording deleted",
+      "started": "Recording started",
+      "stopped": "Recording stopped"
+    },
+    "guests": {
+      "admitted": "Guest let in",
+      "denied": "Guest turned away"
+    }
   }
 }

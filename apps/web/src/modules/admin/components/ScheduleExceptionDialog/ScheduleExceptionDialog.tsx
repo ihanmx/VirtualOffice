@@ -53,7 +53,7 @@ export function ScheduleExceptionDialog({ onClose, onSave, saving }: ScheduleExc
           <Button variant="neutral" size="md" className="border-line-strong px-4" onClick={onClose}>
             {t('common.cancel')}
           </Button>
-          <Button size="md" className="px-4" disabled={!valid || saving} onClick={submit}>
+          <Button size="md" className="px-4" loading={saving} disabled={!valid} onClick={submit}>
             {t('admin.schedules.exceptions.save')}
           </Button>
         </>

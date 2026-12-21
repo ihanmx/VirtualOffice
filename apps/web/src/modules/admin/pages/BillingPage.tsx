@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { Alert, AsyncContent, PageHeader, Panel } from '@/shared/components/molecules'
+import { AsyncContent, PageHeader, Panel } from '@/shared/components/molecules'
 import { CurrentPlanCard } from '../components/CurrentPlanCard'
 import { InvoicesTable } from '../components/InvoicesTable'
 import { SubscriptionPanel } from '../components/SubscriptionPanel'
@@ -10,13 +10,6 @@ import { useBilling } from '../hooks/useBilling'
 export function BillingPage() {
   const { t } = useTranslation()
   const { summary, data, addPayment, download, changePlan, pay, cancel, resume } = useBilling()
-  const failed =
-    addPayment.error ??
-    download.error ??
-    changePlan.error ??
-    pay.error ??
-    cancel.error ??
-    resume.error
 
   return (
     <div className="flex flex-col gap-6">
@@ -30,8 +23,6 @@ export function BillingPage() {
         }
       />
 
-      {failed && <Alert tone="error">{failed.message}</Alert>}
-
       <AsyncContent
         isPending={summary.isPending}
         isError={summary.isError}
@@ -43,7 +34,11 @@ export function BillingPage() {
           <>
             <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
               <UsagePanel meters={data.usage} />
-              <CurrentPlanCard plan={data.plan} onAddPayment={() => addPayment.mutate()} />
+              <CurrentPlanCard
+                plan={data.plan}
+                loading={addPayment.isPending}
+                onAddPayment={() => addPayment.mutate()}
+              />
             </div>
 
             {summary.data && (
@@ -64,6 +59,13 @@ export function BillingPage() {
                 invoices={data.invoices}
                 onDownload={(row) => download.mutate(row)}
                 onPay={(row) => pay.mutate(row)}
+                busy={
+                  pay.isPending
+                    ? { id: pay.variables.id, action: 'pay' }
+                    : download.isPending
+                      ? { id: download.variables.id, action: 'download' }
+                      : undefined
+                }
               />
             </Panel>
           </>

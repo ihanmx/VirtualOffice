@@ -16,10 +16,13 @@ export function useCalendarConnection(enabled: boolean) {
   const connect = useMutation({
     mutationFn: calendarApi.connect,
     onSuccess: ({ authorization_url }) => window.location.assign(authorization_url),
+    // Leaves for Google; the button spins and the dialog shows any error.
+    meta: { pending: false, success: false, error: false },
   })
   const disconnect = useMutation({
     mutationFn: calendarApi.disconnect,
     onSuccess: () => void queryClient.invalidateQueries({ queryKey: key }),
+    meta: { pending: false, success: 'feedback.calendar.disconnected', error: false },
   })
 
   return { connection, connect, disconnect }

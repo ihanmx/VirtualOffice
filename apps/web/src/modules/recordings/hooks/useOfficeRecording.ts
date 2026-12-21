@@ -34,8 +34,17 @@ export function useOfficeRecording(workspaceId: string | null, room: { id: strin
   const recordingHere = useRecordingRows(here).data ?? null
 
   const onSettled = () => void queryClient.invalidateQueries({ queryKey: recordingsKeys.all })
-  const start = useMutation({ mutationFn: recordingsApi.start, onSettled })
-  const stop = useMutation({ mutationFn: recordingsApi.stop, onSettled })
+  // The record button spins, then shows the recording; the notice badge shows any error.
+  const start = useMutation({
+    mutationFn: recordingsApi.start,
+    onSettled,
+    meta: { pending: false, success: 'feedback.recordings.started', error: false },
+  })
+  const stop = useMutation({
+    mutationFn: recordingsApi.stop,
+    onSettled,
+    meta: { pending: false, success: 'feedback.recordings.stopped', error: false },
+  })
   // Only meeting rooms can be recorded (not the open area).
   const canRecord = !!role && RECORDER_ROLES.has(role) && !!workspaceId && !!room.id
   const pending = start.isPending || stop.isPending

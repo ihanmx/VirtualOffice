@@ -3,7 +3,7 @@ import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useAttendanceList, useRequestReview } from '@/modules/attendance'
 import { useSession } from '@/modules/auth'
-import { Alert, AsyncContent, PageHeader, StatCard } from '@/shared/components/molecules'
+import { AsyncContent, PageHeader, StatCard } from '@/shared/components/molecules'
 import {
   AttendanceCorrectionDialog,
   AttendanceTable,
@@ -113,11 +113,6 @@ export function StudentAttendancePage() {
       </div>
 
       <section className="rounded-24 border border-line-strong bg-surface p-4 sm:p-5">
-        {review.isError && (
-          <Alert tone="error" className="mb-4">
-            {review.error.message}
-          </Alert>
-        )}
         <AsyncContent
           isPending={list.isPending}
           isError={list.isError}

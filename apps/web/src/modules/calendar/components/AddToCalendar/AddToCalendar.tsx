@@ -38,7 +38,7 @@ export function AddToCalendar() {
                 variant="neutral"
                 size="md"
                 className="me-auto border-error px-4 text-fg-error"
-                disabled={disconnect.isPending}
+                loading={disconnect.isPending}
                 onClick={() => setConfirmDisconnect(true)}
               >
                 {t('calendar.disconnect')}
@@ -69,7 +69,7 @@ export function AddToCalendar() {
               <Button
                 size="md"
                 className="self-start px-4"
-                disabled={connect.isPending}
+                loading={connect.isPending}
                 onClick={() => connect.mutate()}
               >
                 {t('calendar.connect')}
