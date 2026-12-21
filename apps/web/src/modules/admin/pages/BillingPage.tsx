@@ -28,6 +28,7 @@ export function BillingPage() {
         isError={summary.isError}
         onRetry={() => void summary.refetch()}
         loadingLabel={t('admin.billing.loading')}
+        skeleton="dashboard"
         errorMessage={summary.error?.message ?? t('admin.billing.loadFailed')}
       >
         {data && (

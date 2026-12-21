@@ -64,6 +64,7 @@ export function RoomsPage() {
           void office.refetch()
         }}
         loadingLabel={t('admin.rooms.loading')}
+        skeleton="cards"
         errorMessage={(office.error ?? offices.error)?.message ?? t('admin.rooms.loadFailed')}
       >
         <section className="flex flex-col gap-2 rounded-24 border border-line-strong bg-surface p-4 sm:p-5">

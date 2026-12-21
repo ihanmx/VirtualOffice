@@ -97,6 +97,7 @@ export function useChat() {
     messages,
     send: (body: string) => sendMutation.mutate(body),
     error: sendMutation.error,
+    loading: conversationsQuery.isLoading,
   }
 }
 

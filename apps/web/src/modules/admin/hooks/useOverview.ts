@@ -25,11 +25,11 @@ const BAR_COLORS = ['bg-brand-from', 'bg-brand-to', 'bg-brand-via']
 type Stats = Partial<AttendanceStats> | undefined
 
 /** Today's dashboard numbers vs yesterday (whole organization or one team). */
-export function useOverviewStats(team: TeamFilter): OverviewStats {
+export function useOverviewStats(team: TeamFilter): OverviewStats & { loading: boolean } {
   const today = useToday()
   const range = useMemo(() => ({ from: ymd(subDays(today, 1)), to: ymd(today) }), [today])
-  const { data } = useAttendanceDashboard(range)
-  return useMemo(() => {
+  const { data, isLoading } = useAttendanceDashboard(range)
+  const result = useMemo((): OverviewStats => {
     const day = (date: string): Stats => {
       if (team === 'all') return data?.days.find((d) => d.date === date)
       // Per-team numbers come for the whole range only.
@@ -50,6 +50,7 @@ export function useOverviewStats(team: TeamFilter): OverviewStats {
       pending: now?.pending_review ?? 0,
     }
   }, [data, team, range])
+  return { ...result, loading: isLoading }
 }
 
 /** Late and absent people on a day, with their phone numbers. */

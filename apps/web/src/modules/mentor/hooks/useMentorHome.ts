@@ -26,7 +26,7 @@ export function useMentorHome(weekRecordings = 0) {
   const { organization } = useSession()
   const mentorship = useMentorship()
   const details = useOrganizationDetails()
-  const week = useMentorSessions('thisWeek')
+  const { sessions: week } = useMentorSessions('thisWeek')
   const own = useOwnSessions(todayKey, todayKey)
   const todayRange = useMemo(() => ({ from: todayKey, to: todayKey }), [todayKey])
   const monthRange = useMemo(
@@ -44,7 +44,7 @@ export function useMentorHome(weekRecordings = 0) {
     refetchInterval: 30_000,
   })
 
-  return useMemo(() => {
+  const result = useMemo(() => {
     const minimum = details.data?.min_attendance_percent ?? 80
     const students = mentorship.data?.students ?? []
     const todaySessions = week.filter((session) => session.date === todayKey)
@@ -143,4 +143,5 @@ export function useMentorHome(weekRecordings = 0) {
     todayKey,
     weekRecordings,
   ])
+  return { ...result, loading: mentorship.isLoading || own.isLoading || rowsMonth.isLoading }
 }

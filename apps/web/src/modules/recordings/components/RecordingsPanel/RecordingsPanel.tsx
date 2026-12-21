@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { PageSkeleton } from '@/shared/components/molecules'
 import { RecordingsView } from '@/shared/components/organisms'
 import { useRecordings } from '../../hooks/useRecordings'
 import { ChangeFolderDialog } from '../ChangeFolderDialog/ChangeFolderDialog'
@@ -8,6 +9,8 @@ export function RecordingsPanel() {
   const { recordings, drive, canManage, retry, connect, setFolder, disconnect, remove } =
     useRecordings()
   const [changingFolder, setChangingFolder] = useState(false)
+
+  if (recordings.isLoading) return <PageSkeleton header layout="table" />
 
   return (
     <>

@@ -4,7 +4,7 @@ import { paths } from '@/app/router/paths'
 import { officeMock } from '@/mocks/office.mock'
 import { MediaStatusBadge, useOfficeCall } from '@/modules/media'
 import { useLiveOffice, WorldStatusBadge } from '@/modules/world'
-import { Button, buttonVariants, Spinner } from '@/shared/components/atoms'
+import { Button, buttonVariants, Skeleton, Spinner } from '@/shared/components/atoms'
 import { RoomChatPanel, VirtualOfficeView } from '@/shared/components/organisms'
 import { useGuestRoomChat, useGuestVisit } from '../hooks/useGuestVisit'
 import type { GuestVisit } from '../schema/guest.schema'
@@ -57,7 +57,18 @@ export function GuestOfficePage() {
 
   let content
   if (visit.isPending) {
-    content = <Spinner label={t('link.loading')} />
+    content = (
+      <div
+        role="status"
+        aria-busy="true"
+        className="flex w-full max-w-md flex-col items-center gap-4"
+      >
+        <span className="sr-only">{t('link.loading')}</span>
+        <Skeleton className="size-16 rounded-full" />
+        <Skeleton className="h-8 w-2/3" />
+        <Skeleton className="h-4 w-full" />
+      </div>
+    )
   } else if (data?.status === 'admitted') {
     return (
       <div className="mx-auto max-w-360 p-4 sm:p-6">

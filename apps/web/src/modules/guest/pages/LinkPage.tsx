@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Link, useParams } from 'react-router'
 import { paths } from '@/app/router/paths'
 import { OTP_LENGTH, OtpInput } from '@/modules/auth'
-import { Button, buttonVariants, Input, Spinner } from '@/shared/components/atoms'
+import { Button, buttonVariants, Input, Skeleton } from '@/shared/components/atoms'
 import { Alert, FormField } from '@/shared/components/molecules'
 import { useLink } from '../hooks/useLink'
 
@@ -22,8 +22,12 @@ export function LinkPage() {
 
   if (info.isPending) {
     return (
-      <div className="flex justify-center py-10">
-        <Spinner label={t('link.loading')} />
+      <div role="status" aria-busy="true" className="flex flex-col gap-4 py-10">
+        <span className="sr-only">{t('link.loading')}</span>
+        <Skeleton className="h-8 w-2/3" />
+        <Skeleton className="h-4 w-full" />
+        <Skeleton className="h-12 w-full" />
+        <Skeleton className="h-12 w-full" />
       </div>
     )
   }

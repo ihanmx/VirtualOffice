@@ -16,7 +16,10 @@ const ATTENDED = new Set(['on_time', 'late', 'partial'])
  * The mentor's own sessions in a week, with their students' turnout (sessions of their students
  * that start at the same time). Times in each session's local time.
  */
-export function useMentorSessions(week: SessionsWeek): MentorSession[] {
+export function useMentorSessions(week: SessionsWeek): {
+  sessions: MentorSession[]
+  loading: boolean
+} {
   const today = useToday()
   const now = useNow().getTime()
   const range = useMemo(() => {
@@ -29,7 +32,7 @@ export function useMentorSessions(week: SessionsWeek): MentorSession[] {
   const sessions = useOwnSessions(range.from, range.to)
   const rows = useAttendanceRows(range)
 
-  return useMemo(() => {
+  const list = useMemo((): MentorSession[] => {
     const todayKey = format(today, 'yyyy-MM-dd')
     const own = [...sessions.own].sort((a, b) => a.starts_at.localeCompare(b.starts_at))
     const nextId = own.find((s) => new Date(s.starts_at).getTime() > now)?.id
@@ -77,4 +80,5 @@ export function useMentorSessions(week: SessionsWeek): MentorSession[] {
       }
     })
   }, [now, sessions.own, sessions.data, rows.data, today])
+  return { sessions: list, loading: sessions.isLoading }
 }

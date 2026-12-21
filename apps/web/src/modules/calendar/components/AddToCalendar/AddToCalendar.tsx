@@ -1,7 +1,7 @@
 import { CalendarPlus } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Button } from '@/shared/components/atoms'
+import { Button, Skeleton } from '@/shared/components/atoms'
 import { Alert, ConfirmDialog, Modal } from '@/shared/components/molecules'
 import { useCalendarConnection } from '../../hooks/useCalendarConnection'
 
@@ -56,7 +56,13 @@ export function AddToCalendar() {
         }
       >
         <div className="flex flex-col gap-5">
-          {connection.isPending && <p className="text-body-3">{t('calendar.loading')}</p>}
+          {connection.isPending && (
+            <div role="status" aria-busy="true" className="flex flex-col gap-2">
+              <span className="sr-only">{t('calendar.loading')}</span>
+              <Skeleton className="h-4 w-2/3" />
+              <Skeleton className="h-10 w-40" />
+            </div>
+          )}
           {connection.isError && <p className="text-body-3 text-fg-error">{t('calendar.error')}</p>}
           {failed && <Alert tone="error">{failed.message}</Alert>}
 

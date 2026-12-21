@@ -3,6 +3,7 @@ import { useMutation } from '@tanstack/react-query'
 import { ArrowLeft, Check } from 'lucide-react'
 import { useState } from 'react'
 import { Controller, useForm } from 'react-hook-form'
+import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { useCountdown } from 'usehooks-ts'
 import type { z } from 'zod'
@@ -19,13 +20,13 @@ type Step = 'request' | 'verify' | 'done'
 type RequestForm = z.infer<typeof resetRequestSchema>
 type ConfirmForm = z.infer<typeof resetConfirmSchema>
 
-const subtitle = 'Enter the phone number on your account. We’ll text you a 6-digit code.'
-
 /**
  * Reset password — source: docs/ui/00-auth/authantication 6–9.png. The SMS code, then the new
  * password with it (POST /auth/password/code, /auth/password/reset).
  */
 export function ForgotPasswordPage() {
+  const { t } = useTranslation()
+  const subtitle = t('auth.reset.subtitle')
   const [step, setStep] = useState<Step>('request')
   const [resendIn, resend] = useCountdown({ countStart: OTP_RESEND_SECONDS, intervalMs: 1000 })
 
@@ -68,15 +69,13 @@ export function ForgotPasswordPage() {
         <span className="flex size-10 items-center justify-center rounded-full bg-success-subtle text-success">
           <Check aria-hidden="true" className="size-5" />
         </span>
-        <h1 className="mt-6 text-h4 font-bold text-fg-default">Password reset</h1>
-        <p className="mt-4 text-body-2 text-fg-muted">
-          You can now sign in with your new password.
-        </p>
+        <h1 className="mt-6 text-h4 font-bold text-fg-default">{t('auth.reset.doneTitle')}</h1>
+        <p className="mt-4 text-body-2 text-fg-muted">{t('auth.reset.doneBody')}</p>
         <Link
           to={paths.auth.signIn}
           className={buttonVariants({ fullWidth: true, className: 'mt-8' })}
         >
-          back to sign in
+          {t('auth.reset.backToSignIn')}
         </Link>
       </section>
     )
@@ -91,15 +90,15 @@ export function ForgotPasswordPage() {
           onClick={() => setStep('request')}
           className="inline-flex cursor-pointer items-center gap-1 rounded-2 text-label-2 font-semibold text-fg-muted transition-colors hover:text-fg-default focus-visible:shadow-glow-sm focus-visible:outline-none"
         >
-          <ArrowLeft aria-hidden="true" className="size-3.5" />
-          Change number
+          <ArrowLeft aria-hidden="true" className="size-3.5 rtl:rotate-180" />
+          {t('auth.reset.changeNumber')}
         </button>
 
-        <h1 className="mt-6 text-h4 font-bold text-fg-default">Reset your password</h1>
+        <h1 className="mt-6 text-h4 font-bold text-fg-default">{t('auth.reset.title')}</h1>
         <p className="mt-4 max-w-99 text-body-2 text-fg-muted">{subtitle}</p>
 
         <form className="mt-6 flex flex-col" onSubmit={verify} noValidate>
-          <div className="flex justify-center">
+          <div dir="ltr" className="flex justify-center">
             <Controller
               control={confirmForm.control}
               name="code"
@@ -128,7 +127,7 @@ export function ForgotPasswordPage() {
 
           <FormField
             id="reset-password"
-            label="New password"
+            label={t('auth.reset.newPassword')}
             className="mt-10"
             error={errors.password?.message}
           >
@@ -137,7 +136,7 @@ export function ForgotPasswordPage() {
               aria-invalid={!!errors.password}
               type="password"
               autoComplete="new-password"
-              placeholder="At least 8 characters"
+              placeholder={t('auth.reset.newPasswordPlaceholder')}
               {...confirmForm.register('password')}
             />
           </FormField>
@@ -148,20 +147,20 @@ export function ForgotPasswordPage() {
             </Alert>
           )}
           <Button type="submit" fullWidth className="mt-8" loading={reset.isPending}>
-            Verify
+            {t('auth.verify')}
           </Button>
 
           <p className="mt-8 text-body-3 text-fg-muted">
-            Didn’t get it?{' '}
+            {t('auth.didntGetIt')}{' '}
             {resendIn > 0 ? (
-              <span>Resend in {resendIn}s</span>
+              <span>{t('auth.resendIn', { seconds: resendIn })}</span>
             ) : (
               <button
                 type="button"
                 onClick={resendCode}
                 className="cursor-pointer font-semibold text-fg-link hover:text-fg-link-hover"
               >
-                Resend code
+                {t('auth.resendCode')}
               </button>
             )}
           </p>
@@ -173,17 +172,17 @@ export function ForgotPasswordPage() {
   return (
     <section>
       <TextLink to={paths.auth.signIn} tone="muted">
-        <ArrowLeft aria-hidden="true" />
-        Back to sign in
+        <ArrowLeft aria-hidden="true" className="rtl:rotate-180" />
+        {t('auth.backToSignIn')}
       </TextLink>
 
-      <h1 className="mt-6 text-h4 font-bold text-fg-default">Reset your password</h1>
+      <h1 className="mt-6 text-h4 font-bold text-fg-default">{t('auth.reset.title')}</h1>
       <p className="mt-4 max-w-99 text-body-2 text-fg-muted">{subtitle}</p>
 
       <form className="mt-8 flex flex-col" onSubmit={sendCode} noValidate>
         <FormField
           id="reset-phone"
-          label="Phone number"
+          label={t('auth.phone')}
           error={requestForm.formState.errors.phone?.message}
         >
           <PhoneInputField
@@ -200,7 +199,7 @@ export function ForgotPasswordPage() {
           </Alert>
         )}
         <Button type="submit" fullWidth className="mt-8" loading={requestCode.isPending}>
-          Send code
+          {t('auth.reset.sendCode')}
         </Button>
       </form>
     </section>

@@ -2,7 +2,13 @@ import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useSession } from '@/modules/auth'
 import { Button } from '@/shared/components/atoms'
-import { PageHeader, SearchField, SegmentedControl, StatCard } from '@/shared/components/molecules'
+import {
+  PageHeader,
+  PageSkeleton,
+  SearchField,
+  SegmentedControl,
+  StatCard,
+} from '@/shared/components/molecules'
 import { ExportButton } from '@/shared/components/organisms'
 import type { ExportDocument } from '@/shared/utils/export'
 import { InviteMembersDialog } from '../components/InviteMembersDialog'
@@ -19,7 +25,7 @@ export function StudentsPage() {
   const [team, setTeam] = useState<TeamFilter>('all')
   const teamOptions = useTeamFilterOptions()
   const [query, setQuery] = useState('')
-  const { students, stats: studentStats } = useStudents()
+  const { students, stats: studentStats, isLoading: studentsLoading } = useStudents()
   const teamLabel = useTeamLabel()
   const { invite } = useMemberActions()
   const [picked, setSelectedId] = useState<string>()
@@ -78,6 +84,8 @@ export function StudentsPage() {
     }),
     [visible, team, organization, t, teamLabel],
   )
+
+  if (studentsLoading) return <PageSkeleton header layout="table" />
 
   return (
     <div className="flex flex-col gap-6">

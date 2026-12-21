@@ -1,4 +1,5 @@
 import { OTPInput, REGEXP_ONLY_DIGITS } from 'input-otp'
+import { useTranslation } from 'react-i18next'
 import { cn } from '@/shared/utils/cn'
 
 export type OtpStatus = 'default' | 'success' | 'error'
@@ -26,9 +27,10 @@ export function OtpInput({
   status = 'default',
   disabled = false,
   autoFocus = false,
-  label = 'Verification code',
+  label,
   describedBy,
 }: OtpInputProps) {
+  const { t } = useTranslation()
   return (
     <OTPInput
       value={value}
@@ -39,7 +41,7 @@ export function OtpInput({
       autoComplete="one-time-code"
       disabled={disabled}
       autoFocus={autoFocus}
-      aria-label={label}
+      aria-label={label ?? t('auth.codeLabel')}
       aria-describedby={describedBy}
       aria-invalid={status === 'error' || undefined}
       containerClassName="flex gap-3 sm:gap-6"

@@ -1,7 +1,7 @@
 import { useSession } from '@/modules/auth'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { PageHeader, SegmentedControl } from '@/shared/components/molecules'
+import { PageHeader, PageSkeleton, SegmentedControl } from '@/shared/components/molecules'
 import { useToday } from '@/shared/hooks/useToday'
 import { formatLongDate, greetingKey } from '@/shared/utils/greeting'
 import { AttendanceByDate } from '../components/AttendanceByDate'
@@ -22,6 +22,8 @@ export function AdminOverviewPage() {
   const today = useToday()
   const teamOptions = useTeamFilterOptions()
   const stats = useOverviewStats(team)
+
+  if (stats.loading) return <PageSkeleton header layout="dashboard" />
 
   return (
     <div className="flex flex-col gap-6">

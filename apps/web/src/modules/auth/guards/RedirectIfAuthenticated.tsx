@@ -1,5 +1,5 @@
 import { Navigate, Outlet } from 'react-router'
-import { SessionStatusScreen } from '../components/SessionStatusScreen'
+import { AuthLayoutSkeleton } from '../components/AuthLayout'
 import { useSession } from '../hooks/useSession'
 import { homeForRole } from '../utils/roles'
 
@@ -9,7 +9,8 @@ import { homeForRole } from '../utils/roles'
  */
 export function RedirectIfAuthenticated() {
   const { status, role } = useSession()
-  if (status === 'loading') return <SessionStatusScreen status="loading" />
+  // The sign-in shape (not the app's) while the session is checked.
+  if (status === 'loading') return <AuthLayoutSkeleton />
   if (status === 'authenticated' && role) return <Navigate to={homeForRole(role)} replace />
   return <Outlet />
 }
