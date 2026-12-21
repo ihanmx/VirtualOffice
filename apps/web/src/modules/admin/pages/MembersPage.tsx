@@ -2,7 +2,9 @@ import { useSession } from '@/modules/auth'
 import { Plus } from 'lucide-react'
 import { useCallback, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Button, Select } from '@/shared/components/atoms'
+import { useSearchParams } from 'react-router'
+import { Button, buttonVariants, Select } from '@/shared/components/atoms'
+import { cn } from '@/shared/utils/cn'
 import { Alert, ConfirmDialog, PageHeader, SegmentedControl } from '@/shared/components/molecules'
 import { InviteMembersDialog, type InviteRequest } from '../components/InviteMembersDialog'
 import { MembersTable } from '../components/MembersTable'
@@ -29,10 +31,19 @@ export function MembersPage() {
   const [inviteOpen, setInviteOpen] = useState(false)
   const [revoking, setRevoking] = useState<Member | null>(null)
   const [error, setError] = useState<string | null>(null)
+  // `?search=` comes from the top-bar search (a picked person).
+  const [searchParams, setSearchParams] = useSearchParams()
+  const search = searchParams.get('search')?.trim().toLowerCase() ?? ''
 
   const visible = useMemo(
-    () => members.filter((m) => matchesFilter(m, filter) && (team === 'all' || m.team === team)),
-    [members, filter, team],
+    () =>
+      members.filter(
+        (m) =>
+          matchesFilter(m, filter) &&
+          (team === 'all' || m.team === team) &&
+          (!search || m.name.toLowerCase().includes(search) || m.phone.includes(search)),
+      ),
+    [members, filter, team, search],
   )
   const teamCount = teamOptions.length - 1
 
@@ -82,6 +93,19 @@ export function MembersPage() {
             options={teamOptions}
           />
         </div>
+
+        {search && (
+          <p className="mb-4 flex flex-wrap items-center gap-2 text-body-3 text-fg-slate">
+            {t('admin.members.searchResults', { search: searchParams.get('search') })}
+            <button
+              type="button"
+              onClick={() => setSearchParams({}, { replace: true })}
+              className={cn(buttonVariants({ variant: 'link' }), 'text-body-3')}
+            >
+              {t('admin.members.clearSearch')}
+            </button>
+          </p>
+        )}
 
         <MembersTable members={visible} onRoleChange={onRoleChange} onRevoke={onRevoke} />
       </section>
