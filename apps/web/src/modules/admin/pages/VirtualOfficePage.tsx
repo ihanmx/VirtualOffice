@@ -32,6 +32,7 @@ export function VirtualOfficePage() {
       callControls={recording.withRecordControl(call.controls)}
       scene={world.scene}
       onResetView={world.resetView}
+      onZoom={world.zoomBy}
       onCreateLink={(values) =>
         create.mutate(values, { onSuccess: ({ meta }) => setCreatedUrl(meta.url) })
       }

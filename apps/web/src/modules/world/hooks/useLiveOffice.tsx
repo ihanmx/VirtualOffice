@@ -119,5 +119,6 @@ export function useLiveOffice(
         <LazyOfficeWorld ref={handle} client={client} snapshot={snapshot} />
       ) : undefined,
     resetView: () => handle.current?.resetView(),
+    zoomBy: (factor: number) => handle.current?.zoomBy(factor),
   }
 }

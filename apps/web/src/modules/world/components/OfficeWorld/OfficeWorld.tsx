@@ -6,6 +6,8 @@ import { STEP_MS, type WorldClient } from '../../utils/WorldClient'
 
 export interface OfficeWorldHandle {
   resetView: () => void
+  /** > 1 zooms in, < 1 zooms out. */
+  zoomBy: (factor: number) => void
 }
 
 export interface OfficeWorldProps {
@@ -80,7 +82,14 @@ export function OfficeWorld({ client, snapshot, ref }: OfficeWorldProps) {
     rendererRef.current?.setPlayers(snapshot.players, snapshot.selfId, snapshot.self)
   }, [snapshot])
 
-  useImperativeHandle(ref, () => ({ resetView: () => rendererRef.current?.resetView() }), [])
+  useImperativeHandle(
+    ref,
+    () => ({
+      resetView: () => rendererRef.current?.resetView(),
+      zoomBy: (factor) => rendererRef.current?.zoomBy(factor),
+    }),
+    [],
+  )
 
   // Keyboard: step at once, then keep stepping at walking pace while the key is held.
   useEffect(() => {

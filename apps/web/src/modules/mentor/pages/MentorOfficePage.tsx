@@ -27,6 +27,7 @@ export function MentorOfficePage() {
       callControls={recording.withRecordControl(call.controls)}
       scene={world.scene}
       onResetView={world.resetView}
+      onZoom={world.zoomBy}
       status={
         <>
           <RecordingNotice recording={recording.recordingHere} failed={recording.failed} />
