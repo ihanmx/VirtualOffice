@@ -16,6 +16,7 @@ import { ExportButton } from '@/shared/components/organisms'
 import type { ExportDocument } from '@/shared/utils/export'
 import { EmailScheduleDialog } from '../components/EmailScheduleDialog'
 import { MemberReportTable } from '../components/MemberReportTable'
+import { ReportEmailsPanel } from '../components/ReportEmailsPanel'
 import type { MemberReport, ReportPeriod } from '../types/admin.types'
 import { useTeamLabel } from '../hooks/useMembers'
 import { useReport } from '../hooks/useReport'
@@ -147,6 +148,8 @@ export function ReportsPage() {
       <Panel title={<span className="text-body-1">{t('admin.reports.byMember')}</span>}>
         <MemberReportTable members={report.members} />
       </Panel>
+
+      <ReportEmailsPanel />
 
       <EmailScheduleDialog open={emailOpen} onOpenChange={setEmailOpen} />
     </div>

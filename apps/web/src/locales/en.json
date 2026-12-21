@@ -896,6 +896,31 @@
           "recipientsRequired": "Add at least one email",
           "recipientsInvalid": "One of the emails is not valid"
         }
+      },
+      "emails": {
+        "title": "Report emails",
+        "time": "Daily summary time",
+        "weeklyDay": "Weekly summary day",
+        "save": "Save",
+        "saved": "Saved.",
+        "recipients": "Recipients",
+        "noRecipients": "No one receives the reports yet. Use Email schedule to add addresses.",
+        "remove": "Remove",
+        "daily": "Daily",
+        "weekly": "Weekly",
+        "alerts": "Alerts",
+        "history": "Sent emails",
+        "noHistory": "No report emails have been sent yet.",
+        "kinds": {
+          "daily_summary": "Daily summary",
+          "weekly_summary": "Weekly summary",
+          "alert": "Alert"
+        },
+        "status": {
+          "queued": "Queued",
+          "sent": "Sent",
+          "failed": "Failed"
+        }
       }
     },
     "members": {

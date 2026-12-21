@@ -12,6 +12,31 @@ const recipientSchema = z.object({
 
 export type ReportRecipient = z.infer<typeof recipientSchema>
 
+/** When report emails go out: daily at `send_time`, weekly on `weekly_day` (1 = Monday). */
+const reportSettingsSchema = z.object({ send_time: z.string(), weekly_day: z.number() }).loose()
+export type ReportSettings = z.infer<typeof reportSettingsSchema>
+
+/** One sent (or failed) report email. */
+const deliverySchema = z
+  .object({
+    id: z.union([z.string(), z.number()]).transform(String),
+    kind: z.string().nullish(),
+    status: z.string().nullish(),
+    email: z.string().nullish(),
+    recipient: z.object({ email: z.string().nullish() }).loose().nullish(),
+    error: z.string().nullish(),
+    sent_at: z.string().nullish(),
+    created_at: z.string().nullish(),
+  })
+  .loose()
+export type ReportDelivery = z.infer<typeof deliverySchema>
+
+export const reportsKeys = {
+  recipients: ['reports', 'recipients'] as const,
+  settings: ['reports', 'settings'] as const,
+  deliveries: ['reports', 'deliveries'] as const,
+}
+
 const org = (path: string) => organizationContext.path(path)
 
 export const reportsApi = {
@@ -28,5 +53,19 @@ export const reportsApi = {
     return ApiClient.put(org(`/report-recipients/${encodeURIComponent(id)}`), body, {
       schema: recipientSchema,
     })
+  },
+  async removeRecipient(id: string): Promise<void> {
+    await ApiClient.delete(org(`/report-recipients/${encodeURIComponent(id)}`))
+  },
+  settings(): Promise<ReportSettings> {
+    return ApiClient.get(org('/report-settings'), { schema: reportSettingsSchema })
+  },
+  saveSettings(body: ReportSettings): Promise<ReportSettings> {
+    return ApiClient.put(org('/report-settings'), body, { schema: reportSettingsSchema })
+  },
+  /** The latest page of sent report emails. */
+  async deliveries(): Promise<ReportDelivery[]> {
+    return (await ApiClient.getPaginated(org('/report-deliveries'), { schema: deliverySchema }))
+      .items
   },
 }

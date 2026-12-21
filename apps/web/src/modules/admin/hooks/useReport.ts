@@ -1,10 +1,10 @@
-import { useMutation } from '@tanstack/react-query'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { format, startOfMonth, startOfWeek, subDays } from 'date-fns'
 import { useMemo } from 'react'
 import { useAttendanceDashboard, useAttendanceSummary } from '@/modules/attendance'
 import { avatarToneFor } from '@/shared/components/atoms/Avatar/avatar.utils'
 import { useToday } from '@/shared/hooks/useToday'
-import { reportsApi } from '../api/reports.api'
+import { reportsApi, reportsKeys } from '../api/reports.api'
 import type { ReportData, ReportPeriod } from '../types/admin.types'
 import { useTeamOf } from './useMembers'
 
@@ -88,7 +88,9 @@ export function useReport(period: ReportPeriod): ReportData {
 
 /** Send the daily or weekly summary email to these addresses (adds or updates recipients). */
 export function useSaveEmailSchedule() {
+  const queryClient = useQueryClient()
   return useMutation({
+    onSettled: () => queryClient.invalidateQueries({ queryKey: reportsKeys.recipients }),
     mutationFn: async ({
       frequency,
       emails,
@@ -108,4 +110,21 @@ export function useSaveEmailSchedule() {
       )
     },
   })
+}
+
+/** Report emails: when they go out, who gets them, and what was sent. */
+export function useReportEmails() {
+  const queryClient = useQueryClient()
+  const recipients = useQuery({ queryKey: reportsKeys.recipients, queryFn: reportsApi.recipients })
+  const settings = useQuery({ queryKey: reportsKeys.settings, queryFn: reportsApi.settings })
+  const deliveries = useQuery({ queryKey: reportsKeys.deliveries, queryFn: reportsApi.deliveries })
+  const saveSettings = useMutation({
+    mutationFn: reportsApi.saveSettings,
+    onSuccess: (data) => queryClient.setQueryData(reportsKeys.settings, data),
+  })
+  const removeRecipient = useMutation({
+    mutationFn: reportsApi.removeRecipient,
+    onSettled: () => queryClient.invalidateQueries({ queryKey: reportsKeys.recipients }),
+  })
+  return { recipients, settings, deliveries, saveSettings, removeRecipient }
 }
