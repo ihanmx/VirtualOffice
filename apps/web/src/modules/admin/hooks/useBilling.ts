@@ -1,4 +1,4 @@
-import { useMutation, useQuery } from '@tanstack/react-query'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { differenceInCalendarDays } from 'date-fns'
 import { useMemo } from 'react'
 import { useToday } from '@/shared/hooks/useToday'
@@ -37,6 +37,7 @@ const toInvoice = (dto: InvoiceDto, planName: (key?: string | null) => string): 
 
 /** The organization's plan, usage this month, invoices, checkout and invoice PDFs. */
 export function useBilling() {
+  const queryClient = useQueryClient()
   const today = useToday()
   const summary = useQuery({ queryKey: billingKeys.summary(), queryFn: billingApi.get })
   const invoiceRows = useQuery({ queryKey: billingKeys.invoices(), queryFn: billingApi.invoices })
@@ -93,5 +94,28 @@ export function useBilling() {
     },
   })
 
-  return { summary, invoices: invoiceRows, data, addPayment, download }
+  /** Subscribe or change plan, seats or period (the provider's checkout page). */
+  const changePlan = useMutation({
+    mutationFn: billingApi.checkout,
+    onSuccess: goToCheckout,
+  })
+  const pay = useMutation({
+    mutationFn: (invoice: Invoice) => billingApi.pay(invoice.id),
+    onSuccess: goToCheckout,
+  })
+  const refresh = () => void queryClient.invalidateQueries({ queryKey: billingKeys.all })
+  const cancel = useMutation({ mutationFn: billingApi.cancel, onSettled: refresh })
+  const resume = useMutation({ mutationFn: billingApi.resume, onSettled: refresh })
+
+  return {
+    summary,
+    invoices: invoiceRows,
+    data,
+    addPayment,
+    download,
+    changePlan,
+    pay,
+    cancel,
+    resume,
+  }
 }
