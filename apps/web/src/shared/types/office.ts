@@ -21,6 +21,8 @@ export interface CallParticipant {
   video?: ReactNode
   speaking?: boolean
   muted?: boolean
+  /** Raised hand (meeting rooms). */
+  hand?: boolean
 }
 
 /** What the virtual office page shows (until the PixiJS world and LiveKit are connected). */

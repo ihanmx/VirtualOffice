@@ -75,7 +75,7 @@ export const authHandlers = [
     return reply(request, null, 204)
   }),
 
-  http.get(api('/auth/me'), async ({ request }) => {
+  http.get(api('/me'), async ({ request }) => {
     await delay(LATENCY_MS / 2)
     const account = mockAccounts.find((a) => a.id === currentUserId(request))
     if (!account) return unauthenticated(request)

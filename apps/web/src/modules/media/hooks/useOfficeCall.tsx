@@ -1,3 +1,4 @@
+import { useMutation } from '@tanstack/react-query'
 import { useEffect, useState, useSyncExternalStore } from 'react'
 import { env } from '@/config/env'
 import { useSession } from '@/modules/auth'
@@ -30,17 +31,27 @@ const noSubscription = () => () => {}
  * audience (from the world: same meeting room or nearby), and gives the page the call tiles and the
  * toolbar state. Without a media server the tiles still show who you're with (initials).
  */
-export function useOfficeCall(audience: { userId: string; name: string }[]) {
-  const { organization, user } = useSession()
-  const organizationId = organization?.id
+export function useOfficeCall(
+  audience: { userId: string; name: string }[],
+  workspaceId: string | null,
+  /** Meeting room id; "" = the open area (proximity voice). A new room is a new LiveKit room. */
+  roomId: string,
+  /** A guest (no account): their display name; tokens come from the guest endpoints. */
+  guest?: { name: string },
+) {
+  const { user } = useSession()
   const [session, setSession] = useState<MediaSession | null>(null)
+  const isGuest = !!guest
 
   // livekit-client is loaded only when the office opens (its own chunk, not the main bundle).
   useEffect(() => {
-    if (!organizationId) return
+    if (!workspaceId) return
     let active = true
     let current: MediaSession | null = null
-    void Promise.all([import('../utils/MediaSession'), mediaApi.token()])
+    const token = isGuest
+      ? mediaApi.guestToken(workspaceId)
+      : mediaApi.token(workspaceId, roomId || null)
+    void Promise.all([import('../utils/MediaSession'), token])
       .then(([{ MediaSession: Session }, { token, url }]) => {
         if (!active) return
         current = new Session()
@@ -53,7 +64,19 @@ export function useOfficeCall(audience: { userId: string; name: string }[]) {
       current?.disconnect()
       setSession(null)
     }
-  }, [organizationId])
+  }, [workspaceId, roomId, isGuest])
+
+  /** The meeting room where your hand is up ("" = down); walking out lowers it here. */
+  const [handRoom, setHandRoom] = useState('')
+  const hand = !!roomId && handRoom === roomId
+  const raiseHand = useMutation({
+    mutationFn: (raised: boolean) =>
+      isGuest
+        ? mediaApi.guestHand(workspaceId ?? '', roomId, raised)
+        : mediaApi.hand(workspaceId ?? '', roomId, raised),
+    onMutate: (raised) => setHandRoom(raised ? roomId : ''),
+    onError: (_error, raised) => setHandRoom(raised ? '' : roomId),
+  })
 
   const ids = audience.map((person) => person.userId).join(',')
   useEffect(() => {
@@ -68,7 +91,7 @@ export function useOfficeCall(audience: { userId: string; name: string }[]) {
   const call: CallParticipant[] = [
     {
       id: 'you',
-      name: user?.name ?? '',
+      name: guest?.name ?? user?.name ?? '',
       isYou: true,
       gradient: GRADIENTS[0]!,
       muted: !media.mic,
@@ -83,6 +106,7 @@ export function useOfficeCall(audience: { userId: string; name: string }[]) {
         gradient: GRADIENTS[(index + 1) % GRADIENTS.length]!,
         speaking: peer?.speaking,
         muted: peer ? peer.micMuted : undefined,
+        hand: peer?.hand,
         video: track ? <VideoTrack track={track} /> : undefined,
       }
     }),
@@ -90,14 +114,21 @@ export function useOfficeCall(audience: { userId: string; name: string }[]) {
 
   const offline = media.status !== 'connected'
   const controls: Omit<CallControlsProps, 'onLeave'> = {
-    state: { mic: media.mic, camera: media.camera, screen: media.screen },
-    disabled: { mic: offline, camera: offline, screen: offline, record: true },
+    state: { mic: media.mic, camera: media.camera, screen: media.screen, hand },
+    // Hands go up in meeting rooms only.
+    disabled: { mic: offline, camera: offline, screen: offline, record: true, hand: !roomId },
     onToggle: (control: CallControl, on: boolean) => {
+      if (control === 'hand' && workspaceId && roomId) raiseHand.mutate(on)
       if (control === 'mic') void session?.setMic(on)
       if (control === 'camera') void session?.setCamera(on)
       if (control === 'screen') void session?.setScreen(on)
     },
   }
 
-  return { call, controls, status: media.status, error: media.error }
+  return {
+    call,
+    controls,
+    status: media.status,
+    error: media.error ?? raiseHand.error?.message ?? null,
+  }
 }

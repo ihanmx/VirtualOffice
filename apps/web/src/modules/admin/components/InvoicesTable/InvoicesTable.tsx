@@ -18,10 +18,12 @@ const STATUS_TONES: Record<InvoiceStatus, StatusTone> = {
 export interface InvoicesTableProps {
   invoices: Invoice[]
   onDownload: (invoice: Invoice) => void
+  /** Pay a due invoice at the payment provider. */
+  onPay?: (invoice: Invoice) => void
 }
 
 /** Monthly invoices with plan change, amount, status and PDF download. */
-export function InvoicesTable({ invoices, onDownload }: InvoicesTableProps) {
+export function InvoicesTable({ invoices, onDownload, onPay }: InvoicesTableProps) {
   const { t, i18n } = useTranslation()
 
   const columns = useMemo<ColumnDef<Invoice, unknown>[]>(() => {
@@ -63,7 +65,12 @@ export function InvoicesTable({ invoices, onDownload }: InvoicesTableProps) {
         id: 'pdf',
         header: () => <span className="sr-only">{t('admin.billing.pdf')}</span>,
         cell: ({ row }) => (
-          <div className="flex justify-end">
+          <div className="flex justify-end gap-2">
+            {onPay && row.original.status === 'due' && (
+              <Button size="md" className="px-4" onClick={() => onPay(row.original)}>
+                {t('admin.billing.pay')}
+              </Button>
+            )}
             <Button
               variant="neutral"
               size="md"
@@ -79,7 +86,7 @@ export function InvoicesTable({ invoices, onDownload }: InvoicesTableProps) {
         ),
       },
     ]
-  }, [t, i18n.language, onDownload])
+  }, [t, i18n.language, onDownload, onPay])
 
   return (
     <DataTable

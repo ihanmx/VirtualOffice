@@ -14,6 +14,9 @@ import { RequireRole } from './RequireRole'
 const mentorAndAdmin: SessionUser = {
   id: 'u1',
   name: 'Omar Haddad',
+  isPlatformAdmin: false,
+  twoFactorEnabled: false,
+  twoFactorRequired: false,
   memberships: [
     {
       organization: { id: 'org-hq', name: 'Mentorship HQ', timezone: 'Asia/Riyadh' },

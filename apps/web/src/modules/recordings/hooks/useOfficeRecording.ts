@@ -1,31 +1,48 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
+import { useCallback } from 'react'
 import { useSession } from '@/modules/auth'
 import type { CallControl, CallControlsProps } from '@/shared/components/molecules'
 import { recordingsApi, recordingsKeys } from '../api/recordings.api'
+import type { RecordingDto } from '../schema/recordings.schema'
+import { useRecordingRows } from './useRecordings'
 
 const RECORDER_ROLES = new Set(['org_admin', 'super_admin', 'mentor'])
 
 type Controls = Omit<CallControlsProps, 'onLeave'>
 
 /**
- * The office Record button (SRS §8.2): admins and mentors start recording the room they are in;
- * the world server then shows the recording notice to everyone there. `recordingHere` comes from
- * the world (any recording running in your room, whoever started it).
+ * The office Record button (SRS §8.2): admins and mentors record the meeting room they are in.
+ * `recordingHere` (the notice) is a running recording of that room in the recordings list; members
+ * who may not list it (the backend shows others only their own sessions' recordings) see no notice.
  */
-export function useOfficeRecording(
-  room: { id: string; name: string },
-  recordingHere: { id: string; by: string } | null,
-) {
+export function useOfficeRecording(workspaceId: string | null, room: { id: string; name: string }) {
   const queryClient = useQueryClient()
   const { role } = useSession()
+  const here = useCallback(
+    (rows: RecordingDto[]) => {
+      const row = rows.find(
+        (item) =>
+          item.status === 'recording' &&
+          item.workspace_id === workspaceId &&
+          !!room.id &&
+          item.room_id === room.id,
+      )
+      return row ? { id: row.id, by: row.started_by?.name ?? '' } : null
+    },
+    [workspaceId, room.id],
+  )
+  const recordingHere = useRecordingRows(here).data ?? null
+
   const onSettled = () => void queryClient.invalidateQueries({ queryKey: recordingsKeys.all })
   const start = useMutation({ mutationFn: recordingsApi.start, onSettled })
   const stop = useMutation({ mutationFn: recordingsApi.stop, onSettled })
-  const canRecord = !!role && RECORDER_ROLES.has(role)
+  // Only meeting rooms can be recorded (not the open area).
+  const canRecord = !!role && RECORDER_ROLES.has(role) && !!workspaceId && !!room.id
   const pending = start.isPending || stop.isPending
 
   const toggle = (on: boolean) => {
-    if (on && !recordingHere) start.mutate(room)
+    if (on && !recordingHere && workspaceId && room.id)
+      start.mutate({ workspaceId, roomId: room.id })
     if (!on && recordingHere) stop.mutate(recordingHere.id)
   }
 
@@ -41,6 +58,7 @@ export function useOfficeRecording(
   return {
     recordingHere,
     withRecordControl,
-    failed: start.isError || stop.isError,
+    /** The backend's reason when starting or stopping failed (e.g. Google Drive not connected). */
+    failed: (start.error ?? stop.error)?.message ?? null,
   }
 }

@@ -699,7 +699,8 @@
     "save": "Save",
     "minutes": "{{count}} min",
     "hours": "{{count}}h",
-    "retry": "Try again"
+    "retry": "Try again",
+    "confirm": "Confirm"
   },
   "dashboard": {
     "navLabel": "Dashboard navigation",
@@ -746,7 +747,8 @@
       "all": "All teams",
       "frontend": "Frontend",
       "backend": "Backend",
-      "uiux": "UI/UX"
+      "uiux": "UI/UX",
+      "none": "No team"
     },
     "overview": {
       "teamFilter": "Team",
@@ -800,7 +802,8 @@
       "adjustDialog": {
         "title": "Adjust attendance — {{name}}",
         "description": "Every correction needs a reason and is recorded in the audit log."
-      }
+      },
+      "noRecord": "There is no attendance record for this session yet, so it cannot be corrected."
     },
     "schedules": {
       "subtitle": "Recurring weekly sessions in {{timezone}}. Changes apply forward; past reports keep their original policy.",
@@ -830,6 +833,35 @@
         "endAfterStart": "End must be after start",
         "timezone": "Choose a timezone",
         "days": "Pick at least one day"
+      },
+      "edit": "Edit schedule",
+      "editShort": "Edit",
+      "save": "Save changes",
+      "all": "All schedules",
+      "none": "No schedules yet.",
+      "endSchedule": "End",
+      "endDialog": {
+        "title": "End “{{name}}”?",
+        "description": "Sessions that haven’t started are removed. Past sessions and their attendance are kept."
+      },
+      "exceptions": {
+        "title": "Holidays and leave",
+        "add": "Add exception",
+        "description": "Sessions on these days count as Excused.",
+        "save": "Add",
+        "none": "No holidays, leave or absences in the next 90 days.",
+        "remove": "Remove",
+        "kind": "Type",
+        "member": "Member",
+        "from": "From",
+        "to": "To",
+        "pick": "Pick a date",
+        "reason": "Reason (optional)",
+        "kinds": {
+          "holiday": "Holiday (everyone)",
+          "leave": "Leave",
+          "absence": "Approved absence"
+        }
       }
     },
     "reports": {
@@ -864,6 +896,31 @@
           "recipientsRequired": "Add at least one email",
           "recipientsInvalid": "One of the emails is not valid"
         }
+      },
+      "emails": {
+        "title": "Report emails",
+        "time": "Daily summary time",
+        "weeklyDay": "Weekly summary day",
+        "save": "Save",
+        "saved": "Saved.",
+        "recipients": "Recipients",
+        "noRecipients": "No one receives the reports yet. Use Email schedule to add addresses.",
+        "remove": "Remove",
+        "daily": "Daily",
+        "weekly": "Weekly",
+        "alerts": "Alerts",
+        "history": "Sent emails",
+        "noHistory": "No report emails have been sent yet.",
+        "kinds": {
+          "daily_summary": "Daily summary",
+          "weekly_summary": "Weekly summary",
+          "alert": "Alert"
+        },
+        "status": {
+          "queued": "Queued",
+          "sent": "Sent",
+          "failed": "Failed"
+        }
       }
     },
     "members": {
@@ -885,7 +942,9 @@
       },
       "membership": {
         "active": "Active",
-        "invited": "Invite pending"
+        "invited": "Invite pending",
+        "suspended": "Suspended",
+        "deactivated": "Removed"
       },
       "changeRole": "Role for {{name}}",
       "revoke": "Revoke sessions",
@@ -988,6 +1047,14 @@
         "title": "Switch to the “{{name}}” layout?",
         "description": "Rooms are reset to the ones of this layout. Everyone in the office sees the new map at once.",
         "confirm": "Switch layout"
+      },
+      "office": "Office",
+      "areas": {
+        "topLeft": "Top left",
+        "topRight": "Top right",
+        "bottomLeft": "Bottom left",
+        "bottomRight": "Bottom right",
+        "middle": "Middle"
       }
     },
     "accessLinks": {
@@ -1028,7 +1095,11 @@
       "revokeDialog": {
         "title": "Revoke this link?",
         "description": "{{url}} stops working right away. People already inside are not removed."
-      }
+      },
+      "loading": "Loading access links…",
+      "loadFailed": "We couldn’t load the access links.",
+      "created": "Link created. Copy it now, it is shown only once:",
+      "createdNoUrl": "Sign-in link created. The server doesn't show the address of passwordless links."
     },
     "audit": {
       "subtitle": "Append-only. Shows who changed what, when, and why.",
@@ -1037,14 +1108,21 @@
       "changedFrom": "Changed from",
       "changedTo": "to",
       "actions": {
-        "attendanceEdited": "{{actor}} edited {{target}}’s attendance",
-        "recordingStarted": "{{actor}} started a recording in {{room}}",
-        "scheduleChanged": "{{actor}} changed the {{schedule}} schedule",
-        "driveReconnected": "{{actor}} reconnected Google Drive",
-        "promoted": "{{target}} was promoted to mentor",
-        "linkExpired": "Guest link {{url}} expired",
-        "sessionsRevoked": "{{actor}} revoked {{target}}’s sessions on all devices"
-      }
+        "attendance_corrected": "{{actor}} corrected an attendance record",
+        "schedule_created": "{{actor}} created the {{name}} schedule",
+        "schedule_updated": "{{actor}} changed the {{name}} schedule",
+        "schedule_deleted": "{{actor}} deleted the {{name}} schedule",
+        "membership_updated": "{{actor}} changed a member’s role or status",
+        "access_link_created": "{{actor}} created an access link",
+        "access_link_revoked": "{{actor}} revoked an access link",
+        "recording_started": "{{actor}} started a recording",
+        "recording_stopped": "{{actor}} stopped a recording",
+        "drive_connected": "{{actor}} connected Google Drive",
+        "drive_disconnected": "{{actor}} disconnected Google Drive"
+      },
+      "generic": "{{actor}}: {{action}}",
+      "loading": "Loading the audit log…",
+      "loadFailed": "We couldn’t load the audit log."
     },
     "billing": {
       "subtitle": "You’re on the {{name}} plan.",
@@ -1078,7 +1156,37 @@
         "failed": "Failed"
       },
       "pdf": "PDF",
-      "downloadPdf": "Download the {{month}} invoice PDF"
+      "downloadPdf": "Download the {{month}} invoice PDF",
+      "loading": "Loading your plan…",
+      "loadFailed": "We couldn’t load billing.",
+      "pay": "Pay",
+      "subscription": {
+        "title": "Subscription",
+        "plan": "Plan",
+        "interval": "Billing period",
+        "month": "Monthly",
+        "year": "Yearly",
+        "seats": "Seats",
+        "checkout": "Go to checkout",
+        "renews": "Renews automatically on {{date}}.",
+        "ends": "Renewal is off: the plan ends on {{date}}, then the free plan applies.",
+        "cancel": "Cancel renewal",
+        "resume": "Resume renewal"
+      }
+    },
+    "offices": {
+      "new": "New office",
+      "rename": "Rename office",
+      "delete": "Delete office",
+      "name": "Office name",
+      "save": "Save",
+      "errors": {
+        "name": "Enter a name for the office"
+      },
+      "deleteDialog": {
+        "title": "Delete {{name}}?",
+        "description": "Its rooms and map are deleted too. This can't be undone."
+      }
     }
   },
   "presence": {
@@ -1264,30 +1372,34 @@
     "errors": {
       "type": "Choose a link type",
       "room": "Choose a room",
-      "expires": "Choose an expiry date"
+      "expires": "Choose an expiry date",
+      "name": "Enter the person's name",
+      "phone": "Enter a valid phone number",
+      "role": "Choose a role",
+      "member": "Choose a member"
+    },
+    "name": "Name",
+    "phone": "Phone number",
+    "role": "Role",
+    "member": "Member",
+    "notes": {
+      "invitation": "Single use. The invited person opens the link, gets an SMS code and sets a password. It expires in 7 days.",
+      "passwordless": "Single use. Signs this member in without a password. It expires in 15 minutes."
     }
   },
   "calendar": {
     "add": "Add to calendar",
-    "title": "Add your sessions to your calendar",
-    "description": "Subscribe once: your scheduled sessions appear in your calendar and stay up to date.",
-    "link": "Your private calendar link",
-    "private": "Keep it private: anyone with this link can see your schedule.",
+    "title": "Add your sessions to Google Calendar",
+    "description": "Connect once: your scheduled sessions appear in a calendar in your Google account and stay up to date.",
     "loading": "Loading…",
-    "copy": "Copy",
-    "copied": "Copied",
-    "download": "Download .ics",
-    "apps": {
-      "google": "Google Calendar",
-      "outlook": "Outlook",
-      "apple": "Apple Calendar"
-    },
-    "refreshNote": "Google Calendar refreshes subscribed calendars every few hours; changes can take that long to show.",
-    "error": "Couldn't load your calendar link. Try again later.",
-    "reset": "Reset link",
-    "resetDialog": {
-      "title": "Reset your calendar link?",
-      "description": "The current link stops working. Calendars subscribed to it stop updating until you add the new link."
+    "connect": "Connect Google Calendar",
+    "connected": "Connected to Google Calendar ({{account}}).",
+    "disconnect": "Disconnect",
+    "refreshNote": "Changes to your schedule reach Google Calendar automatically.",
+    "error": "Couldn't load your calendar connection. Try again later.",
+    "disconnectDialog": {
+      "title": "Disconnect Google Calendar?",
+      "description": "The app's calendar is removed from your Google account. You can connect again any time."
     }
   },
   "media": {
@@ -1312,6 +1424,20 @@
       "screen": "Share screen",
       "record": "Record",
       "mic": "Microphone"
+    },
+    "roomChat": "{{room}} chat",
+    "handRaised": "Hand raised",
+    "host": {
+      "title": "Host controls · {{room}}",
+      "muteAll": "Mute everyone",
+      "lowerHands": "Lower all hands",
+      "stopScreens": "Stop screen sharing",
+      "allowScreens": "Allow screen sharing",
+      "mute": "Mute",
+      "lowerHand": "Lower hand",
+      "stopScreen": "Stop sharing",
+      "empty": "No one else is in this room.",
+      "unmuteAll": "Unmute everyone"
     }
   },
   "roles": {
@@ -1378,7 +1504,12 @@
       "description": "New recordings will wait as Pending until you reconnect. Files already in Drive stay there.",
       "keep": "Keep connected"
     },
-    "subtitle": "Finished recordings upload to Google Drive automatically."
+    "subtitle": "Finished recordings upload to Google Drive automatically.",
+    "delete": "Delete",
+    "deleteDialog": {
+      "title": "Delete {{name}}?",
+      "description": "The recording is removed from the list. This can't be undone."
+    }
   },
   "preferences": {
     "subtitle": "Organization rules that shape attendance and access.",
@@ -1415,6 +1546,21 @@
       "gracePeriod": "Enter whole minutes from 0 to 60.",
       "heartbeat": "Enter whole seconds from 10 to 300.",
       "minAttendance": "Enter a whole percentage from 1 to 100."
+    },
+    "loading": "Loading preferences…",
+    "loadFailed": "We couldn’t load the preferences.",
+    "account": {
+      "title": "Your account",
+      "twoStepHint": "Ask for an SMS code each time you sign in",
+      "required": "Required by your organization",
+      "devices": "Signed-in devices",
+      "thisDevice": "This device",
+      "signOut": "Sign out",
+      "signOutOthers": "Sign out all other devices",
+      "turnOn": "Turn on two-step verification?",
+      "turnOff": "Turn off two-step verification?",
+      "confirmPassword": "Enter your current password to confirm.",
+      "password": "Current password"
     }
   },
   "student": {
@@ -1520,7 +1666,7 @@
       },
       "attendance_corrected": {
         "title": "Your attendance was changed to {{status}}",
-        "body": "{{by}}: “{{reason}}”"
+        "body": "{{schedule_name}} · {{local_date}}"
       },
       "attendance_review_requested": {
         "title": "{{member}} asked for an attendance review",
@@ -1531,8 +1677,28 @@
         "body": "{{recording}} — retry it from Recording."
       },
       "schedule_changed": {
-        "title": "{{session}} moved",
-        "body": "Now on {{day}}. Check My schedule."
+        "title": "Schedule “{{name}}” was {{change}}",
+        "body": "Check your schedule."
+      },
+      "correction_request_created": {
+        "title": "{{requested_by}} asked for an attendance review",
+        "body": "{{student}} · {{local_date}}"
+      },
+      "correction_request_applied": {
+        "title": "Attendance review for {{student}} was applied",
+        "body": "{{local_date}}"
+      },
+      "correction_request_dismissed": {
+        "title": "Attendance review for {{student}} was closed",
+        "body": "{{local_date}}"
+      },
+      "guest_waiting": {
+        "title": "{{guest}} is waiting to come in",
+        "body": "{{room}} · {{link}}"
+      },
+      "message": {
+        "title": "New message from {{from}}",
+        "body": "{{preview}}"
       }
     }
   },
@@ -1543,5 +1709,54 @@
       "offline": "Office world offline — retrying",
       "replaced": "Office open in another tab"
     }
+  },
+  "link": {
+    "loading": "Opening the link…",
+    "invalidTitle": "This link doesn’t work",
+    "invalid": "It may have expired, been used up, or been revoked. Ask whoever sent it for a new one.",
+    "home": "Go to the home page",
+    "signIn": "Sign in to continue",
+    "title": {
+      "guest": "Join {{organization}} as a guest",
+      "invite": "Join {{organization}}",
+      "private": "Open a room at {{organization}}",
+      "passwordless": "Sign in to {{organization}}"
+    },
+    "subtitle": {
+      "guest": "You’ll go to {{room}}. Enter the name others will see.",
+      "invite": "You’re invited as {{role}}.",
+      "private": "This link opens {{room}} for members of the organization.",
+      "passwordless": "This one-time link signs you in without a password."
+    },
+    "guest": {
+      "name": "Your name",
+      "enter": "Enter"
+    },
+    "invite": {
+      "sendCode": "Text me a code",
+      "haveAccount": "Already have an account on this phone number?",
+      "codeSent": "Enter the 6-digit code we texted you and choose a password.",
+      "password": "New password",
+      "passwordHint": "At least 8 characters",
+      "join": "Join"
+    },
+    "private": {
+      "open": "Open the room"
+    },
+    "passwordless": {
+      "signIn": "Sign in"
+    }
+  },
+  "guests": {
+    "waitingTitle_one": "{{count}} guest waiting",
+    "waitingTitle_other": "{{count}} guests waiting",
+    "admit": "Let in",
+    "deny": "Refuse",
+    "waiting": "Waiting for a host",
+    "waitingBody": "A host at {{organization}} will let you into {{room}} soon. Keep this page open.",
+    "leave": "Leave",
+    "endedTitle": "Your visit has ended",
+    "denied": "A host didn’t let you in this time.",
+    "ended": "This guest visit is over or has expired."
   }
 }

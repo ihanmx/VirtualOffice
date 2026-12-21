@@ -1,6 +1,6 @@
 import { http, HttpResponse } from 'msw'
 import { env } from '@/config/env'
-import { ORGANIZATION_HEADER } from '@/services/api'
+import { ORGANIZATION_HEADER } from './organizationHeader'
 
 /**
  * What Laravel's `config/cors.php` must send for this app (docs/api/auth-contract.md):

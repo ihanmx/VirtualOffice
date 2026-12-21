@@ -16,9 +16,8 @@ import {
 } from 'lucide-react'
 import { paths } from '@/app/router/paths'
 import type { NavGroup } from '@/shared/types/navigation'
-import { adminMock } from './admin.mock'
 
-/** Admin sidebar menu — source: docs/ui/02-admin-dashboard. Badges come from mock data for now. */
+/** Admin sidebar menu — source: docs/ui/02-admin-dashboard. Count pills are added by the layout. */
 export const adminNavigation: NavGroup[] = [
   {
     items: [
@@ -28,7 +27,6 @@ export const adminNavigation: NavGroup[] = [
         to: paths.admin.messages,
         labelKey: 'dashboard.nav.messages',
         icon: MessageCircle,
-        badge: adminMock.unreadMessages,
       },
     ],
   },
@@ -39,7 +37,6 @@ export const adminNavigation: NavGroup[] = [
         to: paths.admin.attendanceToday,
         labelKey: 'admin.nav.attendanceToday',
         icon: ListChecks,
-        badge: adminMock.pendingReviews,
       },
       { to: paths.admin.schedules, labelKey: 'admin.nav.schedules', icon: CalendarDays },
       { to: paths.admin.reports, labelKey: 'admin.nav.reports', icon: ChartLine },

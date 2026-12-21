@@ -7,6 +7,10 @@ export type MemberRole = 'mentor' | 'student'
 /** One person's attendance for a day. `Team` lets a module narrow the team keys it uses. */
 export interface AttendanceRecord<Team extends string = string> {
   id: string
+  /** Attendance record id (backend); missing while there is none yet — then no correction. */
+  attendanceId?: string
+  /** Membership id of the person. */
+  memberId?: string
   name: string
   tone?: AvatarTone
   role: MemberRole

@@ -689,7 +689,8 @@
     "save": "حفظ",
     "minutes": "{{count}} دقيقة",
     "hours": "{{count}} س",
-    "retry": "حاول مرة أخرى"
+    "retry": "حاول مرة أخرى",
+    "confirm": "تأكيد"
   },
   "dashboard": {
     "navLabel": "تنقل لوحة التحكم",
@@ -736,7 +737,8 @@
       "all": "كل الفرق",
       "frontend": "الواجهة الأمامية",
       "backend": "الواجهة الخلفية",
-      "uiux": "UI/UX"
+      "uiux": "UI/UX",
+      "none": "بدون فريق"
     },
     "overview": {
       "teamFilter": "الفريق",
@@ -790,7 +792,8 @@
       "adjustDialog": {
         "title": "تعديل الحضور — {{name}}",
         "description": "كل تعديل يحتاج إلى سبب ويُسجَّل في سجل التدقيق."
-      }
+      },
+      "noRecord": "لا يوجد سجل حضور لهذه الجلسة بعد، لذلك لا يمكن تعديله."
     },
     "schedules": {
       "subtitle": "جلسات أسبوعية متكررة بتوقيت {{timezone}}. التغييرات تسري من الآن؛ والتقارير السابقة تحتفظ بسياستها الأصلية.",
@@ -820,6 +823,35 @@
         "endAfterStart": "يجب أن تكون النهاية بعد البداية",
         "timezone": "اختر منطقة زمنية",
         "days": "اختر يومًا واحدًا على الأقل"
+      },
+      "edit": "تعديل الجدول",
+      "editShort": "تعديل",
+      "save": "حفظ التغييرات",
+      "all": "كل الجداول",
+      "none": "لا توجد جداول بعد.",
+      "endSchedule": "إنهاء",
+      "endDialog": {
+        "title": "إنهاء «{{name}}»؟",
+        "description": "تُحذف الجلسات التي لم تبدأ. وتبقى الجلسات السابقة وحضورها."
+      },
+      "exceptions": {
+        "title": "العطلات والإجازات",
+        "add": "إضافة استثناء",
+        "description": "تُحسب الجلسات في هذه الأيام بعذر.",
+        "save": "إضافة",
+        "none": "لا عطلات أو إجازات أو غيابات في الأيام الـ90 القادمة.",
+        "remove": "إزالة",
+        "kind": "النوع",
+        "member": "العضو",
+        "from": "من",
+        "to": "إلى",
+        "pick": "اختر تاريخًا",
+        "reason": "السبب (اختياري)",
+        "kinds": {
+          "holiday": "عطلة (للجميع)",
+          "leave": "إجازة",
+          "absence": "غياب معتمد"
+        }
       }
     },
     "reports": {
@@ -854,6 +886,31 @@
           "recipientsRequired": "أضف بريدًا واحدًا على الأقل",
           "recipientsInvalid": "أحد العناوين غير صحيح"
         }
+      },
+      "emails": {
+        "title": "رسائل التقارير",
+        "time": "وقت الملخص اليومي",
+        "weeklyDay": "يوم الملخص الأسبوعي",
+        "save": "حفظ",
+        "saved": "تم الحفظ.",
+        "recipients": "المستلمون",
+        "noRecipients": "لا أحد يستلم التقارير بعد. استخدم جدول البريد لإضافة عناوين.",
+        "remove": "إزالة",
+        "daily": "يومي",
+        "weekly": "أسبوعي",
+        "alerts": "تنبيهات",
+        "history": "الرسائل المرسلة",
+        "noHistory": "لم تُرسل أي رسائل تقارير بعد.",
+        "kinds": {
+          "daily_summary": "الملخص اليومي",
+          "weekly_summary": "الملخص الأسبوعي",
+          "alert": "تنبيه"
+        },
+        "status": {
+          "queued": "في الانتظار",
+          "sent": "أُرسلت",
+          "failed": "فشلت"
+        }
       }
     },
     "members": {
@@ -875,7 +932,9 @@
       },
       "membership": {
         "active": "نشط",
-        "invited": "دعوة معلّقة"
+        "invited": "دعوة معلّقة",
+        "suspended": "موقوف",
+        "deactivated": "محذوف"
       },
       "changeRole": "دور {{name}}",
       "revoke": "إلغاء الجلسات",
@@ -986,6 +1045,14 @@
         "title": "التبديل إلى تخطيط «{{name}}»؟",
         "description": "تُعاد الغرف إلى غرف هذا التخطيط. يرى كل من في المكتب الخريطة الجديدة فورًا.",
         "confirm": "تبديل التخطيط"
+      },
+      "office": "المكتب",
+      "areas": {
+        "topLeft": "أعلى اليسار",
+        "topRight": "أعلى اليمين",
+        "bottomLeft": "أسفل اليسار",
+        "bottomRight": "أسفل اليمين",
+        "middle": "الوسط"
       }
     },
     "accessLinks": {
@@ -1030,7 +1097,11 @@
       "revokeDialog": {
         "title": "إلغاء هذا الرابط؟",
         "description": "سيتوقف {{url}} عن العمل فورًا. من هم بالداخل لن يُخرَجوا."
-      }
+      },
+      "loading": "جارٍ تحميل روابط الوصول…",
+      "loadFailed": "تعذّر تحميل روابط الوصول.",
+      "created": "تم إنشاء الرابط. انسخه الآن، فهو يظهر مرة واحدة فقط:",
+      "createdNoUrl": "تم إنشاء رابط تسجيل الدخول. لا يعرض الخادم عنوان الروابط بدون كلمة مرور."
     },
     "audit": {
       "subtitle": "سجل للإضافة فقط. يوضح من غيّر ماذا، ومتى، ولماذا.",
@@ -1039,14 +1110,21 @@
       "changedFrom": "تغيّر من",
       "changedTo": "إلى",
       "actions": {
-        "attendanceEdited": "عدّل {{actor}} حضور {{target}}",
-        "recordingStarted": "بدأ {{actor}} تسجيلًا في {{room}}",
-        "scheduleChanged": "غيّر {{actor}} جدول {{schedule}}",
-        "driveReconnected": "أعاد {{actor}} ربط Google Drive",
-        "promoted": "تمت ترقية {{target}} إلى مرشد",
-        "linkExpired": "انتهت صلاحية رابط الضيف {{url}}",
-        "sessionsRevoked": "ألغى {{actor}} جلسات {{target}} على كل الأجهزة"
-      }
+        "attendance_corrected": "صحّح {{actor}} سجل حضور",
+        "schedule_created": "أنشأ {{actor}} جدول {{name}}",
+        "schedule_updated": "عدّل {{actor}} جدول {{name}}",
+        "schedule_deleted": "حذف {{actor}} جدول {{name}}",
+        "membership_updated": "غيّر {{actor}} دور عضو أو حالته",
+        "access_link_created": "أنشأ {{actor}} رابط وصول",
+        "access_link_revoked": "ألغى {{actor}} رابط وصول",
+        "recording_started": "بدأ {{actor}} تسجيلًا",
+        "recording_stopped": "أوقف {{actor}} تسجيلًا",
+        "drive_connected": "ربط {{actor}} Google Drive",
+        "drive_disconnected": "فصل {{actor}} Google Drive"
+      },
+      "generic": "{{actor}}: {{action}}",
+      "loading": "جارٍ تحميل سجل التدقيق…",
+      "loadFailed": "تعذّر تحميل سجل التدقيق."
     },
     "billing": {
       "subtitle": "أنت على خطة {{name}}.",
@@ -1084,7 +1162,37 @@
         "failed": "فشلت"
       },
       "pdf": "PDF",
-      "downloadPdf": "تنزيل فاتورة {{month}} بصيغة PDF"
+      "downloadPdf": "تنزيل فاتورة {{month}} بصيغة PDF",
+      "loading": "جارٍ تحميل خطتك…",
+      "loadFailed": "تعذّر تحميل الفوترة.",
+      "pay": "ادفع",
+      "subscription": {
+        "title": "الاشتراك",
+        "plan": "الخطة",
+        "interval": "فترة الفوترة",
+        "month": "شهري",
+        "year": "سنوي",
+        "seats": "المقاعد",
+        "checkout": "الانتقال إلى الدفع",
+        "renews": "يتجدد تلقائيًا في {{date}}.",
+        "ends": "التجديد متوقف: تنتهي الخطة في {{date}} ثم تُطبق الخطة المجانية.",
+        "cancel": "إلغاء التجديد",
+        "resume": "استئناف التجديد"
+      }
+    },
+    "offices": {
+      "new": "مكتب جديد",
+      "rename": "إعادة تسمية المكتب",
+      "delete": "حذف المكتب",
+      "name": "اسم المكتب",
+      "save": "حفظ",
+      "errors": {
+        "name": "أدخل اسمًا للمكتب"
+      },
+      "deleteDialog": {
+        "title": "حذف {{name}}؟",
+        "description": "ستُحذف غرفه وخريطته أيضًا. لا يمكن التراجع عن ذلك."
+      }
     }
   },
   "presence": {
@@ -1290,30 +1398,34 @@
     "errors": {
       "type": "اختر نوع الرابط",
       "room": "اختر غرفة",
-      "expires": "اختر تاريخ الانتهاء"
+      "expires": "اختر تاريخ الانتهاء",
+      "name": "أدخل اسم الشخص",
+      "phone": "أدخل رقم هاتف صحيحًا",
+      "role": "اختر دورًا",
+      "member": "اختر عضوًا"
+    },
+    "name": "الاسم",
+    "phone": "رقم الهاتف",
+    "role": "الدور",
+    "member": "العضو",
+    "notes": {
+      "invitation": "يُستخدم مرة واحدة. يفتح المدعو الرابط ويصله رمز برسالة نصية ثم يعيّن كلمة مرور. تنتهي صلاحيته خلال 7 أيام.",
+      "passwordless": "يُستخدم مرة واحدة. يسجّل دخول هذا العضو دون كلمة مرور. تنتهي صلاحيته خلال 15 دقيقة."
     }
   },
   "calendar": {
-    "add": "إضافة إلى التقويم",
-    "title": "أضف جلساتك إلى تقويمك",
-    "description": "اشترك مرة واحدة: تظهر جلساتك المجدولة في تقويمك وتبقى محدّثة.",
-    "link": "رابط تقويمك الخاص",
-    "private": "احتفظ به خاصًا: أي شخص لديه هذا الرابط يمكنه رؤية جدولك.",
+    "add": "أضف إلى التقويم",
+    "title": "أضف جلساتك إلى تقويم Google",
+    "description": "اربط مرة واحدة: تظهر جلساتك المجدولة في تقويم داخل حسابك على Google وتبقى محدّثة.",
     "loading": "جارٍ التحميل…",
-    "copy": "نسخ",
-    "copied": "تم النسخ",
-    "download": "تنزيل ملف ‎.ics",
-    "apps": {
-      "google": "تقويم Google",
-      "outlook": "Outlook",
-      "apple": "تقويم Apple"
-    },
-    "refreshNote": "يحدّث تقويم Google التقويمات المشترَك فيها كل بضع ساعات؛ قد تستغرق التغييرات هذه المدة لتظهر.",
-    "error": "تعذّر تحميل رابط التقويم. حاول لاحقًا.",
-    "reset": "إعادة تعيين الرابط",
-    "resetDialog": {
-      "title": "إعادة تعيين رابط التقويم؟",
-      "description": "سيتوقف الرابط الحالي عن العمل. التقويمات المشتركة فيه لن تتحدّث حتى تضيف الرابط الجديد."
+    "connect": "ربط تقويم Google",
+    "connected": "مرتبط بتقويم Google ‏({{account}}).",
+    "disconnect": "فصل",
+    "refreshNote": "تصل تغييرات جدولك إلى تقويم Google تلقائيًا.",
+    "error": "تعذّر تحميل ربط التقويم. حاول لاحقًا.",
+    "disconnectDialog": {
+      "title": "فصل تقويم Google؟",
+      "description": "يُحذف تقويم التطبيق من حسابك على Google. يمكنك الربط مجددًا في أي وقت."
     }
   },
   "media": {
@@ -1338,6 +1450,20 @@
       "screen": "مشاركة الشاشة",
       "record": "تسجيل",
       "mic": "الميكروفون"
+    },
+    "roomChat": "دردشة {{room}}",
+    "handRaised": "يد مرفوعة",
+    "host": {
+      "title": "أدوات المضيف · {{room}}",
+      "muteAll": "كتم الجميع",
+      "lowerHands": "إنزال كل الأيدي",
+      "stopScreens": "إيقاف مشاركة الشاشة",
+      "allowScreens": "السماح بمشاركة الشاشة",
+      "mute": "كتم",
+      "lowerHand": "إنزال اليد",
+      "stopScreen": "إيقاف المشاركة",
+      "empty": "لا أحد غيرك في هذه الغرفة.",
+      "unmuteAll": "إلغاء كتم الجميع"
     }
   },
   "roles": {
@@ -1404,7 +1530,12 @@
       "description": "ستنتظر التسجيلات الجديدة كمعلّقة حتى تعيد الربط. الملفات الموجودة في Drive تبقى كما هي.",
       "keep": "إبقاء الاتصال"
     },
-    "subtitle": "تُرفع التسجيلات المنتهية إلى Google Drive تلقائيًا."
+    "subtitle": "تُرفع التسجيلات المنتهية إلى Google Drive تلقائيًا.",
+    "delete": "حذف",
+    "deleteDialog": {
+      "title": "حذف {{name}}؟",
+      "description": "سيُزال التسجيل من القائمة. لا يمكن التراجع عن ذلك."
+    }
   },
   "preferences": {
     "subtitle": "قواعد المؤسسة التي تحدد الحضور والوصول.",
@@ -1445,6 +1576,21 @@
       "gracePeriod": "أدخل عدد دقائق صحيحًا من 0 إلى 60.",
       "heartbeat": "أدخل عدد ثوانٍ صحيحًا من 10 إلى 300.",
       "minAttendance": "أدخل نسبة صحيحة من 1 إلى 100."
+    },
+    "loading": "جارٍ تحميل التفضيلات…",
+    "loadFailed": "تعذّر تحميل التفضيلات.",
+    "account": {
+      "title": "حسابك",
+      "twoStepHint": "اطلب رمزًا برسالة نصية عند كل تسجيل دخول",
+      "required": "مطلوب من مؤسستك",
+      "devices": "الأجهزة المسجّل دخولها",
+      "thisDevice": "هذا الجهاز",
+      "signOut": "تسجيل الخروج",
+      "signOutOthers": "تسجيل الخروج من كل الأجهزة الأخرى",
+      "turnOn": "تشغيل التحقق بخطوتين؟",
+      "turnOff": "إيقاف التحقق بخطوتين؟",
+      "confirmPassword": "أدخل كلمة المرور الحالية للتأكيد.",
+      "password": "كلمة المرور الحالية"
     }
   },
   "student": {
@@ -1558,7 +1704,7 @@
       },
       "attendance_corrected": {
         "title": "تم تغيير حضورك إلى {{status}}",
-        "body": "{{by}}: «{{reason}}»"
+        "body": "{{schedule_name}} · {{local_date}}"
       },
       "attendance_review_requested": {
         "title": "طلب {{member}} مراجعة الحضور",
@@ -1569,8 +1715,28 @@
         "body": "{{recording}} — أعد المحاولة من التسجيلات."
       },
       "schedule_changed": {
-        "title": "تغيّر موعد {{session}}",
-        "body": "أصبح يوم {{day}}. راجع جدولك."
+        "title": "تم تغيير الجدول «{{name}}» ({{change}})",
+        "body": "راجع جدولك."
+      },
+      "correction_request_created": {
+        "title": "{{requested_by}} طلب مراجعة الحضور",
+        "body": "{{student}} · {{local_date}}"
+      },
+      "correction_request_applied": {
+        "title": "تم تطبيق مراجعة حضور {{student}}",
+        "body": "{{local_date}}"
+      },
+      "correction_request_dismissed": {
+        "title": "تم إغلاق مراجعة حضور {{student}}",
+        "body": "{{local_date}}"
+      },
+      "guest_waiting": {
+        "title": "{{guest}} ينتظر الدخول",
+        "body": "{{room}} · {{link}}"
+      },
+      "message": {
+        "title": "رسالة جديدة من {{from}}",
+        "body": "{{preview}}"
       }
     }
   },
@@ -1581,5 +1747,58 @@
       "offline": "المكتب غير متصل — جارٍ إعادة المحاولة",
       "replaced": "المكتب مفتوح في تبويب آخر"
     }
+  },
+  "link": {
+    "loading": "جارٍ فتح الرابط…",
+    "invalidTitle": "هذا الرابط لا يعمل",
+    "invalid": "ربما انتهت صلاحيته أو استُخدم بالكامل أو أُلغي. اطلب رابطًا جديدًا ممن أرسله.",
+    "home": "الذهاب إلى الصفحة الرئيسية",
+    "signIn": "سجّل الدخول للمتابعة",
+    "title": {
+      "guest": "انضم إلى {{organization}} كضيف",
+      "invite": "انضم إلى {{organization}}",
+      "private": "افتح غرفة في {{organization}}",
+      "passwordless": "سجّل الدخول إلى {{organization}}"
+    },
+    "subtitle": {
+      "guest": "ستدخل إلى {{room}}. اكتب الاسم الذي سيراه الآخرون.",
+      "invite": "أنت مدعو بدور {{role}}.",
+      "private": "يفتح هذا الرابط {{room}} لأعضاء المؤسسة.",
+      "passwordless": "يسجّل هذا الرابط لمرة واحدة دخولك دون كلمة مرور."
+    },
+    "guest": {
+      "name": "اسمك",
+      "enter": "دخول"
+    },
+    "invite": {
+      "sendCode": "أرسل لي رمزًا",
+      "haveAccount": "لديك حساب بهذا الرقم بالفعل؟",
+      "codeSent": "أدخل الرمز المكوّن من 6 أرقام الذي أرسلناه واختر كلمة مرور.",
+      "password": "كلمة مرور جديدة",
+      "passwordHint": "8 أحرف على الأقل",
+      "join": "انضمام"
+    },
+    "private": {
+      "open": "افتح الغرفة"
+    },
+    "passwordless": {
+      "signIn": "تسجيل الدخول"
+    }
+  },
+  "guests": {
+    "waitingTitle_zero": "لا ضيوف في الانتظار",
+    "waitingTitle_one": "ضيف واحد في الانتظار",
+    "waitingTitle_two": "ضيفان في الانتظار",
+    "waitingTitle_few": "{{count}} ضيوف في الانتظار",
+    "waitingTitle_many": "{{count}} ضيفًا في الانتظار",
+    "waitingTitle_other": "{{count}} ضيف في الانتظار",
+    "admit": "سماح بالدخول",
+    "deny": "رفض",
+    "waiting": "في انتظار المضيف",
+    "waitingBody": "سيسمح لك مضيف في {{organization}} بدخول {{room}} قريبًا. أبقِ هذه الصفحة مفتوحة.",
+    "leave": "مغادرة",
+    "endedTitle": "انتهت زيارتك",
+    "denied": "لم يسمح لك المضيف بالدخول هذه المرة.",
+    "ended": "انتهت زيارة الضيف هذه أو انتهت صلاحيتها."
   }
 }

@@ -1,0 +1,115 @@
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useMemo, useState } from 'react'
+import { useSession } from '@/modules/auth'
+import { avatarToneFor } from '@/shared/components/atoms/Avatar/avatar.utils'
+import type { ChatMessage, Conversation } from '@/shared/types/chat'
+import { chatApi, chatKeys, type MessageDto } from '../api/chat.api'
+
+/** No realtime chat channel in the backend: the open conversation is refreshed this often. */
+const REFRESH_MS = 5_000
+
+/** Backend messages → the chat thread; `myId` marks your own (membership or guest id). */
+export function toChatMessages(rows: MessageDto[], myId: string | undefined): ChatMessage[] {
+  return rows.map((m) => ({
+    id: m.id,
+    author: m.sender?.name ?? '',
+    tone: m.sender ? avatarToneFor(m.sender.name) : undefined,
+    sentAt: new Date(m.created_at),
+    body: m.body,
+    mine: !!m.sender && m.sender.id === myId,
+  }))
+}
+
+/** The organization chat for the signed-in member: conversations, the open one's messages, send. */
+export function useChat() {
+  const { organization, membership } = useSession()
+  const queryClient = useQueryClient()
+  const conversationsQuery = useQuery({
+    queryKey: chatKeys.conversations,
+    queryFn: chatApi.conversations,
+    enabled: !!organization,
+    refetchInterval: 30_000,
+  })
+  const conversations = useMemo<Conversation[]>(
+    () =>
+      (conversationsQuery.data ?? []).map((c) => ({
+        id: c.id,
+        kind: c.kind === 'direct' ? 'direct' : 'channel',
+        name: c.name,
+        tone: c.kind === 'direct' ? avatarToneFor(c.name) : undefined,
+      })),
+    [conversationsQuery.data],
+  )
+  const [picked, setActiveId] = useState<string>()
+  const activeId = picked ?? conversations[0]?.id ?? ''
+
+  const messagesQuery = useQuery({
+    queryKey: chatKeys.messages(activeId),
+    queryFn: () => chatApi.messages(activeId),
+    enabled: !!activeId,
+    refetchInterval: REFRESH_MS,
+  })
+  const messages = useMemo(
+    () => toChatMessages(messagesQuery.data ?? [], membership?.membershipId),
+    [messagesQuery.data, membership?.membershipId],
+  )
+
+  const sendMutation = useMutation({
+    mutationFn: (body: string) => chatApi.send(activeId, body),
+    onSettled: () => queryClient.invalidateQueries({ queryKey: chatKeys.messages(activeId) }),
+  })
+
+  return {
+    conversations,
+    activeId,
+    setActiveId,
+    messages,
+    send: (body: string) => sendMutation.mutate(body),
+    error: sendMutation.error,
+  }
+}
+
+/** Unread messages across your conversations (sidebar badge). */
+export function useUnreadMessages(): number {
+  const { organization } = useSession()
+  const query = useQuery({
+    queryKey: chatKeys.conversations,
+    queryFn: chatApi.conversations,
+    enabled: !!organization,
+    refetchInterval: 30_000,
+  })
+  return (query.data ?? []).reduce((sum, conversation) => sum + conversation.unread_count, 0)
+}
+
+/** The chat of the office room you're in ("" = open area: none). */
+export function useRoomChat(workspaceId: string | null, roomId: string) {
+  const { membership } = useSession()
+  const queryClient = useQueryClient()
+  const conversation = useQuery({
+    queryKey: ['chat', 'room', workspaceId, roomId],
+    queryFn: () => chatApi.roomConversation(workspaceId ?? '', roomId),
+    enabled: !!workspaceId && !!roomId,
+    staleTime: Infinity,
+  })
+  const conversationId = conversation.data?.id ?? ''
+  const messagesQuery = useQuery({
+    queryKey: chatKeys.messages(conversationId),
+    queryFn: () => chatApi.messages(conversationId),
+    enabled: !!conversationId,
+    refetchInterval: REFRESH_MS,
+  })
+  const send = useMutation({
+    mutationFn: (body: string) => chatApi.send(conversationId, body),
+    onSettled: () => queryClient.invalidateQueries({ queryKey: chatKeys.messages(conversationId) }),
+  })
+  const messages = useMemo(
+    () => toChatMessages(messagesQuery.data ?? [], membership?.membershipId),
+    [messagesQuery.data, membership?.membershipId],
+  )
+  return {
+    available: !!conversationId,
+    messages,
+    send: (body: string) => send.mutate(body),
+    error: send.error?.message,
+  }
+}

@@ -8,7 +8,8 @@ import type { PresenceState } from '@/shared/types/presence'
 import type { WeeklySession } from '@/shared/types/schedule'
 import type { AttendanceStatus } from '@/shared/utils/attendance'
 
-export type TeamFilter = 'all' | 'frontend' | 'backend' | 'uiux'
+/** `'all'` or a team name (teams are created by admins in the backend). */
+export type TeamFilter = string
 export type DayFilter = 'today' | 'yesterday'
 
 export interface Person {
@@ -51,7 +52,8 @@ export interface TeamScore {
 export type AccessLinkType = 'private' | 'guest' | 'invitation' | 'passwordless'
 
 export type { MemberRole } from '@/shared/types/attendance'
-export type TeamKey = Exclude<TeamFilter, 'all'>
+/** Team name; empty = no team. */
+export type TeamKey = string
 
 /** One person's attendance for a day (Today's attendance table). */
 export type AttendanceRecord = SharedAttendanceRecord<TeamKey>
@@ -78,7 +80,9 @@ export interface MemberReport extends Person {
   leftEarly: number
 }
 
-export type Membership = 'active' | 'invited'
+export type Membership = 'active' | 'invited' | 'suspended' | 'deactivated'
+/** Role inside the organization, as the backend names it. */
+export type OrgMemberRole = 'admin' | MemberRole
 export type MemberFilter = 'all' | 'mentors' | 'students' | 'invited'
 
 /** Workspace member (Members page). */
@@ -86,7 +90,7 @@ export interface Member extends Person {
   id: string
   /** Display format, e.g. "+20 10 1000 2000". */
   phone: string
-  role: MemberRole
+  role: OrgMemberRole
   team: TeamKey
   presence: PresenceState
   membership: Membership
@@ -161,19 +165,8 @@ export interface AccessLink {
   status: AccessLinkStatus
 }
 
-export interface AccessLinkStats {
-  guestsThisMonth: number
-  revoked: number
-}
-
-export type AuditAction =
-  | 'attendanceEdited'
-  | 'recordingStarted'
-  | 'scheduleChanged'
-  | 'driveReconnected'
-  | 'promoted'
-  | 'linkExpired'
-  | 'sessionsRevoked'
+/** Backend action, e.g. "schedule.deleted" (texts: admin.audit.actions, else a generic one). */
+export type AuditAction = string
 
 /** One append-only audit entry: who changed what, when, and why. */
 export interface AuditEntry {
@@ -192,7 +185,8 @@ export type UsageKey = 'seats' | 'spaces' | 'storage' | 'guestMinutes'
 export interface UsageMeter {
   key: UsageKey
   used: number
-  limit: number
+  /** null = unlimited. */
+  limit: number | null
   /** Unit shown after both numbers, e.g. "GB". */
   unit?: string
 }

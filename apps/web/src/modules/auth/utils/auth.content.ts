@@ -7,9 +7,8 @@ export const authContent = {
   studentsRangeOptions: [
     { value: '1-20', label: '1–20' },
     { value: '21-50', label: '21–50' },
-    { value: '51-100', label: '51–100' },
-    { value: '101-500', label: '101–500' },
-    { value: '500+', label: 'More than 500' },
+    { value: '51-200', label: '51–200' },
+    { value: '201+', label: 'More than 200' },
   ],
   fallback: {
     companyPending:

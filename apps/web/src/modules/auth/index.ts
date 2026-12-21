@@ -7,8 +7,19 @@
  * docs/recovery/auth-api-layer.md.
  */
 export { authRoutes } from './routes'
+export { AuthLayout } from './components/AuthLayout'
+export { OtpInput } from './components/OtpInput'
+export { authContent } from './utils/auth.content'
+export { OTP_LENGTH } from './utils/auth.constants'
 export { RedirectIfAuthenticated, RequireAuth, RequireRole } from './guards'
 export { useDashboardAccount } from './hooks/useDashboardAccount'
+export {
+  organizationKeys,
+  useOrganizationDetails,
+  type OrganizationDetails,
+} from './hooks/useOrganizationDetails'
+export { useOrganizationPreferences } from './hooks/useOrganizationPreferences'
+export { OrganizationPreferences } from './components/OrganizationPreferences'
 export { useSession } from './hooks/useSession'
 export { useSignOut } from './hooks/useSignOut'
 export { useSwitchOrganization } from './hooks/useSwitchOrganization'

@@ -1,8 +1,9 @@
+import { format } from 'date-fns'
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useAttendanceList } from '@/modules/attendance'
+import { useAttendanceList, useRequestReview } from '@/modules/attendance'
 import { useSession } from '@/modules/auth'
-import { AsyncContent, PageHeader, StatCard } from '@/shared/components/molecules'
+import { Alert, AsyncContent, PageHeader, StatCard } from '@/shared/components/molecules'
 import {
   AttendanceCorrectionDialog,
   AttendanceTable,
@@ -11,8 +12,10 @@ import {
 import type { AttendanceRecord } from '@/shared/types/attendance'
 import { attendanceExportColumns } from '@/shared/utils/attendance'
 import type { ExportDocument } from '@/shared/utils/export'
+import { useToday } from '@/shared/hooks/useToday'
+import { attendanceLabelKey } from '@/shared/utils/attendance'
 import { formatMinutes } from '@/shared/utils/duration'
-import { cohort } from '../utils/home.mock'
+import { useMentorship } from '@/modules/schedule'
 
 /**
  * Students' attendance — source: docs/ui/03-mentor-dashboard/Student attendance.png.
@@ -24,9 +27,17 @@ export function StudentAttendancePage() {
   const { t } = useTranslation()
   const { organization } = useSession()
   const [requesting, setRequesting] = useState<AttendanceRecord | null>(null)
-  // TODO(api): the cohort comes from the mentor's assignment; the mock mentor teaches Frontend.
-  const list = useAttendanceList({ role: 'student', team: 'frontend' })
-  const records = list.data ?? NO_RECORDS
+  const day = format(useToday(), 'yyyy-MM-dd')
+  const filters = useMemo(() => ({ from: day, to: day }), [day])
+  // The server returns only this mentor's students.
+  const list = useAttendanceList(filters)
+  const records = useMemo(
+    () => (list.data ?? NO_RECORDS).filter((record) => record.role === 'student'),
+    [list.data],
+  )
+  const mentorship = useMentorship()
+  const cohort = { name: mentorship.data?.teams[0]?.name ?? organization?.name ?? '' }
+  const review = useRequestReview()
 
   const stats = useMemo(() => {
     const count = (...statuses: AttendanceRecord['status'][]) =>
@@ -50,7 +61,7 @@ export function StudentAttendancePage() {
       rows: records,
       columns: attendanceExportColumns(t, t('roles.student')),
     }),
-    [records, organization, t],
+    [records, organization, t, cohort.name],
   )
 
   const requestEdit = useMemo(
@@ -102,6 +113,11 @@ export function StudentAttendancePage() {
       </div>
 
       <section className="rounded-24 border border-line-strong bg-surface p-4 sm:p-5">
+        {review.isError && (
+          <Alert tone="error" className="mb-4">
+            {review.error.message}
+          </Alert>
+        )}
         <AsyncContent
           isPending={list.isPending}
           isError={list.isError}
@@ -126,8 +142,15 @@ export function StudentAttendancePage() {
           description={t('mentor.attendance.requestDialog.description')}
           submitLabel={t('mentor.attendance.requestDialog.send')}
           onClose={() => setRequesting(null)}
-          // TODO(api): send the request to the org admins (they approve or reject it).
-          onSubmit={() => setRequesting(null)}
+          onSubmit={({ status, reason }) => {
+            setRequesting(null)
+            if (!requesting.attendanceId) return
+            // The request carries the proposed status in its reason (the API takes a reason only).
+            review.mutate({
+              attendanceId: requesting.attendanceId,
+              reason: `${t(attendanceLabelKey(status))}: ${reason}`,
+            })
+          }}
         />
       )}
     </div>

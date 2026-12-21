@@ -1,15 +1,17 @@
-import { useSession } from '@/modules/auth'
-import { chatConversations, chatMessages } from '@/mocks/chat.mock'
+import { useChat } from '@/modules/chat'
 import { MessagesView } from '@/shared/components/organisms'
 
-/** Messages — source: docs/ui/02-admin-dashboard/Message.png (shared view). */
+/** Messages — source: docs/ui/02-admin-dashboard/Message.png. */
 export function MessagesPage() {
-  const { user } = useSession()
+  const chat = useChat()
   return (
     <MessagesView
-      conversations={chatConversations}
-      initialMessages={chatMessages}
-      author={user?.name ?? ''}
+      conversations={chat.conversations}
+      activeId={chat.activeId}
+      onSelect={chat.setActiveId}
+      messages={chat.messages}
+      onSend={chat.send}
+      error={chat.error?.message}
     />
   )
 }

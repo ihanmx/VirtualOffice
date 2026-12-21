@@ -2,7 +2,9 @@ import { useNavigate } from 'react-router'
 import { paths } from '@/app/router/paths'
 import { officeMock } from '@/mocks/office.mock'
 import { TrackerStatusBadge, useAttendanceTracker } from '@/modules/attendance'
-import { MediaStatusBadge, useOfficeCall } from '@/modules/media'
+import { RoomChat } from '@/modules/chat'
+import { GuestLobby } from '@/modules/guest'
+import { MediaStatusBadge, MeetingHostPanel, useOfficeCall } from '@/modules/media'
 import { RecordingNotice, useOfficeRecording } from '@/modules/recordings'
 import { useLiveOffice, WorldStatusBadge } from '@/modules/world'
 import { VirtualOfficeView } from '@/shared/components/organisms'
@@ -16,8 +18,8 @@ export function MentorOfficePage() {
   const navigate = useNavigate()
   const tracker = useAttendanceTracker()
   const world = useLiveOffice(officeMock)
-  const call = useOfficeCall(world.audience)
-  const recording = useOfficeRecording(world.room, world.recordingHere)
+  const call = useOfficeCall(world.audience, world.workspaceId, world.room.id)
+  const recording = useOfficeRecording(world.workspaceId, world.room)
   const live = world.status === 'connected'
   return (
     <VirtualOfficeView
@@ -31,6 +33,19 @@ export function MentorOfficePage() {
           <WorldStatusBadge status={world.status} />
           <MediaStatusBadge status={call.status} error={call.error} />
           <TrackerStatusBadge status={tracker} />
+        </>
+      }
+      aside={
+        <>
+          <GuestLobby />
+          <div className="grid items-start gap-6 lg:grid-cols-2">
+            <MeetingHostPanel
+              workspaceId={world.workspaceId}
+              room={world.room}
+              people={world.audience}
+            />
+            <RoomChat workspaceId={world.workspaceId} room={world.room} />
+          </div>
         </>
       }
       onLeave={() => void navigate(paths.mentor.home)}

@@ -1,9 +1,8 @@
 import { CalendarDays, House, ListChecks, Map, MessageCircle, Settings, Video } from 'lucide-react'
 import { paths } from '@/app/router/paths'
 import type { NavGroup } from '@/shared/types/navigation'
-import { studentMock } from './student.mock'
 
-/** Student sidebar menu — source: docs/ui/04-student-dashboard. Badges come from mock data for now. */
+/** Student sidebar menu — source: docs/ui/04-student-dashboard. Count pills are added by the layout. */
 export const studentNavigation: NavGroup[] = [
   {
     items: [
@@ -13,7 +12,6 @@ export const studentNavigation: NavGroup[] = [
         to: paths.student.messages,
         labelKey: 'dashboard.nav.messages',
         icon: MessageCircle,
-        badge: studentMock.unreadMessages,
       },
     ],
   },

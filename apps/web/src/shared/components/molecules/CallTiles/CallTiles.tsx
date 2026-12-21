@@ -1,3 +1,4 @@
+import { Hand } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { initialsOf } from '@/shared/components/atoms'
 import type { CallParticipant } from '@/shared/types/office'
@@ -24,6 +25,15 @@ export function CallTiles({ participants }: { participants: CallParticipant[] })
           {person.video ?? (
             <span aria-hidden="true" className="text-h5 font-bold text-white">
               {initialsOf(person.name)}
+            </span>
+          )}
+          {person.hand && (
+            <span
+              title={t('office.handRaised')}
+              className="absolute start-2 top-2 flex size-6 items-center justify-center rounded-full bg-warning text-brand-night"
+            >
+              <Hand aria-hidden="true" className="size-3.5" />
+              <span className="sr-only">{t('office.handRaised')}</span>
             </span>
           )}
           <span className="absolute end-2 bottom-2 rounded-4 bg-brand-night/80 px-1.5 py-0.5 text-body-4 text-white">

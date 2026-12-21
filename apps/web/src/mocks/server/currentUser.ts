@@ -1,5 +1,5 @@
 import { env } from '@/config/env'
-import { ORGANIZATION_HEADER } from '@/services/api'
+import { ORGANIZATION_HEADER } from './organizationHeader'
 import { mockAccounts, type MockAccount, type MockRole } from './accounts'
 import { mockServer } from './sessions'
 

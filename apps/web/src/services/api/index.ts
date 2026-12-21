@@ -1,6 +1,6 @@
 export { ApiClient, type RequestOptions } from './ApiClient'
 export { UNAUTHORIZED_EVENT } from './AxiosConfig'
-export { ORGANIZATION_HEADER, organizationContext } from './organizationContext'
+export { organizationContext } from './organizationContext'
 export {
   ApiError,
   responseService,

@@ -10,9 +10,8 @@ import {
 } from 'lucide-react'
 import { paths } from '@/app/router/paths'
 import type { NavGroup } from '@/shared/types/navigation'
-import { mentorMock } from './mentor.mock'
 
-/** Mentor sidebar menu — source: docs/ui/03-mentor-dashboard. Badges come from mock data for now. */
+/** Mentor sidebar menu — source: docs/ui/03-mentor-dashboard. Count pills are added by the layout. */
 export const mentorNavigation: NavGroup[] = [
   {
     items: [
@@ -22,7 +21,6 @@ export const mentorNavigation: NavGroup[] = [
         to: paths.mentor.messages,
         labelKey: 'dashboard.nav.messages',
         icon: MessageCircle,
-        badge: mentorMock.unreadMessages,
       },
     ],
   },
@@ -34,7 +32,6 @@ export const mentorNavigation: NavGroup[] = [
         to: paths.mentor.studentAttendance,
         labelKey: 'mentor.nav.studentAttendance',
         icon: ListChecks,
-        badge: mentorMock.pendingRequests,
       },
       { to: paths.mentor.recordings, labelKey: 'dashboard.nav.recordings', icon: Video },
     ],

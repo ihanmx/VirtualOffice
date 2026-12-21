@@ -1,22 +1,37 @@
 import type { z } from 'zod'
-import type { MemberRole } from '@/shared/types/attendance'
 import type { AttendanceStatus } from '@/shared/utils/attendance'
-import type { attendanceDtoSchema, joinResponseSchema } from '../schema/attendance.schema'
+import type {
+  attendanceDtoSchema,
+  attendanceStatsSchema,
+  correctionRequestSchema,
+  dashboardSchema,
+  summaryRowSchema,
+} from '../schema/attendance.schema'
 
 export type AttendanceDto = z.infer<typeof attendanceDtoSchema>
-export type JoinResponse = z.infer<typeof joinResponseSchema>
+export type AttendanceStats = z.infer<typeof attendanceStatsSchema>
+export type AttendanceDashboard = z.infer<typeof dashboardSchema>
+export type AttendanceSummaryRow = z.infer<typeof summaryRowSchema>
+export type CorrectionRequestDto = z.infer<typeof correctionRequestSchema>
 
-/** `GET /attendance` filters. `date` is "YYYY-MM-DD" in the organization's time zone. */
-export interface AttendanceFilters {
-  date?: string
-  role?: MemberRole
-  team?: string
+/** What the tracker needs from a join: whether to count, and the heartbeat interval. */
+export interface JoinResponse {
+  tracking: boolean
+  heartbeat_seconds: number
 }
 
-/** `PATCH /attendance/{id}` — an admin correction, always with a reason (SRS §5.2). */
+/** A date range, "YYYY-MM-DD" in the organization's time zone (max 62 days for the list). */
+export interface AttendanceFilters {
+  from: string
+  to: string
+}
+
+/** An admin correction, always with a reason (SRS §5.2). */
 export interface AttendanceCorrectionRequest {
   status: AttendanceStatus
   reason: string
+  /** Counted lateness for `late`. */
+  latenessMin?: number
 }
 
 /**

@@ -16,18 +16,21 @@ import { ExportButton } from '@/shared/components/organisms'
 import type { ExportDocument } from '@/shared/utils/export'
 import { EmailScheduleDialog } from '../components/EmailScheduleDialog'
 import { MemberReportTable } from '../components/MemberReportTable'
+import { ReportEmailsPanel } from '../components/ReportEmailsPanel'
 import type { MemberReport, ReportPeriod } from '../types/admin.types'
-import { reportFor } from '../utils/reports.mock'
+import { useTeamLabel } from '../hooks/useMembers'
+import { useReport } from '../hooks/useReport'
 
 const PERIODS: ReportPeriod[] = ['daily', 'weekly', 'monthly']
 
-/** Reports — source: docs/ui/02-admin-dashboard/Reports(-1).png (mock data). */
+/** Reports — source: docs/ui/02-admin-dashboard/Reports(-1).png. Data: attendance dashboard + summary. */
 export function ReportsPage() {
   const { t } = useTranslation()
   const { organization } = useSession()
   const [period, setPeriod] = useState<ReportPeriod>('monthly')
   const [emailOpen, setEmailOpen] = useState(false)
-  const report = useMemo(() => reportFor(period), [period])
+  const report = useReport(period)
+  const teamLabel = useTeamLabel()
 
   const exportDoc = useMemo<ExportDocument<MemberReport>>(
     () => ({
@@ -48,7 +51,7 @@ export function ReportsPage() {
         {
           key: 'team',
           label: t('attendance.columns.team'),
-          value: (m) => t(`admin.teams.${m.team}`),
+          value: (m) => teamLabel(m.team),
         },
         {
           key: 'sessions_attended',
@@ -83,7 +86,7 @@ export function ReportsPage() {
         },
       ],
     }),
-    [report, period, organization, t],
+    [report, period, organization, t, teamLabel],
   )
 
   const hoursSeries: ChartSeries[] = [
@@ -137,7 +140,7 @@ export function ReportsPage() {
             xKey="label"
             label={t('admin.reports.columns.punctuality')}
             unit="%"
-            domain={[60, 100]}
+            domain={[0, 100]}
           />
         </Panel>
       </div>
@@ -145,6 +148,8 @@ export function ReportsPage() {
       <Panel title={<span className="text-body-1">{t('admin.reports.byMember')}</span>}>
         <MemberReportTable members={report.members} />
       </Panel>
+
+      <ReportEmailsPanel />
 
       <EmailScheduleDialog open={emailOpen} onOpenChange={setEmailOpen} />
     </div>

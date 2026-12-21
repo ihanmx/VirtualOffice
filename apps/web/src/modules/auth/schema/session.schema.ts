@@ -13,15 +13,40 @@ export const organizationSchema = z.object({
   timezone: z.string(),
 })
 
+/** Backend `OrgRole` (docs/api/backend/07-API-REFERENCE.md) → the app's role names. */
+const apiRole = z
+  .enum(['admin', 'mentor', 'student'])
+  .transform((role): (typeof ROLES)[number] => (role === 'admin' ? 'org_admin' : role))
+
 export const membershipSchema = z.object({
+  /** Membership id (backend); used to tell your own records from others'. */
+  id: z.string().optional(),
   organization: organizationSchema,
-  role: z.enum(ROLES),
+  role: apiRole,
+  /** `invited` | `active` | `suspended` | `deactivated`; only active ones open a dashboard. */
+  status: z.string().default('active'),
 })
 
-/** `GET /auth/me` — the signed-in user and every organization they belong to. */
-export const sessionUserSchema = z.object({
-  id,
-  name: z.string(),
-  phone: z.string().optional(),
-  memberships: z.array(membershipSchema),
-})
+/** `GET /me` — the signed-in user and every organization they belong to. */
+export const sessionUserSchema = z
+  .object({
+    id,
+    name: z.string(),
+    phone: z.string().nullish(),
+    is_platform_admin: z.boolean().default(false),
+    two_factor_enabled: z.boolean().default(false),
+    /** The organization requires two-step verification: it can't be turned off. */
+    two_factor_required: z.boolean().default(false),
+    memberships: z.array(membershipSchema),
+  })
+  .transform(
+    ({ memberships, is_platform_admin, two_factor_enabled, two_factor_required, ...user }) => ({
+      ...user,
+      isPlatformAdmin: is_platform_admin,
+      twoFactorEnabled: two_factor_enabled,
+      twoFactorRequired: two_factor_required,
+      memberships: memberships
+        .filter((membership) => membership.status === 'active')
+        .map(({ id, organization, role }) => ({ membershipId: id, organization, role })),
+    }),
+  )

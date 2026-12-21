@@ -1,16 +1,17 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useSession } from '@/modules/auth'
-import { useRealtimeEvent, useRealtimeStatus } from '@/shared/hooks/useRealtime'
 import type { Recording } from '@/shared/types/recordings'
 import { driveApi, recordingsApi, recordingsKeys } from '../api/recordings.api'
+import type { RecordingDto } from '../schema/recordings.schema'
 import { toDriveConnection, toRecording } from '../utils/recordings.mappers'
 
 /** While an upload moves, refresh this often to show its progress. */
-const PROGRESS_REFRESH_MS = 1_500
-/** Only while the realtime connection is down. */
-const FALLBACK_REFRESH_MS = 15_000
+const PROGRESS_REFRESH_MS = 3_000
+/** The backend has no realtime channel yet: poll. */
+const IDLE_REFRESH_MS = 20_000
 
 const moving = (recording: Recording) =>
+  recording.upload.state === 'recording' ||
   recording.upload.state === 'uploading' ||
   recording.upload.state === 'retrying' ||
   (recording.upload.state === 'queued' && !recording.upload.errorKey)
@@ -18,60 +19,72 @@ const moving = (recording: Recording) =>
 export const MANAGER_ROLES = new Set(['org_admin', 'super_admin'])
 
 /**
- * The organization's recordings and Drive connection, live: the server announces
- * `recording.updated` on `organization.{id}.recordings` (docs/api/recordings-contract.md §3).
+ * The recordings you may see (admins: all; others: the ones they started and those of their own
+ * sessions), as backend rows. Shared by the recordings page, the office and the home pages.
  */
+export function useRecordingRows<T = RecordingDto[]>(select?: (rows: RecordingDto[]) => T) {
+  const { organization } = useSession()
+  const organizationId = organization?.id
+  return useQuery({
+    queryKey: [...recordingsKeys.list, organizationId],
+    queryFn: recordingsApi.list,
+    select,
+    enabled: !!organizationId,
+    refetchInterval: (query) =>
+      query.state.data?.map((row) => toRecording(row)).some(moving)
+        ? PROGRESS_REFRESH_MS
+        : IDLE_REFRESH_MS,
+  })
+}
+
+const toRecordings = (rows: RecordingDto[]) => rows.map((row) => toRecording(row))
+
+/** The recordings you may see, for the home pages. */
+export const useRecordingList = () => useRecordingRows(toRecordings)
+
+/** Admins: the Drive folder recordings go to, when Drive is connected (sidebar card). */
+export function useDriveFolder(): string | undefined {
+  const { organization, role } = useSession()
+  const drive = useQuery({
+    queryKey: [...recordingsKeys.drive, organization?.id],
+    queryFn: driveApi.get,
+    select: toDriveConnection,
+    enabled: !!organization && !!role && MANAGER_ROLES.has(role),
+    staleTime: 5 * 60_000,
+  })
+  return drive.data?.connected ? drive.data.folder : undefined
+}
+
+/** The organization's recordings and (admins) the Google Drive connection. */
 export function useRecordings() {
   const queryClient = useQueryClient()
   const { organization, role } = useSession()
-  const realtimeStatus = useRealtimeStatus()
   const organizationId = organization?.id
+  const canManage = !!role && MANAGER_ROLES.has(role)
   const refresh = () => void queryClient.invalidateQueries({ queryKey: recordingsKeys.all })
 
-  useRealtimeEvent(
-    organizationId ? `organization.${organizationId}.recordings` : null,
-    'recording.updated',
-    { onEvent: refresh, onSubscribed: refresh },
-  )
-  const idleRefresh = realtimeStatus === 'connected' ? false : FALLBACK_REFRESH_MS
-
-  const recordings = useQuery({
-    queryKey: [...recordingsKeys.list, organizationId],
-    queryFn: recordingsApi.list,
-    select: (rows) => rows.map(toRecording),
-    enabled: !!organizationId,
-    refetchInterval: (query) =>
-      query.state.data?.map(toRecording).some(moving) ? PROGRESS_REFRESH_MS : idleRefresh,
-  })
+  const recordings = useRecordingRows(toRecordings)
   const drive = useQuery({
     queryKey: [...recordingsKeys.drive, organizationId],
     queryFn: driveApi.get,
     select: toDriveConnection,
-    enabled: !!organizationId,
-    refetchInterval: idleRefresh,
+    // Only admins may read the Drive connection.
+    enabled: !!organizationId && canManage,
   })
 
   const onSettled = refresh
   const retry = useMutation({ mutationFn: recordingsApi.retry, onSettled })
-  const connect = useMutation({
-    mutationFn: driveApi.connect,
-    onSuccess: ({ redirect_url }) => {
-      // Google's consent screen; Laravel's callback brings the admin back here.
-      if (redirect_url) window.location.assign(redirect_url)
-    },
-    onSettled,
+  // Google's consent screen; the backend's callback brings the admin back to this page.
+  const goToGoogle = ({ authorization_url }: { authorization_url: string }) =>
+    window.location.assign(authorization_url)
+  const connect = useMutation({ mutationFn: () => driveApi.connect(), onSuccess: goToGoogle })
+  /** Another folder means connecting again with that folder name. */
+  const setFolder = useMutation({
+    mutationFn: (folder: string) => driveApi.connect(folder),
+    onSuccess: goToGoogle,
   })
-  const setFolder = useMutation({ mutationFn: driveApi.setFolder, onSettled })
   const disconnect = useMutation({ mutationFn: driveApi.disconnect, onSettled })
+  const remove = useMutation({ mutationFn: recordingsApi.remove, onSettled })
 
-  return {
-    recordings,
-    drive,
-    /** Drive settings and manual retry are for admins (the server checks too). */
-    canManage: !!role && MANAGER_ROLES.has(role),
-    retry,
-    connect,
-    setFolder,
-    disconnect,
-  }
+  return { recordings, drive, canManage, retry, connect, setFolder, disconnect, remove }
 }

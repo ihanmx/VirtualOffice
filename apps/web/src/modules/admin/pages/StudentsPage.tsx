@@ -9,16 +9,21 @@ import { InviteMembersDialog } from '../components/InviteMembersDialog'
 import { StudentDetailCard } from '../components/StudentDetailCard'
 import { StudentsTable } from '../components/StudentsTable'
 import type { TeamFilter } from '../types/admin.types'
-import { TEAM_FILTERS } from '../utils/admin.constants'
-import { studentStats, students } from '../utils/students.mock'
+import { useMemberActions, useTeamFilterOptions, useTeamLabel } from '../hooks/useMembers'
+import { useStudents } from '../hooks/useStudents'
 
-/** Students — source: docs/ui/02-admin-dashboard/Student.png (mock data). */
+/** Students — source: docs/ui/02-admin-dashboard/Student.png. Data: members + attendance (4 weeks). */
 export function StudentsPage() {
   const { organization } = useSession()
   const { t } = useTranslation()
   const [team, setTeam] = useState<TeamFilter>('all')
+  const teamOptions = useTeamFilterOptions()
   const [query, setQuery] = useState('')
-  const [selectedId, setSelectedId] = useState(students[0]?.id)
+  const { students, stats: studentStats } = useStudents()
+  const teamLabel = useTeamLabel()
+  const { invite } = useMemberActions()
+  const [picked, setSelectedId] = useState<string>()
+  const selectedId = picked ?? students[0]?.id
   const [inviteOpen, setInviteOpen] = useState(false)
   const { minimumAttendance } = studentStats
 
@@ -31,16 +36,18 @@ export function StudentsPage() {
           s.name.toLowerCase().includes(q) ||
           s.phone.replaceAll(' ', '').includes(q.replaceAll(' ', ''))),
     )
-  }, [team, query])
+  }, [students, team, query])
 
   const selected = students.find((s) => s.id === selectedId)
-  const average = Math.round(students.reduce((sum, s) => sum + s.attendance, 0) / students.length)
+  const average = students.length
+    ? Math.round(students.reduce((sum, s) => sum + s.attendance, 0) / students.length)
+    : 0
   const belowMinimum = students.filter((s) => s.attendance < minimumAttendance).length
 
   const exportDoc = useMemo<ExportDocument<(typeof students)[number]>>(
     () => ({
       title: t('admin.nav.students'),
-      subtitle: team === 'all' ? undefined : t(`admin.teams.${team}`),
+      subtitle: team === 'all' ? undefined : teamLabel(team),
       filename: 'students',
       organization: organization?.name,
       timezone: organization?.timezone,
@@ -51,7 +58,7 @@ export function StudentsPage() {
         {
           key: 'cohort',
           label: t('admin.students.columns.cohort'),
-          value: (s) => t(`admin.teams.${s.team}`),
+          value: (s) => teamLabel(s.team),
         },
         { key: 'mentor', label: t('admin.students.columns.mentor'), value: (s) => s.mentor },
         {
@@ -69,7 +76,7 @@ export function StudentsPage() {
         },
       ],
     }),
-    [visible, team, organization, t],
+    [visible, team, organization, t, teamLabel],
   )
 
   return (
@@ -133,10 +140,7 @@ export function StudentsPage() {
               onChange={setTeam}
               className="border border-line-strong"
               itemClassName="flex-none px-4 py-1.5 text-body-3"
-              options={TEAM_FILTERS.map((value) => ({
-                value,
-                label: value === 'all' ? t('admin.members.filters.all') : t(`admin.teams.${value}`),
-              }))}
+              options={teamOptions}
             />
             <SearchField
               aria-label={t('admin.students.search')}
@@ -162,8 +166,7 @@ export function StudentsPage() {
         onOpenChange={setInviteOpen}
         organization={organization?.name ?? ''}
         role="student"
-        // TODO(api): send SMS invitations to new students.
-        onInvite={() => undefined}
+        onInvite={(request) => invite.mutate(request)}
       />
     </div>
   )

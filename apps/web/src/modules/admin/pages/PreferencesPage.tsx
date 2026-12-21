@@ -1,7 +1,6 @@
-import { PreferencesView } from '@/shared/components/organisms'
-import { dailySummary, orgPreferences } from '@/mocks/preferences.mock'
+import { OrganizationPreferences } from '@/modules/auth'
 
-/** Preferences — source: docs/ui/02-admin-dashboard/Setting.png (mock data). */
+/** Preferences — source: docs/ui/02-admin-dashboard/Setting.png. Admins save; others read. */
 export function PreferencesPage() {
-  return <PreferencesView preferences={orgPreferences} summary={dailySummary} />
+  return <OrganizationPreferences />
 }

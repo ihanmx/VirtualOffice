@@ -43,7 +43,7 @@ export function StudentsTable({
       {
         id: 'cohort',
         header: t('admin.students.columns.cohort'),
-        cell: ({ row }) => t(`admin.teams.${row.original.team}`),
+        cell: ({ row }) => row.original.team || t('admin.teams.none'),
       },
       { id: 'mentor', header: t('admin.students.columns.mentor'), accessorKey: 'mentor' },
       {

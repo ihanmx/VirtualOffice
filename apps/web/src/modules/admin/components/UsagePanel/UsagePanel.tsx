@@ -23,11 +23,12 @@ export function UsagePanel({ meters }: { meters: UsageMeter[] }) {
               <p className="flex justify-between gap-4 text-body-3">
                 <span className="text-fg-default">{label}</span>
                 <span className="text-fg-slate">
-                  {amount(meter.used, meter.unit)} / {amount(meter.limit, meter.unit)}
+                  {amount(meter.used, meter.unit)} /{' '}
+                  {meter.limit === null ? '∞' : amount(meter.limit, meter.unit)}
                 </span>
               </p>
               <ProgressBar
-                value={(meter.used / meter.limit) * 100}
+                value={meter.limit ? (meter.used / meter.limit) * 100 : 0}
                 label={label}
                 className="mt-2 h-1"
               />

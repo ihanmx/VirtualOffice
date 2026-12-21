@@ -5,16 +5,16 @@ import { paths } from '@/app/router/paths'
 import { AddToCalendar } from '@/modules/calendar'
 import { PageHeader, SegmentedControl } from '@/shared/components/molecules'
 import { SessionRow } from '../components/SessionRow'
-import { sessionsByWeek, type SessionsWeek } from '../utils/sessions.mock'
+import { useMentorSessions, type SessionsWeek } from '../hooks/useMentorSessions'
 
 const WEEKS: SessionsWeek[] = ['thisWeek', 'nextWeek', 'past']
 
-/** My sessions — source: docs/ui/03-mentor-dashboard/My sessions.png (mock data). */
+/** My sessions — source: docs/ui/03-mentor-dashboard/My sessions.png Data: own scheduled sessions + students' attendance. */
 export function MySessionsPage() {
   const { t } = useTranslation()
   const navigate = useNavigate()
   const [week, setWeek] = useState<SessionsWeek>('thisWeek')
-  const sessions = sessionsByWeek[week]
+  const sessions = useMentorSessions(week)
 
   return (
     <div className="flex flex-col gap-6">

@@ -4,11 +4,13 @@ import { useTranslation } from 'react-i18next'
 import { ProgressBar } from '@/shared/components/atoms'
 import { PersonCell } from '@/shared/components/molecules'
 import { DataTable } from '@/shared/components/organisms'
+import { useTeamLabel } from '../../hooks/useMembers'
 import type { MemberReport } from '../../types/admin.types'
 
 /** "By member" report table (shared DataTable / TanStack Table). */
 export function MemberReportTable({ members }: { members: MemberReport[] }) {
   const { t } = useTranslation()
+  const teamLabel = useTeamLabel()
 
   const columns = useMemo<ColumnDef<MemberReport, unknown>[]>(
     () => [
@@ -21,7 +23,7 @@ export function MemberReportTable({ members }: { members: MemberReport[] }) {
           <PersonCell
             name={row.original.name}
             tone={row.original.tone}
-            subtitle={t(`admin.teams.${row.original.team}`)}
+            subtitle={teamLabel(row.original.team)}
           />
         ),
       },
@@ -69,7 +71,7 @@ export function MemberReportTable({ members }: { members: MemberReport[] }) {
         accessorKey: 'leftEarly',
       },
     ],
-    [t],
+    [t, teamLabel],
   )
 
   return (

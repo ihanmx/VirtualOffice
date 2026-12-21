@@ -4,10 +4,11 @@ const envSchema = z.object({
   VITE_APP_NAME: z.string().default('Virtual Office'),
   VITE_API_BASE_URL: z.url().default('http://localhost:8000/api/v1'),
   VITE_API_TIMEOUT_MS: z.coerce.number().int().positive().default(15000),
-  VITE_WORLD_WS_URL: z.url().default('ws://localhost:4000'),
+  /** Optional override of the world server URL the API returns (dev: the Vite /world proxy). */
+  VITE_WORLD_WS_URL: z.url().optional(),
   /** LiveKit (audio / video / screen share) — docs/api/media-contract.md. */
   VITE_LIVEKIT_URL: z.url().default('ws://localhost:7880'),
-  /** Mock the API in the browser (MSW). Unset = on in dev, off in production builds. */
+  /** Mock the API in the browser (MSW). Only when set to `true`. */
   VITE_API_MOCKS: z.enum(['true', 'false']).optional(),
   /**
    * How the session is carried (docs/PLAN.md FE-1):
@@ -40,7 +41,8 @@ export const env = Object.freeze({
   apiTimeoutMs: parsed.data.VITE_API_TIMEOUT_MS,
   worldWsUrl: parsed.data.VITE_WORLD_WS_URL,
   livekitUrl: parsed.data.VITE_LIVEKIT_URL,
-  apiMocks: mocks === undefined ? import.meta.env.DEV : mocks === 'true',
+  /** Off unless `VITE_API_MOCKS=true`: the real backend is the source of truth. */
+  apiMocks: mocks === 'true',
   authMode: parsed.data.VITE_AUTH_MODE,
   csrfCookieUrl:
     parsed.data.VITE_CSRF_COOKIE_URL ??

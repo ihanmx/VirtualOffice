@@ -1,4 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod'
+import { useMutation } from '@tanstack/react-query'
 import { ArrowLeft, Check } from 'lucide-react'
 import { useState } from 'react'
 import { Controller, useForm } from 'react-hook-form'
@@ -7,8 +8,9 @@ import { useCountdown } from 'usehooks-ts'
 import type { z } from 'zod'
 import { paths } from '@/app/router/paths'
 import { Button, buttonVariants, Input, TextLink } from '@/shared/components/atoms'
-import { FormField, PhoneInputField } from '@/shared/components/molecules'
+import { Alert, FormField, PhoneInputField } from '@/shared/components/molecules'
 import { DEFAULT_PHONE_COUNTRY } from '@/shared/utils/phone'
+import { authApi } from '../api/auth.api'
 import { OtpInput } from '../components/OtpInput'
 import { resetConfirmSchema, resetRequestSchema } from '../schema/auth.schema'
 import { OTP_LENGTH, OTP_RESEND_SECONDS } from '../utils/auth.constants'
@@ -17,11 +19,11 @@ type Step = 'request' | 'verify' | 'done'
 type RequestForm = z.infer<typeof resetRequestSchema>
 type ConfirmForm = z.infer<typeof resetConfirmSchema>
 
-const subtitle = 'Enter the phone number on your account. We’ll text you a 4-digit code.'
+const subtitle = 'Enter the phone number on your account. We’ll text you a 6-digit code.'
 
 /**
- * Reset password — source: docs/ui/00-auth/authantication 6–9.png (UI only).
- * Steps move on submit; no request is sent yet.
+ * Reset password — source: docs/ui/00-auth/authantication 6–9.png. The SMS code, then the new
+ * password with it (POST /auth/password/code, /auth/password/reset).
  */
 export function ForgotPasswordPage() {
   const [step, setStep] = useState<Step>('request')
@@ -41,13 +43,22 @@ export function ForgotPasswordPage() {
     resend.startCountdown()
   }
 
-  // TODO(api): request the SMS code / confirm the reset when the backend is connected.
-  const sendCode = requestForm.handleSubmit(() => {
-    confirmForm.reset()
-    setStep('verify')
-    restartTimer()
-  })
-  const verify = confirmForm.handleSubmit(() => setStep('done'))
+  const requestCode = useMutation({ mutationFn: authApi.requestPasswordCode })
+  const reset = useMutation({ mutationFn: authApi.resetPassword })
+
+  const sendCode = requestForm.handleSubmit((phone) =>
+    requestCode.mutate(phone, {
+      onSuccess: () => {
+        confirmForm.reset()
+        setStep('verify')
+        restartTimer()
+      },
+    }),
+  )
+  const resendCode = () => requestCode.mutate(requestForm.getValues(), { onSuccess: restartTimer })
+  const verify = confirmForm.handleSubmit((values) =>
+    reset.mutate({ ...requestForm.getValues(), ...values }, { onSuccess: () => setStep('done') }),
+  )
 
   if (step === 'done') {
     return (
@@ -129,7 +140,12 @@ export function ForgotPasswordPage() {
             />
           </FormField>
 
-          <Button type="submit" fullWidth className="mt-8">
+          {reset.isError && (
+            <Alert tone="error" className="mt-6">
+              {reset.error.message}
+            </Alert>
+          )}
+          <Button type="submit" fullWidth className="mt-8" disabled={reset.isPending}>
             Verify
           </Button>
 
@@ -140,7 +156,7 @@ export function ForgotPasswordPage() {
             ) : (
               <button
                 type="button"
-                onClick={restartTimer}
+                onClick={resendCode}
                 className="cursor-pointer font-semibold text-fg-link hover:text-fg-link-hover"
               >
                 Resend code
@@ -176,7 +192,12 @@ export function ForgotPasswordPage() {
           />
         </FormField>
 
-        <Button type="submit" fullWidth className="mt-8">
+        {requestCode.isError && (
+          <Alert tone="error" className="mt-6">
+            {requestCode.error.message}
+          </Alert>
+        )}
+        <Button type="submit" fullWidth className="mt-8" disabled={requestCode.isPending}>
           Send code
         </Button>
       </form>

@@ -1,62 +1,92 @@
 import { z } from 'zod'
-import { ApiClient } from '@/services/api'
+import { ApiClient, organizationContext } from '@/services/api'
 
 /**
- * The organization's office layout (docs/api/world-contract.md §4): a template + rooms in its
- * areas. Laravel stores it and pushes it to the world server, which applies it live.
+ * Offices (workspaces) and their rooms (docs/api/backend/07-API-REFERENCE.md, "Offices
+ * (workspaces) and rooms"). A room is a rectangle on the office map; the world server applies
+ * changes live.
  */
-const access = z.enum(['public', 'members', 'guests', 'private'])
+const bounds = z.object({ x: z.number(), y: z.number(), w: z.number(), h: z.number() })
 
-export const officeTemplateSchema = z.object({
-  id: z.string(),
-  name: z.string(),
-  description: z.string(),
-  width: z.number(),
-  height: z.number(),
-  areas: z.array(
-    z.object({
-      id: z.string(),
-      name: z.string(),
-      x: z.number(),
-      y: z.number(),
-      w: z.number(),
-      h: z.number(),
-      color: z.string(),
-      access,
-    }),
-  ),
-})
+export const officeRoomSchema = z
+  .object({
+    id: z.string(),
+    name: z.string(),
+    privacy: z.enum(['public', 'private']).catch('public'),
+    bounds,
+    guests_allowed: z.boolean().default(false),
+    microphone_allowed: z.boolean().default(true),
+    camera_allowed: z.boolean().default(true),
+    screen_share_allowed: z.boolean().default(true),
+    recording_allowed: z.boolean().default(false),
+  })
+  .loose()
 
-export const officeSettingsSchema = z.object({
-  template: z.string(),
-  rooms: z.array(
-    z.object({
-      area: z.string(),
-      name: z.string(),
-      access,
-      roles: z.array(z.string()).optional(),
-      rules: z.record(z.string(), z.boolean()).optional(),
-    }),
-  ),
-})
+export const officeSchema = z
+  .object({
+    id: z.string(),
+    name: z.string(),
+    map: z.object({ width: z.number(), height: z.number() }).loose(),
+    rooms: z.array(officeRoomSchema).default([]),
+  })
+  .loose()
 
-export type OfficeTemplate = z.infer<typeof officeTemplateSchema>
-export type OfficeSettings = z.infer<typeof officeSettingsSchema>
-export type OfficeRoomSetting = OfficeSettings['rooms'][number]
+export type Office = z.infer<typeof officeSchema>
+export type OfficeRoom = z.infer<typeof officeRoomSchema>
+export type Bounds = z.infer<typeof bounds>
 
-export const officeKeys = {
-  templates: ['office', 'templates'] as const,
-  settings: ['office', 'settings'] as const,
+export interface OfficeRoomInput {
+  name?: string
+  privacy?: 'public' | 'private'
+  bounds?: Bounds
+  guests_allowed?: boolean
+  microphone_allowed?: boolean
+  camera_allowed?: boolean
+  screen_share_allowed?: boolean
+  recording_allowed?: boolean
 }
 
+export const officeKeys = {
+  all: ['offices'] as const,
+  list: () => [...officeKeys.all, organizationContext.get()] as const,
+  one: (id: string) => [...officeKeys.all, organizationContext.get(), id] as const,
+}
+
+const workspace = (id: string, path = '') =>
+  organizationContext.path(`/workspaces/${encodeURIComponent(id)}${path}`)
+
 export const officeApi = {
-  templates(): Promise<OfficeTemplate[]> {
-    return ApiClient.get('/office/templates', { schema: z.array(officeTemplateSchema) })
+  list(): Promise<{ id: string; name: string }[]> {
+    return ApiClient.getAll(organizationContext.path('/workspaces'), {
+      schema: z.object({ id: z.string(), name: z.string() }).loose(),
+    })
   },
-  settings(): Promise<OfficeSettings> {
-    return ApiClient.get('/office', { schema: officeSettingsSchema })
+  get(id: string): Promise<Office> {
+    return ApiClient.get(workspace(id), { schema: officeSchema })
   },
-  save(settings: OfficeSettings): Promise<OfficeSettings> {
-    return ApiClient.put('/office', settings, { schema: officeSettingsSchema })
+  /** A new office; without a map the server gives it its default map. */
+  create(name: string): Promise<Office> {
+    return ApiClient.post(
+      organizationContext.path('/workspaces'),
+      { name },
+      { schema: officeSchema },
+    )
+  },
+  rename(id: string, name: string): Promise<Office> {
+    return ApiClient.put(workspace(id), { name }, { schema: officeSchema })
+  },
+  remove(id: string): Promise<void> {
+    return ApiClient.delete(workspace(id))
+  },
+  createRoom(officeId: string, room: OfficeRoomInput): Promise<OfficeRoom> {
+    return ApiClient.post(workspace(officeId, '/rooms'), room, { schema: officeRoomSchema })
+  },
+  updateRoom(officeId: string, roomId: string, room: OfficeRoomInput): Promise<OfficeRoom> {
+    return ApiClient.put(workspace(officeId, `/rooms/${encodeURIComponent(roomId)}`), room, {
+      schema: officeRoomSchema,
+    })
+  },
+  deleteRoom(officeId: string, roomId: string): Promise<void> {
+    return ApiClient.delete(workspace(officeId, `/rooms/${encodeURIComponent(roomId)}`))
   },
 }

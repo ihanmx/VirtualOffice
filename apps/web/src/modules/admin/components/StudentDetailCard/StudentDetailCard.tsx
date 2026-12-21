@@ -24,17 +24,22 @@ export function StudentDetailCard({
   const { t, i18n } = useTranslation()
   const date = new Intl.DateTimeFormat(i18n.language, { dateStyle: 'medium' })
   const time = new Intl.DateTimeFormat(i18n.language, { timeStyle: 'short' })
-  const lastSeen = parseISO(student.lastSeenAt)
+  const lastSeen = student.lastSeenAt ? parseISO(student.lastSeenAt) : null
 
   const details = [
     { label: t('admin.students.columns.mentor'), value: student.mentor },
     { label: t('admin.members.columns.mobile'), value: <span dir="ltr">{student.phone}</span> },
-    { label: t('admin.students.joined'), value: date.format(parseISO(student.joinedAt)) },
+    {
+      label: t('admin.students.joined'),
+      value: student.joinedAt ? date.format(parseISO(student.joinedAt)) : '—',
+    },
     {
       label: t('admin.students.lastSeen'),
-      value: isToday(lastSeen)
-        ? t('admin.students.todayAt', { time: time.format(lastSeen) })
-        : date.format(lastSeen),
+      value: !lastSeen
+        ? '—'
+        : isToday(lastSeen)
+          ? t('admin.students.todayAt', { time: time.format(lastSeen) })
+          : date.format(lastSeen),
     },
   ]
 
@@ -58,7 +63,7 @@ export function StudentDetailCard({
         <div className="min-w-0">
           <h3 className="text-h5 font-bold text-fg-default">{student.name}</h3>
           <p className="text-body-3 text-fg-slate">
-            {t('admin.students.cohortOf', { team: t(`admin.teams.${student.team}`) })}
+            {t('admin.students.cohortOf', { team: student.team || t('admin.teams.none') })}
           </p>
           <StatusBadge tone={STANDING_TONES[student.standing]} className="mt-1">
             {t(`admin.students.standing.${student.standing}`)}

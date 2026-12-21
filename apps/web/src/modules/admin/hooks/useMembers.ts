@@ -1,0 +1,132 @@
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useCallback, useMemo } from 'react'
+import { useTranslation } from 'react-i18next'
+import { avatarToneFor } from '@/shared/components/atoms/Avatar/avatar.utils'
+import type { PresenceState } from '@/shared/types/presence'
+import {
+  membersApi,
+  membersKeys,
+  teamsApi,
+  type MembershipDto,
+  type OrgRole,
+  type PresenceDto,
+} from '../api/members.api'
+import type { Member } from '../types/admin.types'
+
+/** Live status → the presence dot (backend place.status: available, busy, away, break). */
+export function toPresence(dto: PresenceDto | undefined): PresenceState {
+  if (!dto) return 'offline'
+  const status = dto.place?.status
+  if (status === 'busy') return 'busy'
+  if (status === 'away' || status === 'break') return 'away'
+  return 'online'
+}
+
+export function toMember(dto: MembershipDto, presence?: PresenceDto): Member {
+  return {
+    id: dto.id,
+    name: dto.user.name,
+    tone: avatarToneFor(dto.user.name),
+    phone: dto.user.phone ?? '',
+    role: dto.role,
+    team: dto.teams[0]?.name ?? '',
+    presence: toPresence(presence),
+    membership: dto.status,
+  }
+}
+
+/** Every membership of the organization (admins only). */
+export function useMemberships() {
+  return useQuery({ queryKey: membersKeys.list, queryFn: membersApi.list })
+}
+
+/** Who is connected right now; refreshed every 30 s. */
+export function usePresence() {
+  return useQuery({
+    queryKey: membersKeys.presence,
+    queryFn: membersApi.presence,
+    refetchInterval: 30_000,
+  })
+}
+
+/** Members for the Members page: memberships + live presence. */
+export function useMembers() {
+  const memberships = useMemberships()
+  const presence = usePresence()
+  const members = useMemo(() => {
+    const byId = new Map((presence.data ?? []).map((p) => [p.membership.id, p]))
+    return (memberships.data ?? []).map((dto) => toMember(dto, byId.get(dto.id)))
+  }, [memberships.data, presence.data])
+  return { members, isLoading: memberships.isLoading, error: memberships.error }
+}
+
+/** Member id → team name (attendance rows carry no team). Stable between renders. */
+export function useTeamOf() {
+  const memberships = useMemberships()
+  return useMemo(() => {
+    const teams = new Map((memberships.data ?? []).map((m) => [m.id, m.teams[0]?.name ?? '']))
+    return (memberId: string) => teams.get(memberId) ?? ''
+  }, [memberships.data])
+}
+
+export function useTeams() {
+  return useQuery({ queryKey: membersKeys.teams, queryFn: teamsApi.list })
+}
+
+/** Team filter options: "All teams" + every team by name. */
+export function useTeamFilterOptions() {
+  const { t } = useTranslation()
+  const teams = useTeams()
+  return useMemo(
+    () => [
+      { value: 'all', label: t('admin.teams.all') },
+      ...(teams.data ?? []).map((team) => ({ value: team.name, label: team.name })),
+    ],
+    [teams.data, t],
+  )
+}
+
+/** A team name for display ("No team" when empty). */
+export function useTeamLabel() {
+  const { t } = useTranslation()
+  return useCallback((team: string) => team || t('admin.teams.none'), [t])
+}
+
+export interface InviteMembersRequest {
+  phones: string[]
+  role: OrgRole
+  /** Team id; empty = no team. */
+  teamId: string
+}
+
+export function useMemberActions() {
+  const queryClient = useQueryClient()
+  const refresh = () => queryClient.invalidateQueries({ queryKey: membersKeys.all })
+
+  const changeRole = useMutation({
+    mutationFn: ({ id, role }: { id: string; role: OrgRole }) => membersApi.update(id, { role }),
+    onSettled: refresh,
+  })
+
+  const revokeSessions = useMutation({
+    mutationFn: (id: string) => membersApi.revokeSessions(id),
+    onSettled: refresh,
+  })
+
+  /** One invitation (SMS) per phone; the backend needs a name, the phone stands in for it. */
+  const invite = useMutation({
+    mutationFn: async ({ phones, role, teamId }: InviteMembersRequest) => {
+      const added = await Promise.all(
+        phones.map((phone) => membersApi.add({ name: phone, phone, role })),
+      )
+      if (teamId) {
+        const team = await teamsApi.get(teamId)
+        const current = (team.members ?? []).map((m) => m.id)
+        await teamsApi.setMembers(teamId, [...current, ...added.map((m) => m.id)])
+      }
+    },
+    onSettled: refresh,
+  })
+
+  return { changeRole, revokeSessions, invite }
+}

@@ -1,62 +1,49 @@
-import { Plus } from 'lucide-react'
+import { Pencil, Plus, Trash2 } from 'lucide-react'
 import { useCallback, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useSession } from '@/modules/auth'
 import { Button, Select } from '@/shared/components/atoms'
 import { Alert, AsyncContent, ConfirmDialog, PageHeader } from '@/shared/components/molecules'
 import { roomVisual } from '@/shared/utils/roomVisual'
-import type { OfficeRoomSetting, OfficeSettings, OfficeTemplate } from '../api/office.api'
 import { NewRoomDialog } from '../components/NewRoomDialog'
+import { OfficeNameDialog } from '../components/OfficeNameDialog'
 import { RoomCard } from '../components/RoomCard'
 import { RoomRulesDialog } from '../components/RoomRulesDialog'
-import { useOffice } from '../hooks/useOffice'
-import type { Room, RoomRules } from '../types/admin.types'
-import { accessFromRules, rulesFor } from '../utils/rooms'
-
-/** Every area of a template becomes a room, as designed. */
-const roomsOf = (template: OfficeTemplate): OfficeRoomSetting[] =>
-  template.areas.map((area) => ({ area: area.id, name: area.name, access: area.access }))
-
-const toCard = (room: OfficeRoomSetting): Room => ({
-  id: room.area,
-  name: room.name,
-  access: room.access,
-  rules: { ...rulesFor(room.access), ...room.rules } as RoomRules,
-  // TODO(realtime): who is inside comes from the world server's presence.
-  inside: [],
-})
+import { useOffice, useOfficeActions } from '../hooks/useOffice'
+import type { Room } from '../types/admin.types'
+import { freeAreas, rulesFor, toRoomCard, toRoomInput } from '../utils/rooms'
 
 /**
- * Rooms — source: docs/ui/02-admin-dashboard/Rooms(-1,-2).png. The organization's office layout:
- * a template, and a room (name, access) per area. Saved through the API; the world server applies
- * it live to the office (docs/api/world-contract.md).
+ * Rooms — source: docs/ui/02-admin-dashboard/Rooms(-1,-2).png. The rooms of an office
+ * (workspace): a rectangle on its map, privacy and use rules. Saved through the API; the world
+ * server applies changes live to the office.
  */
 export function RoomsPage() {
   const { t } = useTranslation()
   const { organization } = useSession()
-  const { templates, settings, save } = useOffice()
+  const [chosen, setChosen] = useState<string>()
+  const { offices, office, officeId, create, update, remove } = useOffice(chosen)
+  const officeActions = useOfficeActions()
+  /** Office name dialog: a new office or renaming the chosen one. */
+  const [naming, setNaming] = useState<'new' | 'rename' | null>(null)
+  const [deletingOffice, setDeletingOffice] = useState(false)
+  const officeName = offices.data?.find((item) => item.id === officeId)?.name ?? ''
   const [creating, setCreating] = useState(false)
   const [editing, setEditing] = useState<Room | null>(null)
-  const [nextTemplate, setNextTemplate] = useState<OfficeTemplate | null>(null)
-
-  const office = settings.data
-  const template = templates.data?.find((item) => item.id === office?.template)
   const onEditRules = useCallback((room: Room) => setEditing(room), [])
 
-  const rooms = useMemo(() => {
-    if (!office || !template) return []
-    const order = template.areas.map((area) => area.id)
-    return [...office.rooms].sort((a, b) => order.indexOf(a.area) - order.indexOf(b.area))
-  }, [office, template])
-
-  const freeAreas = useMemo(
-    () => template?.areas.filter((area) => !rooms.some((room) => room.area === area.id)) ?? [],
-    [template, rooms],
+  const rooms = useMemo(() => office.data?.rooms ?? [], [office.data])
+  const areas = useMemo(
+    () => (office.data ? freeAreas(office.data.map, rooms) : []),
+    [office.data, rooms],
   )
-
-  const update = (change: (current: OfficeSettings) => OfficeSettings) => {
-    if (office) save.mutate(change(office))
-  }
+  const failed =
+    create.error ??
+    update.error ??
+    remove.error ??
+    officeActions.create.error ??
+    officeActions.rename.error ??
+    officeActions.remove.error
 
   return (
     <div className="flex flex-col gap-6">
@@ -64,7 +51,7 @@ export function RoomsPage() {
         title={t('admin.nav.rooms')}
         subtitle={t('admin.rooms.subtitle', { name: organization?.name ?? '' })}
         actions={
-          <Button className="px-4" disabled={!freeAreas.length} onClick={() => setCreating(true)}>
+          <Button className="px-4" disabled={!areas.length} onClick={() => setCreating(true)}>
             <Plus aria-hidden="true" />
             {t('admin.rooms.new')}
           </Button>
@@ -72,40 +59,68 @@ export function RoomsPage() {
       />
 
       <AsyncContent
-        isPending={templates.isPending || settings.isPending}
-        isError={templates.isError || settings.isError}
+        isPending={offices.isPending || (!!officeId && office.isPending)}
+        isError={offices.isError || office.isError}
         onRetry={() => {
-          void templates.refetch()
-          void settings.refetch()
+          void offices.refetch()
+          void office.refetch()
         }}
         loadingLabel={t('admin.rooms.loading')}
-        errorMessage={(settings.error ?? templates.error)?.message ?? t('admin.rooms.loadFailed')}
+        errorMessage={(office.error ?? offices.error)?.message ?? t('admin.rooms.loadFailed')}
       >
         <section className="flex flex-wrap items-end gap-4 rounded-24 border border-line-strong bg-surface p-4 sm:p-5">
           <div className="w-60">
-            <label htmlFor="office-layout" className="mb-2 block text-body-3 text-fg-slate">
-              {t('admin.rooms.layout')}
+            <label htmlFor="office-select" className="mb-2 block text-body-3 text-fg-slate">
+              {t('admin.rooms.office')}
             </label>
             <Select
-              id="office-layout"
-              value={office?.template ?? ''}
-              onValueChange={(id) =>
-                setNextTemplate(templates.data?.find((item) => item.id === id) ?? null)
-              }
-              options={(templates.data ?? []).map((item) => ({ value: item.id, label: item.name }))}
+              id="office-select"
+              value={officeId ?? ''}
+              onValueChange={setChosen}
+              options={(offices.data ?? []).map((item) => ({ value: item.id, label: item.name }))}
             />
           </div>
+          <div className="flex flex-wrap gap-2">
+            <Button variant="outline" size="md" className="px-4" onClick={() => setNaming('new')}>
+              <Plus aria-hidden="true" />
+              {t('admin.offices.new')}
+            </Button>
+            <Button
+              variant="outline"
+              size="md"
+              className="px-4"
+              disabled={!officeId}
+              onClick={() => setNaming('rename')}
+            >
+              <Pencil aria-hidden="true" />
+              {t('admin.offices.rename')}
+            </Button>
+            <Button
+              variant="danger"
+              size="md"
+              className="px-4"
+              disabled={!officeId || officeActions.remove.isPending}
+              onClick={() => setDeletingOffice(true)}
+            >
+              <Trash2 aria-hidden="true" />
+              {t('admin.offices.delete')}
+            </Button>
+          </div>
           <p className="min-w-60 flex-1 text-body-2 text-fg-slate">
-            {template?.description} {t('admin.rooms.areasFree', { count: freeAreas.length })}
+            {t('admin.rooms.areasFree', { count: areas.length })}
           </p>
         </section>
 
-        {save.isError && <Alert tone="error">{save.error.message}</Alert>}
+        {failed && <Alert tone="error">{failed.message}</Alert>}
 
         <ul className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
           {rooms.map((room, index) => (
-            <li key={room.area}>
-              <RoomCard room={toCard(room)} visual={roomVisual(index)} onEditRules={onEditRules} />
+            <li key={room.id}>
+              <RoomCard
+                room={toRoomCard(room)}
+                visual={roomVisual(index)}
+                onEditRules={onEditRules}
+              />
             </li>
           ))}
         </ul>
@@ -114,9 +129,39 @@ export function RoomsPage() {
       <NewRoomDialog
         open={creating}
         onOpenChange={setCreating}
-        areas={freeAreas}
-        onCreate={({ area, name, access }) =>
-          update((current) => ({ ...current, rooms: [...current.rooms, { area, name, access }] }))
+        areas={areas.map((area) => ({ id: area.id, name: t(`admin.rooms.areas.${area.id}`) }))}
+        onCreate={({ area, name, access }) => {
+          const bounds = areas.find((item) => item.id === area)?.bounds
+          if (bounds) create.mutate({ name, bounds, ...toRoomInput(rulesFor(access)) })
+        }}
+      />
+
+      {naming && (
+        <OfficeNameDialog
+          title={t(naming === 'new' ? 'admin.offices.new' : 'admin.offices.rename')}
+          initialName={naming === 'rename' ? officeName : ''}
+          onClose={() => setNaming(null)}
+          onSave={(name) => {
+            if (naming === 'new') {
+              officeActions.create.mutate(name, { onSuccess: (created) => setChosen(created.id) })
+            } else if (officeId) {
+              officeActions.rename.mutate({ id: officeId, name })
+            }
+            setNaming(null)
+          }}
+        />
+      )}
+
+      <ConfirmDialog
+        open={deletingOffice}
+        onOpenChange={setDeletingOffice}
+        tone="danger"
+        title={t('admin.offices.deleteDialog.title', { name: officeName })}
+        description={t('admin.offices.deleteDialog.description')}
+        confirmLabel={t('admin.offices.delete')}
+        onConfirm={() =>
+          officeId &&
+          officeActions.remove.mutate(officeId, { onSuccess: () => setChosen(undefined) })
         }
       />
 
@@ -126,43 +171,15 @@ export function RoomsPage() {
           room={editing}
           onClose={() => setEditing(null)}
           onSave={({ name, rules }) => {
-            update((current) => ({
-              ...current,
-              rooms: current.rooms.map((room) =>
-                room.area === editing.id
-                  ? {
-                      ...room,
-                      name,
-                      rules: { ...rules },
-                      access: accessFromRules(rules, room.access),
-                    }
-                  : room,
-              ),
-            }))
+            update.mutate({ roomId: editing.id, room: { name, ...toRoomInput(rules) } })
             setEditing(null)
           }}
           onRemove={() => {
-            update((current) => ({
-              ...current,
-              rooms: current.rooms.filter((room) => room.area !== editing.id),
-            }))
+            remove.mutate(editing.id)
             setEditing(null)
           }}
         />
       )}
-
-      <ConfirmDialog
-        open={!!nextTemplate}
-        onOpenChange={(open) => !open && setNextTemplate(null)}
-        title={t('admin.rooms.changeLayout.title', { name: nextTemplate?.name ?? '' })}
-        description={t('admin.rooms.changeLayout.description')}
-        confirmLabel={t('admin.rooms.changeLayout.confirm')}
-        onConfirm={() => {
-          if (nextTemplate)
-            update(() => ({ template: nextTemplate.id, rooms: roomsOf(nextTemplate) }))
-          setNextTemplate(null)
-        }}
-      />
     </div>
   )
 }

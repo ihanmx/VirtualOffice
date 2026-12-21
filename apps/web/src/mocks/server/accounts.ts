@@ -84,7 +84,7 @@ export const mockAccounts: MockAccount[] = [
   },
 ]
 
-/** `GET /auth/me` body for an account (same shape as docs/api/auth-contract.md). */
+/** `GET /me` body for an account (backend shape: docs/api/backend/07-API-REFERENCE.md). */
 export function toSessionUser(account: MockAccount) {
   return {
     id: account.id,
@@ -92,7 +92,8 @@ export function toSessionUser(account: MockAccount) {
     phone: account.phone,
     memberships: account.memberships.map(({ organizationId, role }) => ({
       organization: mockOrganizations.find((org) => org.id === organizationId)!,
-      role,
+      role: role === 'org_admin' ? 'admin' : role,
+      status: 'active',
     })),
   }
 }

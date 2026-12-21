@@ -6,3 +6,4 @@
 export { RecordingNotice } from './components/RecordingNotice/RecordingNotice'
 export { RecordingsPanel } from './components/RecordingsPanel/RecordingsPanel'
 export { useOfficeRecording } from './hooks/useOfficeRecording'
+export { useDriveFolder, useRecordingList } from './hooks/useRecordings'

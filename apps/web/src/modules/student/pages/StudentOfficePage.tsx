@@ -2,6 +2,7 @@ import { useNavigate } from 'react-router'
 import { paths } from '@/app/router/paths'
 import { officeMock } from '@/mocks/office.mock'
 import { TrackerStatusBadge, useAttendanceTracker } from '@/modules/attendance'
+import { RoomChat } from '@/modules/chat'
 import { MediaStatusBadge, useOfficeCall } from '@/modules/media'
 import { RecordingNotice, useOfficeRecording } from '@/modules/recordings'
 import { useLiveOffice, WorldStatusBadge } from '@/modules/world'
@@ -16,8 +17,8 @@ export function StudentOfficePage() {
   const navigate = useNavigate()
   const tracker = useAttendanceTracker()
   const world = useLiveOffice(officeMock)
-  const call = useOfficeCall(world.audience)
-  const recording = useOfficeRecording(world.room, world.recordingHere)
+  const call = useOfficeCall(world.audience, world.workspaceId, world.room.id)
+  const recording = useOfficeRecording(world.workspaceId, world.room)
   const live = world.status === 'connected'
   return (
     <VirtualOfficeView
@@ -33,6 +34,7 @@ export function StudentOfficePage() {
           <TrackerStatusBadge status={tracker} />
         </>
       }
+      aside={<RoomChat workspaceId={world.workspaceId} room={world.room} />}
       onLeave={() => void navigate(paths.student.home)}
     />
   )

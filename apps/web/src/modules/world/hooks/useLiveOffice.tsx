@@ -1,3 +1,4 @@
+import { useQuery } from '@tanstack/react-query'
 import { useEffect, useMemo, useRef, useSyncExternalStore } from 'react'
 import { env } from '@/config/env'
 import { useSession } from '@/modules/auth'
@@ -5,7 +6,8 @@ import type { OfficeSnapshot } from '@/shared/types/office'
 import { worldApi } from '../api/world.api'
 import { LazyOfficeWorld, type OfficeWorldHandle } from '../components/OfficeWorld'
 import type { WorldSnapshot } from '../types/world.types'
-import { audienceOf, sameSpace } from '../utils/proximity'
+import { audienceOf } from '../utils/proximity'
+import { roomAt } from '../utils/worldMap'
 import { WorldClient } from '../utils/WorldClient'
 
 const IDLE: WorldSnapshot = {
@@ -15,7 +17,6 @@ const IDLE: WorldSnapshot = {
   selfId: null,
   self: null,
   selfRoom: null,
-  recordings: [],
 }
 const idle = () => IDLE
 
@@ -27,22 +28,40 @@ const noSubscription = () => () => {}
  * While the world server can't be reached, `scene` is undefined (the page keeps the picture) and
  * `base` data is shown.
  */
-export function useLiveOffice(base: OfficeSnapshot) {
-  const { organization, role } = useSession()
+export function useLiveOffice(
+  base: OfficeSnapshot,
+  /** A guest (no account): the office of their link, entered with guest tokens. */
+  guest?: { workspaceId: string; organizationName: string },
+) {
+  const session = useSession()
+  const organizationName = guest ? guest.organizationName : session.organization?.name
+  const role = guest ? 'guest' : session.role
   const handle = useRef<OfficeWorldHandle>(null)
-  const organizationId = organization?.id
+  const organizationId = guest ? undefined : session.organization?.id
+
+  // The organization's first office (workspace); the backend allows several.
+  const workspaces = useQuery({
+    queryKey: ['workspaces', organizationId],
+    queryFn: () => worldApi.workspaces(),
+    enabled: !!organizationId,
+    staleTime: 5 * 60_000,
+  })
+  const workspaceId = guest?.workspaceId ?? workspaces.data?.[0]?.id
+  const isGuest = !!guest
 
   const client = useMemo(
     () =>
-      organizationId && role
+      workspaceId && role
         ? new WorldClient({
-            url: env.worldWsUrl,
-            organizationId,
+            workspaceId,
             role,
-            getToken: () => worldApi.token().then((response) => response.token),
+            getConnection: () =>
+              (isGuest ? worldApi.guestToken(workspaceId) : worldApi.token(workspaceId)).then(
+                ({ token, url }) => ({ token, url: env.worldWsUrl ?? url }),
+              ),
           })
         : null,
-    [organizationId, role],
+    [workspaceId, role, isGuest],
   )
 
   useEffect(() => {
@@ -58,7 +77,7 @@ export function useLiveOffice(base: OfficeSnapshot) {
   const map = snapshot.status === 'connected' ? snapshot.map : null
 
   const office = useMemo((): OfficeSnapshot => {
-    const name = organization?.name ?? base.name
+    const name = organizationName ?? base.name
     if (!map) return { ...base, name }
     const roomName = (id: string) => map.rooms.find((room) => room.id === id)?.name
     return {
@@ -72,7 +91,7 @@ export function useLiveOffice(base: OfficeSnapshot) {
       })),
       rooms: map.rooms.map((room) => room.name),
     }
-  }, [base, map, organization, snapshot.players, snapshot.selfRoom])
+  }, [base, map, organizationName, snapshot.players, snapshot.selfRoom])
 
   /** People in your call now (same meeting room, or nearby in open space). */
   const audience = useMemo(() => {
@@ -82,19 +101,18 @@ export function useLiveOffice(base: OfficeSnapshot) {
       .map((player) => ({ userId: player.userId, name: player.name }))
   }, [snapshot.players, snapshot.selfId])
 
-  /** The room you are in (server-side id; "" = open space) and a recording running there. */
-  const selfRoomId = snapshot.players.find((player) => player.id === snapshot.selfId)?.room ?? ''
-  const room = { id: selfRoomId, name: snapshot.selfRoom ?? '' }
-  const recordingHere =
-    snapshot.status === 'connected'
-      ? (snapshot.recordings.find((recording) => sameSpace(recording.room, selfRoomId)) ?? null)
-      : null
+  /** The room you are in (server-side id; "" = open space). */
+  const selfRoomId = map && snapshot.self ? (roomAt(map, snapshot.self)?.id ?? '') : ''
+  const room = useMemo(
+    () => ({ id: selfRoomId, name: snapshot.selfRoom ?? '' }),
+    [selfRoomId, snapshot.selfRoom],
+  )
 
   return {
+    workspaceId: workspaceId ?? null,
     office,
     audience,
     room,
-    recordingHere,
     status: snapshot.status,
     scene:
       map && client ? (

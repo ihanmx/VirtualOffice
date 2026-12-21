@@ -52,4 +52,8 @@ export const paths = {
     registerCompany: '/register',
     forgotPassword: '/forgot-password',
   },
+  /** An access link from the backend: `/l/<token>`. */
+  link: '/l/:token',
+  /** A guest's visit: waiting room, then the office. */
+  guest: '/guest',
 } as const

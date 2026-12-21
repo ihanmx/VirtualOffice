@@ -1,16 +1,13 @@
 import { z } from 'zod'
 
-export const SCHEDULE_TARGETS = ['frontend', 'backend', 'uiux', 'mentors'] as const
 export const GRACE_LIMITS = { min: 0, max: 60, step: 5 } as const
 
 const time = z.string().regex(/^\d{2}:\d{2}$/, { error: 'admin.schedules.errors.time' })
 
-/** New weekly schedule (UI only). Messages are i18n keys. */
+/** New weekly schedule. `target` = "team:<id>" or "member:<id>". Messages are i18n keys. */
 export const scheduleSchema = z
   .object({
-    target: z.string().refine((value) => (SCHEDULE_TARGETS as readonly string[]).includes(value), {
-      error: 'admin.schedules.errors.target',
-    }),
+    target: z.string().min(1, { error: 'admin.schedules.errors.target' }),
     start: time,
     end: time,
     graceMin: z.number().int().min(GRACE_LIMITS.min).max(GRACE_LIMITS.max),

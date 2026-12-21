@@ -1,6 +1,6 @@
 import { z } from 'zod'
 import { isValidInternationalPhone } from '@/shared/utils/phone'
-import { ROLES, TEAMS } from '../utils/admin.constants'
+import { ORG_ROLES } from '../utils/admin.constants'
 
 /** Textarea value → non-empty trimmed lines. */
 export const splitLines = (value: string) =>
@@ -12,7 +12,7 @@ export const splitLines = (value: string) =>
 const oneOf = (values: readonly string[], error: string) =>
   z.string().refine((value) => values.includes(value), { error })
 
-/** Invite members by SMS (UI only). Messages are i18n keys. */
+/** Invite members by SMS. Messages are i18n keys. */
 export const inviteMembersSchema = z.object({
   phones: z
     .string()
@@ -22,8 +22,9 @@ export const inviteMembersSchema = z.object({
     .refine((value) => splitLines(value).every(isValidInternationalPhone), {
       error: 'admin.members.inviteDialog.errors.phonesInvalid',
     }),
-  team: oneOf(TEAMS, 'admin.members.inviteDialog.errors.team'),
-  role: oneOf(ROLES, 'admin.members.inviteDialog.errors.role'),
+  /** Team id; empty = no team. */
+  team: z.string(),
+  role: oneOf(ORG_ROLES, 'admin.members.inviteDialog.errors.role'),
 })
 
 export type InviteMembersForm = z.infer<typeof inviteMembersSchema>

@@ -1,5 +1,6 @@
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useMyAttendance } from '@/modules/attendance'
 import { useSession } from '@/modules/auth'
 import { PageHeader, StatCard } from '@/shared/components/molecules'
 import {
@@ -8,17 +9,17 @@ import {
   RecentSessionsPanel,
 } from '@/shared/components/organisms'
 import { monthAttendanceDocument } from '@/shared/utils/attendance'
-import {
-  attendanceDays,
-  attendanceMonth,
-  myAttendanceStats as stats,
-  recentSessions,
-} from '../utils/myAttendance.mock'
 
-/** The mentor's own attendance — source: docs/ui/03-mentor-dashboard/My attendance.png (mock data). */
+/** The mentor's own attendance — source: docs/ui/03-mentor-dashboard/My attendance.png Data: own attendance rows + summary. */
 export function MyAttendancePage() {
   const { t, i18n } = useTranslation()
   const { organization } = useSession()
+  const {
+    month: attendanceMonth,
+    days: attendanceDays,
+    stats,
+    sessions: recentSessions,
+  } = useMyAttendance()
   const trend = stats.punctualityTrend
   const exportDoc = useMemo(
     () =>
@@ -30,7 +31,7 @@ export function MyAttendancePage() {
         days: attendanceDays,
         organization,
       }),
-    [t, i18n.language, organization],
+    [t, i18n.language, organization, attendanceMonth, attendanceDays],
   )
 
   return (
