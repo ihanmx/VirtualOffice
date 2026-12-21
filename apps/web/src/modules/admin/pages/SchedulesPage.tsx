@@ -76,7 +76,7 @@ export function SchedulesPage() {
             { value: 'students', label: t('admin.schedules.students') },
           ]}
         />
-        <Button className="px-4" onClick={() => setCreating(true)}>
+        <Button size="md" className="px-4" onClick={() => setCreating(true)}>
           <Plus aria-hidden="true" />
           {t('admin.schedules.new')}
         </Button>
@@ -132,30 +132,21 @@ export function SchedulesPage() {
                       )}
                       <Button
                         variant="neutral"
-                        size="sm"
-                        className="border-line-strong px-3"
-                        onClick={() => setEnding(schedule)}
+                        size="md"
+                        className="border-line-strong px-4"
+                        onClick={() => setEditing(schedule)}
                       >
                         {t('admin.schedules.endSchedule')}
                       </Button>
-                    </div>
-                  )}
-                </li>
-              ))}
-              {adding.map(({ name, values }, i) => (
-                <li
-                  key={`adding-${i}`}
-                  aria-busy
-                  className={cn(rowClass, 'animate-pulse opacity-60')}
-                >
-                  <div className="min-w-0">
-                    <p className="text-body-3 font-semibold text-fg-default">{name}</p>
-                    <p className="text-body-4 text-fg-muted">
-                      {[
-                        values.days.map((d) => weekdayShort(d, i18n.language)).join(' '),
-                        formatClockRange(values.start, values.end, i18n.language),
-                      ].join(' · ')}
-                    </p>
+                    )}
+                    <Button
+                      variant="neutral"
+                      size="md"
+                      className="border-line-strong px-4"
+                      onClick={() => setEnding(schedule)}
+                    >
+                      {t('admin.schedules.endSchedule')}
+                    </Button>
                   </div>
                   <span className="text-body-4 text-fg-slate">{t('schedule.saving')}</span>
                 </li>
@@ -167,7 +158,7 @@ export function SchedulesPage() {
         <Panel
           title={<span className="text-body-1">{t('admin.schedules.exceptions.title')}</span>}
           action={
-            <Button size="sm" className="px-3" onClick={() => setAddingException(true)}>
+            <Button size="md" className="px-4" onClick={() => setAddingException(true)}>
               <Plus aria-hidden="true" />
               {t('admin.schedules.exceptions.add')}
             </Button>
@@ -205,8 +196,8 @@ export function SchedulesPage() {
                   </div>
                   <Button
                     variant="neutral"
-                    size="sm"
-                    className="border-line-strong px-3"
+                    size="md"
+                    className="border-line-strong px-4"
                     disabled={exceptions.remove.isPending}
                     onClick={() => exceptions.remove.mutate(item.id)}
                   >

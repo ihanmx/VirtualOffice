@@ -58,7 +58,7 @@ export function AccessLinksPage() {
         title={t('admin.accessLinks.title')}
         subtitle={t('admin.accessLinks.subtitle')}
         actions={
-          <Button className="px-4" onClick={() => setCreating(true)}>
+          <Button size="md" className="px-4" onClick={() => setCreating(true)}>
             <Plus aria-hidden="true" />
             {t('admin.accessLinks.create')}
           </Button>

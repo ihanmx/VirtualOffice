@@ -113,8 +113,8 @@ export function ReportEmailsPanel() {
                   </div>
                   <Button
                     variant="neutral"
-                    size="sm"
-                    className="border-line-strong px-3"
+                    size="md"
+                    className="border-line-strong px-4"
                     disabled={removeRecipient.isPending}
                     onClick={() => removeRecipient.mutate(recipient.id)}
                   >

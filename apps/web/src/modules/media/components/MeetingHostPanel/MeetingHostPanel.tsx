@@ -33,8 +33,8 @@ export function MeetingHostPanel({ workspaceId, room, people }: MeetingHostPanel
     <Button
       key={key ?? label}
       variant="neutral"
-      size="sm"
-      className="border-line-strong px-3"
+      size="md"
+      className="border-line-strong px-4"
       disabled={busy}
       onClick={() => action.mutate(run)}
     >

@@ -55,7 +55,7 @@ export function AdminLayout() {
             to={paths.admin.office}
             className={buttonVariants({
               size: 'md',
-              className: 'hidden px-3 text-body-1 sm:inline-flex',
+              className: 'hidden px-4 sm:inline-flex',
             })}
           >
             <LogIn aria-hidden="true" className="rtl:rotate-180" />

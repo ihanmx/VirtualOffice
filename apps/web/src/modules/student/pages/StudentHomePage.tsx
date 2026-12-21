@@ -52,7 +52,7 @@ export function StudentHomePage() {
           actions={
             <Button
               size="md"
-              className="px-4 text-body-1"
+              className="px-4"
               // TODO(realtime): join the session's room once the office world is live.
               onClick={() => void navigate(paths.student.office)}
             >

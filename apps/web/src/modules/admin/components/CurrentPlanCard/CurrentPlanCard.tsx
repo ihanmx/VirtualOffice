@@ -30,12 +30,12 @@ export function CurrentPlanCard({ plan, onAddPayment }: CurrentPlanCardProps) {
           : t('admin.billing.perSeat', { price })}
       </p>
       <div className="mt-6 flex flex-wrap gap-2">
-        <Button size="md" className="px-4 text-body-1" onClick={onAddPayment}>
+        <Button size="md" className="px-4" onClick={onAddPayment}>
           {t('admin.billing.addPayment')}
         </Button>
         <Link
           to={paths.web.pricing}
-          className={cn(buttonVariants({ variant: 'inverse', size: 'md' }), 'px-4 text-body-1')}
+          className={cn(buttonVariants({ variant: 'inverse', size: 'md' }), 'px-4')}
         >
           {t('admin.billing.comparePlans')}
         </Link>

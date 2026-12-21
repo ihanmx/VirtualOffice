@@ -53,7 +53,7 @@ export function MyAttendancePage() {
         subtitle={t('student.attendance.subtitle')}
         actions={
           <div className="flex flex-wrap items-center gap-3">
-            <Button size="md" className="px-4 text-body-1" onClick={() => setRequesting(true)}>
+            <Button size="md" className="px-4" onClick={() => setRequesting(true)}>
               {t('student.attendance.requestReview')}
             </Button>
             <ExportButton document={exportDoc} className="h-10 px-3 text-body-2" />

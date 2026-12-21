@@ -1204,6 +1204,8 @@
       "new": "New office",
       "rename": "Rename office",
       "delete": "Delete office",
+      "renameShort": "Rename",
+      "deleteShort": "Delete",
       "name": "Office name",
       "save": "Save",
       "errors": {

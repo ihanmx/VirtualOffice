@@ -51,7 +51,12 @@ export function RoomsPage() {
         title={t('admin.nav.rooms')}
         subtitle={t('admin.rooms.subtitle', { name: organization?.name ?? '' })}
         actions={
-          <Button className="px-4" disabled={!areas.length} onClick={() => setCreating(true)}>
+          <Button
+            size="md"
+            className="px-4"
+            disabled={!areas.length}
+            onClick={() => setCreating(true)}
+          >
             <Plus aria-hidden="true" />
             {t('admin.rooms.new')}
           </Button>
@@ -68,45 +73,46 @@ export function RoomsPage() {
         loadingLabel={t('admin.rooms.loading')}
         errorMessage={(office.error ?? offices.error)?.message ?? t('admin.rooms.loadFailed')}
       >
-        <section className="flex flex-wrap items-end gap-4 rounded-24 border border-line-strong bg-surface p-4 sm:p-5">
-          <div className="w-60">
-            <label htmlFor="office-select" className="mb-2 block text-body-3 text-fg-slate">
-              {t('admin.rooms.office')}
-            </label>
+        <section className="flex flex-col gap-2 rounded-24 border border-line-strong bg-surface p-4 sm:p-5">
+          <label htmlFor="office-select" className="text-body-3 font-semibold text-fg-default">
+            {t('admin.rooms.office')}
+          </label>
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <Select
               id="office-select"
+              className="w-full sm:w-72"
               value={officeId ?? ''}
               onValueChange={setChosen}
               options={(offices.data ?? []).map((item) => ({ value: item.id, label: item.name }))}
             />
+            <div className="flex flex-wrap gap-2">
+              <Button
+                variant="neutral"
+                size="md"
+                className="border-line-strong px-4 text-fg-default"
+                disabled={!officeId}
+                onClick={() => setNaming('rename')}
+              >
+                <Pencil aria-hidden="true" />
+                {t('admin.offices.renameShort')}
+              </Button>
+              <Button
+                variant="neutral"
+                size="md"
+                className="border-line-strong px-4 text-error hover:bg-error-subtle hover:text-error"
+                disabled={!officeId || officeActions.remove.isPending}
+                onClick={() => setDeletingOffice(true)}
+              >
+                <Trash2 aria-hidden="true" />
+                {t('admin.offices.deleteShort')}
+              </Button>
+              <Button variant="outline" size="md" className="px-4" onClick={() => setNaming('new')}>
+                <Plus aria-hidden="true" />
+                {t('admin.offices.new')}
+              </Button>
+            </div>
           </div>
-          <div className="flex flex-wrap gap-2">
-            <Button variant="outline" size="md" className="px-4" onClick={() => setNaming('new')}>
-              <Plus aria-hidden="true" />
-              {t('admin.offices.new')}
-            </Button>
-            <Button
-              variant="outline"
-              size="md"
-              className="px-4"
-              disabled={!officeId}
-              onClick={() => setNaming('rename')}
-            >
-              <Pencil aria-hidden="true" />
-              {t('admin.offices.rename')}
-            </Button>
-            <Button
-              variant="danger"
-              size="md"
-              className="px-4"
-              disabled={!officeId || officeActions.remove.isPending}
-              onClick={() => setDeletingOffice(true)}
-            >
-              <Trash2 aria-hidden="true" />
-              {t('admin.offices.delete')}
-            </Button>
-          </div>
-          <p className="min-w-60 flex-1 text-body-2 text-fg-slate">
+          <p className="text-body-4 text-fg-slate">
             {t('admin.rooms.areasFree', { count: areas.length })}
           </p>
         </section>
