@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, type RefObject } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useResizeObserver } from 'usehooks-ts'
 import type { CalendarClosure, WeeklySession } from '@/shared/types/schedule'
+import { Spinner } from '../../atoms'
 import { cn } from '@/shared/utils/cn'
 import { SESSION_COLORS } from '@/shared/utils/sessionColors'
 import './week-calendar.css'
@@ -71,7 +72,8 @@ export function WeekCalendar({
         endTime: session.endTime,
         backgroundColor: SESSION_COLORS[session.color],
         textColor: 'var(--vo-white)',
-        extendedProps: { graceMin: session.graceMin },
+        classNames: session.pending ? ['vo-event-pending'] : [],
+        extendedProps: { graceMin: session.graceMin, pending: session.pending },
       })),
       ...closures.map((closure) => ({
         id: closure.id,
@@ -91,6 +93,7 @@ export function WeekCalendar({
       className={cn(
         'vo-week-calendar rounded-24 border border-line-subtle bg-surface',
         highlightToday && 'vo-week-calendar--today',
+        onSessionClick && 'vo-week-calendar--clickable',
       )}
     >
       <FullCalendar
@@ -121,10 +124,17 @@ export function WeekCalendar({
                 {info.event.start && fmt.time.format(info.event.start)} –{' '}
                 {info.event.end && fmt.time.format(info.event.end)}
               </span>
-              {showGrace && (
-                <span className="opacity-80">
-                  {t('schedule.grace', { count: info.event.extendedProps.graceMin as number })}
+              {info.event.extendedProps.pending ? (
+                <span className="flex items-center gap-1 font-medium">
+                  <Spinner size="sm" className="size-3" />
+                  {t('schedule.saving')}
                 </span>
+              ) : (
+                showGrace && (
+                  <span className="opacity-80">
+                    {t('schedule.grace', { count: info.event.extendedProps.graceMin as number })}
+                  </span>
+                )
               )}
             </span>
           )

@@ -12,6 +12,7 @@ import {
 } from '@/shared/components/molecules'
 import { WeekCalendar } from '@/shared/components/organisms'
 import { useToday } from '@/shared/hooks/useToday'
+import { cn } from '@/shared/utils/cn'
 import { formatClockRange, weekdayShort } from '@/shared/utils/dates'
 import type { ScheduleDto } from '../api/schedules.api'
 import { NewScheduleDialog } from '../components/NewScheduleDialog'
@@ -38,7 +39,7 @@ const rowClass =
 export function SchedulesPage() {
   const { t, i18n } = useTranslation()
   const { organization } = useSession()
-  const { sessions, schedules } = useSchedules()
+  const { sessions, schedules, adding, busyIds } = useSchedules()
   const create = useCreateSchedule()
   const { update, end } = useScheduleActions()
   const exceptions = useScheduleExceptions(useToday())
@@ -49,7 +50,7 @@ export function SchedulesPage() {
   const [addingException, setAddingException] = useState(false)
 
   const visible = useMemo(
-    () => sessions.filter((s) => audience === 'everyone' || s.audience === audience),
+    () => sessions.filter((s) => s.pending || audience === 'everyone' || s.audience === audience),
     [sessions, audience],
   )
   const failed =
@@ -83,16 +84,24 @@ export function SchedulesPage() {
 
       {failed && <Alert tone="error">{failed.message}</Alert>}
 
-      <WeekCalendar sessions={visible} closures={[]} />
+      <WeekCalendar
+        sessions={visible}
+        closures={[]}
+        onSessionClick={(id) => setEditing(schedules.find((s) => s.id === id) ?? null)}
+      />
 
       <div className="grid items-start gap-6 lg:grid-cols-2">
         <Panel title={<span className="text-body-1">{t('admin.schedules.all')}</span>}>
-          {schedules.length === 0 ? (
+          {schedules.length === 0 && adding.length === 0 ? (
             <p className="text-body-3 text-fg-muted">{t('admin.schedules.none')}</p>
           ) : (
             <ul>
               {schedules.map((schedule) => (
-                <li key={schedule.id} className={rowClass}>
+                <li
+                  key={schedule.id}
+                  className={cn(rowClass, busyIds.has(schedule.id) && 'animate-pulse opacity-60')}
+                  aria-busy={busyIds.has(schedule.id) || undefined}
+                >
                   <div className="min-w-0">
                     <p className="text-body-3 font-semibold text-fg-default">{schedule.name}</p>
                     <p className="text-body-4 text-fg-muted">
@@ -111,26 +120,48 @@ export function SchedulesPage() {
                         .join(' · ')}
                     </p>
                   </div>
-                  <div className="flex gap-2">
-                    {schedule.kind === 'weekly' && (
+                  {busyIds.has(schedule.id) ? (
+                    <span className="text-body-4 text-fg-slate">{t('schedule.saving')}</span>
+                  ) : (
+                    <div className="flex gap-2">
+                      {schedule.kind === 'weekly' && (
+                        <Button
+                          variant="neutral"
+                          size="sm"
+                          className="border-line-strong px-3"
+                          onClick={() => setEditing(schedule)}
+                        >
+                          {t('admin.schedules.editShort')}
+                        </Button>
+                      )}
                       <Button
                         variant="neutral"
                         size="sm"
                         className="border-line-strong px-3"
-                        onClick={() => setEditing(schedule)}
+                        onClick={() => setEnding(schedule)}
                       >
-                        {t('admin.schedules.editShort')}
+                        {t('admin.schedules.endSchedule')}
                       </Button>
-                    )}
-                    <Button
-                      variant="neutral"
-                      size="sm"
-                      className="border-line-strong px-3"
-                      onClick={() => setEnding(schedule)}
-                    >
-                      {t('admin.schedules.endSchedule')}
-                    </Button>
+                    </div>
+                  )}
+                </li>
+              ))}
+              {adding.map(({ name, values }, i) => (
+                <li
+                  key={`adding-${i}`}
+                  aria-busy
+                  className={cn(rowClass, 'animate-pulse opacity-60')}
+                >
+                  <div className="min-w-0">
+                    <p className="text-body-3 font-semibold text-fg-default">{name}</p>
+                    <p className="text-body-4 text-fg-muted">
+                      {[
+                        values.days.map((d) => weekdayShort(d, i18n.language)).join(' '),
+                        formatClockRange(values.start, values.end, i18n.language),
+                      ].join(' · ')}
+                    </p>
                   </div>
+                  <span className="text-body-4 text-fg-slate">{t('schedule.saving')}</span>
                 </li>
               ))}
             </ul>
@@ -151,7 +182,15 @@ export function SchedulesPage() {
           ) : (
             <ul>
               {(exceptions.query.data ?? []).map((item) => (
-                <li key={item.id} className={rowClass}>
+                <li
+                  key={item.id}
+                  className={cn(
+                    rowClass,
+                    exceptions.remove.isPending &&
+                      exceptions.remove.variables === item.id &&
+                      'animate-pulse opacity-60',
+                  )}
+                >
                   <div className="min-w-0">
                     <p className="text-body-3 font-semibold text-fg-default">
                       {t(`admin.schedules.exceptions.kinds.${item.kind}`)}
@@ -196,6 +235,7 @@ export function SchedulesPage() {
           initial={toScheduleForm(editing)}
           onOpenChange={(open) => !open && setEditing(null)}
           onCreate={(values) => update.mutate({ id: editing.id, values })}
+          onDelete={() => setEnding(editing)}
         />
       )}
       {addingException && (

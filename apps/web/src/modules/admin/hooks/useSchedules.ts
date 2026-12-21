@@ -1,4 +1,4 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useMutation, useMutationState, useQuery, useQueryClient } from '@tanstack/react-query'
 import { addDays, format } from 'date-fns'
 import { useMemo } from 'react'
 import type { SessionColor } from '@/shared/types/schedule'
@@ -32,14 +32,75 @@ function toSession(dto: ScheduleDto, index: number): ScheduleSession {
   }
 }
 
-/** Weekly schedules as calendar sessions (one-off sessions do not repeat, so they are left out). */
+/** Keys of the schedule changes, so the page can show the ones still being saved. */
+const mutationKeys = {
+  create: ['schedules', 'create'],
+  update: ['schedules', 'update'],
+  end: ['schedules', 'end'],
+} as const
+
+type CreateVariables = { values: ScheduleForm; name: string }
+type UpdateVariables = { id: string; values: ScheduleForm }
+
+function usePending<T>(mutationKey: readonly unknown[]): T[] {
+  return useMutationState({
+    filters: { mutationKey, status: 'pending' },
+    select: (mutation) => mutation.state.variables as T,
+  })
+}
+
+/** A schedule shown from what was sent, while the server hasn't answered yet. */
+const fromForm = (id: string, title: string, values: ScheduleForm) => ({
+  id,
+  title,
+  daysOfWeek: values.days,
+  startTime: values.start,
+  endTime: values.end,
+  graceMin: values.graceMin,
+})
+
+/**
+ * Weekly schedules as calendar sessions (one-off sessions do not repeat, so they are left out).
+ * Schedules being added, changed or ended show at once, marked `pending`, until the server answers.
+ */
 export function useSchedules() {
   const query = useQuery({ queryKey: schedulesKeys.all, queryFn: schedulesApi.list })
-  const sessions = useMemo(
-    () => (query.data ?? []).filter((s) => s.kind === 'weekly').map(toSession),
-    [query.data],
+  const creating = usePending<CreateVariables>(mutationKeys.create)
+  const updating = usePending<UpdateVariables>(mutationKeys.update)
+  const ending = usePending<string>(mutationKeys.end)
+
+  const sessions = useMemo(() => {
+    const saved = (query.data ?? []).filter((s) => s.kind === 'weekly').map(toSession)
+    const shown = saved.map((session) => {
+      const change = updating.find((u) => u.id === session.id)
+      if (change)
+        return { ...session, ...fromForm(session.id, session.title, change.values), pending: true }
+      return ending.includes(session.id) ? { ...session, pending: true } : session
+    })
+    const added = creating.map(({ values, name }, i) => ({
+      ...fromForm(`pending-${i}`, name, values),
+      // Not known until the server answers; the page shows pending sessions under every filter.
+      audience: 'students' as const,
+      color: COLORS[(saved.length + i) % COLORS.length]!,
+      pending: true,
+    }))
+    return [...shown, ...added]
+  }, [query.data, creating, updating, ending])
+
+  /** Ids of saved schedules being changed or ended (their row in the list is faded). */
+  const busyIds = useMemo(
+    () => new Set([...updating.map((u) => u.id), ...ending]),
+    [updating, ending],
   )
-  return { sessions, schedules: query.data ?? [], isLoading: query.isLoading }
+
+  return {
+    sessions,
+    schedules: query.data ?? [],
+    /** Schedules being added: name and times, for the list. */
+    adding: creating,
+    busyIds,
+    isLoading: query.isLoading,
+  }
 }
 
 /** A schedule as the dialog's form values (to edit it). */
@@ -59,6 +120,7 @@ export function useScheduleActions() {
   const queryClient = useQueryClient()
   const onSettled = () => queryClient.invalidateQueries({ queryKey: schedulesKeys.all })
   const update = useMutation({
+    mutationKey: mutationKeys.update,
     mutationFn: ({ id, values }: { id: string; values: ScheduleForm }) =>
       schedulesApi.update(id, {
         days: values.days.map(toApiDay),
@@ -69,7 +131,11 @@ export function useScheduleActions() {
       }),
     onSettled,
   })
-  const end = useMutation({ mutationFn: schedulesApi.end, onSettled })
+  const end = useMutation({
+    mutationKey: mutationKeys.end,
+    mutationFn: schedulesApi.end,
+    onSettled,
+  })
   return { update, end }
 }
 
@@ -95,7 +161,8 @@ export function useScheduleExceptions(today: Date) {
 export function useCreateSchedule() {
   const queryClient = useQueryClient()
   return useMutation({
-    mutationFn: ({ values, name }: { values: ScheduleForm; name: string }) => {
+    mutationKey: mutationKeys.create,
+    mutationFn: ({ values, name }: CreateVariables) => {
       const [kind, id] = values.target.split(':')
       return schedulesApi.create({
         kind: 'weekly',
