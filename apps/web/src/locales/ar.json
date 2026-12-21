@@ -1818,6 +1818,8 @@
     "waitingTitle_other": "{{count}} ضيف في الانتظار",
     "admit": "سماح بالدخول",
     "deny": "رفض",
+    "atDoor": "{{name}} يريد الدخول",
+    "hide": "إخفاء",
     "waiting": "في انتظار المضيف",
     "waitingBody": "سيسمح لك مضيف في {{organization}} بدخول {{room}} قريبًا. أبقِ هذه الصفحة مفتوحة.",
     "leave": "مغادرة",

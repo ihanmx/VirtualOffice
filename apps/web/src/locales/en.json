@@ -1776,6 +1776,8 @@
     "waitingTitle_other": "{{count}} guests waiting",
     "admit": "Let in",
     "deny": "Refuse",
+    "atDoor": "{{name}} wants to come in",
+    "hide": "Hide",
     "waiting": "Waiting for a host",
     "waitingBody": "A host at {{organization}} will let you into {{room}} soon. Keep this page open.",
     "leave": "Leave",
