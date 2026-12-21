@@ -1,6 +1,6 @@
 import type { ColumnDef } from '@tanstack/react-table'
 import { parseISO } from 'date-fns'
-import { Check, Copy } from 'lucide-react'
+import { Check, Copy, RefreshCw } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useCopyToClipboard } from 'usehooks-ts'
@@ -46,10 +46,12 @@ function LinkAddress({ address, label }: { address: string; label: string }) {
 export interface AccessLinksTableProps {
   links: AccessLink[]
   onRevoke: (link: AccessLink) => void
+  /** "Get new link" for a room link whose address is hidden. */
+  onReplace: (link: AccessLink) => void
 }
 
 /** Access links: type, destination, expiry, usage against the cap and status. */
-export function AccessLinksTable({ links, onRevoke }: AccessLinksTableProps) {
+export function AccessLinksTable({ links, onRevoke, onReplace }: AccessLinksTableProps) {
   const { t, i18n } = useTranslation()
 
   const columns = useMemo<ColumnDef<AccessLink, unknown>[]>(() => {
@@ -59,9 +61,27 @@ export function AccessLinksTable({ links, onRevoke }: AccessLinksTableProps) {
         id: 'link',
         header: t('admin.accessLinks.columns.link'),
         cell: ({ row }) => {
-          const { address, url } = row.original
-          if (address) return <LinkAddress address={address} label={url} />
-          if (url !== '—') return <span dir="ltr">{url}</span>
+          const link = row.original
+          if (link.address) return <LinkAddress address={link.address} label={link.url} />
+          const busy = link.pending || link.revoking || link.replacing
+          if (link.replaceable && !busy) {
+            return (
+              <span className="flex items-center gap-2">
+                <span className="text-fg-muted" title={t('admin.accessLinks.hiddenHint')}>
+                  {t('admin.accessLinks.hiddenShort')}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => onReplace(link)}
+                  className="inline-flex cursor-pointer items-center gap-1 rounded-8 px-1.5 py-1 text-body-3 font-medium text-fg-link hover:bg-background"
+                >
+                  <RefreshCw aria-hidden="true" className="size-3.5" />
+                  {t('admin.accessLinks.getNewLink')}
+                </button>
+              </span>
+            )
+          }
+          if (link.url !== '—') return <span dir="ltr">{link.url}</span>
           return (
             <span className="text-fg-muted" title={t('admin.accessLinks.hiddenHint')}>
               {t('admin.accessLinks.hidden')}
@@ -103,11 +123,15 @@ export function AccessLinksTable({ links, onRevoke }: AccessLinksTableProps) {
         id: 'status',
         header: t('attendance.columns.status'),
         cell: ({ row }) =>
-          row.original.pending || row.original.revoking ? (
+          row.original.pending || row.original.revoking || row.original.replacing ? (
             <span className="inline-flex items-center gap-1.5 text-body-3 text-fg-slate">
               <Spinner size="sm" className="size-4" />
               {t(
-                row.original.pending ? 'admin.accessLinks.creating' : 'admin.accessLinks.revoking',
+                row.original.pending
+                  ? 'admin.accessLinks.creating'
+                  : row.original.replacing
+                    ? 'admin.accessLinks.replacing'
+                    : 'admin.accessLinks.revoking',
               )}
             </span>
           ) : (
@@ -122,7 +146,8 @@ export function AccessLinksTable({ links, onRevoke }: AccessLinksTableProps) {
         cell: ({ row }) =>
           row.original.status === 'active' &&
           !row.original.pending &&
-          !row.original.revoking && (
+          !row.original.revoking &&
+          !row.original.replacing && (
             <Button
               variant="neutral"
               size="md"
@@ -134,7 +159,7 @@ export function AccessLinksTable({ links, onRevoke }: AccessLinksTableProps) {
           ),
       },
     ]
-  }, [t, i18n.language, onRevoke])
+  }, [t, i18n.language, onRevoke, onReplace])
 
   return (
     <DataTable
@@ -144,7 +169,7 @@ export function AccessLinksTable({ links, onRevoke }: AccessLinksTableProps) {
       columns={columns}
       getRowId={(link) => link.id}
       rowClassName={(link) =>
-        link.pending || link.revoking ? 'animate-pulse opacity-60' : undefined
+        link.pending || link.revoking || link.replacing ? 'animate-pulse opacity-60' : undefined
       }
       empty={t('admin.accessLinks.empty')}
     />

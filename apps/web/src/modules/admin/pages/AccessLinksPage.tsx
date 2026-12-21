@@ -20,7 +20,7 @@ import type { AccessLink } from '../types/admin.types'
 /** Access links — source: docs/ui/02-admin-dashboard/Access Link.png. */
 export function AccessLinksPage() {
   const { t } = useTranslation()
-  const { links, query, stats, rooms, create, revoke } = useAccessLinks()
+  const { links, query, stats, rooms, create, revoke, replace } = useAccessLinks()
   const memberships = useMemberships()
   const members = useMemo(
     () =>
@@ -42,7 +42,9 @@ export function AccessLinksPage() {
   }
 
   const onRevoke = useCallback((link: AccessLink) => setRevoking(link), [])
-  const failed = create.error ?? revoke.error
+  const [replacing, setReplacing] = useState<AccessLink | null>(null)
+  const onReplace = useCallback((link: AccessLink) => setReplacing(link), [])
+  const failed = create.error ?? revoke.error ?? replace.error
 
   const cards = [
     { label: t('admin.accessLinks.stats.active'), value: stats.active },
@@ -125,7 +127,7 @@ export function AccessLinksPage() {
         errorMessage={query.error?.message ?? t('admin.accessLinks.loadFailed')}
       >
         <section className="rounded-24 border border-line-strong bg-surface p-4 sm:p-5">
-          <AccessLinksTable links={links} onRevoke={onRevoke} />
+          <AccessLinksTable links={links} onRevoke={onRevoke} onReplace={onReplace} />
         </section>
       </AsyncContent>
 
@@ -140,6 +142,20 @@ export function AccessLinksPage() {
         onCreate={(values) => {
           setCreated(null)
           create.mutate(values, { onSuccess: ({ meta }) => void onCreated(meta) })
+        }}
+      />
+      <ConfirmDialog
+        open={replacing !== null}
+        onOpenChange={(open) => !open && setReplacing(null)}
+        title={t('admin.accessLinks.replaceDialog.title')}
+        description={t('admin.accessLinks.replaceDialog.description', {
+          room: replacing?.destination ?? '',
+        })}
+        confirmLabel={t('admin.accessLinks.getNewLink')}
+        onConfirm={() => {
+          if (!replacing) return
+          setCreated(null)
+          replace.mutate(replacing.id, { onSuccess: ({ meta }) => void onCreated(meta) })
         }}
       />
       <ConfirmDialog

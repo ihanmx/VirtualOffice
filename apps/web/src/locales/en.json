@@ -1105,6 +1105,13 @@
       "dismiss": "Dismiss",
       "creating": "Creating…",
       "revoking": "Revoking…",
+      "replacing": "Creating new link…",
+      "getNewLink": "Get new link",
+      "hiddenShort": "Hidden",
+      "replaceDialog": {
+        "title": "Get a new link?",
+        "description": "A new link to {{room}} is created with the same settings and copied for you. The current link stops working, so anyone who has it will need the new one."
+      },
       "hidden": "Hidden — shown once",
       "hiddenHint": "For security the server keeps only a fingerprint of each link, so its address is shown once, when it is created.",
       "createdNoUrl": "Sign-in link created. The server doesn't show the address of passwordless links."

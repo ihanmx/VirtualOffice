@@ -167,6 +167,10 @@ export interface AccessLink {
   pending?: boolean
   /** Being revoked: faded with "Revoking…". */
   revoking?: boolean
+  /** Being replaced by a new link: faded with "Creating new link…". */
+  replacing?: boolean
+  /** A private or guest link that "Get new link" can replace (same settings, new address). */
+  replaceable?: boolean
   /** The full address, only for links created in this browser session (shown once by the server). */
   address?: string
 }

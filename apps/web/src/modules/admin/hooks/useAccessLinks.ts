@@ -13,6 +13,7 @@ const PASSWORDLESS_MINUTES = 15
 
 const CREATE_KEY = ['access-links', 'create'] as const
 const REVOKE_KEY = ['access-links', 'revoke'] as const
+const REPLACE_KEY = ['access-links', 'replace'] as const
 
 /**
  * Addresses of links created in this tab. The server keeps only a hash of each token (SRS §12), so
@@ -39,6 +40,8 @@ const toAccessLink = (dto: AccessLinkDto, addresses: Record<string, string>): Ac
   // The list has the label; the address only for links created in this browser session.
   url: dto.label || dto.phone || dto.user?.name || '—',
   address: dto.status === 'active' ? addresses[dto.id] : undefined,
+  // Room links can be replaced by a new one with the same settings; one-time links cannot.
+  replaceable: dto.status === 'active' && (dto.type === 'private' || dto.type === 'guest'),
   type: dto.type === 'invite' ? 'invitation' : dto.type,
   destination: dto.room?.name ?? '—',
   expiresAt: dto.expires_at?.slice(0, 10),
@@ -102,9 +105,41 @@ export function useAccessLinks() {
     // Returned, so the row stays "Revoking…" until the refreshed list shows it revoked.
     onSettled: () => queryClient.invalidateQueries({ queryKey: accessLinksKeys.all }),
   })
-  /** Ids of links being revoked. */
+  /**
+   * "Get new link" for a private or guest link whose address is hidden: a new link with the same
+   * settings, then the old one is revoked. Answers the new link's address (copied by the page).
+   */
+  const replace = useMutation({
+    mutationKey: REPLACE_KEY,
+    mutationFn: async (id: string) => {
+      const old = query.data?.find((link) => link.id === id)
+      if (!old || (old.type !== 'private' && old.type !== 'guest')) {
+        throw new Error('This link cannot be replaced.')
+      }
+      const created = await accessLinksApi.create({
+        type: old.type,
+        room_id: old.room?.id ?? null,
+        expires_at: old.expires_at ?? null,
+        ...(old.type === 'guest' && {
+          max_uses: old.max_uses ?? null,
+          requires_approval: old.requires_approval ?? false,
+          ...(old.permissions && { permissions: old.permissions }),
+        }),
+      })
+      if (created.meta.url) saveAddress(created.data.id, created.meta.url)
+      await accessLinksApi.revoke(id)
+      return created
+    },
+    onSettled: () => queryClient.invalidateQueries({ queryKey: accessLinksKeys.all }),
+  })
+
+  /** Ids of links being revoked or replaced. */
   const revoking = useMutationState({
     filters: { mutationKey: REVOKE_KEY, status: 'pending' },
+    select: (mutation) => mutation.state.variables as string,
+  })
+  const replacing = useMutationState({
+    filters: { mutationKey: REPLACE_KEY, status: 'pending' },
     select: (mutation) => mutation.state.variables as string,
   })
 
@@ -149,14 +184,16 @@ export function useAccessLinks() {
       const addresses = savedAddresses()
       const saved = (query.data ?? []).map((dto) => {
         const link = toAccessLink(dto, addresses)
+        if (replacing.includes(link.id)) return { ...link, replacing: true }
         return revoking.includes(link.id) ? { ...link, revoking: true } : link
       })
       return [...pendingRows, ...saved]
-    }, [pendingRows, query.data, revoking]),
+    }, [pendingRows, query.data, revoking, replacing]),
     query,
     stats,
     rooms: useMemo(() => (rooms ?? []).map((room) => room.name), [rooms]),
     create,
     revoke,
+    replace,
   }
 }

@@ -13,6 +13,17 @@ export const accessLinkDtoSchema = z
     user: z.object({ name: z.string() }).loose().nullish(),
     room: z.object({ id: z.string(), name: z.string() }).loose().nullish(),
     max_uses: z.number().nullish(),
+    /** Guest links: host approval and what guests may use (to make a replacement link). */
+    requires_approval: z.boolean().nullish(),
+    permissions: z
+      .object({
+        microphone: z.boolean(),
+        camera: z.boolean(),
+        screen_share: z.boolean(),
+        chat: z.boolean(),
+      })
+      .nullish()
+      .catch(null),
     // A link just created answers `null` here.
     uses_count: z
       .number()
