@@ -1,10 +1,12 @@
 import { zodResolver } from '@hookform/resolvers/zod'
+import { useMutation } from '@tanstack/react-query'
 import { Clock, Globe, Mail, Phone, type LucideIcon } from 'lucide-react'
 import { Controller, useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { Button, Input, Select, Textarea } from '@/shared/components/atoms'
 import { Alert, FormField, PhoneInputField } from '@/shared/components/molecules'
-import { DEFAULT_PHONE_COUNTRY } from '@/shared/utils/phone'
+import { DEFAULT_PHONE_COUNTRY, toE164 } from '@/shared/utils/phone'
+import { websiteApi } from '../api/website.api'
 import { PageIntro } from '../components/PageIntro'
 import { contactSchema, TEAM_SIZES, type ContactForm } from '../schema/contact.schema'
 
@@ -25,15 +27,16 @@ const EMPTY: ContactForm = {
   message: '',
 }
 
-/** Contact page — source: docs/ui/01-web/Contact.png. UI only: the form validates but sends nothing. */
+/** Contact page — source: docs/ui/01-web/Contact.png. Sends the message to the platform team. */
 export function ContactPage() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
+  const send = useMutation({ mutationFn: websiteApi.contact })
   const {
     register,
     control,
     handleSubmit,
     reset,
-    formState: { errors, isSubmitSuccessful },
+    formState: { errors },
   } = useForm<ContactForm>({ resolver: zodResolver(contactSchema), defaultValues: EMPTY })
 
   /** Schema messages are i18n keys. */
@@ -42,8 +45,20 @@ export function ContactPage() {
     return message ? t(message) : undefined
   }
 
-  // TODO(api): send the message when the backend is connected.
-  const onSubmit = handleSubmit(() => reset(EMPTY, { keepIsSubmitSuccessful: true }))
+  const onSubmit = handleSubmit((values) =>
+    send.mutate(
+      {
+        name: values.name,
+        organization: values.organization,
+        email: values.email,
+        phone: values.phone ? toE164(values.country, values.phone) : null,
+        team_size: values.teamSize || null,
+        message: values.message,
+        locale: i18n.language.startsWith('ar') ? 'ar' : 'en',
+      },
+      { onSuccess: () => reset(EMPTY) },
+    ),
+  )
 
   return (
     <PageIntro
@@ -58,9 +73,14 @@ export function ContactPage() {
           className="rounded-24 border border-line-strong bg-surface p-4"
         >
           <h2 className="text-h5 font-bold text-fg-default">{t('contact.form.title')}</h2>
-          {isSubmitSuccessful && (
+          {send.isSuccess && (
             <Alert tone="success" className="mt-4">
               {t('contact.form.sent')}
+            </Alert>
+          )}
+          {send.isError && (
+            <Alert tone="error" className="mt-4">
+              {send.error.message}
             </Alert>
           )}
           <div className="mt-6 grid gap-x-6 gap-y-4 sm:grid-cols-2">
@@ -135,7 +155,7 @@ export function ContactPage() {
               />
             </FormField>
           </div>
-          <Button type="submit" fullWidth className="mt-6">
+          <Button type="submit" fullWidth className="mt-6" disabled={send.isPending}>
             {t('contact.form.submit')}
           </Button>
         </form>

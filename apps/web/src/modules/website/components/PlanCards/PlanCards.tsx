@@ -1,3 +1,4 @@
+import { useQuery } from '@tanstack/react-query'
 import { Check } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
@@ -5,6 +6,8 @@ import { paths } from '@/app/router/paths'
 import { buttonVariants } from '@/shared/components/atoms'
 import { useTranslatedList } from '@/shared/hooks/useTranslatedList'
 import { cn } from '@/shared/utils/cn'
+import { formatMoney } from '@/shared/utils/money'
+import { fetchPlans } from '../../api/website.api'
 
 export type Billing = 'monthly' | 'yearly'
 
@@ -14,7 +17,36 @@ interface Plan {
   price: string
   yearlyPrice: string
   cta: string
+  /** Where the button goes (sign-up, or contact for sales). */
+  to?: string
   features: string[]
+}
+
+/** The backend's plans in this language; the built-in texts while they load (or if they fail). */
+function usePlans(): Plan[] {
+  const { i18n } = useTranslation()
+  const fallback = useTranslatedList<Plan>('home.pricing.plans')
+  const locale = i18n.language.startsWith('ar') ? 'ar' : 'en'
+  const query = useQuery({
+    queryKey: ['plans', locale],
+    queryFn: () => fetchPlans(locale),
+    staleTime: 60 * 60_000,
+  })
+  if (!query.data) return fallback
+  const money = (cents: number) =>
+    formatMoney(cents / 100, query.data.currency, i18n.language, {
+      trailingZeroDisplay: 'stripIfInteger',
+    })
+  return query.data.plans.map((plan) => ({
+    name: plan.name,
+    description: plan.blurb,
+    price: money(plan.price_per_seat.month),
+    // Yearly: the per-month price of the yearly total.
+    yearlyPrice: money(plan.price_per_seat.year / 12),
+    cta: plan.cta.label,
+    to: plan.cta.to === '/contact' ? paths.web.contact : paths.auth.registerCompany,
+    features: plan.highlights,
+  }))
 }
 
 /** Index of the highlighted (dark) plan. */
@@ -23,7 +55,7 @@ const FEATURED = 1
 /** The 3 plan cards (Home + Pricing). Yearly shows the per-month price with 2 months free. */
 export function PlanCards({ billing = 'monthly' }: { billing?: Billing }) {
   const { t } = useTranslation()
-  const plans = useTranslatedList<Plan>('home.pricing.plans')
+  const plans = usePlans()
 
   return (
     <ul className="grid gap-6 text-start lg:grid-cols-3">
@@ -66,7 +98,7 @@ export function PlanCards({ billing = 'monthly' }: { billing?: Billing }) {
               ))}
             </ul>
             <Link
-              to={paths.auth.registerCompany}
+              to={plan.to ?? paths.auth.registerCompany}
               className={buttonVariants({
                 variant: featured ? 'gradient' : 'neutral',
                 fullWidth: true,

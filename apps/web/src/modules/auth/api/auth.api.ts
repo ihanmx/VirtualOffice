@@ -10,7 +10,22 @@ export const authEndpoints = {
   signIn: '/auth/login',
   signOut: '/auth/logout',
   me: '/me',
+  register: '/auth/register',
+  passwordCode: '/auth/password/code',
+  passwordReset: '/auth/password/reset',
 } as const
+
+export interface RegisterCompanyRequest {
+  company_name: string
+  name: string
+  country: string
+  phone: string
+  password: string
+  password_confirmation: string
+  student_count: string
+  timezone?: string
+  terms: boolean
+}
 
 /** TanStack Query keys for the session. Everything else is cleared on sign-out / org switch. */
 export const authKeys = {
@@ -33,6 +48,31 @@ export const authApi = {
     } finally {
       sessionStrategy.clear()
     }
+  },
+
+  /** Register a company: a pending organization and its first admin, approved by a platform admin. */
+  async register(body: RegisterCompanyRequest): Promise<void> {
+    await sessionStrategy.prepareSignIn()
+    await ApiClient.post(authEndpoints.register, body)
+  },
+
+  /** SMS a reset code. Always accepted, even for unknown numbers. */
+  async requestPasswordCode(body: { country: string; phone: string }): Promise<void> {
+    await sessionStrategy.prepareSignIn()
+    await ApiClient.post(authEndpoints.passwordCode, body)
+  },
+
+  /** New password with the SMS code; signs the account out everywhere else. */
+  async resetPassword(body: {
+    country: string
+    phone: string
+    code: string
+    password: string
+  }): Promise<void> {
+    await ApiClient.post(authEndpoints.passwordReset, {
+      ...body,
+      password_confirmation: body.password,
+    })
   },
 
   /** The signed-in user, or `null` when there is no valid session (401/419). */

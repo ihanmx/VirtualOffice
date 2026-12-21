@@ -1,17 +1,19 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import { ArrowLeft } from 'lucide-react'
+import { useMutation } from '@tanstack/react-query'
+import { ArrowLeft, Check } from 'lucide-react'
 import { Controller, useForm } from 'react-hook-form'
 import type { z } from 'zod'
 import { paths } from '@/app/router/paths'
 import { Button, Checkbox, Input, Select, TextLink } from '@/shared/components/atoms'
-import { FormField, PhoneInputField } from '@/shared/components/molecules'
+import { Alert, FormField, PhoneInputField } from '@/shared/components/molecules'
 import { DEFAULT_PHONE_COUNTRY } from '@/shared/utils/phone'
+import { authApi } from '../api/auth.api'
 import { registerCompanySchema } from '../schema/auth.schema'
 import { authContent } from '../utils/auth.content'
 
 type RegisterForm = z.infer<typeof registerCompanySchema>
 
-/** Register your company — source: docs/ui/00-auth/authantication 2.png (UI only). */
+/** Register your company — source: docs/ui/00-auth/authantication 2.png. */
 export function RegisterCompanyPage() {
   const {
     register,
@@ -32,8 +34,37 @@ export function RegisterCompanyPage() {
     },
   })
 
-  // TODO(api): send the registration request when the backend is connected.
-  const onSubmit = handleSubmit(() => {})
+  const send = useMutation({ mutationFn: authApi.register })
+  const onSubmit = handleSubmit((values) =>
+    send.mutate({
+      company_name: values.companyName,
+      name: values.fullName,
+      country: values.country,
+      phone: values.phone,
+      password: values.password,
+      password_confirmation: values.confirmPassword,
+      student_count: values.studentsRange,
+      timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+      terms: values.acceptTerms,
+    }),
+  )
+
+  if (send.isSuccess) {
+    return (
+      <section className="flex flex-col items-center text-center">
+        <span className="flex size-10 items-center justify-center rounded-full bg-success-subtle text-success">
+          <Check aria-hidden="true" className="size-5" />
+        </span>
+        <h1 className="mt-6 text-h4 font-bold text-fg-default">Request sent</h1>
+        <p className="mt-4 text-body-2 text-fg-muted">
+          We’ll review your company. You can sign in as soon as it’s approved.
+        </p>
+        <TextLink to={paths.auth.signIn} className="mt-8">
+          Back to sign in
+        </TextLink>
+      </section>
+    )
+  }
 
   return (
     <section>
@@ -143,7 +174,8 @@ export function RegisterCompanyPage() {
             )}
           </div>
 
-          <Button type="submit" fullWidth>
+          {send.isError && <Alert tone="error">{send.error.message}</Alert>}
+          <Button type="submit" fullWidth disabled={send.isPending}>
             Send request
           </Button>
         </div>
