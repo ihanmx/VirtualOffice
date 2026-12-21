@@ -20,6 +20,19 @@ oles. */
   roles: Role[]
 }
 
+export interface Rect {
+  x: number
+  y: number
+  w: number
+  h: number
+}
+
+/** A piece of furniture (tile rectangle); `kind` picks the drawing, e.g. desk, plant, sofa. */
+export interface WorldFurniture extends Rect {
+  kind: string
+  solid: boolean
+}
+
 export interface WorldMap {
   width: number
   height: number
@@ -27,6 +40,9 @@ export interface WorldMap {
   /** 1 = wall / furniture; index y * width + x. */
   blocked: Uint8Array
   rooms: WorldRoom[]
+  /** Wall rectangles (drawn as walls). */
+  walls: Rect[]
+  furniture: WorldFurniture[]
 }
 
 export interface WorldPlayer {
@@ -35,6 +51,8 @@ export interface WorldPlayer {
   userId: string
   name: string
   role: string
+  /** Avatar colour chosen by the person (CSS colour), when they have one. */
+  color?: string
   x: number
   y: number
   dir: string

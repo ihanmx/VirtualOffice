@@ -43,6 +43,7 @@ export const backendPlayerSchema = z
     name: z.string(),
     role: z.string().default('student'),
     guest: z.boolean().default(false),
+    avatar: z.object({ color: z.string().nullish() }).loose().nullish().catch(null),
     x: z.number().int(),
     y: z.number().int(),
     dir: z.string().default('down'),
