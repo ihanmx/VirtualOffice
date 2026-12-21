@@ -1104,6 +1104,9 @@
       "copied": "Copied",
       "dismiss": "Dismiss",
       "creating": "Creating…",
+      "revoking": "Revoking…",
+      "hidden": "Hidden — shown once",
+      "hiddenHint": "For security the server keeps only a fingerprint of each link, so its address is shown once, when it is created.",
       "createdNoUrl": "Sign-in link created. The server doesn't show the address of passwordless links."
     },
     "audit": {

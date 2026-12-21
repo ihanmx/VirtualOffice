@@ -165,6 +165,10 @@ export interface AccessLink {
   status: AccessLinkStatus
   /** Being created: shown faded with "Creating…" until the server answers. */
   pending?: boolean
+  /** Being revoked: faded with "Revoking…". */
+  revoking?: boolean
+  /** The full address, only for links created in this browser session (shown once by the server). */
+  address?: string
 }
 
 /** Backend action, e.g. "schedule.deleted" (texts: admin.audit.actions, else a generic one). */

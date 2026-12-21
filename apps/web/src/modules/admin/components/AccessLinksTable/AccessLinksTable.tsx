@@ -1,7 +1,9 @@
 import type { ColumnDef } from '@tanstack/react-table'
 import { parseISO } from 'date-fns'
-import { useMemo } from 'react'
+import { Check, Copy } from 'lucide-react'
+import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useCopyToClipboard } from 'usehooks-ts'
 import { Button, Spinner } from '@/shared/components/atoms'
 import { StatusBadge, type StatusTone } from '@/shared/components/molecules'
 import { DataTable } from '@/shared/components/organisms'
@@ -12,6 +14,33 @@ const STATUS_TONES: Record<AccessLinkStatus, StatusTone> = {
   used: 'info',
   expired: 'warning',
   revoked: 'error',
+}
+
+/** A link created in this session: its address (shortened) and a Copy button. */
+function LinkAddress({ address, label }: { address: string; label: string }) {
+  const { t } = useTranslation()
+  const [, copy] = useCopyToClipboard()
+  const [copied, setCopied] = useState(false)
+  return (
+    <span className="flex max-w-72 items-center gap-1.5">
+      <span dir="ltr" className="min-w-0 truncate" title={address}>
+        {label !== '—' ? label : address.replace(/^https?:\/\//, '')}
+      </span>
+      <button
+        type="button"
+        onClick={() => void copy(address).then(setCopied)}
+        aria-label={t(copied ? 'admin.accessLinks.copied' : 'admin.accessLinks.copy')}
+        title={t(copied ? 'admin.accessLinks.copied' : 'admin.accessLinks.copy')}
+        className="shrink-0 cursor-pointer rounded-8 p-1.5 text-fg-slate transition-colors hover:bg-background hover:text-fg-default"
+      >
+        {copied ? (
+          <Check aria-hidden="true" className="size-4 text-fg-success" />
+        ) : (
+          <Copy aria-hidden="true" className="size-4" />
+        )}
+      </button>
+    </span>
+  )
 }
 
 export interface AccessLinksTableProps {
@@ -29,7 +58,16 @@ export function AccessLinksTable({ links, onRevoke }: AccessLinksTableProps) {
       {
         id: 'link',
         header: t('admin.accessLinks.columns.link'),
-        cell: ({ row }) => <span dir="ltr">{row.original.url}</span>,
+        cell: ({ row }) => {
+          const { address, url } = row.original
+          if (address) return <LinkAddress address={address} label={url} />
+          if (url !== '—') return <span dir="ltr">{url}</span>
+          return (
+            <span className="text-fg-muted" title={t('admin.accessLinks.hiddenHint')}>
+              {t('admin.accessLinks.hidden')}
+            </span>
+          )
+        },
       },
       {
         id: 'type',
@@ -65,10 +103,12 @@ export function AccessLinksTable({ links, onRevoke }: AccessLinksTableProps) {
         id: 'status',
         header: t('attendance.columns.status'),
         cell: ({ row }) =>
-          row.original.pending ? (
+          row.original.pending || row.original.revoking ? (
             <span className="inline-flex items-center gap-1.5 text-body-3 text-fg-slate">
               <Spinner size="sm" className="size-4" />
-              {t('admin.accessLinks.creating')}
+              {t(
+                row.original.pending ? 'admin.accessLinks.creating' : 'admin.accessLinks.revoking',
+              )}
             </span>
           ) : (
             <StatusBadge tone={STATUS_TONES[row.original.status]}>
@@ -81,7 +121,8 @@ export function AccessLinksTable({ links, onRevoke }: AccessLinksTableProps) {
         header: () => <span className="sr-only">{t('admin.accessLinks.revoke')}</span>,
         cell: ({ row }) =>
           row.original.status === 'active' &&
-          !row.original.pending && (
+          !row.original.pending &&
+          !row.original.revoking && (
             <Button
               variant="neutral"
               size="md"
@@ -102,7 +143,9 @@ export function AccessLinksTable({ links, onRevoke }: AccessLinksTableProps) {
       data={links}
       columns={columns}
       getRowId={(link) => link.id}
-      rowClassName={(link) => (link.pending ? 'animate-pulse opacity-60' : undefined)}
+      rowClassName={(link) =>
+        link.pending || link.revoking ? 'animate-pulse opacity-60' : undefined
+      }
       empty={t('admin.accessLinks.empty')}
     />
   )

@@ -12,11 +12,33 @@ import { useOffice } from './useOffice'
 const PASSWORDLESS_MINUTES = 15
 
 const CREATE_KEY = ['access-links', 'create'] as const
+const REVOKE_KEY = ['access-links', 'revoke'] as const
 
-const toAccessLink = (dto: AccessLinkDto): AccessLink => ({
+/**
+ * Addresses of links created in this tab. The server keeps only a hash of each token (SRS §12), so
+ * it answers the address once; it is kept here for this browser session only, never sent anywhere.
+ */
+const ADDRESSES_KEY = 'vo.accessLinks.created'
+const savedAddresses = (): Record<string, string> => {
+  try {
+    return JSON.parse(sessionStorage.getItem(ADDRESSES_KEY) ?? '{}') as Record<string, string>
+  } catch {
+    return {}
+  }
+}
+const saveAddress = (id: string, url: string) => {
+  try {
+    sessionStorage.setItem(ADDRESSES_KEY, JSON.stringify({ ...savedAddresses(), [id]: url }))
+  } catch {
+    // Storage unavailable (private mode): the address was still copied and shown once.
+  }
+}
+
+const toAccessLink = (dto: AccessLinkDto, addresses: Record<string, string>): AccessLink => ({
   id: dto.id,
-  // The link itself is shown only once, when it is created; the list has its label.
+  // The list has the label; the address only for links created in this browser session.
   url: dto.label || dto.phone || dto.user?.name || '—',
+  address: dto.status === 'active' ? addresses[dto.id] : undefined,
   type: dto.type === 'invite' ? 'invitation' : dto.type,
   destination: dto.room?.name ?? '—',
   expiresAt: dto.expires_at?.slice(0, 10),
@@ -32,7 +54,6 @@ export function useAccessLinks() {
   const query = useQuery({ queryKey: accessLinksKeys.list(), queryFn: accessLinksApi.list })
   // Links take people to a room of the (first) office; the dialog works with room names.
   const rooms = useOffice(undefined).office.data?.rooms
-  const onSuccess = () => void queryClient.invalidateQueries({ queryKey: accessLinksKeys.all })
 
   const create = useMutation({
     mutationKey: CREATE_KEY,
@@ -69,10 +90,23 @@ export function useAccessLinks() {
         }),
       })
     },
+    onSuccess: ({ data, meta }) => {
+      if (meta.url) saveAddress(data.id, meta.url)
+    },
     // Returned, so the "Creating…" row stays until the refreshed list shows the new link.
     onSettled: () => queryClient.invalidateQueries({ queryKey: accessLinksKeys.all }),
   })
-  const revoke = useMutation({ mutationFn: accessLinksApi.revoke, onSuccess })
+  const revoke = useMutation({
+    mutationKey: REVOKE_KEY,
+    mutationFn: accessLinksApi.revoke,
+    // Returned, so the row stays "Revoking…" until the refreshed list shows it revoked.
+    onSettled: () => queryClient.invalidateQueries({ queryKey: accessLinksKeys.all }),
+  })
+  /** Ids of links being revoked. */
+  const revoking = useMutationState({
+    filters: { mutationKey: REVOKE_KEY, status: 'pending' },
+    select: (mutation) => mutation.state.variables as string,
+  })
 
   /** Links being created, shown at the top of the table until the server answers. */
   const creating = useMutationState({
@@ -111,10 +145,14 @@ export function useAccessLinks() {
   }, [query.data, month])
 
   return {
-    links: useMemo(
-      () => [...pendingRows, ...(query.data ?? []).map(toAccessLink)],
-      [pendingRows, query.data],
-    ),
+    links: useMemo(() => {
+      const addresses = savedAddresses()
+      const saved = (query.data ?? []).map((dto) => {
+        const link = toAccessLink(dto, addresses)
+        return revoking.includes(link.id) ? { ...link, revoking: true } : link
+      })
+      return [...pendingRows, ...saved]
+    }, [pendingRows, query.data, revoking]),
     query,
     stats,
     rooms: useMemo(() => (rooms ?? []).map((room) => room.name), [rooms]),
