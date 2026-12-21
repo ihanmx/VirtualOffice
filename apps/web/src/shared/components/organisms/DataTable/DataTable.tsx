@@ -27,6 +27,8 @@ export interface DataTableProps<T> {
   className?: string
   /** Classes for the <table> (e.g. a smaller `min-w-*` in a narrow column). */
   tableClassName?: string
+  /** Classes for one row (e.g. a row still being saved). */
+  rowClassName?: (row: T) => string | undefined
 }
 
 /**
@@ -44,6 +46,7 @@ export function DataTable<T>({
   selectedRowId,
   className,
   tableClassName,
+  rowClassName,
 }: DataTableProps<T>) {
   const [sorting, setSorting] = useState<SortingState>([])
   // eslint-disable-next-line react-hooks/incompatible-library -- TanStack Table returns non-memoizable functions by design.
@@ -126,6 +129,7 @@ export function DataTable<T>({
                 className={cn(
                   onRowClick &&
                     'cursor-pointer focus-visible:outline-2 focus-visible:outline-line-focused',
+                  rowClassName?.(row.original),
                 )}
               >
                 {row.getVisibleCells().map((cell, index, cells) => (
