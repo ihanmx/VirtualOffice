@@ -3,7 +3,7 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { AccessLinkValues } from '@/shared/schema/accessLink.schema'
 import type { OfficeSnapshot } from '@/shared/types/office'
-import { Button, Tooltip } from '../../atoms'
+import { Button, Select, Tooltip } from '../../atoms'
 import {
   callButtonClass,
   CallControls,
@@ -160,6 +160,12 @@ export interface VirtualOfficeViewProps {
   hostControls?: ReactNode
   /** Below the office: e.g. guests waiting to be let in, the room chat. */
   aside?: ReactNode
+  /** Which office to be in; the picker shows when there is more than one. */
+  officePicker?: {
+    offices: { id: string; name: string }[]
+    value: string
+    onChange: (id: string) => void
+  }
 }
 
 /**
@@ -179,6 +185,7 @@ export function VirtualOfficeView({
   callControls,
   hostControls,
   aside,
+  officePicker,
 }: VirtualOfficeViewProps) {
   const { t } = useTranslation()
   const [inviteOpen, setInviteOpen] = useState(false)
@@ -192,6 +199,18 @@ export function VirtualOfficeView({
         subtitle={t('office.subtitle', { name: office.name })}
         actions={
           <>
+            {officePicker && officePicker.offices.length > 1 && (
+              <Select
+                aria-label={t('office.switch')}
+                className="w-auto min-w-44"
+                value={officePicker.value}
+                onValueChange={officePicker.onChange}
+                options={officePicker.offices.map((item) => ({
+                  value: item.id,
+                  label: item.name,
+                }))}
+              />
+            )}
             {status}
             <Button
               size="md"

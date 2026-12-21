@@ -118,6 +118,7 @@ export function RoomsPage() {
                 room={toRoomCard(room)}
                 visual={roomVisual(index)}
                 onEditRules={onEditRules}
+                officeId={officeId}
                 pending={
                   pending.deleting.includes(room.id)
                     ? 'deleting'

@@ -27,6 +27,7 @@ export function StudentOfficePage() {
       scene={world.scene}
       onResetView={world.resetView}
       onZoom={world.zoomBy}
+      officePicker={world.officePicker}
       status={
         <>
           <RecordingNotice recording={recording.recordingHere} failed={recording.failed} />

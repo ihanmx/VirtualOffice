@@ -1452,6 +1452,7 @@
     "subtitle": "{{name}} · walk close to someone to start talking",
     "muted": "muted",
     "resetView": "Reset view",
+    "switch": "Choose an office",
     "invite": "Invite",
     "online": "Online · {{count}}",
     "youAreIn": "You are in",
