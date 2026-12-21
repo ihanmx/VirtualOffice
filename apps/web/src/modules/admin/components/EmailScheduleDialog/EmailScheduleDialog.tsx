@@ -1,28 +1,27 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Controller, useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
-import { Button, Input, Select } from '@/shared/components/atoms'
+import { Button, Select } from '@/shared/components/atoms'
 import { Alert, FormField, Modal } from '@/shared/components/molecules'
 import { useSaveEmailSchedule } from '../../hooks/useReport'
 import {
   EMAIL_FREQUENCIES,
   emailScheduleSchema,
-  splitEmails,
   type EmailScheduleForm,
 } from '../../schema/emailSchedule.schema'
+import { RecipientPicker } from '../RecipientPicker'
 
 export interface EmailScheduleDialogProps {
   open: boolean
   onOpenChange: (open: boolean) => void
 }
 
-const DEFAULTS: EmailScheduleForm = { frequency: '', recipients: '' }
+const DEFAULTS: EmailScheduleForm = { frequency: '', recipients: [] }
 
 /** "Email schedule": send the daily or weekly summary to these addresses. */
 export function EmailScheduleDialog({ open, onOpenChange }: EmailScheduleDialogProps) {
   const { t } = useTranslation()
   const {
-    register,
     control,
     handleSubmit,
     reset,
@@ -47,7 +46,7 @@ export function EmailScheduleDialog({ open, onOpenChange }: EmailScheduleDialogP
     save.mutate(
       {
         frequency: values.frequency as 'daily' | 'weekly',
-        emails: splitEmails(values.recipients),
+        emails: values.recipients,
       },
       { onSuccess: close },
     ),
@@ -101,14 +100,18 @@ export function EmailScheduleDialog({ open, onOpenChange }: EmailScheduleDialogP
           hint={t('admin.reports.email.recipientsHint')}
           error={error('recipients')}
         >
-          <Input
-            id="email-recipients"
-            type="text"
-            inputMode="email"
-            autoComplete="email"
-            placeholder="mona@masar.academy, ops@masar.academy"
-            aria-invalid={!!errors.recipients}
-            {...register('recipients')}
+          <Controller
+            control={control}
+            name="recipients"
+            render={({ field }) => (
+              <RecipientPicker
+                id="email-recipients"
+                value={field.value}
+                onChange={field.onChange}
+                onBlur={field.onBlur}
+                invalid={!!errors.recipients}
+              />
+            )}
           />
         </FormField>
       </form>
