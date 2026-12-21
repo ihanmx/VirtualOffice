@@ -1284,6 +1284,7 @@
   },
   "schedule": {
     "grace": "مهلة {{count}} دقيقة",
+    "saving": "جارٍ الحفظ…",
     "weeks": {
       "thisWeek": "هذا الأسبوع",
       "nextWeek": "الأسبوع القادم",
