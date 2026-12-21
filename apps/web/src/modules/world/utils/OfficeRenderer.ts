@@ -25,6 +25,8 @@ const COLORS = {
 
 const AVATAR_COLORS = [0x7c5cff, 0x2f80ed, 0x17a2b8, 0xf2994a, 0xe05fb0, 0x27ae60, 0xeb5757]
 const FONT = 'Inter Variable, sans-serif'
+const MIN_ZOOM = 0.5
+const MAX_ZOOM = 2.5
 /** Text stays sharp when zoomed in. */
 const TEXT_RESOLUTION = 3
 
@@ -63,6 +65,7 @@ export class OfficeRenderer {
   private tileSize = 32
   private selfId: string | null = null
   private centered = false
+  private resizeObserver: ResizeObserver | null = null
 
   private constructor(app: Application, viewport: Viewport) {
     this.app = app
@@ -86,11 +89,19 @@ export class OfficeRenderer {
       screenHeight: host.clientHeight,
       events: app.renderer.events,
     })
-    viewport.drag().pinch().wheel().decelerate().clampZoom({ minScale: 0.5, maxScale: 2.5 })
+    viewport
+      .drag()
+      .pinch()
+      .wheel()
+      .decelerate()
+      .clampZoom({ minScale: MIN_ZOOM, maxScale: MAX_ZOOM })
     app.stage.addChild(viewport)
     app.renderer.on('resize', (width: number, height: number) => viewport.resize(width, height))
 
     const renderer = new OfficeRenderer(app, viewport)
+    // Follow the box, not only the window (full screen, layout changes).
+    renderer.resizeObserver = new ResizeObserver(() => app.resize())
+    renderer.resizeObserver.observe(host)
     viewport.on('clicked', (event) =>
       onTileClick({
         x: Math.floor(event.world.x / renderer.tileSize),
@@ -105,14 +116,11 @@ export class OfficeRenderer {
     for (const layer of [this.mapLayer, this.labelLayer])
       layer.removeChildren().forEach((child) => child.destroy({ children: true }))
 
-    // Floor: soft checkerboard tiles with a faint grid, then rooms tinted in their colour.
-    const floor = new Graphics()
-    for (let y = 0; y < map.height; y++)
-      for (let x = 0; x < map.width; x++)
-        floor.rect(x * T, y * T, T, T).fill((x + y) % 2 ? COLORS.floorA : COLORS.floorB)
+    // Floor: plain and calm, with a faint tile grid; then rooms tinted in their colour.
+    const floor = new Graphics().rect(0, 0, map.width * T, map.height * T).fill(COLORS.floorA)
     for (let x = 0; x <= map.width; x++) floor.moveTo(x * T, 0).lineTo(x * T, map.height * T)
     for (let y = 0; y <= map.height; y++) floor.moveTo(0, y * T).lineTo(map.width * T, y * T)
-    floor.stroke({ width: 1, color: COLORS.grid, alpha: 0.6 })
+    floor.stroke({ width: 1, color: COLORS.grid, alpha: 0.35 })
     for (const room of map.rooms) {
       floor
         .roundRect(room.x * T + 2, room.y * T + 2, room.w * T - 4, room.h * T - 4, 10)
@@ -126,17 +134,23 @@ export class OfficeRenderer {
     map.furniture.filter((item) => item.kind === 'rug').forEach((item) => this.drawRug(rugs, item))
     this.mapLayer.addChild(rugs)
 
-    // Soft shadows first, so no piece casts onto another.
+    // Soft shadows under walls and solid pieces only (chairs and rugs sit flat).
     const shadows = new Graphics()
-    const solids = [...map.walls, ...map.furniture.filter((item) => item.kind !== 'rug')]
+    const solids = [...map.walls, ...map.furniture.filter((item) => item.solid)]
     for (const { x, y, w, h } of solids)
       shadows.roundRect(x * T + 2, y * T + 5, w * T - 2, h * T - 2, 6)
     shadows.fill({ color: COLORS.shadow, alpha: 0.12 })
     this.mapLayer.addChild(shadows)
 
+    // Chairs first, tucked under the edge of their desk or table, which is drawn over them.
     const furniture = new Graphics()
-    for (const item of map.furniture)
-      if (item.kind !== 'rug') this.drawFurniture(furniture, item, map.furniture)
+    const pieces = map.furniture.filter((item) => item.kind !== 'rug')
+    pieces
+      .filter((item) => item.kind === 'chair')
+      .forEach((item) => this.drawChair(furniture, item, map.furniture))
+    pieces
+      .filter((item) => item.kind !== 'chair')
+      .forEach((item) => this.drawFurniture(furniture, item))
     this.mapLayer.addChild(furniture)
 
     const walls = new Graphics()
@@ -186,7 +200,14 @@ export class OfficeRenderer {
     if (self) this.viewport.moveCenter(self.view.x, self.view.y)
   }
 
+  /** Zoom buttons: zoom in (> 1) or out (< 1) around the centre of the view. */
+  zoomBy(factor: number): void {
+    const scale = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, this.viewport.scale.x * factor))
+    this.viewport.animate({ scale, time: 200, ease: 'easeOutQuad' })
+  }
+
   destroy(): void {
+    this.resizeObserver?.disconnect()
     this.app.destroy(true, { children: true })
   }
 
@@ -232,8 +253,31 @@ export class OfficeRenderer {
     })
   }
 
+  /**
+   * A chair belongs to the desk or table it touches (above or below): it is pulled in under the
+   * table's edge with its back away from it, and a desk's chair sits centred on the desk.
+   */
+  private drawChair(g: Graphics, chair: WorldFurniture, all: WorldFurniture[]): void {
+    const T = this.tileSize
+    const touches = (other: WorldFurniture, side: 'above' | 'below') =>
+      other.solid &&
+      other.kind !== 'chair' &&
+      chair.x >= other.x &&
+      chair.x < other.x + other.w &&
+      (side === 'above' ? other.y + other.h === chair.y : other.y === chair.y + chair.h)
+    const above = all.find((other) => touches(other, 'above'))
+    const below = above ? undefined : all.find((other) => touches(other, 'below'))
+    const table = above ?? below
+    const cx = table?.kind === 'desk' ? (table.x + table.w / 2) * T : chair.x * T + T / 2
+    // Pull the seat 8 px toward its table so it tucks in under the edge.
+    const cy = chair.y * T + T / 2 + (above ? -8 : below ? 8 : 0)
+    g.roundRect(cx - 9, cy - 8, 18, 16, 5).fill(COLORS.fabric)
+    const backY = above ? cy + 5 : cy - 10
+    g.roundRect(cx - 10, backY, 20, 5, 3).fill(COLORS.fabricDark)
+  }
+
   /** One piece of furniture, drawn by kind inside its tiles (with a small margin). */
-  private drawFurniture(g: Graphics, item: WorldFurniture, all: WorldFurniture[]): void {
+  private drawFurniture(g: Graphics, item: WorldFurniture): void {
     const T = this.tileSize
     const px = item.x * T
     const py = item.y * T
@@ -257,21 +301,6 @@ export class OfficeRenderer {
         g.roundRect(px + inset + 4, py + inset + 4, pw - inset * 2 - 8, ph - inset * 2 - 8, 9).fill(
           { color: COLORS.white, alpha: 0.12 },
         )
-        return
-      }
-      case 'chair': {
-        // The backrest faces away from the desk or table next to it.
-        const tableAbove = all.some(
-          (other) =>
-            other !== item &&
-            other.solid &&
-            item.x >= other.x &&
-            item.x < other.x + other.w &&
-            other.y + other.h === item.y,
-        )
-        g.roundRect(px + 7, py + 7, T - 14, T - 14, 6).fill(COLORS.fabric)
-        const backY = tableAbove ? py + T - 10 : py + 5
-        g.roundRect(px + 6, backY, T - 12, 5, 3).fill(COLORS.fabricDark)
         return
       }
       case 'armchair':

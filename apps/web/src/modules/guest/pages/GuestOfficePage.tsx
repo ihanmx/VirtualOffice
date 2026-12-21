@@ -27,6 +27,7 @@ function GuestOffice({ visit, onLeave }: { visit: GuestVisit; onLeave: () => voi
       callControls={call.controls}
       scene={world.scene}
       onResetView={world.resetView}
+      onZoom={world.zoomBy}
       status={
         <>
           <WorldStatusBadge status={world.status} />

@@ -1418,6 +1418,13 @@
     "hint": "Move with WASD or click the floor. Drag to look around, scroll to zoom.",
     "expand": "Show {{name}} full size",
     "closeExpanded": "Close full size view",
+    "map": {
+      "label": "Map view",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "fullScreen": "Full screen",
+      "exitFullScreen": "Exit full screen"
+    },
     "controls": {
       "label": "Call controls",
       "leave": "Leave",
