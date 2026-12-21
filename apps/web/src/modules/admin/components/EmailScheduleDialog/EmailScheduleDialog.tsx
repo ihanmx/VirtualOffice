@@ -14,12 +14,14 @@ import { RecipientPicker } from '../RecipientPicker'
 export interface EmailScheduleDialogProps {
   open: boolean
   onOpenChange: (open: boolean) => void
+  /** After the schedule is saved (the dialog closes). */
+  onScheduled?: (schedule: { frequency: 'daily' | 'weekly'; emails: string[] }) => void
 }
 
 const DEFAULTS: EmailScheduleForm = { frequency: '', recipients: [] }
 
 /** "Email schedule": send the daily or weekly summary to these addresses. */
-export function EmailScheduleDialog({ open, onOpenChange }: EmailScheduleDialogProps) {
+export function EmailScheduleDialog({ open, onOpenChange, onScheduled }: EmailScheduleDialogProps) {
   const { t } = useTranslation()
   const {
     control,
@@ -36,21 +38,28 @@ export function EmailScheduleDialog({ open, onOpenChange }: EmailScheduleDialogP
     return message ? t(message) : undefined
   }
 
+  const save = useSaveEmailSchedule()
   const close = () => {
+    if (save.isPending) return
     reset(DEFAULTS)
+    save.reset()
     onOpenChange(false)
   }
 
-  const save = useSaveEmailSchedule()
-  const submit = handleSubmit((values) =>
-    save.mutate(
-      {
-        frequency: values.frequency as 'daily' | 'weekly',
-        emails: values.recipients,
+  const submit = handleSubmit((values) => {
+    const schedule = {
+      frequency: values.frequency as 'daily' | 'weekly',
+      emails: values.recipients,
+    }
+    save.mutate(schedule, {
+      onSuccess: () => {
+        reset(DEFAULTS)
+        save.reset()
+        onOpenChange(false)
+        onScheduled?.(schedule)
       },
-      { onSuccess: close },
-    ),
-  )
+    })
+  })
 
   return (
     <Modal
@@ -60,17 +69,33 @@ export function EmailScheduleDialog({ open, onOpenChange }: EmailScheduleDialogP
       description={t('admin.reports.email.description')}
       footer={
         <>
-          <Button variant="neutral" size="md" className="border-line-strong px-4" onClick={close}>
+          <Button
+            variant="neutral"
+            size="md"
+            className="border-line-strong px-4"
+            disabled={save.isPending}
+            onClick={close}
+          >
             {t('common.close')}
           </Button>
-          <Button size="md" className="px-4" type="submit" form="email-schedule">
-            {t('admin.reports.email.submit')}
+          <Button
+            size="md"
+            className="px-4"
+            type="submit"
+            form="email-schedule"
+            loading={save.isPending}
+          >
+            {t(save.isPending ? 'admin.reports.email.submitting' : 'admin.reports.email.submit')}
           </Button>
         </>
       }
     >
       <form id="email-schedule" noValidate onSubmit={submit} className="flex flex-col gap-6">
-        {save.isError && <Alert tone="error">{save.error.message}</Alert>}
+        {save.isError && (
+          <Alert tone="error">
+            {t('admin.reports.email.failed')} {save.error.message}
+          </Alert>
+        )}
         <FormField
           id="email-frequency"
           label={t('admin.reports.email.frequency')}

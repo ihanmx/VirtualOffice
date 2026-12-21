@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Button, Input, Select } from '@/shared/components/atoms'
 import { Alert, FormField, Panel, StatusBadge } from '@/shared/components/molecules'
 import type { ReportSettings } from '../../api/reports.api'
+import { cn } from '@/shared/utils/cn'
 import { useReportEmails } from '../../hooks/useReport'
 
 const WEEKDAYS = [1, 2, 3, 4, 5, 6, 7]
@@ -50,7 +51,7 @@ function SendTimeForm({
           options={WEEKDAYS.map((d) => ({ value: String(d), label: dayName(d) }))}
         />
       </FormField>
-      <Button type="submit" size="md" className="px-4" disabled={saving || !time}>
+      <Button type="submit" size="md" className="px-4" loading={saving} disabled={!time}>
         {t('admin.reports.emails.save')}
       </Button>
     </form>
@@ -103,25 +104,35 @@ export function ReportEmailsPanel() {
             </p>
           ) : (
             <ul className="mt-2">
-              {(recipients.data ?? []).map((recipient) => (
-                <li key={recipient.id} className={rowClass}>
-                  <div className="min-w-0">
-                    <p className="text-body-3 font-semibold break-all text-fg-default">
-                      {recipient.email}
-                    </p>
-                    <p className="text-body-4 text-fg-muted">{what(recipient)}</p>
-                  </div>
-                  <Button
-                    variant="neutral"
-                    size="sm"
-                    className="border-line-strong px-3"
-                    disabled={removeRecipient.isPending}
-                    onClick={() => removeRecipient.mutate(recipient.id)}
+              {(recipients.data ?? []).map((recipient) => {
+                const removing =
+                  removeRecipient.isPending && removeRecipient.variables === recipient.id
+                return (
+                  <li
+                    key={recipient.id}
+                    className={cn(rowClass, removing && 'animate-pulse motion-reduce:animate-none')}
                   >
-                    {t('admin.reports.emails.remove')}
-                  </Button>
-                </li>
-              ))}
+                    <div className="min-w-0">
+                      <p className="text-body-3 font-semibold break-all text-fg-default">
+                        {recipient.email}
+                      </p>
+                      <p className="text-body-4 text-fg-muted">{what(recipient)}</p>
+                    </div>
+                    <Button
+                      variant="neutral"
+                      size="md"
+                      className="border-line-strong px-4"
+                      loading={removing}
+                      disabled={removeRecipient.isPending}
+                      onClick={() => removeRecipient.mutate(recipient.id)}
+                    >
+                      {t(
+                        removing ? 'admin.reports.emails.removing' : 'admin.reports.emails.remove',
+                      )}
+                    </Button>
+                  </li>
+                )
+              })}
             </ul>
           )}
         </section>
