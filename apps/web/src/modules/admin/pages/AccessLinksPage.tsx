@@ -58,7 +58,7 @@ export function AccessLinksPage() {
         title={t('admin.accessLinks.title')}
         subtitle={t('admin.accessLinks.subtitle')}
         actions={
-          <Button className="px-4" onClick={() => setCreating(true)}>
+          <Button size="md" className="px-4" onClick={() => setCreating(true)}>
             <Plus aria-hidden="true" />
             {t('admin.accessLinks.create')}
           </Button>
@@ -93,8 +93,8 @@ export function AccessLinksPage() {
             <span className="flex flex-wrap gap-2">
               {created.url && (
                 <Button
-                  size="sm"
-                  className="px-3"
+                  size="md"
+                  className="px-4"
                   onClick={() =>
                     void copy(created.url ?? '').then((copied) =>
                       setCreated({ ...created, copied }),
@@ -107,8 +107,8 @@ export function AccessLinksPage() {
               )}
               <Button
                 variant="neutral"
-                size="sm"
-                className="border-line-strong px-3"
+                size="md"
+                className="border-line-strong px-4"
                 onClick={() => setCreated(null)}
               >
                 {t('admin.accessLinks.dismiss')}

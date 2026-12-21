@@ -93,8 +93,8 @@ export function AccountSecurityPanel() {
             ) : (
               <Button
                 variant="neutral"
-                size="sm"
-                className="border-line-strong px-3"
+                size="md"
+                className="border-line-strong px-4"
                 disabled={signOutDevice.isPending}
                 onClick={() => signOutDevice.mutate(device.id)}
               >

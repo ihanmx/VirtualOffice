@@ -86,6 +86,7 @@ export function VirtualOfficeView({
           <>
             {status}
             <Button
+              size="md"
               variant="neutral"
               className="border-line-strong px-4 text-fg-slate"
               onClick={onResetView}
@@ -95,7 +96,7 @@ export function VirtualOfficeView({
               {t('office.resetView')}
             </Button>
             {onCreateLink && (
-              <Button className="px-4" onClick={() => setInviteOpen(true)}>
+              <Button size="md" className="px-4" onClick={() => setInviteOpen(true)}>
                 <UserPlus aria-hidden="true" />
                 {t('office.invite')}
               </Button>

@@ -48,8 +48,8 @@ export function GuestWaitingPopups({ guests, busy, onAdmit, onDeny }: GuestWaiti
             </p>
             <div className="mt-3 flex gap-2">
               <Button
-                size="sm"
-                className="px-3"
+                size="md"
+                className="px-4"
                 disabled={busy}
                 onClick={() => {
                   hide(guest.id)
@@ -60,8 +60,8 @@ export function GuestWaitingPopups({ guests, busy, onAdmit, onDeny }: GuestWaiti
               </Button>
               <Button
                 variant="neutral"
-                size="sm"
-                className="border-line-strong px-3"
+                size="md"
+                className="border-line-strong px-4"
                 disabled={busy}
                 onClick={() => {
                   hide(guest.id)

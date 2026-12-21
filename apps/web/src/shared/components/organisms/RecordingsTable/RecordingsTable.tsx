@@ -11,7 +11,7 @@ import { formatMinutes } from '@/shared/utils/duration'
 import { DataTable } from '../DataTable'
 import { UploadStatus } from './UploadStatus'
 
-const outline = 'border-line-strong px-4 text-body-1 text-fg-slate'
+const outline = 'border-line-strong px-4 text-fg-slate'
 
 export interface RecordingsTableProps {
   recordings: Recording[]
@@ -85,7 +85,7 @@ export function RecordingsTable({ recordings, onRetry, onDelete }: RecordingsTab
                 {t('recordings.openInDrive')}
               </a>
             ) : upload.state === 'failed' && onRetry ? (
-              <Button size="md" className="px-4 text-body-1" onClick={() => onRetry(row.original)}>
+              <Button size="md" className="px-4" onClick={() => onRetry(row.original)}>
                 {t('recordings.retry')}
               </Button>
             ) : null

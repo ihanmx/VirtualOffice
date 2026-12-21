@@ -86,10 +86,10 @@ export function StudentsPage() {
         subtitle={t('admin.students.subtitle')}
         actions={
           <>
-            <Button size="md" className="h-10 px-4 text-body-1" onClick={() => setInviteOpen(true)}>
+            <Button size="md" className="px-4" onClick={() => setInviteOpen(true)}>
               {t('admin.students.invite')}
             </Button>
-            <ExportButton document={exportDoc} className="h-10 text-body-1" />
+            <ExportButton document={exportDoc} />
           </>
         }
       />

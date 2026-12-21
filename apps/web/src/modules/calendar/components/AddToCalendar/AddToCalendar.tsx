@@ -5,7 +5,7 @@ import { Button } from '@/shared/components/atoms'
 import { Alert, ConfirmDialog, Modal } from '@/shared/components/molecules'
 import { useCalendarConnection } from '../../hooks/useCalendarConnection'
 
-const outline = 'border-line-strong px-4 text-body-1 text-fg-slate'
+const outline = 'border-line-strong px-4 text-fg-slate'
 
 /**
  * "Add to calendar" (SRS FR-VO-10): connect Google Calendar; the backend keeps your scheduled

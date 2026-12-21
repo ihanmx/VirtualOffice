@@ -49,7 +49,7 @@ export function MentorHomePage() {
             <>
               <Button
                 size="md"
-                className="px-4 text-body-1"
+                className="px-4"
                 // TODO(realtime): join the session's room once the office world is live.
                 onClick={() => void navigate(paths.mentor.office)}
               >
@@ -57,10 +57,7 @@ export function MentorHomePage() {
               </Button>
               <Link
                 to={paths.mentor.studentAttendance}
-                className={cn(
-                  buttonVariants({ variant: 'inverse', size: 'md' }),
-                  'px-4 text-body-1',
-                )}
+                className={cn(buttonVariants({ variant: 'inverse', size: 'md' }), 'px-4')}
               >
                 {t('mentor.home.viewStudents')}
               </Link>
