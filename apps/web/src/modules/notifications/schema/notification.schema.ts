@@ -39,9 +39,3 @@ export const notificationSchema = z
   })
 
 export const notificationListSchema = z.array(notificationSchema)
-
-/** Broadcast payload (when a realtime server is added): the notification data plus id and type. */
-export const broadcastNotificationSchema = z.looseObject({
-  id: z.union([z.string(), z.number()]).transform(String),
-  kind: z.string(),
-})
