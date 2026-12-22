@@ -1,0 +1,1 @@
+export { ContactMessageCard } from './ContactMessageCard'

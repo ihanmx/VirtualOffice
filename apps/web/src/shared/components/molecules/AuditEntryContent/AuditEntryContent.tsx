@@ -1,6 +1,6 @@
 import { isToday, isYesterday } from 'date-fns'
 import { useTranslation } from 'react-i18next'
-import type { AuditEntry } from '../../types/admin.types'
+import type { AuditEntry } from '@/shared/types/audit'
 
 /** Sentence, time, reason and before → after chips of one audit entry. */
 export function AuditEntryContent({ entry }: { entry: AuditEntry }) {
@@ -28,6 +28,7 @@ export function AuditEntryContent({ entry }: { entry: AuditEntry }) {
       </h3>
       <p className="mt-1 text-body-3 text-fg-slate">
         <time dateTime={entry.at.toISOString()}>{when}</time>
+        {entry.organization && <> · {entry.organization}</>}
       </p>
       {entry.reason && (
         <p className="mt-1 text-body-3 text-fg-slate">

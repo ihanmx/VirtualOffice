@@ -4,6 +4,7 @@ import {
   DoorOpen,
   GraduationCap,
   House,
+  KeyRound,
   Link2,
   ListChecks,
   Map,
@@ -58,6 +59,7 @@ export const adminNavigation: NavGroup[] = [
     labelKey: 'admin.nav.groups.organization',
     items: [
       { to: paths.admin.auditLog, labelKey: 'admin.nav.auditLog', icon: ShieldCheck },
+      { to: paths.admin.supportAccess, labelKey: 'supportAccess.title', icon: KeyRound },
       { to: paths.admin.billing, labelKey: 'admin.nav.billing', icon: Tag },
       { to: paths.admin.preferences, labelKey: 'dashboard.nav.preferences', icon: Settings },
     ],

@@ -17,6 +17,7 @@ import {
 } from '@/shared/components/molecules'
 import { DashboardLayout } from '@/shared/components/templates'
 import { withNavBadges } from '@/shared/utils/navigation'
+import { usePendingSupportAccess } from '../../hooks/useSupportAccess'
 import { adminNavigation } from '../../utils/admin.navigation'
 import { AdminSearch } from '../AdminSearch'
 
@@ -29,6 +30,7 @@ export function AdminLayout() {
   const driveFolder = useDriveFolder()
   const unread = useUnreadMessages()
   const pendingReviews = useCorrectionRequests('pending').data?.length
+  const supportRequests = usePendingSupportAccess()
   const navigate = useNavigate()
   const go = (to: string) => () => void navigate(to)
 
@@ -37,6 +39,7 @@ export function AdminLayout() {
       navGroups={withNavBadges(adminNavigation, {
         [paths.admin.messages]: unread,
         [paths.admin.attendanceToday]: pendingReviews,
+        [paths.admin.supportAccess]: supportRequests,
       })}
       sidebarHeader={
         <OrgSwitcher
@@ -95,7 +98,7 @@ export function AdminLayout() {
                     {
                       label: t('platform.title'),
                       icon: Building2,
-                      onSelect: go(paths.platform.organizations),
+                      onSelect: go(paths.platform.overview),
                     },
                   ]
                 : []),
