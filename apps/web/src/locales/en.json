@@ -587,54 +587,12 @@
     "subtitle": "Search the guides or pick a topic below.",
     "searchLabel": "Search the guides",
     "searchPlaceholder": "How do I change the grace period?",
-    "topics": [
-      {
-        "title": "Getting started",
-        "body": "Create your organization and invite your team",
-        "articles": "8 articles"
-      },
-      {
-        "title": "Virtual office",
-        "body": "Rooms, audio, video and screen sharing",
-        "articles": "12 articles"
-      },
-      {
-        "title": "Attendance & lateness",
-        "body": "Statuses, grace period and corrections",
-        "articles": "10 articles"
-      },
-      {
-        "title": "Reports",
-        "body": "Reading reports and exporting",
-        "articles": "6 articles"
-      },
-      {
-        "title": "Recordings & Drive",
-        "body": "Connecting and fixing uploads",
-        "articles": "7 articles"
-      },
-      {
-        "title": "Account & billing",
-        "body": "Plans, payment and seats",
-        "articles": "9 articles"
-      }
-    ],
-    "mostRead": {
-      "title": "Most read",
-      "empty": "No guides match your search.",
-      "items": [
-        "How is counted lateness calculated?",
-        "Why does a student show “Pending review”?",
-        "Connecting Google Drive and picking a folder",
-        "Creating a guest link for an outside speaker",
-        "A student forgot their password"
-      ]
-    },
     "support": {
       "title": "Still need help?",
       "body": "Support replies during business hours.",
       "cta": "Contact support"
-    }
+    },
+    "loadFailed": "We couldn't load the guides."
   },
   "contact": {
     "badge": "Contact",
@@ -825,7 +783,10 @@
       },
       "review": {
         "title": "Needs your review",
-        "openAll": "Open all"
+        "openAll": "Open all",
+        "empty": "Nothing to review.",
+        "requestedBy": "Asked by {{name}}",
+        "loadFailed": "We couldn't load the review requests."
       },
       "live": {
         "title": "Live in the office now",
@@ -850,7 +811,14 @@
         "title": "Adjust attendance — {{name}}",
         "description": "Every correction needs a reason and is recorded in the audit log."
       },
-      "noRecord": "There is no attendance record for this session yet, so it cannot be corrected."
+      "noRecord": "There is no attendance record for this session yet, so it cannot be corrected.",
+      "dismiss": "Dismiss",
+      "correct": "Correct",
+      "dismissDialog": {
+        "title": "Dismiss {{name}}’s request?",
+        "description": "The attendance record stays as it is.",
+        "reason": "Reason (optional)"
+      }
     },
     "schedules": {
       "subtitle": "Recurring weekly sessions in {{timezone}}. Changes apply forward; past reports keep their original policy.",
@@ -1001,7 +969,8 @@
         "role": "Role",
         "team": "The team",
         "presence": "Presence",
-        "membership": "Membership"
+        "membership": "Membership",
+        "actions": "Actions"
       },
       "membership": {
         "active": "Active",
@@ -1029,6 +998,27 @@
           "phonesInvalid": "Write each number with its country code, e.g. +20 10 5555 0101",
           "team": "Choose a team",
           "role": "Choose a role"
+        }
+      },
+      "suspend": "Suspend",
+      "deactivate": "Deactivate",
+      "reactivate": "Reactivate",
+      "statusDialog": {
+        "reason": "Reason (optional)",
+        "suspended": {
+          "title": "Suspend {{name}}?",
+          "description": "They lose access to this organization until you reactivate them. Their attendance history stays.",
+          "confirm": "Suspend"
+        },
+        "deactivated": {
+          "title": "Deactivate {{name}}?",
+          "description": "They are removed from the organization and lose access. Their attendance history stays.",
+          "confirm": "Deactivate"
+        },
+        "active": {
+          "title": "Reactivate {{name}}?",
+          "description": "They get access to the organization again.",
+          "confirm": "Reactivate"
         }
       }
     },
@@ -2228,7 +2218,12 @@
       "signedOut": "Member signed out of every device",
       "inviting": "Sending invitations…",
       "invited_one": "Invitation sent",
-      "invited_other": "{{count}} invitations sent"
+      "invited_other": "{{count}} invitations sent",
+      "status": {
+        "suspended": "Member suspended",
+        "deactivated": "Member deactivated",
+        "active": "Member reactivated"
+      }
     },
     "reports": {
       "recipientRemoved": "Recipient removed"
@@ -2242,7 +2237,8 @@
     },
     "attendance": {
       "corrected": "Attendance corrected",
-      "reviewRequested": "Review request sent"
+      "reviewRequested": "Review request sent",
+      "requestDismissed": "Request dismissed"
     },
     "auth": {
       "codeSent": "A new code was sent"
@@ -2342,7 +2338,7 @@
       "students": "Number of students",
       "select": "Select",
       "moreThan200": "More than 200",
-      "terms": "I agree to the Terms and Privacy policy",
+      "terms": "I agree to the <terms>Terms</terms> and Privacy policy",
       "submit": "Send request",
       "sentTitle": "Request sent",
       "sentBody": "We’ll review your company. You can sign in as soon as it’s approved."
@@ -2422,5 +2418,8 @@
     },
     "duration_one": "For {{count}} hour after approval",
     "duration_other": "For {{count}} hours after approval"
+  },
+  "site": {
+    "loadFailed": "We couldn't load this page."
   }
 }

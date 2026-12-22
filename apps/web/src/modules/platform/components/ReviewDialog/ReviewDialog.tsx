@@ -1,6 +1,5 @@
-import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { ConfirmDialog, ReasonField } from '@/shared/components/molecules'
+import { ReasonDialog } from '@/shared/components/molecules'
 import type { PlatformOrganization } from '../../api/platform.api'
 import {
   needsReason,
@@ -18,39 +17,23 @@ export interface ReviewDialogProps {
 export function ReviewDialog({ decision, organization, onClose }: ReviewDialogProps) {
   const { t } = useTranslation()
   const review = useReviewOrganization()
-  const [reason, setReason] = useState('')
-  const [submitted, setSubmitted] = useState(false)
-  const reasonMissing = needsReason(decision) && !reason.trim()
-
-  const onConfirm = () => {
-    setSubmitted(true)
-    if (reasonMissing) return
-    review.mutate({ decision, organization, reason: reason.trim() }, { onSuccess: onClose })
-  }
+  const against = needsReason(decision)
 
   return (
-    <ConfirmDialog
-      open
-      onOpenChange={(open) => !open && onClose()}
-      closeOnConfirm={false}
+    <ReasonDialog
+      id={`${decision}-reason`}
+      onClose={onClose}
       pending={review.isPending}
       error={review.error?.message}
-      tone={needsReason(decision) ? 'danger' : 'default'}
+      tone={against ? 'danger' : 'default'}
       title={t(`platform.${decision}.title`, { name: organization.name })}
       description={t(`platform.${decision}.description`)}
       confirmLabel={t(`platform.${decision}.action`)}
-      onConfirm={onConfirm}
-    >
-      {needsReason(decision) && (
-        <ReasonField
-          id={`${decision}-reason`}
-          label={t('platform.reason')}
-          value={reason}
-          onChange={setReason}
-          disabled={review.isPending}
-          error={submitted && reasonMissing ? t(`platform.${decision}.reasonRequired`) : undefined}
-        />
-      )}
-    </ConfirmDialog>
+      reasonLabel={against ? t('platform.reason') : undefined}
+      requiredMessage={against ? t(`platform.${decision}.reasonRequired`) : undefined}
+      onConfirm={(reason) =>
+        review.mutate({ decision, organization, reason }, { onSuccess: onClose })
+      }
+    />
   )
 }

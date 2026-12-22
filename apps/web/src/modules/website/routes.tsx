@@ -1,13 +1,15 @@
-import { Outlet, type RouteObject } from 'react-router'
+import { Outlet, ScrollRestoration, type RouteObject } from 'react-router'
 import { paths } from '@/app/router/paths'
 import { SiteFooter, SiteHeader } from '@/shared/components/organisms'
 import { AboutPage } from './pages/AboutPage'
+import { CareersPage } from './pages/CareersPage'
 import { ContactPage } from './pages/ContactPage'
 import { FeaturesPage } from './pages/FeaturesPage'
 import { HelpPage } from './pages/HelpPage'
 import { HomePage } from './pages/HomePage'
 import { PricingPage } from './pages/PricingPage'
 import { SecurityPage } from './pages/SecurityPage'
+import { TermsPage } from './pages/TermsPage'
 
 export const websiteRoutes: RouteObject[] = [
   {
@@ -18,6 +20,8 @@ export const websiteRoutes: RouteObject[] = [
           <Outlet />
         </main>
         <SiteFooter />
+        {/* A new page starts at the top (the footer links are at the bottom). */}
+        <ScrollRestoration />
       </>
     ),
     children: [
@@ -28,6 +32,8 @@ export const websiteRoutes: RouteObject[] = [
       { path: paths.web.security, element: <SecurityPage /> },
       { path: paths.web.help, element: <HelpPage /> },
       { path: paths.web.contact, element: <ContactPage /> },
+      { path: paths.web.careers, element: <CareersPage /> },
+      { path: paths.web.terms, element: <TermsPage /> },
     ],
   },
 ]

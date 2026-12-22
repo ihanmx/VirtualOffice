@@ -7,6 +7,7 @@ import { Button, Input, Select, Textarea } from '@/shared/components/atoms'
 import { Alert, FormField, PhoneInputField } from '@/shared/components/molecules'
 import { DEFAULT_PHONE_COUNTRY, toE164 } from '@/shared/utils/phone'
 import { websiteApi } from '../api/website.api'
+import { useApiLocale } from '../hooks/useApiLocale'
 import { PageIntro } from '../components/PageIntro'
 import { contactSchema, TEAM_SIZES, type ContactForm } from '../schema/contact.schema'
 
@@ -29,7 +30,8 @@ const EMPTY: ContactForm = {
 
 /** Contact page — source: docs/ui/01-web/Contact.png. Sends the message to the platform team. */
 export function ContactPage() {
-  const { t, i18n } = useTranslation()
+  const { t } = useTranslation()
+  const locale = useApiLocale()
   // The button spins and the form shows "sent" or the error.
   const send = useMutation({
     mutationFn: websiteApi.contact,
@@ -58,7 +60,7 @@ export function ContactPage() {
         phone: values.phone ? toE164(values.country, values.phone) : null,
         team_size: values.teamSize || null,
         message: values.message,
-        locale: i18n.language.startsWith('ar') ? 'ar' : 'en',
+        locale,
       },
       { onSuccess: () => reset(EMPTY) },
     ),

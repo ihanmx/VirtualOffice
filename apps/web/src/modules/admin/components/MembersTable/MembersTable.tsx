@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { Button, Select } from '@/shared/components/atoms'
 import { PersonCell, PresenceStatus, StatusBadge } from '@/shared/components/molecules'
 import { DataTable } from '@/shared/components/organisms'
-import { useTeamLabel } from '../../hooks/useMembers'
+import { useTeamLabel, type MembershipStatus } from '../../hooks/useMembers'
 import type { Member, OrgMemberRole } from '../../types/admin.types'
 import { ORG_ROLES, roleLabelKey } from '../../utils/admin.constants'
 
@@ -12,12 +12,33 @@ export interface MembersTableProps {
   members: Member[]
   onRoleChange: (member: Member, role: OrgMemberRole) => void
   onRevoke: (member: Member) => void
+  onStatusChange: (member: Member, status: MembershipStatus) => void
+  /** Your own membership: you cannot change your own status. */
+  selfId?: string
   /** Members with a change being saved (row pulses). */
   pendingIds?: string[]
 }
 
+/** What can be done to a member with each status (invited: nothing yet). */
+const STATUS_ACTIONS: Record<Member['membership'], { status: MembershipStatus; key: string }[]> = {
+  active: [
+    { status: 'suspended', key: 'admin.members.suspend' },
+    { status: 'deactivated', key: 'admin.members.deactivate' },
+  ],
+  suspended: [{ status: 'active', key: 'admin.members.reactivate' }],
+  deactivated: [{ status: 'active', key: 'admin.members.reactivate' }],
+  invited: [],
+}
+
 /** Workspace members: contact, role (editable), team, presence and membership. */
-export function MembersTable({ members, onRoleChange, onRevoke, pendingIds }: MembersTableProps) {
+export function MembersTable({
+  members,
+  onRoleChange,
+  onRevoke,
+  onStatusChange,
+  selfId,
+  pendingIds,
+}: MembersTableProps) {
   const { t } = useTranslation()
   const teamLabel = useTeamLabel()
 
@@ -89,20 +110,38 @@ export function MembersTable({ members, onRoleChange, onRevoke, pendingIds }: Me
       },
       {
         id: 'actions',
-        header: () => <span className="sr-only">{t('admin.members.revoke')}</span>,
-        cell: ({ row }) => (
-          <Button
-            variant="neutral"
-            size="md"
-            className="border-line-strong px-2 text-body-1 text-fg-slate"
-            onClick={() => onRevoke(row.original)}
-          >
-            {t('admin.members.revoke')}
-          </Button>
-        ),
+        header: () => <span className="sr-only">{t('admin.members.columns.actions')}</span>,
+        cell: ({ row }) => {
+          const member = row.original
+          const actions = member.id === selfId ? [] : STATUS_ACTIONS[member.membership]
+          const button = 'border-line-strong px-2 text-body-1 text-fg-slate'
+          return (
+            <div className="flex justify-end gap-2">
+              {actions.map(({ status, key }) => (
+                <Button
+                  key={status}
+                  variant="neutral"
+                  size="md"
+                  className={button}
+                  onClick={() => onStatusChange(member, status)}
+                >
+                  {t(key)}
+                </Button>
+              ))}
+              <Button
+                variant="neutral"
+                size="md"
+                className={button}
+                onClick={() => onRevoke(member)}
+              >
+                {t('admin.members.revoke')}
+              </Button>
+            </div>
+          )
+        },
       },
     ],
-    [t, teamLabel, onRoleChange, onRevoke],
+    [t, teamLabel, onRoleChange, onRevoke, onStatusChange, selfId],
   )
 
   return (
