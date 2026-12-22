@@ -12,6 +12,7 @@ import {
   ShieldCheck,
   Tag,
   Users,
+  UsersRound,
   Video,
 } from 'lucide-react'
 import { paths } from '@/app/router/paths'
@@ -46,6 +47,7 @@ export const adminNavigation: NavGroup[] = [
     labelKey: 'admin.nav.groups.workspace',
     items: [
       { to: paths.admin.members, labelKey: 'admin.nav.members', icon: Users },
+      { to: paths.admin.teams, labelKey: 'admin.nav.teams', icon: UsersRound },
       { to: paths.admin.students, labelKey: 'admin.nav.students', icon: GraduationCap },
       { to: paths.admin.rooms, labelKey: 'admin.nav.rooms', icon: DoorOpen },
       { to: paths.admin.recordings, labelKey: 'dashboard.nav.recordings', icon: Video },

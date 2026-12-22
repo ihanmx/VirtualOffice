@@ -738,6 +738,7 @@
       "schedules": "Schedules",
       "reports": "Reports",
       "members": "Members",
+      "teams": "Teams",
       "students": "Students",
       "rooms": "Rooms",
       "accessLinks": "Access Link",
@@ -754,7 +755,45 @@
       "frontend": "Frontend",
       "backend": "Backend",
       "uiux": "UI/UX",
-      "none": "No team"
+      "none": "No team",
+      "subtitle": "Group students with their mentors. Schedules can be set for a whole team.",
+      "new": "New team",
+      "create": "Create team",
+      "save": "Save team",
+      "edit": "Edit",
+      "editNamed": "Edit {{name}}",
+      "editTitle": "Edit team",
+      "delete": "Delete",
+      "deleteNamed": "Delete {{name}}",
+      "dialogDescription": "Mentors follow the students who are in the same team.",
+      "name": "Team name",
+      "namePlaceholder": "e.g. Frontend cohort",
+      "membersLabel": "Members",
+      "searchMembers": "Search by name or phone",
+      "noMatches": "No one matches your search.",
+      "noPeople": "No members yet. Invite people from the Members page first.",
+      "picked_one": "{{count}} person selected",
+      "picked_other": "{{count}} people selected",
+      "members_one": "{{count}} member",
+      "members_other": "{{count}} members",
+      "mentors_one": "{{count}} mentor",
+      "mentors_other": "{{count}} mentors",
+      "students_one": "{{count}} student",
+      "students_other": "{{count}} students",
+      "noMentor": "No mentor yet",
+      "empty": "No teams yet. Create one to link students with their mentors.",
+      "loading": "Loading teams…",
+      "loadFailed": "We couldn’t load the teams.",
+      "errors": {
+        "name": "Name the team",
+        "nameLong": "Keep the name under 120 characters",
+        "nameTaken": "Another team already has this name"
+      },
+      "deleteDialog": {
+        "title": "Delete {{name}}?",
+        "description": "Its members stay in the organization, but mentors no longer see students through this team. This can’t be undone.",
+        "confirm": "Delete team"
+      }
     },
     "overview": {
       "teamFilter": "Team",
@@ -1877,16 +1916,21 @@
     "deleting": "Deleting…",
     "failed": "Something went wrong. Please try again.",
     "signingOut": "Signing out…",
+    "pending": {
+      "creating": "Creating…",
+      "saving": "Saving…",
+      "deleting": "Deleting…"
+    },
     "rooms": {
       "creating": "Creating room…",
       "created": "Room “{{name}}” created",
       "updated": "Room saved",
-      "deleted": "Room deleted",
-      "pending": {
-        "creating": "Creating…",
-        "saving": "Saving…",
-        "deleting": "Deleting…"
-      }
+      "deleted": "Room deleted"
+    },
+    "teams": {
+      "created": "Team “{{name}}” created",
+      "updated": "Team saved",
+      "deleted": "Team deleted"
     },
     "offices": {
       "creating": "Creating office…",

@@ -14,6 +14,7 @@ import { RecordingsPage } from './pages/RecordingsPage'
 import { RoomsPage } from './pages/RoomsPage'
 import { SchedulesPage } from './pages/SchedulesPage'
 import { StudentsPage } from './pages/StudentsPage'
+import { TeamsPage } from './pages/TeamsPage'
 import { TodayAttendancePage } from './pages/TodayAttendancePage'
 import { VirtualOfficePage } from './pages/VirtualOfficePage'
 
@@ -39,6 +40,7 @@ export const adminRoutes: RouteObject[] = [
       { path: paths.admin.schedules, element: <SchedulesPage />, handle: page('dashboard.title') },
       { path: paths.admin.reports, element: <ReportsPage />, handle: page('dashboard.title') },
       { path: paths.admin.members, element: <MembersPage />, handle: page('dashboard.title') },
+      { path: paths.admin.teams, element: <TeamsPage />, handle: page('dashboard.title') },
       { path: paths.admin.students, element: <StudentsPage />, handle: page('dashboard.title') },
       { path: paths.admin.rooms, element: <RoomsPage />, handle: page('dashboard.title') },
       {
