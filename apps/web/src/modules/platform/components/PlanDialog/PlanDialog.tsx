@@ -8,7 +8,7 @@ import { Alert, FormField, Modal, SegmentedControl } from '@/shared/components/m
 import { showServerErrors } from '@/shared/utils/serverErrors'
 import { PLAN_LIMITS } from '../../api/plans.api'
 import { planSchema, type PlanForm } from '../../schema/plan.schema'
-import { humanize } from '../../utils/labels'
+import { humanize } from '@/shared/utils/labels'
 import { PLAN_LANGUAGES, type PlanLanguage } from '../../utils/plans'
 
 export interface PlanDialogProps {

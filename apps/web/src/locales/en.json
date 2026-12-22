@@ -662,7 +662,9 @@
     "confirm": "Confirm",
     "loadMore": "Load more",
     "charactersLeft": "{{count}} characters left",
-    "timesIn": "Times are in {{zone}}"
+    "timesIn": "Times are in {{zone}}",
+    "searchPeople": "Search by name or phone",
+    "noPersonMatches": "No one matches your search."
   },
   "dashboard": {
     "navLabel": "Dashboard navigation",
@@ -730,8 +732,6 @@
       "name": "Team name",
       "namePlaceholder": "e.g. Frontend cohort",
       "membersLabel": "Members",
-      "searchMembers": "Search by name or phone",
-      "noMatches": "No one matches your search.",
       "noPeople": "No members yet. Invite people from the Members page first.",
       "picked_one": "{{count}} person selected",
       "picked_other": "{{count}} people selected",
@@ -1193,7 +1193,17 @@
       },
       "generic": "{{actor}}: {{action}}",
       "loading": "Loading the audit log…",
-      "loadFailed": "We couldn’t load the audit log."
+      "loadFailed": "We couldn’t load the audit log.",
+      "filter": "Action",
+      "all": "All actions",
+      "empty": "Nothing was recorded yet.",
+      "noMatches": "No entries match these filters.",
+      "person": "Who did it",
+      "everyone": "Everyone",
+      "from": "From",
+      "to": "To",
+      "anyDate": "Any date",
+      "clear": "Clear filters"
     },
     "billing": {
       "subtitle": "You’re on the {{name}} plan.",
@@ -1278,7 +1288,13 @@
     "messages": "Messages",
     "placeholder": "Write a message",
     "send": "Send",
-    "sending": "Sending…"
+    "sending": "Sending…",
+    "newMessage": "New message",
+    "newMessageHint": "Choose who to write to.",
+    "searchName": "Search by name",
+    "noPeople": "There is no one you can write to yet.",
+    "loadingPeople": "Loading people…",
+    "opening": "Opening the conversation…"
   },
   "attendance": {
     "status": {
@@ -1656,7 +1672,9 @@
       "timeZone": "Choose a time zone.",
       "gracePeriod": "Enter whole minutes from 0 to 60.",
       "heartbeat": "Enter whole seconds from 10 to 300.",
-      "minAttendance": "Enter a whole percentage from 1 to 100."
+      "minAttendance": "Enter a whole percentage from 1 to 100.",
+      "recordingRetention": "Enter whole days, 1 or more.",
+      "attendanceRetention": "Enter whole days, 30 or more."
     },
     "loading": "Loading preferences…",
     "loadFailed": "We couldn’t load the preferences.",
@@ -1672,6 +1690,39 @@
       "turnOff": "Turn off two-step verification?",
       "confirmPassword": "Enter your current password to confirm.",
       "password": "Current password"
+    },
+    "organizationData": "Data and sign-in rules",
+    "days": "days",
+    "recordingRetention": "Keep recordings for",
+    "recordingRetentionHint": "Older recordings are deleted. A shorter period deletes more of them.",
+    "attendanceRetention": "Keep attendance data for",
+    "attendanceRetentionHint": "At least 30 days. Older attendance data is deleted. A shorter period deletes more of it.",
+    "twoFactorRequired": "Require two-step verification",
+    "twoFactorRequiredHint": "Every member needs an SMS code to sign in and can’t turn it off",
+    "aiTranscripts": "AI transcripts",
+    "aiTranscriptsHint": "Turn what is said in recordings into text",
+    "confirmSave": {
+      "title": "Save these changes?",
+      "recordingRetention_one": "Recordings older than {{count}} day will be deleted. This can’t be undone.",
+      "recordingRetention_other": "Recordings older than {{count}} days will be deleted. This can’t be undone.",
+      "attendanceRetention_one": "Attendance data older than {{count}} day will be deleted. This can’t be undone.",
+      "attendanceRetention_other": "Attendance data older than {{count}} days will be deleted. This can’t be undone.",
+      "twoFactorRequired": "Every member, you included, will need an SMS code each time they sign in."
+    },
+    "data": {
+      "title": "Your data",
+      "download": "Download my data",
+      "downloadHint": "Your profile, memberships, attendance, messages and actions in one JSON file.",
+      "downloadAction": "Download",
+      "delete": "Delete my account",
+      "deleteHint": "Removes your name, phone, password and memberships for good.",
+      "passwordRequired": "Enter your current password.",
+      "lastAdmin": "You are the only admin of an organization. Hand over your organization first: make another member an admin, then try again.",
+      "dialog": {
+        "title": "Delete your account?",
+        "description": "This can’t be undone. Your personal details are removed and you leave every organization. Organizations keep their attendance and audit records under “Deleted user”.",
+        "confirm": "Delete account"
+      }
     }
   },
   "student": {
@@ -2070,11 +2121,6 @@
         "handled": "No handled messages yet."
       }
     },
-    "audit": {
-      "filter": "Action",
-      "all": "All actions",
-      "empty": "Nothing was recorded yet."
-    },
     "settings": {
       "subtitle": "For the whole platform.",
       "loading": "Loading settings…",
@@ -2278,7 +2324,9 @@
     "account": {
       "signedOut": "Signed out",
       "twoStepOn": "Two-step verification turned on",
-      "twoStepOff": "Two-step verification turned off"
+      "twoStepOff": "Two-step verification turned off",
+      "dataDownloaded": "Your data was downloaded",
+      "deleted": "Your account was deleted"
     },
     "preferences": {
       "saved": "Preferences saved",

@@ -4,7 +4,11 @@ import { z } from 'zod'
 const wholeNumber = (min: number, max: number, error: string) =>
   z.number({ error }).int({ error }).min(min, { error }).max(max, { error })
 
-/** Organization preferences (UI only). Messages are i18n keys. */
+/** Days to keep data; `null` when the organization has not set it. The API has the final say. */
+const retentionDays = (min: number, error: string) =>
+  z.number({ error }).int({ error }).min(min, { error }).nullable()
+
+/** Organization preferences. Messages are i18n keys. */
 export const preferencesSchema = z.object({
   timeZone: z.string().min(1, { error: 'preferences.errors.timeZone' }),
   gracePeriod: wholeNumber(0, 60, 'preferences.errors.gracePeriod'),
@@ -15,6 +19,20 @@ export const preferencesSchema = z.object({
   latenessAlerts: z.boolean(),
   recordingConsent: z.boolean(),
   dailySummary: z.boolean(),
+  twoFactorRequired: z.boolean(),
+  recordingRetention: retentionDays(1, 'preferences.errors.recordingRetention'),
+  attendanceRetention: retentionDays(30, 'preferences.errors.attendanceRetention'),
+  aiTranscripts: z.boolean(),
 })
 
 export type PreferencesForm = z.infer<typeof preferencesSchema>
+
+export const RETENTION_FIELDS = ['recordingRetention', 'attendanceRetention'] as const
+
+/** The retention periods that would delete data kept until now: shorter, or set for the first time. */
+export function shorterRetention(before: PreferencesForm, after: PreferencesForm) {
+  return RETENTION_FIELDS.flatMap((name) => {
+    const days = after[name]
+    return days !== null && days < (before[name] ?? Infinity) ? [{ name, days }] : []
+  })
+}

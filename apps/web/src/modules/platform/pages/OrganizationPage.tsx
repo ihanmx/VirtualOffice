@@ -23,7 +23,7 @@ import { RequestAccessDialog } from '../components/RequestAccessDialog'
 import { ReviewDialog } from '../components/ReviewDialog'
 import { useOrganization, type ReviewDecision } from '../hooks/useOrganizations'
 import { useSupportAccess, useSupportAccessActions } from '../hooks/useSupportAccess'
-import { humanize } from '../utils/labels'
+import { humanize } from '@/shared/utils/labels'
 
 function OrganizationPanels({ organization }: { organization: OrganizationDetail }) {
   const { t, i18n } = useTranslation()
