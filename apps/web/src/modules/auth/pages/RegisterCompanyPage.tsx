@@ -1,6 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useMutation } from '@tanstack/react-query'
 import { ArrowLeft, Check } from 'lucide-react'
+import { useState } from 'react'
 import { Controller, useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import type { z } from 'zod'
@@ -8,11 +9,24 @@ import { paths } from '@/app/router/paths'
 import { Button, Checkbox, Input, Select, TextLink } from '@/shared/components/atoms'
 import { Alert, FormField, PhoneInputField } from '@/shared/components/molecules'
 import { DEFAULT_PHONE_COUNTRY } from '@/shared/utils/phone'
+import { showServerErrors } from '@/shared/utils/serverErrors'
 import { authApi } from '../api/auth.api'
 import { registerCompanySchema } from '../schema/auth.schema'
 import { STUDENT_RANGES } from '../utils/auth.constants'
 
 type RegisterForm = z.infer<typeof registerCompanySchema>
+
+/** API field → form field, to show the server's messages in place (e.g. phone already used). */
+const SERVER_FIELDS = {
+  company_name: 'companyName',
+  name: 'fullName',
+  phone: 'phone',
+  country: 'phone',
+  password: 'password',
+  password_confirmation: 'confirmPassword',
+  student_count: 'studentsRange',
+  terms: 'acceptTerms',
+} as const
 
 /** Register your company — source: docs/ui/00-auth/authantication 2.png. */
 export function RegisterCompanyPage() {
@@ -21,6 +35,7 @@ export function RegisterCompanyPage() {
     register,
     control,
     handleSubmit,
+    setError,
     formState: { errors },
   } = useForm<RegisterForm>({
     resolver: zodResolver(registerCompanySchema),
@@ -37,8 +52,10 @@ export function RegisterCompanyPage() {
   })
 
   // The button spins, the form shows any error, and a "Request sent" screen the success.
+  const [shownInFields, setShownInFields] = useState(false)
   const send = useMutation({
     mutationFn: authApi.register,
+    onError: (error) => setShownInFields(showServerErrors(error, setError, SERVER_FIELDS)),
     meta: { pending: false, success: false, error: false },
   })
   const onSubmit = handleSubmit((values) =>
@@ -191,7 +208,7 @@ export function RegisterCompanyPage() {
             )}
           </div>
 
-          {send.isError && <Alert tone="error">{send.error.message}</Alert>}
+          {send.isError && !shownInFields && <Alert tone="error">{send.error.message}</Alert>}
           <Button type="submit" fullWidth loading={send.isPending}>
             {t('auth.register.submit')}
           </Button>

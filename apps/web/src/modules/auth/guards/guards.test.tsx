@@ -4,6 +4,7 @@ import { createMemoryRouter, RouterProvider } from 'react-router'
 import { afterEach, describe, expect, it } from 'vitest'
 import { paths } from '@/app/router/paths'
 import { organizationContext } from '@/services/api'
+import { RequirePlatformAdmin } from '@/modules/platform'
 import { authKeys } from '../api/auth.api'
 import type { SessionUser } from '../types/auth.types'
 import { DASHBOARD_ROLES } from '../utils/roles'
@@ -29,6 +30,14 @@ const mentorAndAdmin: SessionUser = {
   ],
 }
 
+/** Runs the platform and belongs to no organization. */
+const platformAdmin: SessionUser = {
+  ...mentorAndAdmin,
+  id: 'u2',
+  isPlatformAdmin: true,
+  memberships: [],
+}
+
 /** Renders the app's guard tree at `path` with a known session (no network). */
 function renderAt(path: string, session: SessionUser | null) {
   const queryClient = new QueryClient()
@@ -49,6 +58,10 @@ function renderAt(path: string, session: SessionUser | null) {
           {
             element: <RequireRole allow={DASHBOARD_ROLES.mentor} />,
             children: [{ path: paths.mentor.home, element: <p>mentor page</p> }],
+          },
+          {
+            element: <RequirePlatformAdmin />,
+            children: [{ path: paths.platform.organizations, element: <p>platform page</p> }],
           },
         ],
       },
@@ -80,6 +93,20 @@ describe('route guards', () => {
     organizationContext.set('org-hq')
     renderAt(paths.admin.overview, mentorAndAdmin)
     expect(await screen.findByText('mentor page')).toBeInTheDocument()
+  })
+
+  it.each([paths.auth.signIn, paths.platform.organizations, paths.admin.overview])(
+    'opens the platform pages for a platform admin at %s',
+    async (path) => {
+      renderAt(path, platformAdmin)
+      expect(await screen.findByText('platform page')).toBeInTheDocument()
+    },
+  )
+
+  it('keeps everyone else out of the platform pages', async () => {
+    organizationContext.set('org-masar')
+    renderAt(paths.platform.organizations, mentorAndAdmin)
+    expect(await screen.findByText('admin page')).toBeInTheDocument()
   })
 
   it('takes a signed-in user away from the sign-in page', async () => {

@@ -11,7 +11,7 @@ import type { AuthBanner, SessionUser, SignInForm } from '../types/auth.types'
 import { authContent } from '../utils/auth.content'
 import { signInBanner } from '../utils/auth.errors'
 import { toSignInRequest } from '../utils/auth.mappers'
-import { homeForRole, pickMembership } from '../utils/roles'
+import { homePath, pickMembership } from '../utils/roles'
 
 /** Sign-in screen logic (SRS §4.1): sign in, load the session, open the right dashboard. */
 export function useSignIn() {
@@ -33,14 +33,15 @@ export function useSignIn() {
 
   const openDashboard = (user: SessionUser | null) => {
     const membership = user ? pickMembership(user.memberships, organizationContext.get()) : null
-    if (!membership) {
+    const home = homePath(user, membership?.role ?? null)
+    if (!home) {
       setBanner({ tone: 'error', message: authContent.fallback.noOrganization })
       return
     }
-    organizationContext.set(membership.organization.id)
+    if (membership) organizationContext.set(membership.organization.id)
     // Back to the page that asked for sign-in; the role guard sends them home if it isn't theirs.
     const from = (location.state as { from?: string } | null)?.from
-    void navigate(from ?? homeForRole(membership.role), { replace: true })
+    void navigate(from ?? home, { replace: true })
   }
 
   const mutation = useMutation({

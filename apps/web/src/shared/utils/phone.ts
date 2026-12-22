@@ -95,6 +95,11 @@ export function toE164(country: string, nationalNumber: string): string | null {
   return parsed?.isValid() ? parsed.number : null
 }
 
+/** For display: "+966551234567" → "+966 55 123 4567". */
+export function formatPhone(e164: string): string {
+  return parsePhoneNumberFromString(e164)?.formatInternational() ?? e164
+}
+
 /** Mask a phone for display, keeping only the last 4 digits: +20 ••• ••• 3334. */
 export function maskPhone(e164: string): string {
   const parsed = parsePhoneNumberFromString(e164)

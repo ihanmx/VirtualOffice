@@ -1,9 +1,9 @@
-import { LogIn, Settings, Tag, UserPlus, Users } from 'lucide-react'
+import { Building2, LogIn, Settings, Tag, UserPlus, Users } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Link, useNavigate } from 'react-router'
 import { paths } from '@/app/router/paths'
 import { useCorrectionRequests } from '@/modules/attendance'
-import { useDashboardAccount } from '@/modules/auth'
+import { useDashboardAccount, useSession } from '@/modules/auth'
 import { useUnreadMessages } from '@/modules/chat'
 import { NotificationsBell } from '@/modules/notifications'
 import { useDriveFolder } from '@/modules/recordings'
@@ -25,6 +25,7 @@ export function AdminLayout() {
   const { t } = useTranslation()
   const account = useDashboardAccount()
   const { user } = account
+  const isPlatformAdmin = useSession().user?.isPlatformAdmin
   const driveFolder = useDriveFolder()
   const unread = useUnreadMessages()
   const pendingReviews = useCorrectionRequests('pending').data?.length
@@ -89,6 +90,15 @@ export function AdminLayout() {
                 icon: Settings,
                 onSelect: go(paths.admin.preferences),
               },
+              ...(isPlatformAdmin
+                ? [
+                    {
+                      label: t('platform.title'),
+                      icon: Building2,
+                      onSelect: go(paths.platform.organizations),
+                    },
+                  ]
+                : []),
             ]}
           />
         </>

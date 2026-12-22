@@ -47,6 +47,10 @@ export const paths = {
     recordings: '/student/recordings',
     preferences: '/student/preferences',
   },
+  /** Platform admins (not an organization's admin). */
+  platform: {
+    organizations: '/platform',
+  },
   auth: {
     signIn: '/sign-in',
     registerCompany: '/register',
