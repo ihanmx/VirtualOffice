@@ -661,7 +661,8 @@
     "retry": "Try again",
     "confirm": "Confirm",
     "loadMore": "Load more",
-    "charactersLeft": "{{count}} characters left"
+    "charactersLeft": "{{count}} characters left",
+    "timesIn": "Times are in {{zone}}"
   },
   "dashboard": {
     "navLabel": "Dashboard navigation",
@@ -1323,6 +1324,22 @@
       "waiting": "Counted in another tab",
       "notScheduled": "No session to count now",
       "offline": "Offline — reconnecting"
+    },
+    "record": {
+      "open": "Details",
+      "title": "Attendance record",
+      "connected": "Confirmed connected time",
+      "timeline": "Timeline",
+      "events": {
+        "joined": "Joined",
+        "left": "Left",
+        "other": "Other connection event"
+      },
+      "correctedFrom": "Corrected from {{from}} to {{to}}",
+      "correctedTo": "Corrected to {{to}}",
+      "empty": "No joins or corrections were recorded.",
+      "loading": "Loading the attendance record…",
+      "loadFailed": "We couldn’t load this attendance record."
     }
   },
   "csv": {
@@ -1394,7 +1411,6 @@
       "joined_other": "{{count}} students joined",
       "expected": "{{count}} expected",
       "join": "Join",
-      "recording": "Recording",
       "details": "Details"
     },
     "attendance": {
@@ -1728,7 +1744,23 @@
     "noneToday": "No sessions today.",
     "nextTitle": "{{title}}, {{time}}",
     "nextIn_one": "Your next session, in {{count}} min",
-    "nextIn_other": "Your next session, in {{count}} min"
+    "nextIn_other": "Your next session, in {{count}} min",
+    "details": {
+      "title": "Session details",
+      "time": "Time",
+      "room": "Room",
+      "noRoom": "No room set",
+      "status": "Status",
+      "states": {
+        "scheduled": "Scheduled",
+        "ended": "Done",
+        "excused": "Excused",
+        "cancelled": "Cancelled"
+      },
+      "noRecordings": "No recordings of this session.",
+      "loading": "Loading the session…",
+      "loadFailed": "We couldn’t load this session."
+    }
   },
   "export": {
     "button": "Export",

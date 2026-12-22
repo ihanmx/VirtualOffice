@@ -42,6 +42,8 @@ export type DayAttendance = Extract<
 /** One of your own past sessions with its final status. Times are "HH:mm" (org time zone). */
 export interface AttendedSession {
   id: string
+  /** Attendance record id (backend); missing when there is no record, so no details. */
+  attendanceId?: string
   title: string
   /** "YYYY-MM-DD". */
   date: string

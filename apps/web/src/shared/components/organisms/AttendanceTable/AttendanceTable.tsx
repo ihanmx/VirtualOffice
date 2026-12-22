@@ -5,7 +5,7 @@ import type { AttendanceRecord } from '@/shared/types/attendance'
 import { cn } from '@/shared/utils/cn'
 import { formatMinutes } from '@/shared/utils/duration'
 import { Button, ProgressBar } from '../../atoms'
-import { AttendanceBadge, PersonCell, StatusBadge } from '../../molecules'
+import { AttendanceBadge, PersonCell } from '../../molecules'
 import { DataTable } from '../DataTable'
 
 export interface AttendanceTableProps<R extends AttendanceRecord> {
@@ -20,6 +20,8 @@ export interface AttendanceTableProps<R extends AttendanceRecord> {
   detailed?: boolean
   /** Row button: "Adjust" (admin), "Request edit" (mentor). */
   action: { label: string; onClick: (record: R) => void }
+  /** Adds "Details" to rows that have an attendance record. Mentors may not open their students'. */
+  onDetails?: (record: R) => void
   /** Row style of the DataTable: tinted cards (admin) or divider lines (mentor). */
   variant?: 'cards' | 'lines'
 }
@@ -32,6 +34,7 @@ export function AttendanceTable<R extends AttendanceRecord>({
   teamLabel,
   detailed = false,
   action,
+  onDetails,
   variant,
 }: AttendanceTableProps<R>) {
   const { t } = useTranslation()
@@ -125,13 +128,7 @@ export function AttendanceTable<R extends AttendanceRecord>({
         header: t('attendance.columns.status'),
         cell: ({ row }) => {
           const record = row.original
-          // SRS §5.3: not Absent until the session and its verification window have ended.
-          const badge =
-            record.final === false && record.status === 'absent' ? (
-              <StatusBadge tone="info">{t('attendance.notJoinedYet')}</StatusBadge>
-            ) : (
-              <AttendanceBadge status={record.status} />
-            )
+          const badge = <AttendanceBadge status={record.status} final={record.final} />
           if (!record.correction) return badge
           return (
             <span className="flex flex-col items-start gap-1">
@@ -147,18 +144,30 @@ export function AttendanceTable<R extends AttendanceRecord>({
         id: 'actions',
         header: () => <span className="sr-only">{actionLabel}</span>,
         cell: ({ row }) => (
-          <Button
-            variant="neutral"
-            size="md"
-            className="border-line-strong px-4 text-fg-slate"
-            onClick={() => onClick(row.original)}
-          >
-            {actionLabel}
-          </Button>
+          <div className="flex justify-end gap-2">
+            {onDetails && row.original.attendanceId && (
+              <Button
+                variant="neutral"
+                size="md"
+                className="border-line-strong px-4 text-fg-slate"
+                onClick={() => onDetails(row.original)}
+              >
+                {t('attendance.record.open')}
+              </Button>
+            )}
+            <Button
+              variant="neutral"
+              size="md"
+              className="border-line-strong px-4 text-fg-slate"
+              onClick={() => onClick(row.original)}
+            >
+              {actionLabel}
+            </Button>
+          </div>
         ),
       },
     ],
-    [t, memberHeader, teamLabel, detailed, actionLabel, onClick],
+    [t, memberHeader, teamLabel, detailed, actionLabel, onClick, onDetails],
   )
 
   return (

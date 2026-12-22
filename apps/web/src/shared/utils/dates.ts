@@ -31,9 +31,20 @@ export function formatDate(iso: string, locale: string): string {
   return new Intl.DateTimeFormat(locale, { dateStyle: 'medium' }).format(new Date(iso))
 }
 
-/** ISO date → "22 Dec 2026, 6:00 PM" (localized). */
-export function formatDateTime(iso: string, locale: string): string {
-  return new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short' }).format(
-    new Date(iso),
-  )
+const dateTimeFormat = (locale: string, timeZone?: string) =>
+  new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short', timeZone })
+
+/** ISO date → "22 Dec 2026, 6:00 PM" (localized; the browser's time zone unless given). */
+export function formatDateTime(iso: string, locale: string, timeZone?: string): string {
+  return dateTimeFormat(locale, timeZone).format(new Date(iso))
+}
+
+/** Two ISO dates → "22 Dec 2026, 6:00 – 10:00 PM" (localized; the day is repeated if it changes). */
+export function formatDateTimeRange(
+  start: string,
+  end: string,
+  locale: string,
+  timeZone?: string,
+): string {
+  return dateTimeFormat(locale, timeZone).formatRange(new Date(start), new Date(end))
 }

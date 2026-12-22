@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { SupportAccessGrant, SupportAccessState } from '@/shared/schema/supportAccess.schema'
+import { isolate } from '@/shared/utils/bidi'
 import { formatDateTime } from '@/shared/utils/dates'
 import { StatusBadge, type StatusTone } from '../../molecules'
 
@@ -11,9 +12,6 @@ const TONES: Record<SupportAccessState, StatusTone> = {
   ended: 'info',
   expired: 'info',
 }
-
-/** Keeps a name or date in one piece inside a sentence of the other writing direction. */
-const isolate = (text: string) => `\u2068${text}\u2069`
 
 export interface SupportAccessCardProps {
   grant: SupportAccessGrant

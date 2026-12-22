@@ -65,6 +65,7 @@ export function useMyAttendance(monthsBack: 0 | 1 = 0) {
       .slice(0, RECENT_SESSIONS)
       .map((row) => ({
         id: row.attendance_session_id ?? row.scheduled_session_id,
+        attendanceId: row.attendance_session_id ?? undefined,
         title: row.schedule_name ?? '',
         date: row.local_date,
         status: toDay(row)!,

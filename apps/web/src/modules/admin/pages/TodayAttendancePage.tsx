@@ -1,7 +1,12 @@
 import { format } from 'date-fns'
 import { useCallback, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useAttendanceList, useCorrectAttendance, useDismissRequest } from '@/modules/attendance'
+import {
+  AttendanceRecordDialog,
+  useAttendanceList,
+  useCorrectAttendance,
+  useDismissRequest,
+} from '@/modules/attendance'
 import { useSession } from '@/modules/auth'
 import { Select } from '@/shared/components/atoms'
 import {
@@ -54,6 +59,7 @@ export function TodayAttendancePage() {
   const [role, setRole] = useState<MemberRole | typeof ALL>(ALL)
   const [status, setStatus] = useState<AttendanceStatus | typeof ALL>(ALL)
   const [adjusting, setAdjusting] = useState<AttendanceRecord | null>(null)
+  const [opened, setOpened] = useState<AttendanceRecord | null>(null)
   const day = format(date, 'yyyy-MM-dd')
   const filters = useMemo(() => ({ from: day, to: day }), [day])
   const list = useAttendanceList<TeamKey>(filters, useTeamOf())
@@ -205,10 +211,18 @@ export function TodayAttendancePage() {
             teamLabel={teamLabel}
             detailed
             action={adjust}
+            onDetails={setOpened}
           />
         </AsyncContent>
       </section>
 
+      {opened?.attendanceId && (
+        <AttendanceRecordDialog
+          attendanceId={opened.attendanceId}
+          title={opened.name}
+          onClose={() => setOpened(null)}
+        />
+      )}
       {correcting && (
         <AttendanceCorrectionDialog
           status={correcting.status}

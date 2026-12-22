@@ -3,10 +3,10 @@ import { parseISO } from 'date-fns'
 import { Video } from 'lucide-react'
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Button, buttonVariants } from '@/shared/components/atoms'
+import { Button } from '@/shared/components/atoms'
+import { DriveLink } from '@/shared/components/molecules'
 import type { Recording } from '@/shared/types/recordings'
 import { formatBytes } from '@/shared/utils/bytes'
-import { cn } from '@/shared/utils/cn'
 import { formatMinutes } from '@/shared/utils/duration'
 import { DataTable } from '../DataTable'
 import { UploadStatus } from './UploadStatus'
@@ -76,14 +76,7 @@ export function RecordingsTable({ recordings, onRetry, onDelete }: RecordingsTab
           const { upload, driveUrl } = row.original
           const main =
             upload.state === 'uploaded' && driveUrl ? (
-              <a
-                href={driveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={cn(buttonVariants({ variant: 'neutral', size: 'md' }), outline)}
-              >
-                {t('recordings.openInDrive')}
-              </a>
+              <DriveLink href={driveUrl}>{t('recordings.openInDrive')}</DriveLink>
             ) : upload.state === 'failed' && onRetry ? (
               <Button size="md" className="px-4" onClick={() => onRetry(row.original)}>
                 {t('recordings.retry')}
