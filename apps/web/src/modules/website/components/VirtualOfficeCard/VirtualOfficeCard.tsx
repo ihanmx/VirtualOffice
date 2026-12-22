@@ -94,14 +94,14 @@ export function VirtualOfficeCard() {
     <div
       ref={ref}
       className={cn(
-        'flex h-full flex-col justify-center rounded-24 bg-background-primary p-6 sm:p-12',
+        'flex h-full flex-col justify-center rounded-24 bg-background-primary p-4 sm:p-12 lg:p-6 xl:p-12',
         !inView && 'vo-paused',
       )}
     >
       <h3 className="text-h5 font-bold text-fg-default">{t('features.office.title')}</h3>
       <p className="mt-3 text-body-2 text-fg-slate">{t('features.office.subtitle')}</p>
 
-      <div aria-hidden="true" className="mt-4 grid gap-6 sm:grid-cols-2">
+      <div aria-hidden="true" className="mt-4 grid gap-4 sm:grid-cols-2 sm:gap-6">
         <Room label={t('features.office.lobby')} tag={t('features.office.public')} live>
           <Avatar initials="SA" tone="lavender" className="vo-sa absolute start-3 top-11" />
           <Avatar initials="OM" tone="teal" className="vo-om absolute start-14 top-10" />
@@ -183,7 +183,7 @@ export function VirtualOfficeCard() {
         <span className="flex-1 text-body-2 text-fg-slate">{t('features.office.online')}</span>
         <Link
           to={paths.web.demo}
-          className="font-brand text-body-1 text-fg-primary hover:text-fg-link-hover"
+          className="inline-flex min-h-11 items-center font-brand text-body-1 text-fg-primary hover:text-fg-link-hover max-sm:w-full max-sm:justify-center"
         >
           {t('features.office.demo')}
         </Link>

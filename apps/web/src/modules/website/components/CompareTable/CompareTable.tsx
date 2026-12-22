@@ -58,21 +58,21 @@ export function CompareTable() {
   }
 
   return (
-    <section className="bg-surface py-20 lg:py-24">
+    <section className="bg-surface py-14 sm:py-20 lg:py-24">
       <div className="web-container">
         <SectionHeading
           title={t('pricing.compare.title')}
           subtitle={t('pricing.compare.subtitle')}
         />
         <div className="mt-10 overflow-x-auto rounded-24 border border-line-soft">
-          <table className="w-full min-w-200 border-collapse text-center text-body-1">
+          <table className="w-full min-w-80 table-fixed border-collapse text-center text-body-3 sm:table-auto sm:text-body-1">
             <thead>
               <tr>
-                <th scope="col" className="px-6 py-6 text-start font-normal">
-                  <span className="block text-h6 font-semibold text-fg-default">
+                <th scope="col" className="px-3 py-4 text-start font-normal sm:px-6 sm:py-6">
+                  <span className="block text-body-3 font-semibold text-fg-default sm:text-h6">
                     {t('pricing.compare.planFeatures')}
                   </span>
-                  <span className="mt-2 block text-body-3 text-fg-muted">
+                  <span className="mt-2 block text-body-4 text-fg-muted sm:text-body-3">
                     {t('pricing.compare.monthlyBilling')}
                   </span>
                 </th>
@@ -81,17 +81,19 @@ export function CompareTable() {
                     key={plan.name}
                     scope="col"
                     className={cn(
-                      'w-1/5 px-4 py-6 font-normal',
+                      'w-[23%] px-1 py-4 font-normal sm:w-1/5 sm:px-4 sm:py-6',
                       index === FEATURED ? 'bg-brand-night text-fg-inverse' : 'text-fg-default',
                     )}
                   >
                     {index === FEATURED && (
                       <span className="block text-body-4">{t('home.pricing.popular')}</span>
                     )}
-                    <span className="mt-1 block text-h6 font-semibold">{plan.name}</span>
+                    <span className="mt-1 block text-body-4 font-semibold sm:text-h6">
+                      {plan.name}
+                    </span>
                     <span
                       className={cn(
-                        'mt-2 block text-body-3',
+                        'mt-2 block text-body-4 sm:text-body-3',
                         index === FEATURED ? 'text-fg-inverse' : 'text-fg-muted',
                       )}
                     >
@@ -108,20 +110,26 @@ export function CompareTable() {
                     <th
                       scope="colgroup"
                       colSpan={4}
-                      className="px-6 py-3 text-start text-body-3 font-semibold text-fg-default"
+                      className="px-3 py-3 text-start text-body-3 font-semibold text-fg-default sm:px-6"
                     >
                       {t(`pricing.groups.${group.title}`)}
                     </th>
                   </tr>
                   {group.rows.map((row) => (
                     <tr key={row.label} className="border-b border-line-soft last:border-b-0">
-                      <th scope="row" className="px-6 py-5 text-start font-normal text-fg-default">
+                      <th
+                        scope="row"
+                        className="px-3 py-4 text-start font-normal text-fg-default sm:px-6 sm:py-5"
+                      >
                         {t(`pricing.rows.${row.label}`)}
                       </th>
                       {row.cells.map((cell, index) => (
                         <td
                           key={index}
-                          className={cn('px-4 py-5', index === FEATURED && 'bg-background')}
+                          className={cn(
+                            'px-1 py-4 text-body-4 sm:px-4 sm:py-5 sm:text-body-1',
+                            index === FEATURED && 'bg-background',
+                          )}
                         >
                           {cellText(cell)}
                         </td>
@@ -133,7 +141,7 @@ export function CompareTable() {
             </tbody>
           </table>
         </div>
-        <p className="mt-10 text-body-3 text-fg-muted">{t('pricing.compare.note')}</p>
+        <p className="mt-6 text-body-3 text-fg-muted sm:mt-10">{t('pricing.compare.note')}</p>
       </div>
     </section>
   )

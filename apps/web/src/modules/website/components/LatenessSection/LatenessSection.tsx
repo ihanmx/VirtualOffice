@@ -25,9 +25,9 @@ export function LatenessSection() {
         <>
           <dl className="grid grid-cols-3 gap-2.5">
             {fields.map((field) => (
-              <div key={field.label}>
+              <div key={field.label} className="flex flex-col justify-between">
                 <dt className="text-body-3 text-fg-slate">{field.label}</dt>
-                <dd className="mt-2 rounded-8 border border-line-soft bg-background px-3 py-2.5 text-body-2 text-fg-default">
+                <dd className="mt-2 rounded-8 border border-line-soft bg-background px-2 py-2.5 text-body-3 whitespace-nowrap text-fg-default sm:px-3 sm:text-body-2">
                   {field.value}
                 </dd>
               </div>
@@ -40,7 +40,7 @@ export function LatenessSection() {
                 {t('home.lateness.countedMinutes')}
               </span>
             </div>
-            <div className="flex flex-col items-end gap-3">
+            <div className="flex flex-col items-start gap-3 sm:items-end">
               <StatusBadge tone="warning">{t('home.lateness.late')}</StatusBadge>
               <span className="text-body-3 text-fg-slate">{t('home.lateness.explanation')}</span>
             </div>

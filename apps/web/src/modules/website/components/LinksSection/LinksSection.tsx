@@ -44,14 +44,17 @@ export function LinksSection() {
             return (
               <li
                 key={item.title}
-                className="flex items-center gap-4 rounded-12 border border-line-strong bg-background px-5 py-3"
+                className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-1 rounded-12 border border-line-strong bg-background px-4 py-3 sm:flex sm:px-5"
               >
                 <Icon aria-hidden="true" className="size-5 shrink-0 text-info" />
                 <div className="min-w-0 flex-1">
                   <p className="text-body-3 text-fg-default">{item.title}</p>
                   <p className="text-body-3 text-fg-slate">{item.meta}</p>
                 </div>
-                <StatusBadge tone="success" className="bg-transparent">
+                <StatusBadge
+                  tone="success"
+                  className="bg-transparent max-sm:col-start-2 max-sm:justify-self-start max-sm:px-0"
+                >
                   {t('home.links.active')}
                 </StatusBadge>
               </li>

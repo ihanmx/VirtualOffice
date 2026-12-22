@@ -25,7 +25,7 @@ export function LearnMoreSection() {
   const items = useTranslatedList<LearnItem>('home.learnMore.items')
 
   return (
-    <section className="bg-surface py-20 lg:py-24">
+    <section className="bg-surface py-14 sm:py-20 lg:py-24">
       <SectionHeading title={t('home.learnMore.title')} />
       <div className="relative mt-12">
         <span
@@ -50,7 +50,7 @@ export function LearnMoreSection() {
                 <p className="mt-3 text-body-2 text-fg-slate">{item.body}</p>
                 <Link
                   to={card.to}
-                  className="mt-5 inline-flex items-center gap-3 self-start px-4 font-brand text-body-1 text-fg-primary hover:text-fg-link-hover"
+                  className="mt-3 inline-flex min-h-11 items-center gap-3 self-start font-brand text-body-1 text-fg-primary hover:text-fg-link-hover sm:px-4"
                 >
                   {item.link}
                   <ChevronRight aria-hidden="true" className="size-4 rtl:rotate-180" />

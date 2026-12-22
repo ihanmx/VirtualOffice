@@ -5,7 +5,7 @@
  */
 export const fieldBaseClass = [
   'h-12 w-full min-w-0 rounded-12 border border-line-strong bg-surface px-4',
-  'text-body-3 text-fg-default transition-[border-color,box-shadow] duration-150',
+  'text-body-3 text-fg-default max-sm:text-body-2 transition-[border-color,box-shadow] duration-150',
   'placeholder:text-fg-default',
   'focus:border-line-focused focus:ring-1 focus:ring-line-focused focus:outline-none',
   'aria-invalid:border-error aria-invalid:ring-1 aria-invalid:ring-error',

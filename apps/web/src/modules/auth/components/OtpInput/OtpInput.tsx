@@ -44,13 +44,13 @@ export function OtpInput({
       aria-label={label ?? t('auth.codeLabel')}
       aria-describedby={describedBy}
       aria-invalid={status === 'error' || undefined}
-      containerClassName="flex gap-3 sm:gap-6"
+      containerClassName="flex w-full justify-center gap-2 sm:gap-6"
       render={({ slots }) =>
         slots.map((slot, index) => (
           <div
             key={index}
             className={cn(
-              'relative flex size-14 items-center justify-center rounded-8 border text-h5 font-semibold transition-colors sm:size-16',
+              'relative flex aspect-square max-w-14 min-w-0 flex-1 items-center justify-center rounded-8 border text-h5 font-semibold transition-colors sm:max-w-16',
               status === 'success' && 'border-success bg-success-subtle text-fg-success',
               status === 'error' && 'border-error bg-error-subtle text-fg-error',
               status === 'default' &&

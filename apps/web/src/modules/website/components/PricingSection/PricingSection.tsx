@@ -7,7 +7,7 @@ export function PricingSection() {
   const { t } = useTranslation()
 
   return (
-    <section className="bg-background py-20 lg:py-24">
+    <section className="bg-background py-14 sm:py-20 lg:py-24">
       <div className="web-container">
         <SectionHeading title={t('home.pricing.title')} subtitle={t('home.pricing.subtitle')} />
         <div className="mt-10">

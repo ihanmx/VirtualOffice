@@ -16,21 +16,19 @@ const NAV_ITEMS = [
   { to: paths.web.help, key: 'nav.help' },
 ] as const
 
-/** Public website navbar — source: docs/ui/01-web (top bar). Collapses into a menu below lg. */
+/** Public website navbar — source: docs/ui/01-web (top bar). Collapses into a menu below xl. */
 export function SiteHeader() {
   const { t } = useTranslation()
   const [open, setOpen] = useState(false)
 
   const navLinkClass = ({ isActive }: { isActive: boolean }) =>
     cn(
-      'text-body-1 transition-colors',
+      'text-body-1 transition-colors max-xl:py-2',
       isActive ? 'text-fg-accent' : 'text-fg-slate hover:text-fg-default',
     )
 
-  const actions = (
+  const links = (
     <>
-      <LanguageToggle />
-      <ThemeToggle />
       <Link
         to={paths.auth.signIn}
         className={buttonVariants({ variant: 'neutral', className: 'border-line-strong px-4' })}
@@ -45,12 +43,12 @@ export function SiteHeader() {
 
   return (
     <header className="relative z-20 bg-surface">
-      <div className="web-container flex h-21 items-center justify-between gap-6">
+      <div className="web-container flex h-18 items-center justify-between gap-6 xl:h-21">
         <Link to={paths.home} className="ps-2.5">
           <Logo size="sm" />
         </Link>
 
-        <nav className="hidden items-center gap-7 lg:flex">
+        <nav className="hidden items-center gap-7 xl:flex">
           {NAV_ITEMS.map((item) => (
             <NavLink key={item.to} to={item.to} end className={navLinkClass}>
               {t(item.key)}
@@ -58,15 +56,19 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-2.5 lg:flex">{actions}</div>
+        <div className="hidden items-center gap-2.5 xl:flex">
+          <LanguageToggle />
+          <ThemeToggle />
+          {links}
+        </div>
 
-        <IconButton
-          className="lg:hidden"
-          aria-label={t('common.openMenu')}
-          onClick={() => setOpen(true)}
-        >
-          <Menu aria-hidden="true" />
-        </IconButton>
+        <div className="flex items-center gap-2.5 xl:hidden">
+          <LanguageToggle />
+          <ThemeToggle />
+          <IconButton aria-label={t('common.openMenu')} onClick={() => setOpen(true)}>
+            <Menu aria-hidden="true" />
+          </IconButton>
+        </div>
       </div>
 
       <Sheet open={open} onOpenChange={setOpen} title={t('common.openMenu')} side="top">
@@ -77,7 +79,7 @@ export function SiteHeader() {
               <X aria-hidden="true" />
             </IconButton>
           </div>
-          <nav className="flex flex-col gap-4">
+          <nav className="flex flex-col gap-1">
             {NAV_ITEMS.map((item) => (
               <NavLink
                 key={item.to}
@@ -90,7 +92,7 @@ export function SiteHeader() {
               </NavLink>
             ))}
           </nav>
-          <div className="flex flex-wrap items-center gap-2.5">{actions}</div>
+          <div className="grid grid-cols-2 gap-2.5">{links}</div>
         </div>
       </Sheet>
     </header>

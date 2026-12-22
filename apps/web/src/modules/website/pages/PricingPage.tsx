@@ -18,8 +18,8 @@ export function PricingPage() {
           value={billing}
           onChange={setBilling}
           selectedStyle="gradient"
-          className="mt-10 gap-2 rounded-12 p-4"
-          itemClassName="px-4 py-2 font-brand text-h6"
+          className="mt-8 gap-1 rounded-12 p-2 max-sm:w-full sm:mt-10 sm:gap-2 sm:p-4"
+          itemClassName="px-2 py-2.5 font-brand text-body-3 sm:px-4 sm:py-2 sm:text-h6"
           options={[
             { value: 'monthly', label: t('pricing.monthly') },
             { value: 'yearly', label: t('pricing.yearly') },
