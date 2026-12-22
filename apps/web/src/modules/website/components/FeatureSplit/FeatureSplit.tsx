@@ -40,7 +40,7 @@ export function FeatureSplit({
   return (
     <section className={cn('bg-surface py-20 lg:py-24', className)}>
       <div className="web-container grid items-center gap-12 lg:grid-cols-2 lg:gap-18">
-        <div className={cn(reverse && 'lg:order-2')}>
+        <div className={cn('min-w-0', reverse && 'lg:order-2')}>
           <h2 className="max-w-135 text-h5 font-bold text-fg-default sm:text-h4">{title}</h2>
           <p className="mt-4 max-w-135 text-body-1 text-fg-slate">{subtitle}</p>
           {points && (
@@ -58,7 +58,7 @@ export function FeatureSplit({
           {action && <div className="mt-5">{action}</div>}
         </div>
 
-        <div className={cn('rounded-24 p-5 sm:p-12', panels[panel])}>
+        <div className={cn('min-w-0 rounded-24 p-5 sm:p-12', panels[panel])}>
           <div
             className={cn(
               'rounded-16 border border-line-soft bg-surface p-5 shadow-lg',
