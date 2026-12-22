@@ -40,3 +40,21 @@ export async function fetchPlans(locale: 'en' | 'ar') {
   const meta = page.meta as { currency?: unknown }
   return { plans: page.items, currency: typeof meta.currency === 'string' ? meta.currency : 'USD' }
 }
+
+export type SitePage =
+  'home' | 'features' | 'about' | 'pricing' | 'security' | 'help' | 'contact' | 'careers' | 'terms'
+
+/** `GET /site/{page}`: `data.content`, in the shape the page's schema describes. */
+export async function fetchSiteContent<T>(
+  page: SitePage,
+  locale: 'en' | 'ar',
+  schema: z.ZodType<T>,
+): Promise<T> {
+  const response = await ApiClient.get(`/site/${page}`, {
+    params: { locale },
+    schema: z.object({ content: z.unknown() }),
+  })
+  const content = schema.safeParse(response.content)
+  if (!content.success) throw new Error('Unexpected website content')
+  return content.data
+}

@@ -8,6 +8,7 @@ import { useTranslatedList } from '@/shared/hooks/useTranslatedList'
 import { cn } from '@/shared/utils/cn'
 import { formatMoney } from '@/shared/utils/money'
 import { fetchPlans } from '../../api/website.api'
+import { useApiLocale } from '../../hooks/useApiLocale'
 
 export type Billing = 'monthly' | 'yearly'
 
@@ -26,7 +27,7 @@ interface Plan {
 function usePlans(): Plan[] {
   const { i18n } = useTranslation()
   const fallback = useTranslatedList<Plan>('home.pricing.plans')
-  const locale = i18n.language.startsWith('ar') ? 'ar' : 'en'
+  const locale = useApiLocale()
   const query = useQuery({
     queryKey: ['plans', locale],
     queryFn: () => fetchPlans(locale),

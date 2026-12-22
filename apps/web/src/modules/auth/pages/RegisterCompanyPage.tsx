@@ -3,7 +3,7 @@ import { useMutation } from '@tanstack/react-query'
 import { ArrowLeft, Check } from 'lucide-react'
 import { useState } from 'react'
 import { Controller, useForm } from 'react-hook-form'
-import { useTranslation } from 'react-i18next'
+import { Trans, useTranslation } from 'react-i18next'
 import type { z } from 'zod'
 import { paths } from '@/app/router/paths'
 import { Button, Checkbox, Input, Select, TextLink } from '@/shared/components/atoms'
@@ -194,7 +194,21 @@ export function RegisterCompanyPage() {
               render={({ field }) => (
                 <Checkbox
                   id="register-terms"
-                  label={t('auth.register.terms')}
+                  label={
+                    <Trans
+                      i18nKey="auth.register.terms"
+                      components={{
+                        // A new tab, so the half-filled form is not lost.
+                        terms: (
+                          <TextLink
+                            to={paths.web.terms}
+                            target="_blank"
+                            className="text-body-3 underline"
+                          />
+                        ),
+                      }}
+                    />
+                  }
                   checked={field.value}
                   onCheckedChange={field.onChange}
                   aria-invalid={!!errors.acceptTerms}

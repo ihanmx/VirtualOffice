@@ -13,7 +13,7 @@ export {
   useCorrectionRequests,
   useRequestReview,
 } from './hooks/useAttendanceReports'
-export { useCorrectAttendance } from './hooks/useCorrectAttendance'
+export { useCorrectAttendance, useDismissRequest } from './hooks/useCorrectAttendance'
 export { useMyAttendance } from './hooks/useMyAttendance'
 export { attendanceApi } from './api/attendance.api'
 export { toAppStatus } from './schema/attendance.schema'

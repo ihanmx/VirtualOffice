@@ -6,8 +6,6 @@ coverage/
 *.tsbuildinfo
 
 # Environment (commit only *.example)
-.env
-.env.*
 !.env.example
 
 # Logs
@@ -18,7 +16,6 @@ npm-debug.log*
 .DS_Store
 Thumbs.db
 .idea/
-.vscode/*
 !.vscode/extensions.json
 
 # UI/UX design exports (kept locally, not versioned)
@@ -26,3 +23,4 @@ docs/ui/
 
 # Claude Code local settings
 .claude/settings.local.json
+config.bat

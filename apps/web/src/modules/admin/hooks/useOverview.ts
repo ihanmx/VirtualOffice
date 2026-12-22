@@ -88,19 +88,29 @@ export function usePunctuality(): [number, number, number][] {
   )
 }
 
-/** Pending review requests (the admin's queue). */
-export function useReviewQueue(): ReviewItem[] {
-  const { data } = useCorrectionRequests('pending')
-  return useMemo(
+/** Pending review requests (the admin's queue), for any day. */
+export function useReviewQueue() {
+  const { data, isPending, isError, refetch } = useCorrectionRequests('pending')
+  const items = useMemo<ReviewItem[]>(
     () =>
-      (data ?? []).map((request) => ({
-        name: request.attendance.membership.name,
-        tone: avatarToneFor(request.attendance.membership.name),
-        status: toAppStatus(request.attendance.status),
-        detail: request.reason ?? '',
-      })),
+      (data ?? []).map((request) => {
+        const { membership } = request.attendance
+        const asker = request.requested_by?.name ?? ''
+        return {
+          id: request.id,
+          attendanceId: request.attendance.id,
+          name: membership.name,
+          tone: avatarToneFor(membership.name),
+          status: toAppStatus(request.attendance.status),
+          detail: request.reason ?? '',
+          requestedBy: asker === membership.name ? '' : asker,
+          session: request.attendance.schedule_name ?? '',
+          date: request.attendance.local_date,
+        }
+      }),
     [data],
   )
+  return { items, isPending, isError, refetch }
 }
 
 /** Who is in the office now and where. */
