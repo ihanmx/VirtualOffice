@@ -225,13 +225,17 @@ Do this right after task 1, because it uses `useSiteContent`.
 
 ### Conversation D (Opus 5.6)
 
-#### 11. Join opens the session's own room
+#### 11. Join opens the session's own room — ✅ Done (2026-12-23)
 
 - **Now:** Join in `MentorHomePage`, `MySessionsPage` and `StudentHomePage` only opens the office.
 - **Work:** one shared "join session" action that passes the room to the office (address parameter),
   and the office moves the person to that room. A session without a room opens the office as now. Tell
   the user if the room is locked or missing.
 - **Test:** Join passes the session's room; without a room it opens the office.
+- **As built:** Join opens `…/office?room=<id>` (`officeAddress` in `modules/world`). The world server only
+  accepts single steps, so the person **walks** from the entrance to the room; pressing a key or clicking
+  the floor cancels that. With several offices, the one that has the room opens. A locked, missing or
+  unreachable room shows a message above the office. Nothing moves while the world server is offline.
 
 #### 12. Website text from the backend
 

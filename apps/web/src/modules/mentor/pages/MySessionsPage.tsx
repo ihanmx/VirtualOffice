@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router'
 import { paths } from '@/app/router/paths'
 import { AddToCalendar } from '@/modules/calendar'
 import { SessionDetailsDialog } from '@/modules/schedule'
+import { officeAddress } from '@/modules/world'
 import { PageHeader, PageSkeleton, SegmentedControl } from '@/shared/components/molecules'
 import { SessionRow } from '../components/SessionRow'
 import { useMentorSessions, type SessionsWeek } from '../hooks/useMentorSessions'
@@ -50,8 +51,7 @@ export function MySessionsPage() {
               <SessionRow
                 key={session.id}
                 session={session}
-                // TODO(realtime): join this session's room once the office world is live.
-                onJoin={() => void navigate(paths.mentor.office)}
+                onJoin={({ roomId }) => void navigate(officeAddress(paths.mentor.office, roomId))}
                 onDetails={setOpened}
               />
             ))}

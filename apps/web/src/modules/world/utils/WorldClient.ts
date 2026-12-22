@@ -6,13 +6,15 @@ import {
   backendRoomSchema,
   type BackendPlayer,
 } from '../schema/world.schema'
-import type { Tile, WorldMap, WorldPlayer, WorldSnapshot } from '../types/world.types'
-import { findPath } from './pathfinding'
-import { isWalkable, parseWorldMap, roomAt } from './worldMap'
+import type { RoomProblem, Tile, WorldMap, WorldPlayer, WorldSnapshot } from '../types/world.types'
+import { findPath, findPathToRoom } from './pathfinding'
+import { isWalkable, mayEnter, parseWorldMap, roomAt } from './worldMap'
 
 /** Walking pace: one tile per this many ms (the server sends positions up to 10 times a second). */
 export const STEP_MS = 130
 const RETRY_MS = 5_000
+/** Walks to try into the room you asked for (the server may refuse a step on the way). */
+const ROOM_RETRIES = 5
 /** Close code when the same person opens the office in another tab. */
 const REPLACED = 4001
 
@@ -53,6 +55,7 @@ export class WorldClient {
     selfId: null,
     self: null,
     selfRoom: null,
+    roomProblem: null,
   }
   private readonly listeners = new Set<() => void>()
   private disposed = false
@@ -60,6 +63,9 @@ export class WorldClient {
   private walkTimer: ReturnType<typeof setInterval> | null = null
   private path: Tile[] = []
   private lastStepAt = 0
+  /** The room to walk to, until you arrive or walk somewhere yourself. */
+  private targetRoom: string | null = null
+  private roomRetries = 0
 
   constructor(options: WorldClientOptions) {
     this.options = options
@@ -106,6 +112,7 @@ export class WorldClient {
 
   /** One step with the keyboard (WASD / arrows). Returns false when blocked or too soon. */
   step(dx: number, dy: number): boolean {
+    this.targetRoom = null
     this.path = []
     return this.stepTo(dx, dy)
   }
@@ -114,11 +121,15 @@ export class WorldClient {
   goTo(target: Tile): void {
     const { map, self } = this.snapshot
     if (!map || !self) return
-    this.path = findPath(map, this.options.role, self, target)
-    if (this.path.length && !this.walkTimer) {
-      this.walkTimer = setInterval(() => this.walkNext(), STEP_MS)
-      this.walkNext()
-    }
+    this.targetRoom = null
+    this.walk(findPath(map, this.options.role, self, target))
+  }
+
+  /** Walk to a room, now or once connected; `roomProblem` says why when that is not possible. */
+  goToRoom(roomId: string): void {
+    this.targetRoom = roomId
+    this.roomRetries = ROOM_RETRIES
+    this.walkToTargetRoom()
   }
 
   /** Set your status: available, busy, away or break (break only if the organization allows it). */
@@ -188,6 +199,7 @@ export class WorldClient {
       selfId: welcome.data.self,
       self: me ? { x: me.x, y: me.y } : (welcome.data.map.spawn ?? null),
     })
+    this.walkToTargetRoom()
   }
 
   /** An admin changed the map or rooms: redraw (or reconnect for a fresh welcome). */
@@ -200,6 +212,7 @@ export class WorldClient {
         map: parsed,
         players: this.snapshot.players.map((p) => ({ ...p, room: roomAt(parsed, p)?.id ?? '' })),
       })
+      this.walkToTargetRoom()
       return
     }
     this.socket?.close()
@@ -231,11 +244,43 @@ export class WorldClient {
     this.update({ players: [...next.values()] })
   }
 
+  private walkToTargetRoom(): void {
+    const { map, self, players, selfId } = this.snapshot
+    if (!this.targetRoom || !map || !self) return
+    const room = map.rooms.find((item) => item.id === this.targetRoom)
+    if (!room) return this.giveUpRoom('missing')
+    if (!mayEnter(map, room, this.options.role)) return this.giveUpRoom('locked')
+    if (this.snapshot.roomProblem) this.update({ roomProblem: null })
+    if (roomAt(map, self)?.id === room.id) {
+      this.targetRoom = null
+      return
+    }
+    const others = players.filter((player) => player.id !== selfId)
+    const path = findPathToRoom(map, this.options.role, self, room, others)
+    if (!path.length || this.roomRetries-- <= 0) return this.giveUpRoom('unreachable')
+    this.walk(path)
+  }
+
+  private giveUpRoom(roomProblem: RoomProblem): void {
+    this.targetRoom = null
+    this.update({ roomProblem })
+  }
+
+  private walk(path: Tile[]): void {
+    this.path = path
+    if (path.length && !this.walkTimer) {
+      this.walkTimer = setInterval(() => this.walkNext(), STEP_MS)
+      this.walkNext()
+    }
+  }
+
   private walkNext(): void {
     const next = this.path[0]
     const self = this.snapshot.self
     if (!next || !self) {
       this.stopWalking()
+      // Arrived, or the server refused a step: then look for another way.
+      this.walkToTargetRoom()
       return
     }
     if (this.stepTo(next.x - self.x, next.y - self.y)) this.path.shift()

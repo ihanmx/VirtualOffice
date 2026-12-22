@@ -19,6 +19,7 @@ export interface NextSession {
   start: string
   end: string
   place: string
+  roomId?: string
   startsInMin: number
   expected: number
   graceMin: number

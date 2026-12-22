@@ -66,6 +66,12 @@ export interface WorldPlayer {
  */
 export type WorldStatus = 'connecting' | 'connected' | 'offline' | 'replaced'
 
+/**
+ * Why you were not taken to the room you asked for: not in this office, not open to you, or no way
+ * to walk there.
+ */
+export type RoomProblem = 'missing' | 'locked' | 'unreachable'
+
 export interface WorldSnapshot {
   status: WorldStatus
   map: WorldMap | null
@@ -76,4 +82,5 @@ export interface WorldSnapshot {
   self: Tile | null
   /** The room you are in, or the last one (doorways belong to no room). */
   selfRoom: string | null
+  roomProblem: RoomProblem | null
 }

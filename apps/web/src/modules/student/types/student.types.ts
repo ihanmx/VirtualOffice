@@ -7,6 +7,7 @@ export interface StudentNextSession {
   start: string
   end: string
   place: string
+  roomId?: string
   mentor: string
   startsInMin: number
   graceMin: number

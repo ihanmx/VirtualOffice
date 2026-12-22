@@ -1886,6 +1886,11 @@
       "connecting": "Connecting to the office…",
       "offline": "Office world offline — retrying",
       "replaced": "Office open in another tab"
+    },
+    "room": {
+      "missing": "This session’s room is no longer in the office. You are in the office, so you can walk to another room.",
+      "locked": "{{room}} is locked for you. You are in the office; ask your mentor or an admin to let you in.",
+      "unreachable": "We couldn’t take you to {{room}}. You are in the office, so you can walk there yourself."
     }
   },
   "link": {

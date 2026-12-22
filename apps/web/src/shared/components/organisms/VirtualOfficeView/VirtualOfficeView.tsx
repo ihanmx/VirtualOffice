@@ -148,6 +148,8 @@ export interface VirtualOfficeViewProps {
   onCreateLink?: (link: AccessLinkValues) => void
   /** Shown first in the header, e.g. the attendance tracker status. */
   status?: ReactNode
+  /** Between the header and the office, e.g. a room you could not be taken to. */
+  notice?: ReactNode
   /** The live 2D office (canvas). Without it, the office picture is shown. */
   scene?: ReactNode
   /** "Reset view": recentre the live office. */
@@ -179,6 +181,7 @@ export function VirtualOfficeView({
   onLeave,
   onCreateLink,
   status,
+  notice,
   scene,
   onResetView,
   onZoom,
@@ -231,6 +234,8 @@ export function VirtualOfficeView({
           </>
         }
       />
+
+      {notice}
 
       <OfficeStage scene={scene} alt={t('home.hero.illustrationAlt')} full={fullScreen.full}>
         <OnlinePanel

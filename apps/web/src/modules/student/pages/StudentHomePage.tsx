@@ -4,6 +4,7 @@ import { Link, useNavigate } from 'react-router'
 import { paths } from '@/app/router/paths'
 import { useSession } from '@/modules/auth'
 import { useRecordingList } from '@/modules/recordings'
+import { officeAddress } from '@/modules/world'
 import { Button, buttonVariants } from '@/shared/components/atoms'
 import { PageHeader, PageSkeleton, StatCard } from '@/shared/components/molecules'
 import { NextSessionCard, TodaySessionsPanel } from '@/shared/components/organisms'
@@ -56,8 +57,7 @@ export function StudentHomePage() {
             <Button
               size="md"
               className="px-4"
-              // TODO(realtime): join the session's room once the office world is live.
-              onClick={() => void navigate(paths.student.office)}
+              onClick={() => void navigate(officeAddress(paths.student.office, nextSession.roomId))}
             >
               {t('student.home.enterOffice')}
             </Button>

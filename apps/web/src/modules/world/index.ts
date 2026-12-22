@@ -4,4 +4,5 @@
  */
 export { WorldStatusBadge } from './components/WorldStatusBadge'
 export { useLiveOffice } from './hooks/useLiveOffice'
+export { officeAddress } from './utils/officeAddress'
 export type { WorldStatus } from './types/world.types'
