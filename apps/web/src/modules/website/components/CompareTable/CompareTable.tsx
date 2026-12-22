@@ -1,13 +1,8 @@
 import { Fragment } from 'react'
-import { useTranslatedList } from '@/shared/hooks/useTranslatedList'
 import { cn } from '@/shared/utils/cn'
+import { usePlans } from '../../hooks/usePlans'
 import { useSiteText } from '../../hooks/useSiteText'
 import { SectionHeading } from '../SectionHeading'
-
-interface Plan {
-  name: string
-  price: string
-}
 
 /** Values: `yes` and `no` render as styled words; anything else is shown as it is. */
 interface Group {
@@ -53,7 +48,7 @@ const FEATURED = 1
 /** Pricing → "Compare plans in detail" table (monthly prices). */
 export function CompareTable() {
   const { t, list } = useSiteText('pricing')
-  const plans = useTranslatedList<Plan>('home.pricing.plans')
+  const plans = usePlans()
 
   const groups = list<Group>(
     'pricing.compare.groups',
@@ -126,7 +121,7 @@ export function CompareTable() {
                   <tr className="bg-background">
                     <th
                       scope="colgroup"
-                      colSpan={4}
+                      colSpan={plans.length + 1}
                       className="px-3 py-3 text-start text-body-3 font-semibold text-fg-default sm:px-6"
                     >
                       {group.title}
@@ -140,15 +135,16 @@ export function CompareTable() {
                       >
                         {row.label}
                       </th>
-                      {row.values.map((value, index) => (
+                      {/* One cell per plan: the table's text may list fewer or more than there are. */}
+                      {plans.map((plan, index) => (
                         <td
-                          key={index}
+                          key={plan.name}
                           className={cn(
                             'px-1 py-4 text-body-4 sm:px-4 sm:py-5 sm:text-body-1',
                             index === FEATURED && 'bg-background',
                           )}
                         >
-                          {cellText(value)}
+                          {cellText(row.values[index] ?? 'no')}
                         </td>
                       ))}
                     </tr>
