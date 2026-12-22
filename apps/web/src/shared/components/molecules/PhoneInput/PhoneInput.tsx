@@ -2,7 +2,7 @@ import { AE, BH, EG, JO, KW, OM, QA, SA, type FlagComponent } from 'country-flag
 import type { ComponentProps } from 'react'
 import { useTranslation } from 'react-i18next'
 import { cn } from '@/shared/utils/cn'
-import { findPhoneCountry, PHONE_COUNTRIES } from '@/shared/utils/phone'
+import { findPhoneCountry, PHONE_COUNTRIES, readPhoneInput } from '@/shared/utils/phone'
 import { Input, Select } from '@/shared/components/atoms'
 
 /** Only the flags of supported countries are bundled (keep in sync with PHONE_COUNTRIES). */
@@ -30,6 +30,7 @@ export interface PhoneInputProps extends Omit<
 /**
  * Country code selector + national number — source: Components board ("Phone number").
  * The country picker is the shared Radix Select (keyboard, typeahead, RTL).
+ * A country code typed, pasted or autofilled with the number ("+966…") selects its country.
  */
 export function PhoneInput({
   id,
@@ -44,6 +45,13 @@ export function PhoneInput({
   const { t } = useTranslation()
   const selected = findPhoneCountry(country)
   const Flag = FLAGS[selected.code]
+
+  const onNumberChange = (raw: string) => {
+    const next = readPhoneInput(raw, selected.code)
+    // Country first: the number is validated against it.
+    if (next.country !== selected.code) onCountryChange(next.country)
+    onChange(next.phone)
+  }
 
   return (
     <div className={cn('flex gap-2', className)}>
@@ -76,10 +84,10 @@ export function PhoneInput({
         id={id}
         type="tel"
         inputMode="tel"
-        autoComplete="tel-national"
+        autoComplete="tel"
         placeholder={selected.placeholder}
         value={value}
-        onChange={(event) => onChange(event.target.value.replace(/[^\d ]/g, ''))}
+        onChange={(event) => onNumberChange(event.target.value)}
         disabled={disabled}
         className="text-body-2"
         {...props}

@@ -30,8 +30,58 @@ export function findPhoneCountry(code: string): PhoneCountry {
   return PHONE_COUNTRIES.find((country) => country.code === code) ?? PHONE_COUNTRIES[0]!
 }
 
+/** Valid number of the selected country (a full number of another country is not). */
 export function isValidPhone(country: string, nationalNumber: string): boolean {
-  return isValidPhoneNumber(nationalNumber, country as CountryCode)
+  const parsed = parsePhoneNumberFromString(nationalNumber, country as CountryCode)
+  if (!parsed?.isValid()) return false
+  return `+${parsed.countryCallingCode}` === findPhoneCountry(country).dialCode
+}
+
+/** Arabic (٠-٩) and Persian (۰-۹) digits → 0-9; the full-width plus → "+". */
+function toPlainDigits(value: string): string {
+  return value
+    .replace(/[٠-٩]/g, (digit) => String(digit.charCodeAt(0) - 0x0660))
+    .replace(/[۰-۹]/g, (digit) => String(digit.charCodeAt(0) - 0x06f0))
+    .replace(/＋/g, '+')
+}
+
+/** The supported country a full number (digits, no "+") starts with, and the rest of the number. */
+function splitDialCode(digits: string): { country: CountryCode; rest: string } | null {
+  const match = PHONE_COUNTRIES.find(({ dialCode }) => digits.startsWith(dialCode.slice(1)))
+  return match ? { country: match.code, rest: digits.slice(match.dialCode.length - 1) } : null
+}
+
+/**
+ * Reads what was typed, pasted or autofilled in the national-number field. A country code moves to
+ * the country picker: "+966 55 123 4567", "00966551234567" and "966551234567" all give Saudi Arabia
+ * and "55 123 4567". A "+" with an unknown or unfinished code stays in the field.
+ */
+export function readPhoneInput(raw: string, country: string): { country: string; phone: string } {
+  const text = toPlainDigits(raw)
+  // A full number pasted next to older text replaces it.
+  const plus = text.lastIndexOf('+')
+  const hasPlus = plus !== -1
+  const phone = text
+    .slice(plus + 1)
+    .replace(/[^\d ]/g, '')
+    .trimStart()
+  const digits = phone.replace(/ /g, '')
+
+  const international = hasPlus || digits.startsWith('00')
+  const found = splitDialCode(!hasPlus && international ? digits.slice(2) : digits)
+  // Without "+" or "00" the digits could be a local number: switch only when they can't be.
+  const switches =
+    found &&
+    (international || (!isValidPhone(country, digits) && isValidPhone(found.country, found.rest)))
+  if (!switches) return { country, phone: hasPlus ? `+${phone}` : phone }
+
+  const parsed = parsePhoneNumberFromString(found.rest, found.country)
+  return {
+    country: found.country,
+    phone: parsed?.isValid()
+      ? parsed.formatInternational().slice(findPhoneCountry(found.country).dialCode.length + 1)
+      : found.rest,
+  }
 }
 
 /** Valid full number written with its country code, e.g. "+20 10 5555 0101". */
