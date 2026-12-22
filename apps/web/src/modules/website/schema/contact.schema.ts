@@ -1,7 +1,8 @@
 import { z } from 'zod'
 import { isValidPhone } from '@/shared/utils/phone'
 
-export const TEAM_SIZES = ['1-15', '16-50', '51-200', '200+'] as const
+/** Built-in choices; the backend's text may have others. */
+export const TEAM_SIZES = ['1-15', '16-50', '51-200', '200+']
 
 /** Contact form (client-side only; nothing is sent yet). */
 export const contactSchema = z
@@ -11,9 +12,7 @@ export const contactSchema = z
     country: z.string(),
     phone: z.string().trim(),
     email: z.email({ error: 'contact.errors.email' }),
-    teamSize: z.string().refine((value) => (TEAM_SIZES as readonly string[]).includes(value), {
-      error: 'contact.errors.teamSize',
-    }),
+    teamSize: z.string().min(1, { error: 'contact.errors.teamSize' }),
     message: z.string().trim().min(10, { error: 'contact.errors.message' }),
   })
   .refine((data) => !data.phone || isValidPhone(data.country, data.phone), {

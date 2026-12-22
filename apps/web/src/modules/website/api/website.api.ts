@@ -44,6 +44,8 @@ export async function fetchPlans(locale: 'en' | 'ar') {
 export type SitePage =
   'home' | 'features' | 'about' | 'pricing' | 'security' | 'help' | 'contact' | 'careers' | 'terms'
 
+export const siteContentKey = (page: string, locale: 'en' | 'ar') => ['site', page, locale] as const
+
 /** `GET /site/{page}`: `data.content`, in the shape the page's schema describes. */
 export async function fetchSiteContent<T>(
   page: SitePage,

@@ -1,11 +1,11 @@
 import { Lock } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
-import { useTranslation } from 'react-i18next'
-import { Link } from 'react-router'
 import { useInterval, useIntersectionObserver, useMediaQuery } from 'usehooks-ts'
 import { paths } from '@/app/router/paths'
 import { cn } from '@/shared/utils/cn'
 import './virtual-office.css'
+import { useSiteText } from '../../hooks/useSiteText'
+import { SiteLink } from '../SiteLink'
 
 const SPEAKER_INTERVAL_MS = 2800
 
@@ -82,7 +82,7 @@ function useLiveOffice() {
 
 /** Features → "Virtual office": four live rooms + who's online. UI only (demo data). */
 export function VirtualOfficeCard() {
-  const { t } = useTranslation()
+  const { t, link } = useSiteText('features')
   const { ref, inView, speaker } = useLiveOffice()
 
   const tiles = [
@@ -181,12 +181,12 @@ export function VirtualOfficeCard() {
           ))}
         </span>
         <span className="flex-1 text-body-2 text-fg-slate">{t('features.office.online')}</span>
-        <Link
-          to={paths.web.demo}
+        <SiteLink
+          to={link('features.office.demoTo', paths.web.contact)}
           className="inline-flex min-h-11 items-center font-brand text-body-1 text-fg-primary hover:text-fg-link-hover max-sm:w-full max-sm:justify-center"
         >
           {t('features.office.demo')}
-        </Link>
+        </SiteLink>
       </div>
     </div>
   )

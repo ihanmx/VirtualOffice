@@ -1,5 +1,4 @@
-import { useTranslation } from 'react-i18next'
-import { useTranslatedList } from '@/shared/hooks/useTranslatedList'
+import { useSiteText } from '../../hooks/useSiteText'
 import { SectionHeading } from '../SectionHeading'
 
 interface Step {
@@ -9,8 +8,8 @@ interface Step {
 
 /** "From schedule to report" — 4 numbered steps. */
 export function StepsSection() {
-  const { t } = useTranslation()
-  const steps = useTranslatedList<Step>('home.steps.items')
+  const { t, list } = useSiteText('home')
+  const steps = list<Step>('home.steps.items')
 
   return (
     <section className="bg-surface py-14 sm:py-20 lg:pt-24 lg:pb-44">

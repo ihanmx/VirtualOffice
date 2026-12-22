@@ -1,8 +1,9 @@
-import { useTranslatedList } from '@/shared/hooks/useTranslatedList'
+import { useSiteText } from '../../hooks/useSiteText'
 
 /** Row of customer names under the hero. */
 export function ClientsStrip() {
-  const clients = useTranslatedList('home.clients')
+  const { list } = useSiteText('home')
+  const clients = list('home.clients')
 
   return (
     <section className="border-b border-line-soft bg-surface">

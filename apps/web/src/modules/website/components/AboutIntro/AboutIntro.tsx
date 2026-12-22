@@ -1,5 +1,4 @@
-import { useTranslation } from 'react-i18next'
-import { useTranslatedList } from '@/shared/hooks/useTranslatedList'
+import { useSiteText } from '../../hooks/useSiteText'
 import { PageIntro } from '../PageIntro'
 
 interface Stat {
@@ -9,8 +8,8 @@ interface Stat {
 
 /** About intro: badge, title, subtitle and the stat labels slide up; cards and numbers stay fixed. */
 export function AboutIntro() {
-  const { t } = useTranslation()
-  const stats = useTranslatedList<Stat>('about.stats')
+  const { t, list } = useSiteText('about')
+  const stats = list<Stat>('about.stats')
 
   return (
     <PageIntro

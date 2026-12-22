@@ -12,7 +12,7 @@ Work is split into four conversations so each one stays on one model. Change mod
 | A ✅ Done    | 1 Help page · 10 Careers and Terms pages · 2 Suspend/deactivate members · 3 Dismiss review requests | Sonnet 5.6 | Known endpoints; every piece has a pattern to copy           |
 | B ✅ Done    | 4 Session details · 5 Attendance timeline                                                           | Opus 5.6   | Two modules share one dialog; the split needs judgement      |
 | C ✅ Done    | 6 Delete account/export data · 7 Organization settings · 8 Audit log filters · 9 Direct messages    | Sonnet 5.6 | Contained work inside existing pages                         |
-| D            | 11 Join the session's room · 12 Website text from the backend                                       | Opus 5.6   | Touches the 2D world, and data whose shape differs from ours |
+| D ✅ Done    | 11 Join the session's room · 12 Website text from the backend                                       | Opus 5.6   | Touches the 2D world, and data whose shape differs from ours |
 
 Haiku 5.5 is only worth using for small wording changes. No task here needs Fable 5.2.
 
@@ -237,7 +237,7 @@ Do this right after task 1, because it uses `useSiteContent`.
   the floor cancels that. With several offices, the one that has the room opens. A locked, missing or
   unreachable room shows a message above the office. Nothing moves while the world server is offline.
 
-#### 12. Website text from the backend
+#### 12. Website text from the backend — ✅ Done (2026-12-23)
 
 - **Why:** the super admin can already edit website text, but visitors do not see the changes.
 - **Endpoint:** public `GET /site/{page}?locale=` for `home features about pricing security contact`.
@@ -246,6 +246,13 @@ Do this right after task 1, because it uses `useSiteContent`.
   text files, so each page needs a schema and a small mapping. Keep the built-in text while loading
   and on failure, as `PlanCards` does, so visitors never see an empty page.
 - **Test:** one mapping test per page.
+- **As built:** `useSiteText(page)` gives a section its text by our own keys: the backend's, or the
+  built-in one. The mappings are in `modules/website/schema/siteText.schema.ts`. Postman shows the content
+  as `{}`, so the fields were read from the public `GET /site/{page}` (no account).
+- **Editable in the super admin but not shown:** each page's `title`, `customers.label` (home) and
+  `office.speaking` (features): the design has no place for them.
+- **Shown but not in the backend:** the closing banner of the home page and the two small notices over its
+  picture. Plan names and prices in the pricing comparison table are still built in; the plan cards are not.
 
 ### On hold
 
@@ -283,19 +290,26 @@ Not part of the current work. Start only when the owner asks.
 - Task 7: the limits of both retention periods, and whether `GET {org}` sends them in `settings`.
 - Task 9: who else mentors and students may write to (for example the admins).
 - Task 5: the full list of `events` types in an attendance record (only `joined` and `left` seen).
+- Task 12: text for the home page's closing banner ("Open your office before…").
+- Privacy page: the footer links to it and there is no text for it.
 - For the tasks on hold: allowed avatar values, furniture kinds and themes.
 
 ## 4. Handover
 
 **State.** Teams and the super admin platform are merged into `main`. Conversation A is committed on
-`feature/help-and-members`, B on `feature/session-details` (branched from A), and C is on
-`feature/account-and-settings` (branched from B). Merge them in that order. C was **not committed** when
-this was written: the owner decides when. Typecheck, lint and format passed, and all 164 tests passed.
-The owner pushes. The new screens of A, B and C were not checked in a browser.
+`feature/help-and-members`, B on `feature/session-details` (branched from A), C on
+`feature/account-and-settings` (branched from B) and D on `feature/join-room-and-site-text` (branched
+from C). Merge them in that order. The owner pushes. The new screens of A to D were not checked in a
+browser.
 
-**Start.** Run `git status` and `git fetch`. If C is still uncommitted, stop and ask the owner. If
-`feature/account-and-settings` is merged, create `feature/join-room-and-site-text` from the updated
-`origin/main`; if not, branch from it.
+**Start.** All planned conversations are done. What is left is "On hold" and "Waiting for the backend" in
+section 3. Run `git status` and `git fetch` before anything new.
+
+**Added by conversation D, reuse it**
+
+- `officeAddress(path, roomId)` (`modules/world`): a link that opens the office and walks to a room.
+- `useSiteText(page)` (`modules/website`): `t`, `list` and `link` for a page with built-in text;
+  `isSiteLink` says whether a link from the content is safe.
 
 **Added by conversation C, reuse it**
 
@@ -346,18 +360,3 @@ before saying the backend lacks something.
   Git Bash every test file fails with "Vitest failed to find the current suite".
 - Python is not installed; use Node for scripts.
 - In Arabic text, names and dates in English need isolation marks: use `isolate`.
-
-## 5. First message for each new conversation
-
-Choose the model from the table. The next one is conversation **D** on **Opus 5.6**:
-
-> Read `docs/NEXT_TASKS.md` and `docs/ARCHITECTURE.md`. Do conversation **D** (tasks 11 and 12, in that
-> order), following the rules in section 2 and reusing the pieces listed in section 4. Create the
-> branch `feature/join-room-and-site-text` as section 4 describes. For task 11, read how the office
-> loads and moves a person (`modules/world`) before choosing how to pass the room. For task 12, check
-> the exact fields of each page in the Postman collection and do one page at a time, keeping the
-> built-in text while loading and on failure. Never send requests with the super admin account; use
-> mocks. Run the checks once at the end, then tell me what changed and what I should see in each flow.
-> Do not commit until I say so; when I do, make one commit per task. When a task is finished, mark it as
-> done in `docs/NEXT_TASKS.md`. This is the last planned conversation: finish with a list of what is
-> still on hold or waiting for the backend.

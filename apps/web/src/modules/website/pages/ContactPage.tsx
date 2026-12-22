@@ -2,14 +2,16 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useMutation } from '@tanstack/react-query'
 import { Clock, Globe, Mail, Phone, type LucideIcon } from 'lucide-react'
 import { Controller, useForm } from 'react-hook-form'
-import { useTranslation } from 'react-i18next'
 import { Button, Input, Select, Textarea } from '@/shared/components/atoms'
 import { Alert, FormField, PhoneInputField } from '@/shared/components/molecules'
 import { DEFAULT_PHONE_COUNTRY, toE164 } from '@/shared/utils/phone'
+import { useSiteText } from '../hooks/useSiteText'
 import { websiteApi } from '../api/website.api'
 import { useApiLocale } from '../hooks/useApiLocale'
 import { PageIntro } from '../components/PageIntro'
+import { SiteLink } from '../components/SiteLink'
 import { contactSchema, TEAM_SIZES, type ContactForm } from '../schema/contact.schema'
+import { isSiteLink } from '../utils/siteLinks'
 
 const CHANNELS: { key: string; icon: LucideIcon }[] = [
   { key: 'email', icon: Mail },
@@ -17,6 +19,13 @@ const CHANNELS: { key: string; icon: LucideIcon }[] = [
   { key: 'hours', icon: Clock },
   { key: 'office', icon: Globe },
 ]
+
+interface Channel {
+  label: string
+  value: string
+  /** Only in the backend's text: an email address or a phone number to open. */
+  to?: string
+}
 
 const EMPTY: ContactForm = {
   name: '',
@@ -30,7 +39,15 @@ const EMPTY: ContactForm = {
 
 /** Contact page — source: docs/ui/01-web/Contact.png. Sends the message to the platform team. */
 export function ContactPage() {
-  const { t } = useTranslation()
+  const { t, list } = useSiteText('contact')
+  const channels = list<Channel>(
+    'contact.channels',
+    CHANNELS.map(({ key }) => ({
+      label: t(`contact.channels.${key}.label`),
+      value: t(`contact.channels.${key}.value`),
+    })),
+  )
+  const sizes = list('contact.form.sizes', TEAM_SIZES)
   const locale = useApiLocale()
   // The button spins and the form shows "sent" or the error.
   const send = useMutation({
@@ -140,7 +157,7 @@ export function ContactPage() {
                   <Select
                     id="contact-size"
                     placeholder={t('contact.form.teamSizePlaceholder')}
-                    options={TEAM_SIZES.map((size) => ({ value: size, label: size }))}
+                    options={sizes.map((size) => ({ value: size, label: size }))}
                     aria-invalid={!!errors.teamSize}
                     value={field.value}
                     onValueChange={field.onChange}
@@ -167,21 +184,29 @@ export function ContactPage() {
         </form>
 
         <ul className="flex flex-col gap-3 sm:gap-6">
-          {CHANNELS.map(({ key, icon: Icon }) => (
-            <li key={key} className="flex items-center gap-2 rounded-24 bg-surface p-4">
-              <span className="flex size-12 shrink-0 items-center justify-center rounded-8 bg-background-primary text-brand-to">
-                <Icon aria-hidden="true" className="size-5" />
-              </span>
-              <span>
-                <span className="block text-body-3 text-fg-muted">
-                  {t(`contact.channels.${key}.label`)}
+          {channels.map(({ label, value, to }, index) => {
+            const { icon: Icon } = CHANNELS[index] ?? CHANNELS[0]!
+            return (
+              <li key={label} className="flex items-center gap-2 rounded-24 bg-surface p-4">
+                <span className="flex size-12 shrink-0 items-center justify-center rounded-8 bg-background-primary text-brand-to">
+                  <Icon aria-hidden="true" className="size-5" />
                 </span>
-                <span className="mt-2 block text-body-1 font-semibold text-fg-default">
-                  {t(`contact.channels.${key}.value`)}
+                <span>
+                  <span className="block text-body-3 text-fg-muted">{label}</span>
+                  {/* "+20 10…" keeps its order inside Arabic text. */}
+                  <span className="mt-2 block text-body-1 font-semibold text-fg-default">
+                    {isSiteLink(to) ? (
+                      <SiteLink to={to} className="hover:text-fg-link-hover">
+                        <bdi>{value}</bdi>
+                      </SiteLink>
+                    ) : (
+                      <bdi>{value}</bdi>
+                    )}
+                  </span>
                 </span>
-              </span>
-            </li>
-          ))}
+              </li>
+            )
+          })}
         </ul>
       </div>
     </PageIntro>

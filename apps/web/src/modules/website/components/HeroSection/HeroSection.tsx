@@ -1,14 +1,14 @@
-import { useTranslation } from 'react-i18next'
-import { Link } from 'react-router'
 import { paths } from '@/app/router/paths'
 import { buttonVariants } from '@/shared/components/atoms'
 import { OfficeScene } from '@/shared/components/organisms'
+import { SiteLink } from '../SiteLink'
 import { LiveToast } from './LiveToast'
 import '../../styles/motion.css'
+import { useSiteText } from '../../hooks/useSiteText'
 
 /** Home hero — source: docs/ui/01-web/Home page.png (first section) + motion spec. */
 export function HeroSection() {
-  const { t } = useTranslation()
+  const { t, link } = useSiteText('home')
 
   return (
     <section className="bg-web-hero">
@@ -21,21 +21,21 @@ export function HeroSection() {
             {t('home.hero.description')}
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:mt-6 sm:flex-row sm:flex-wrap sm:justify-center lg:justify-start">
-            <Link
-              to={paths.auth.registerCompany}
+            <SiteLink
+              to={link('home.hero.primaryTo', paths.auth.registerCompany)}
               className={buttonVariants({ className: 'hero-cta-1 px-4' })}
             >
               {t('home.hero.primaryCta')}
-            </Link>
-            <Link
-              to={paths.web.demo}
+            </SiteLink>
+            <SiteLink
+              to={link('home.hero.secondaryTo', paths.web.contact)}
               className={buttonVariants({
                 variant: 'neutral',
                 className: 'hero-cta-2 border-line-strong px-4 text-fg-slate',
               })}
             >
               {t('home.hero.secondaryCta')}
-            </Link>
+            </SiteLink>
           </div>
         </div>
 

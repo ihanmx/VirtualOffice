@@ -1,7 +1,7 @@
 import { Fragment } from 'react'
-import { useTranslation } from 'react-i18next'
 import { useTranslatedList } from '@/shared/hooks/useTranslatedList'
 import { cn } from '@/shared/utils/cn'
+import { useSiteText } from '../../hooks/useSiteText'
 import { SectionHeading } from '../SectionHeading'
 
 interface Plan {
@@ -9,36 +9,40 @@ interface Plan {
   price: string
 }
 
-/** Cell value: `included` / `notListed` render as styled words; anything else is a locale key. */
-type Cell = 'included' | 'notListed' | string
+/** Values: `yes` and `no` render as styled words; anything else is shown as it is. */
+interface Group {
+  title: string
+  rows: { label: string; values: string[] }[]
+}
 
-const GROUPS: { title: string; rows: { label: string; cells: [Cell, Cell, Cell] }[] }[] = [
+/** The built-in table, as keys of `pricing.groups`, `pricing.rows` and `pricing.values`. */
+const GROUPS: Group[] = [
   {
     title: 'workspace',
     rows: [
-      { label: 'members', cells: ['upTo15', 'unlimited', 'unlimited'] },
-      { label: 'workspaces', cells: ['one', 'five', 'five'] },
-      { label: 'rooms', cells: ['four', 'unlimited', 'unlimited'] },
-      { label: 'virtualOffice', cells: ['included', 'included', 'included'] },
-      { label: 'attendance', cells: ['included', 'included', 'included'] },
-      { label: 'auditLog', cells: ['included', 'included', 'included'] },
+      { label: 'members', values: ['upTo15', 'unlimited', 'unlimited'] },
+      { label: 'workspaces', values: ['one', 'five', 'five'] },
+      { label: 'rooms', values: ['four', 'unlimited', 'unlimited'] },
+      { label: 'virtualOffice', values: ['yes', 'yes', 'yes'] },
+      { label: 'attendance', values: ['yes', 'yes', 'yes'] },
+      { label: 'auditLog', values: ['yes', 'yes', 'yes'] },
     ],
   },
   {
     title: 'reporting',
     rows: [
-      { label: 'reports', cells: ['daily', 'weeklyMonthly', 'weeklyMonthly'] },
-      { label: 'csv', cells: ['included', 'notListed', 'notListed'] },
-      { label: 'drive', cells: ['notListed', 'included', 'included'] },
+      { label: 'reports', values: ['daily', 'weeklyMonthly', 'weeklyMonthly'] },
+      { label: 'csv', values: ['yes', 'no', 'no'] },
+      { label: 'drive', values: ['no', 'yes', 'yes'] },
     ],
   },
   {
     title: 'access',
     rows: [
-      { label: 'links', cells: ['notListed', 'included', 'included'] },
-      { label: 'retention', cells: ['notListed', 'notListed', 'included'] },
-      { label: 'analytics', cells: ['notListed', 'notListed', 'included'] },
-      { label: 'support', cells: ['notListed', 'notListed', 'included'] },
+      { label: 'links', values: ['no', 'yes', 'yes'] },
+      { label: 'retention', values: ['no', 'no', 'yes'] },
+      { label: 'analytics', values: ['no', 'no', 'yes'] },
+      { label: 'support', values: ['no', 'no', 'yes'] },
     ],
   },
 ]
@@ -48,13 +52,26 @@ const FEATURED = 1
 
 /** Pricing → "Compare plans in detail" table (monthly prices). */
 export function CompareTable() {
-  const { t } = useTranslation()
+  const { t, list } = useSiteText('pricing')
   const plans = useTranslatedList<Plan>('home.pricing.plans')
 
-  const cellText = (cell: Cell) => {
-    if (cell === 'included') return <span className="text-fg-primary">{t('pricing.included')}</span>
-    if (cell === 'notListed') return <span className="text-fg-muted">{t('pricing.notListed')}</span>
-    return <span className="text-fg-default">{t(`pricing.values.${cell}`)}</span>
+  const groups = list<Group>(
+    'pricing.compare.groups',
+    GROUPS.map((group) => ({
+      title: t(`pricing.groups.${group.title}`),
+      rows: group.rows.map((row) => ({
+        label: t(`pricing.rows.${row.label}`),
+        values: row.values.map((value) =>
+          value === 'yes' || value === 'no' ? value : t(`pricing.values.${value}`),
+        ),
+      })),
+    })),
+  )
+
+  const cellText = (value: string) => {
+    if (value === 'yes') return <span className="text-fg-primary">{t('pricing.included')}</span>
+    if (value === 'no') return <span className="text-fg-muted">{t('pricing.notListed')}</span>
+    return <span className="text-fg-default">{value}</span>
   }
 
   return (
@@ -104,7 +121,7 @@ export function CompareTable() {
               </tr>
             </thead>
             <tbody>
-              {GROUPS.map((group) => (
+              {groups.map((group) => (
                 <Fragment key={group.title}>
                   <tr className="bg-background">
                     <th
@@ -112,7 +129,7 @@ export function CompareTable() {
                       colSpan={4}
                       className="px-3 py-3 text-start text-body-3 font-semibold text-fg-default sm:px-6"
                     >
-                      {t(`pricing.groups.${group.title}`)}
+                      {group.title}
                     </th>
                   </tr>
                   {group.rows.map((row) => (
@@ -121,9 +138,9 @@ export function CompareTable() {
                         scope="row"
                         className="px-3 py-4 text-start font-normal text-fg-default sm:px-6 sm:py-5"
                       >
-                        {t(`pricing.rows.${row.label}`)}
+                        {row.label}
                       </th>
-                      {row.cells.map((cell, index) => (
+                      {row.values.map((value, index) => (
                         <td
                           key={index}
                           className={cn(
@@ -131,7 +148,7 @@ export function CompareTable() {
                             index === FEATURED && 'bg-background',
                           )}
                         >
-                          {cellText(cell)}
+                          {cellText(value)}
                         </td>
                       ))}
                     </tr>

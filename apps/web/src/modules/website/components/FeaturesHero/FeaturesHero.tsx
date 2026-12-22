@@ -1,10 +1,10 @@
-import { useTranslation } from 'react-i18next'
 import { OfficeScene } from '@/shared/components/organisms'
+import { useSiteText } from '../../hooks/useSiteText'
 import { PageIntro } from '../PageIntro'
 
 /** Features page intro: badge + title + subtitle slide up, then the large live office. */
 export function FeaturesHero() {
-  const { t } = useTranslation()
+  const { t } = useSiteText('features')
 
   return (
     <PageIntro

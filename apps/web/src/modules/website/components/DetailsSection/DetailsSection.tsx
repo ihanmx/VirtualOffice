@@ -1,6 +1,5 @@
 import { ChartLine, Check, Clock, Link2, ShieldCheck, X } from 'lucide-react'
-import { useTranslation } from 'react-i18next'
-import { useTranslatedList } from '@/shared/hooks/useTranslatedList'
+import { useSiteText } from '../../hooks/useSiteText'
 import { SectionHeading } from '../SectionHeading'
 
 interface Detail {
@@ -14,8 +13,8 @@ const ICONS = [Link2, Clock, ShieldCheck, ChartLine]
 
 /** Features → "The details that make a difference": usual sheet vs Cirvo. */
 export function DetailsSection() {
-  const { t } = useTranslation()
-  const items = useTranslatedList<Detail>('features.details.items')
+  const { t, list } = useSiteText('features')
+  const items = list<Detail>('features.details.items')
 
   return (
     <section className="bg-background py-14 sm:py-20 lg:py-24">

@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { siteContentKey } from '@/modules/website'
 import { platformKeys } from '../api/platform.api'
 import { siteApi, type SiteContent, type SiteLocale, type SitePage } from '../api/site.api'
 
@@ -22,11 +23,14 @@ export function useSitePage(page: string | undefined, locale: SiteLocale) {
     enabled: !!page,
   })
   // The answers don't repeat the default text: keep the one already loaded.
-  const store = (saved: SitePage) =>
+  const store = (saved: SitePage) => {
     queryClient.setQueryData<SitePage>(queryKey, (old) => ({
       ...saved,
       default: saved.default ?? old?.default,
     }))
+    // The website itself, when this browser already loaded the old text.
+    void queryClient.invalidateQueries({ queryKey: siteContentKey(page!, locale) })
+  }
 
   const save = useMutation({
     mutationFn: (content: SiteContent) => siteApi.save(page!, locale, content),

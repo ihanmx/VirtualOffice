@@ -1,12 +1,11 @@
-import { useTranslation } from 'react-i18next'
 import { StatusBadge } from '@/shared/components/molecules'
-import { useTranslatedList } from '@/shared/hooks/useTranslatedList'
+import { useSiteText } from '../../hooks/useSiteText'
 import { FeatureSplit } from '../FeatureSplit'
 
 /** "Lateness you can explain" — static example of the lateness calculation (UI only). */
 export function LatenessSection() {
-  const { t } = useTranslation()
-  const points = useTranslatedList('home.lateness.points')
+  const { t, list } = useSiteText('home')
+  const points = list('home.lateness.points')
 
   const fields = [
     { label: t('home.lateness.scheduledStart'), value: t('home.lateness.scheduledValue') },
@@ -35,7 +34,9 @@ export function LatenessSection() {
           </dl>
           <div className="mt-3.5 flex flex-wrap items-end justify-between gap-3 rounded-16 bg-surface-primary p-4">
             <div>
-              <span className="block text-h2 leading-none font-bold text-fg-default">5</span>
+              <span className="block text-h2 leading-none font-bold text-fg-default">
+                {t('home.lateness.minutes', { defaultValue: '5' })}
+              </span>
               <span className="mt-2 block text-body-3 text-fg-slate">
                 {t('home.lateness.countedMinutes')}
               </span>
