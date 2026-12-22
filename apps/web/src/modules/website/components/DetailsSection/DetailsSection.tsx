@@ -33,7 +33,7 @@ export function DetailsSection() {
               {items.map((item, index) => {
                 const Icon = ICONS[index] ?? Link2
                 return (
-                  <li key={item.label} className="grid grid-cols-[13rem_1fr] items-center gap-3">
+                  <li key={item.label} className="grid items-center gap-3 sm:grid-cols-[13rem_1fr]">
                     <span className="flex items-center gap-2 text-body-2 font-semibold text-fg-default">
                       <span className="flex size-10 shrink-0 items-center justify-center rounded-8 bg-background-primary text-info">
                         <Icon aria-hidden="true" className="size-5" />
