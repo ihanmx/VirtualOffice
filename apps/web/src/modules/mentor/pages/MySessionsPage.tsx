@@ -3,9 +3,11 @@ import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router'
 import { paths } from '@/app/router/paths'
 import { AddToCalendar } from '@/modules/calendar'
+import { SessionDetailsDialog } from '@/modules/schedule'
 import { PageHeader, PageSkeleton, SegmentedControl } from '@/shared/components/molecules'
 import { SessionRow } from '../components/SessionRow'
 import { useMentorSessions, type SessionsWeek } from '../hooks/useMentorSessions'
+import type { MentorSession } from '../types/mentor.types'
 
 const WEEKS: SessionsWeek[] = ['thisWeek', 'nextWeek', 'past']
 
@@ -14,6 +16,7 @@ export function MySessionsPage() {
   const { t } = useTranslation()
   const navigate = useNavigate()
   const [week, setWeek] = useState<SessionsWeek>('thisWeek')
+  const [opened, setOpened] = useState<MentorSession | null>(null)
   const { sessions, loading } = useMentorSessions(week)
 
   if (loading) return <PageSkeleton header layout="table" />
@@ -49,15 +52,20 @@ export function MySessionsPage() {
                 session={session}
                 // TODO(realtime): join this session's room once the office world is live.
                 onJoin={() => void navigate(paths.mentor.office)}
-                // TODO(api): open this session's recording in Drive.
-                onRecording={() => void navigate(paths.mentor.recordings)}
-                // TODO(api): session details (no design yet).
-                onDetails={() => undefined}
+                onDetails={setOpened}
               />
             ))}
           </ul>
         )}
       </section>
+
+      {opened && (
+        <SessionDetailsDialog
+          sessionId={opened.id}
+          title={opened.title}
+          onClose={() => setOpened(null)}
+        />
+      )}
     </div>
   )
 }

@@ -10,7 +10,7 @@ Work is split into four conversations so each one stays on one model. Change mod
 | Conversation | Tasks                                                                                               | Model      | Why this model                                               |
 | ------------ | --------------------------------------------------------------------------------------------------- | ---------- | ------------------------------------------------------------ |
 | A ✅ Done    | 1 Help page · 10 Careers and Terms pages · 2 Suspend/deactivate members · 3 Dismiss review requests | Sonnet 5.6 | Known endpoints; every piece has a pattern to copy           |
-| B            | 4 Session details · 5 Attendance timeline                                                           | Opus 5.6   | Two modules share one dialog; the split needs judgement      |
+| B ✅ Done    | 4 Session details · 5 Attendance timeline                                                           | Opus 5.6   | Two modules share one dialog; the split needs judgement      |
 | C            | 6 Delete account/export data · 7 Organization settings · 8 Audit log filters · 9 Direct messages    | Sonnet 5.6 | Contained work inside existing pages                         |
 | D            | 11 Join the session's room · 12 Website text from the backend                                       | Opus 5.6   | Touches the 2D world, and data whose shape differs from ours |
 
@@ -132,7 +132,7 @@ Do this right after task 1, because it uses `useSiteContent`.
 
 ### Conversation B (Opus 5.6)
 
-#### 4. Session details and recording
+#### 4. Session details and recording — ✅ Done (2026-12-23)
 
 - **Now:** in `modules/mentor/pages/MySessionsPage.tsx` the **Details** button does nothing, and the
   **Recording** button has a TODO for opening that session's recording.
@@ -141,8 +141,11 @@ Do this right after task 1, because it uses `useSiteContent`.
 - **Result:** a dialog with time, room, status and recordings. Load it only when opened. Look at how
   the Recordings page opens a recording and use the same way.
 - **Test:** clicking Details opens the dialog with that session's room.
+- **As built:** every session has **Details**, past ones too, and its recordings open in Drive from the
+  dialog. The separate **Recording** button was removed: the sessions list does not say whether a
+  recording exists, so it never appeared.
 
-#### 5. Attendance record timeline
+#### 5. Attendance record timeline — ✅ Done (2026-12-23)
 
 - **Endpoint:** `GET {org}/attendance/{id}` (join/leave timeline, status, lateness, corrections).
   Allowed for **organization admins and the member themself**. Mentors get an error for their
@@ -154,6 +157,10 @@ Do this right after task 1, because it uses `useSiteContent`.
 - **Wording:** "confirmed connected time", never "worked time". Times are in the organization's
   timezone.
 - **Test:** the response becomes the right ordered timeline, including a correction.
+- **As built:** **Details** on the admin's Today rows and on the student's and mentor's own recent
+  sessions, only when a record exists. The documentation calls `events` a string; the API sends
+  `[{type, occurred_at, connection_id}]` with `joined` and `left` (read once with the organization
+  admin test account). Unknown types show as "Other connection event".
 
 ### Conversation C (Sonnet 5.6)
 
@@ -258,17 +265,28 @@ Not part of the current work. Start only when the owner asks.
 - What an approved support access request actually opens.
 - Rejecting weak passwords such as `password`.
 - Task 6: password in the body instead of the address.
+- Task 5: the full list of `events` types in an attendance record (only `joined` and `left` seen).
 - For the tasks on hold: allowed avatar values, furniture kinds and themes.
 
 ## 4. Handover
 
-**State.** Teams and the super admin platform are merged into `main`. Conversation A is finished on
-`feature/help-and-members` (branched from `origin/main`): typecheck, lint and format passed, and all
-158 tests passed. It is committed, not pushed (the owner pushes). The new screens were not checked in a
-browser.
+**State.** Teams and the super admin platform are merged into `main`. Conversation A is committed on
+`feature/help-and-members`. Conversation B is committed on `feature/session-details`, which was
+branched from `feature/help-and-members` because that was not merged yet, so merge A first.
+Typecheck, lint and format passed, and all 160 tests passed. Neither branch was pushed by Claude (the
+owner pushes). The new screens of A and B were not checked in a browser.
 
-**Start.** Run `git status` and `git fetch`. If `feature/help-and-members` is merged, branch from the updated
-`origin/main`; if not, branch from it.
+**Start.** Run `git status` and `git fetch`. If `feature/session-details` is merged, branch from the
+updated `origin/main`; if not, branch from it.
+
+**Added by conversation B, reuse it**
+
+- Shared molecules: `DetailsDialog` (read-only details loaded when it opens), `Detail` and `DetailRow`
+  (moved from `platform`), `DriveLink` (opens a recording in Drive). `AttendanceBadge` takes `final`.
+- Shared organism `UploadStatus`; helpers `formatDateTimeRange`, `formatDateTime` with a time zone, and
+  `isolate` (`shared/utils/bidi.ts`) for English names inside Arabic text.
+- `SessionDetailsDialog` (`modules/schedule`); `AttendanceRecordDialog` and `MyRecentSessions`
+  (`modules/attendance`).
 
 **Added by conversation A, reuse it**
 
@@ -289,7 +307,7 @@ before saying the backend lacks something.
   do them myself, but it's fine to use them for now by me." The previous session therefore sent no
   requests with that account and tested with mocks.
 - "from now on take it as rule always dont repeat your self reuse and follow the same pattern".
-- The owner pushes. So far commits were made when the owner asked for them.
+- The owner pushes. So far commits were made when the owner asked for them (A and B both were).
 
 **Good to know**
 
@@ -299,14 +317,17 @@ before saying the backend lacks something.
   `--bypass-lock`.
 - Checks, from `apps/web`: `npm run typecheck`, `npm run lint`, `npm run format:check`, `npm run test`.
 - Python is not installed; use Node for scripts.
-- In Arabic text, names and dates in English need isolation marks (see `SupportAccessCard`).
+- In Arabic text, names and dates in English need isolation marks: use `isolate`.
 
 ## 5. First message for each new conversation
 
-Choose the model from the table. The next one is conversation **B** on **Opus 5.6**:
+Choose the model from the table. The next one is conversation **C** on **Sonnet 5.6**:
 
-> Read `docs/NEXT_TASKS.md` and `docs/ARCHITECTURE.md`. Do conversation **B**, its tasks in the order of the table,
-> following the rules in section 2. Create the branch as section 4 describes. Run the checks once at
-> the end, then tell me what changed and what I should see in each flow. Do not commit until I say so.
-> When a task is finished, mark it as done in `docs/NEXT_TASKS.md`. Then rewrite the message for the
-> next model in section 5 and show it to me.
+> Read `docs/NEXT_TASKS.md` and `docs/ARCHITECTURE.md`. Do conversation **C** (tasks 6, 7, 8 and 9, in that
+> order), following the rules in section 2 and reusing the pieces listed in section 4. Create the
+> branch `feature/account-and-settings` as section 4 describes. Check the exact fields in the Postman
+> collection before writing a schema. Never run a real account deletion and never send requests with
+> the super admin account; use mocks. Run the checks once at the end, then tell me what changed and
+> what I should see in each flow. Do not commit until I say so. When a task is finished, mark it as
+> done in `docs/NEXT_TASKS.md`. Then rewrite the message for the next model (conversation **D**, Opus 5.6)
+> in section 5 and show it to me.

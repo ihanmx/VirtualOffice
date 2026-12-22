@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { recordingDtoSchema } from '@/modules/recordings'
 import { ApiClient, organizationContext } from '@/services/api'
 
 /** `GET /orgs/{org}/scheduled-sessions?from&to`: expected sessions (own; mentors also their students'). */
@@ -23,10 +24,17 @@ export const scheduledSessionSchema = z.object({
   state: z.enum(['scheduled', 'excused', 'cancelled']),
 })
 
+/** `GET /orgs/{org}/scheduled-sessions/{id}`: also the recordings of its room while it ran. */
+export const sessionDetailsSchema = scheduledSessionSchema.extend({
+  recordings: z.array(recordingDtoSchema).default([]),
+})
+
 export type ScheduledSessionDto = z.infer<typeof scheduledSessionSchema>
+export type SessionDetailsDto = z.infer<typeof sessionDetailsSchema>
 
 export const sessionsKeys = {
   range: (from: string, to: string) => ['scheduled-sessions', from, to] as const,
+  detail: (id: string) => ['scheduled-sessions', 'detail', id] as const,
 }
 
 export const sessionsApi = {
@@ -35,5 +43,14 @@ export const sessionsApi = {
       params: { from, to },
       schema: scheduledSessionSchema,
     })
+  },
+
+  get(id: string): Promise<SessionDetailsDto> {
+    return ApiClient.get(
+      organizationContext.path(`/scheduled-sessions/${encodeURIComponent(id)}`),
+      {
+        schema: sessionDetailsSchema,
+      },
+    )
   },
 }

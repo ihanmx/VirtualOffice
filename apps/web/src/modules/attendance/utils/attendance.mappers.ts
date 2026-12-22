@@ -2,7 +2,7 @@ import type { AttendanceRecord } from '@/shared/types/attendance'
 import { toAppStatus } from '../schema/attendance.schema'
 import type { AttendanceDto } from '../types/attendance.types'
 
-const minutes = (seconds: number) => Math.round(seconds / 60)
+export const minutes = (seconds: number) => Math.round(seconds / 60)
 
 /**
  * API row → table row. Times arrive in UTC and are shown in the organization's time zone, in the

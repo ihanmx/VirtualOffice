@@ -651,7 +651,8 @@
     "retry": "حاول مرة أخرى",
     "confirm": "تأكيد",
     "loadMore": "عرض المزيد",
-    "charactersLeft": "الأحرف المتبقية: {{count}}"
+    "charactersLeft": "الأحرف المتبقية: {{count}}",
+    "timesIn": "الأوقات بتوقيت {{zone}}"
   },
   "dashboard": {
     "navLabel": "تنقل لوحة التحكم",
@@ -1348,6 +1349,22 @@
       "waiting": "يُحتسب في تبويب آخر",
       "notScheduled": "لا توجد جلسة لاحتسابها الآن",
       "offline": "غير متصل — جارٍ إعادة الاتصال"
+    },
+    "record": {
+      "open": "التفاصيل",
+      "title": "سجل الحضور",
+      "connected": "وقت الاتصال المؤكد",
+      "timeline": "التسلسل الزمني",
+      "events": {
+        "joined": "انضم",
+        "left": "غادر",
+        "other": "حدث اتصال آخر"
+      },
+      "correctedFrom": "صُحّحت الحالة من «{{from}}» إلى «{{to}}»",
+      "correctedTo": "صُحّحت الحالة إلى «{{to}}»",
+      "empty": "لم يُسجَّل أي انضمام أو تصحيح.",
+      "loading": "جارٍ تحميل سجل الحضور…",
+      "loadFailed": "تعذّر تحميل سجل الحضور هذا."
     }
   },
   "csv": {
@@ -1439,7 +1456,6 @@
       "joined_other": "انضم {{count}} طالب",
       "expected": "{{count}} متوقع",
       "join": "انضم",
-      "recording": "التسجيل",
       "details": "التفاصيل"
     },
     "attendance": {
@@ -1781,7 +1797,23 @@
     "nextIn_two": "جلستك التالية بعد دقيقتين",
     "nextIn_few": "جلستك التالية بعد {{count}} دقائق",
     "nextIn_many": "جلستك التالية بعد {{count}} دقيقة",
-    "nextIn_other": "جلستك التالية بعد {{count}} دقيقة"
+    "nextIn_other": "جلستك التالية بعد {{count}} دقيقة",
+    "details": {
+      "title": "تفاصيل الجلسة",
+      "time": "الوقت",
+      "room": "الغرفة",
+      "noRoom": "لم تُحدَّد غرفة",
+      "status": "الحالة",
+      "states": {
+        "scheduled": "مجدولة",
+        "ended": "انتهت",
+        "excused": "معذورة",
+        "cancelled": "ملغاة"
+      },
+      "noRecordings": "لا توجد تسجيلات لهذه الجلسة.",
+      "loading": "جارٍ تحميل الجلسة…",
+      "loadFailed": "تعذّر تحميل هذه الجلسة."
+    }
   },
   "export": {
     "button": "تصدير",

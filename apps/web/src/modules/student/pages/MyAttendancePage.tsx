@@ -1,14 +1,10 @@
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useMyAttendance, useRequestReview } from '@/modules/attendance'
+import { MyRecentSessions, useMyAttendance, useRequestReview } from '@/modules/attendance'
 import { useSession } from '@/modules/auth'
 import { Button } from '@/shared/components/atoms'
 import { PageHeader, PageSkeleton, SegmentedControl, StatCard } from '@/shared/components/molecules'
-import {
-  AttendanceMonthCard,
-  ExportButton,
-  RecentSessionsPanel,
-} from '@/shared/components/organisms'
+import { AttendanceMonthCard, ExportButton } from '@/shared/components/organisms'
 import { monthAttendanceDocument } from '@/shared/utils/attendance'
 import { RequestReviewDialog } from '../components/RequestReviewDialog'
 import type { AttendanceMonth } from '../types/student.types'
@@ -101,7 +97,7 @@ export function MyAttendancePage() {
 
       <div className="grid items-start gap-4 xl:grid-cols-2">
         <AttendanceMonthCard month={month} days={days} />
-        <RecentSessionsPanel sessions={sessions} />
+        <MyRecentSessions sessions={sessions} />
       </div>
 
       <RequestReviewDialog

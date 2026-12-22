@@ -1,10 +1,9 @@
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/shared/components/atoms'
-import { PendingCard } from '@/shared/components/molecules'
+import { Detail, PendingCard } from '@/shared/components/molecules'
 import { useNow } from '@/shared/hooks/useNow'
 import { formatRelativeTime } from '@/shared/utils/relativeTime'
 import type { ContactMessage } from '../../api/messages.api'
-import { Detail } from '../Detail'
 import { PhoneLink } from '../PhoneLink'
 
 export interface ContactMessageCardProps {

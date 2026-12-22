@@ -8,12 +8,11 @@ import type { MentorSession, SessionTurnout } from '../../types/mentor.types'
 export interface SessionRowProps {
   session: MentorSession
   onJoin: (session: MentorSession) => void
-  onRecording: (session: MentorSession) => void
   onDetails: (session: MentorSession) => void
 }
 
-/** One hosted session: day, title/time/room, turnout, state and the action that fits it. */
-export function SessionRow({ session, onJoin, onRecording, onDetails }: SessionRowProps) {
+/** One hosted session: day, title/time/room, turnout, state, Join while it is open, and its details. */
+export function SessionRow({ session, onJoin, onDetails }: SessionRowProps) {
   const { t, i18n } = useTranslation()
   const date = parseISO(session.date)
   // "Sat 28": weekday first in every language (Intl alone gives "28 Sat" in English).
@@ -30,7 +29,6 @@ export function SessionRow({ session, onJoin, onRecording, onDetails }: SessionR
     }
   }
 
-  const neutral = 'border-line-strong px-4 text-fg-slate'
   const live = session.state === 'today' || session.state === 'next'
 
   return (
@@ -38,35 +36,23 @@ export function SessionRow({ session, onJoin, onRecording, onDetails }: SessionR
       <span className="w-20 shrink-0 text-body-2 text-fg-slate">{day}</span>
       <SessionLabel {...session} />
       <span className="text-body-2 text-fg-slate">{turnout(session.turnout)}</span>
-      <div className="ms-auto flex items-center gap-2">
+      <div className="ms-auto flex flex-wrap items-center justify-end gap-2">
         <StatusBadge tone={SESSION_STATE_TONES[session.state]} className="text-body-3">
           {t(`session.state.${session.state}`)}
         </StatusBadge>
-        {live ? (
+        {live && (
           <Button size="md" className="px-4" onClick={() => onJoin(session)}>
             {t('mentor.sessions.join')}
           </Button>
-        ) : session.state === 'done' ? (
-          session.hasRecording && (
-            <Button
-              variant="neutral"
-              size="md"
-              className={neutral}
-              onClick={() => onRecording(session)}
-            >
-              {t('mentor.sessions.recording')}
-            </Button>
-          )
-        ) : (
-          <Button
-            variant="neutral"
-            size="md"
-            className={neutral}
-            onClick={() => onDetails(session)}
-          >
-            {t('mentor.sessions.details')}
-          </Button>
         )}
+        <Button
+          variant="neutral"
+          size="md"
+          className="border-line-strong px-4 text-fg-slate"
+          onClick={() => onDetails(session)}
+        >
+          {t('mentor.sessions.details')}
+        </Button>
       </div>
     </li>
   )

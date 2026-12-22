@@ -4,10 +4,18 @@ import type { AttendedSession } from '@/shared/types/attendance'
 import { ATTENDANCE_TONES } from '@/shared/utils/attendance'
 import { formatClock } from '@/shared/utils/dates'
 import { formatMinutes } from '@/shared/utils/duration'
+import { Button } from '../../atoms'
 import { AttendanceBadge, Panel, StatusBadge } from '../../molecules'
 
 /** "Recent sessions": your own last sessions with their final status. */
-export function RecentSessionsPanel({ sessions }: { sessions: AttendedSession[] }) {
+export function RecentSessionsPanel({
+  sessions,
+  onDetails,
+}: {
+  sessions: AttendedSession[]
+  /** Opens a session's attendance record (sessions that have one). */
+  onDetails: (session: AttendedSession) => void
+}) {
   const { t, i18n } = useTranslation()
   const day = new Intl.DateTimeFormat(i18n.language, { month: 'short', day: 'numeric' })
   const clock = (time: string) => formatClock(time, i18n.language)
@@ -30,13 +38,13 @@ export function RecentSessionsPanel({ sessions }: { sessions: AttendedSession[] 
         {sessions.map((session) => (
           <li
             key={session.id}
-            className="flex items-center justify-between gap-4 border-b border-line-subtle py-4"
+            className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-line-subtle py-4"
           >
             <div className="min-w-0">
               <p className="text-body-2 text-fg-default">{describe(session)}</p>
               <p className="text-body-2 text-fg-slate">{day.format(parseISO(session.date))}</p>
             </div>
-            <div className="flex shrink-0 gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               {session.status === 'late' && session.latenessMin ? (
                 <StatusBadge tone={ATTENDANCE_TONES.late}>
                   {t('attendance.lateBy', { count: session.latenessMin })}
@@ -46,6 +54,16 @@ export function RecentSessionsPanel({ sessions }: { sessions: AttendedSession[] 
               )}
               {session.reviewRequested && (
                 <StatusBadge tone="info">{t('attendance.reviewRequested')}</StatusBadge>
+              )}
+              {session.attendanceId && (
+                <Button
+                  variant="neutral"
+                  size="md"
+                  className="border-line-strong px-4 text-fg-slate"
+                  onClick={() => onDetails(session)}
+                >
+                  {t('attendance.record.open')}
+                </Button>
               )}
             </div>
           </li>

@@ -1,13 +1,9 @@
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useMyAttendance } from '@/modules/attendance'
+import { MyRecentSessions, useMyAttendance } from '@/modules/attendance'
 import { useSession } from '@/modules/auth'
 import { PageHeader, PageSkeleton, StatCard } from '@/shared/components/molecules'
-import {
-  AttendanceMonthCard,
-  ExportButton,
-  RecentSessionsPanel,
-} from '@/shared/components/organisms'
+import { AttendanceMonthCard, ExportButton } from '@/shared/components/organisms'
 import { monthAttendanceDocument } from '@/shared/utils/attendance'
 
 /** The mentor's own attendance — source: docs/ui/03-mentor-dashboard/My attendance.png Data: own attendance rows + summary. */
@@ -76,7 +72,7 @@ export function MyAttendancePage() {
 
       <div className="grid items-start gap-4 xl:grid-cols-2">
         <AttendanceMonthCard month={attendanceMonth} days={attendanceDays} />
-        <RecentSessionsPanel sessions={recentSessions} />
+        <MyRecentSessions sessions={recentSessions} />
       </div>
     </div>
   )

@@ -1,6 +1,7 @@
 import { ApiClient, organizationContext } from '@/services/api'
 import {
   attendanceDtoSchema,
+  attendanceRecordSchema,
   correctionRequestSchema,
   dashboardSchema,
   presenceResponseSchema,
@@ -12,6 +13,7 @@ import type {
   AttendanceDashboard,
   AttendanceDto,
   AttendanceFilters,
+  AttendanceRecordDto,
   AttendanceSummaryRow,
   CorrectionRequestDto,
   JoinResponse,
@@ -45,6 +47,7 @@ export const attendanceKeys = {
   summary: (filters: AttendanceFilters & { period?: string }) =>
     ['attendance', 'summary', filters] as const,
   requests: ['attendance', 'requests'] as const,
+  record: (id: string) => ['attendance', 'record', id] as const,
 }
 
 export const attendanceApi = {
@@ -65,6 +68,13 @@ export const attendanceApi = {
   /** Per-session rows (admins: everyone; mentors: their students; students: themselves). */
   list(filters: AttendanceFilters): Promise<AttendanceDto[]> {
     return ApiClient.getAll(org('/attendance'), { params: filters, schema: attendanceDtoSchema })
+  },
+
+  /** One record with its timeline (admins, or the member themself; not mentors for students). */
+  get(id: string): Promise<AttendanceRecordDto> {
+    return ApiClient.get(org(`/attendance/${encodeURIComponent(id)}`), {
+      schema: attendanceRecordSchema,
+    })
   },
 
   dashboard(filters: AttendanceFilters): Promise<AttendanceDashboard> {

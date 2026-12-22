@@ -2,6 +2,7 @@ import type { z } from 'zod'
 import type { AttendanceStatus } from '@/shared/utils/attendance'
 import type {
   attendanceDtoSchema,
+  attendanceRecordSchema,
   attendanceStatsSchema,
   correctionRequestSchema,
   dashboardSchema,
@@ -9,6 +10,7 @@ import type {
 } from '../schema/attendance.schema'
 
 export type AttendanceDto = z.infer<typeof attendanceDtoSchema>
+export type AttendanceRecordDto = z.infer<typeof attendanceRecordSchema>
 export type AttendanceStats = z.infer<typeof attendanceStatsSchema>
 export type AttendanceDashboard = z.infer<typeof dashboardSchema>
 export type AttendanceSummaryRow = z.infer<typeof summaryRowSchema>

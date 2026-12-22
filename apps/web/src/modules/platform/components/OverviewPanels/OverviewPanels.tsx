@@ -3,12 +3,11 @@ import { useTranslation } from 'react-i18next'
 import { generatePath } from 'react-router'
 import { paths } from '@/app/router/paths'
 import { TextLink } from '@/shared/components/atoms'
-import { BarChart, Panel, StatusBadge } from '@/shared/components/molecules'
+import { BarChart, DetailRow, Panel, StatusBadge } from '@/shared/components/molecules'
 import { formatBytes } from '@/shared/utils/bytes'
 import { formatMoney } from '@/shared/utils/money'
 import type { PlatformOverview } from '../../api/overview.api'
 import { humanize } from '../../utils/labels'
-import { DetailRow } from '../Detail'
 import { OrganizationStatusBadge } from '../OrganizationStatusBadge'
 
 const Empty = ({ children }: { children: ReactNode }) => (
