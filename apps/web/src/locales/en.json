@@ -1824,7 +1824,53 @@
     "denied": "A host didn’t let you in this time.",
     "ended": "This guest visit is over or has expired."
   },
+  "platform": {
+    "title": "Platform admin",
+    "organizations": "Organizations",
+    "subtitle": "Review the companies that asked to join.",
+    "filter": "Status",
+    "loading": "Loading organizations…",
+    "loadFailed": "We couldn’t load the organizations.",
+    "contact": "Contact",
+    "timezone": "Time zone",
+    "registered": "Registered",
+    "myDashboard": "My dashboard",
+    "newRequest": "“{{name}}” asked to join",
+    "review": "Review",
+    "rejectedBecause": "Rejected: {{reason}}",
+    "status": {
+      "pending": "Waiting",
+      "active": "Active",
+      "rejected": "Rejected",
+      "suspended": "Suspended"
+    },
+    "empty": {
+      "pending": "No companies are waiting. New requests appear here by themselves.",
+      "active": "No active organizations yet.",
+      "rejected": "No rejected companies.",
+      "suspended": "No suspended organizations."
+    },
+    "approve": {
+      "action": "Approve",
+      "label": "Approve {{name}}",
+      "title": "Approve “{{name}}”?",
+      "description": "The organization becomes active and its admin can sign in right away."
+    },
+    "reject": {
+      "action": "Reject",
+      "label": "Reject {{name}}",
+      "title": "Reject “{{name}}”?",
+      "description": "They won’t be able to sign in. You can still approve them later.",
+      "reason": "Reason",
+      "reasonHint": "{{count}} characters left",
+      "reasonRequired": "Write a reason for the rejection."
+    }
+  },
   "feedback": {
+    "platform": {
+      "approve": "“{{name}}” is active. They can sign in now.",
+      "reject": "“{{name}}” was rejected"
+    },
     "saving": "Saving…",
     "saved": "Saved",
     "sending": "Sending…",

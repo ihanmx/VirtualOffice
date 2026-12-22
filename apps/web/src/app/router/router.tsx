@@ -9,6 +9,7 @@ import {
 } from '@/modules/auth'
 import { guestRoutes } from '@/modules/guest'
 import { mentorRoutes } from '@/modules/mentor'
+import { platformRoutes, RequirePlatformAdmin } from '@/modules/platform'
 import { studentRoutes } from '@/modules/student'
 import { systemRoutes } from '@/modules/system'
 import { websiteRoutes } from '@/modules/website'
@@ -29,6 +30,7 @@ export const router = createBrowserRouter([
       { element: <RequireRole allow={DASHBOARD_ROLES.admin} />, children: adminRoutes },
       { element: <RequireRole allow={DASHBOARD_ROLES.mentor} />, children: mentorRoutes },
       { element: <RequireRole allow={DASHBOARD_ROLES.student} />, children: studentRoutes },
+      { element: <RequirePlatformAdmin />, children: platformRoutes },
     ],
   },
   ...systemRoutes,
