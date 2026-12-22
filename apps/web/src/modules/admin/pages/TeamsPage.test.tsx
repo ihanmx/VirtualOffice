@@ -35,22 +35,12 @@ function deferred<T>() {
 }
 
 beforeEach(() => {
-  // Radix Checkbox measures itself; jsdom has no ResizeObserver.
-  vi.stubGlobal(
-    'ResizeObserver',
-    class {
-      observe() {}
-      unobserve() {}
-      disconnect() {}
-    },
-  )
   vi.spyOn(organizationContext, 'path').mockImplementation((path = '') => `/orgs/o1${path}`)
   vi.spyOn(teamsApi, 'list').mockResolvedValue([frontend])
   vi.spyOn(membersApi, 'list').mockResolvedValue(people)
 })
 afterEach(() => {
   vi.restoreAllMocks()
-  vi.unstubAllGlobals()
 })
 
 function renderPage() {

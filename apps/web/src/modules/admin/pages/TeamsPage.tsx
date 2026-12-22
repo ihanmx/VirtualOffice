@@ -2,7 +2,7 @@ import { Plus } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/shared/components/atoms'
-import { AsyncContent, ConfirmDialog, PageHeader } from '@/shared/components/molecules'
+import { AsyncContent, ConfirmDialog, EmptyPanel, PageHeader } from '@/shared/components/molecules'
 import { TeamCard } from '../components/TeamCard'
 import { TeamDialog } from '../components/TeamDialog'
 import { useTeamsPage } from '../hooks/useTeamsPage'
@@ -85,10 +85,7 @@ export function TeamsPage() {
             ))}
           </ul>
         ) : (
-          <div className="flex flex-col items-center gap-5 rounded-24 bg-surface px-6 py-16 text-center">
-            <p className="max-w-120 text-body-2 text-fg-slate">{t('admin.teams.empty')}</p>
-            {newTeamButton}
-          </div>
+          <EmptyPanel action={newTeamButton}>{t('admin.teams.empty')}</EmptyPanel>
         )}
       </AsyncContent>
 

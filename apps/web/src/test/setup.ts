@@ -6,3 +6,10 @@ afterEach(() => {
   cleanup()
   window.localStorage.clear()
 })
+
+// Radix (checkboxes, switches, menus) measures elements; jsdom has no ResizeObserver.
+globalThis.ResizeObserver ??= class {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+}

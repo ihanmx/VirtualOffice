@@ -14,6 +14,7 @@ import { RecordingsPage } from './pages/RecordingsPage'
 import { RoomsPage } from './pages/RoomsPage'
 import { SchedulesPage } from './pages/SchedulesPage'
 import { StudentsPage } from './pages/StudentsPage'
+import { SupportAccessPage } from './pages/SupportAccessPage'
 import { TeamsPage } from './pages/TeamsPage'
 import { TodayAttendancePage } from './pages/TodayAttendancePage'
 import { VirtualOfficePage } from './pages/VirtualOfficePage'
@@ -54,6 +55,11 @@ export const adminRoutes: RouteObject[] = [
         handle: page('dashboard.title'),
       },
       { path: paths.admin.auditLog, element: <AuditLogPage />, handle: page('dashboard.title') },
+      {
+        path: paths.admin.supportAccess,
+        element: <SupportAccessPage />,
+        handle: page('dashboard.title'),
+      },
       { path: paths.admin.billing, element: <BillingPage />, handle: page('dashboard.title') },
       {
         path: paths.admin.preferences,

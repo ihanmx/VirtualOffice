@@ -2,23 +2,11 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { differenceInCalendarDays } from 'date-fns'
 import { useMemo } from 'react'
 import { useToday } from '@/shared/hooks/useToday'
-import { billingApi, billingKeys, type BillingDto, type InvoiceDto } from '../api/billing.api'
-import type { CurrentPlan, Invoice, InvoiceStatus, UsageMeter } from '../types/admin.types'
+import { toUsageMeters } from '@/shared/utils/usage'
+import { billingApi, billingKeys, type InvoiceDto } from '../api/billing.api'
+import type { CurrentPlan, Invoice, InvoiceStatus } from '../types/admin.types'
 
-const GB = 1_000_000_000
 const STATUSES: InvoiceStatus[] = ['trial', 'paid', 'due', 'failed']
-
-const toUsage = ({ usage }: BillingDto): UsageMeter[] => [
-  { key: 'seats', ...usage.seats },
-  { key: 'spaces', ...usage.workspaces },
-  {
-    key: 'storage',
-    used: Math.round((usage.storage_bytes.used / GB) * 10) / 10,
-    limit: usage.storage_bytes.limit === null ? null : usage.storage_bytes.limit / GB,
-    unit: 'GB',
-  },
-  { key: 'guestMinutes', ...usage.guest_minutes },
-]
 
 const toInvoice = (dto: InvoiceDto, planName: (key?: string | null) => string): Invoice => ({
   id: dto.id,
@@ -59,7 +47,7 @@ export function useBilling() {
       dto.plans.find((item) => item.key === key)?.name ?? key ?? '—'
     return {
       plan,
-      usage: toUsage(dto),
+      usage: toUsageMeters(dto.usage),
       invoices: (invoiceRows.data ?? []).map((row) => toInvoice(row, planName)),
       paymentsEnabled: dto.payments_enabled,
     }

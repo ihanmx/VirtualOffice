@@ -3,6 +3,7 @@ import i18n from 'i18next'
 import {
   platformApi,
   platformKeys,
+  type OrganizationDetail,
   type OrganizationStatus,
   type PlatformOrganization,
 } from '../api/platform.api'
@@ -21,32 +22,61 @@ export function useOrganizations(status: OrganizationStatus) {
   })
 }
 
-export type ReviewDecision = 'approve' | 'reject'
+/** One organization with its admins, plan and usage. */
+export function useOrganization(id: string) {
+  return useQuery({
+    queryKey: platformKeys.detail(id),
+    queryFn: () => platformApi.organization(id),
+  })
+}
+
+export type ReviewDecision = 'approve' | 'reject' | 'suspend' | 'reactivate'
+
+/** Decisions that must say why. */
+export const needsReason = (decision: ReviewDecision): decision is 'reject' | 'suspend' =>
+  decision === 'reject' || decision === 'suspend'
+
+/** What a platform admin can decide about a company, by its status. */
+export const DECISIONS: Record<OrganizationStatus, ReviewDecision[]> = {
+  pending: ['reject', 'approve'],
+  // A rejected company can still be approved later.
+  rejected: ['approve'],
+  active: ['suspend'],
+  suspended: ['reactivate'],
+}
 
 export interface Review {
   decision: ReviewDecision
   organization: PlatformOrganization
-  /** Required to reject. */
+  /** Required to reject and to suspend. */
   reason: string
 }
 
-/** Approve or reject a company. The dialog shows the progress and any error. */
+/** Approve, reject, suspend or reactivate a company. The dialog shows the progress and errors. */
 export function useReviewOrganization() {
   const queryClient = useQueryClient()
   return useMutation({
-    mutationFn: ({ decision, organization, reason }: Review) =>
-      decision === 'approve'
-        ? platformApi.approve(organization.id)
-        : platformApi.reject(organization.id, reason),
+    mutationFn: ({ decision, organization: { id }, reason }: Review) =>
+      needsReason(decision) ? platformApi[decision](id, reason) : platformApi[decision](id),
     // The company leaves its old list at once; the lists then reload in the background.
-    onSuccess: (_data, { organization }) =>
+    onSuccess: (saved, { organization }) => {
       queryClient.setQueryData<PlatformOrganization[]>(
         platformKeys.byStatus(organization.status),
         (list) => list?.filter(({ id }) => id !== organization.id),
-      ),
+      )
+      queryClient.setQueryData<OrganizationDetail>(
+        platformKeys.detail(organization.id),
+        (detail) => detail && { ...detail, ...saved },
+      )
+    },
     // Also after an error: another admin may have answered first (409).
     onSettled: () => {
-      void queryClient.invalidateQueries({ queryKey: platformKeys.organizations })
+      for (const queryKey of [
+        platformKeys.organizations,
+        platformKeys.overview,
+        platformKeys.auditLogs,
+      ])
+        void queryClient.invalidateQueries({ queryKey })
     },
     meta: {
       pending: false,
@@ -55,6 +85,24 @@ export function useReviewOrganization() {
         const { decision, organization } = variables as Review
         return i18n.t(`feedback.platform.${decision}`, { name: organization.name })
       },
+    },
+  })
+}
+
+/** Create a company with its first admin. The dialog shows the progress and any error. */
+export function useCreateOrganization() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: platformApi.create,
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: platformKeys.organizations })
+      void queryClient.invalidateQueries({ queryKey: platformKeys.overview })
+    },
+    meta: {
+      pending: false,
+      error: false,
+      success: (data) =>
+        i18n.t('feedback.platform.created', { name: (data as PlatformOrganization).name }),
     },
   })
 }

@@ -26,6 +26,7 @@ export const paths = {
     recordings: '/admin/recordings',
     accessLinks: '/admin/access-links',
     auditLog: '/admin/audit-log',
+    supportAccess: '/admin/support-access',
     billing: '/admin/billing',
     preferences: '/admin/preferences',
   },
@@ -50,7 +51,15 @@ export const paths = {
   },
   /** Platform admins (not an organization's admin). */
   platform: {
-    organizations: '/platform',
+    overview: '/platform',
+    organizations: '/platform/organizations',
+    organization: '/platform/organizations/:organizationId',
+    messages: '/platform/messages',
+    plans: '/platform/plans',
+    website: '/platform/website',
+    supportAccess: '/platform/support-access',
+    auditLog: '/platform/audit-log',
+    settings: '/platform/settings',
   },
   auth: {
     signIn: '/sign-in',

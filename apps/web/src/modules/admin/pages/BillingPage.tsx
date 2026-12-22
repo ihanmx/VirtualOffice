@@ -1,9 +1,8 @@
 import { useTranslation } from 'react-i18next'
-import { AsyncContent, PageHeader, Panel } from '@/shared/components/molecules'
+import { AsyncContent, PageHeader, Panel, UsagePanel } from '@/shared/components/molecules'
 import { CurrentPlanCard } from '../components/CurrentPlanCard'
 import { InvoicesTable } from '../components/InvoicesTable'
 import { SubscriptionPanel } from '../components/SubscriptionPanel'
-import { UsagePanel } from '../components/UsagePanel'
 import { useBilling } from '../hooks/useBilling'
 
 /** Plan & billing — source: docs/ui/02-admin-dashboard/Plan & Billing.png. */

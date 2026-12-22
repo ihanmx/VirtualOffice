@@ -28,7 +28,7 @@ export function homeForRole(role: Role): string {
 
 /** Where a signed-in user lands: platform admins on their own pages, others by role. */
 export function homePath(user: SessionUser | null, role: Role | null): string | null {
-  if (user?.isPlatformAdmin) return paths.platform.organizations
+  if (user?.isPlatformAdmin) return paths.platform.overview
   return role && homeForRole(role)
 }
 

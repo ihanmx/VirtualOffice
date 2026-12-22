@@ -1,36 +1,33 @@
-import { Building2, House } from 'lucide-react'
+import { House } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router'
 import { paths } from '@/app/router/paths'
 import { homeForRole, useDashboardAccount, useSession } from '@/modules/auth'
 import { AccountMenu, SidebarAccount, ThemeToggle } from '@/shared/components/molecules'
 import { DashboardLayout } from '@/shared/components/templates'
-import type { NavGroup } from '@/shared/types/navigation'
 import { withNavBadges } from '@/shared/utils/navigation'
+import { useOpenMessageCount } from '../../hooks/useContactMessages'
 import { useNewRequestAlerts } from '../../hooks/useNewRequestAlerts'
 import { useOrganizations } from '../../hooks/useOrganizations'
+import { platformNavigation } from '../../utils/platform.navigation'
 
-const navigation: NavGroup[] = [
-  {
-    items: [
-      { to: paths.platform.organizations, labelKey: 'platform.organizations', icon: Building2 },
-    ],
-  },
-]
-
-/** Platform admin shell: the shared DashboardLayout, with the number of waiting companies. */
+/** Platform admin shell: the shared DashboardLayout, with what waits for an answer. */
 export function PlatformLayout() {
   const { t } = useTranslation()
   const navigate = useNavigate()
   const { user, onSignOut } = useDashboardAccount()
   const { role } = useSession()
   const pending = useOrganizations('pending').data
+  const openMessages = useOpenMessageCount()
   useNewRequestAlerts(pending)
 
   const caption = t('roles.super_admin')
   return (
     <DashboardLayout
-      navGroups={withNavBadges(navigation, { [paths.platform.organizations]: pending?.length })}
+      navGroups={withNavBadges(platformNavigation, {
+        [paths.platform.organizations]: pending?.length,
+        [paths.platform.messages]: openMessages,
+      })}
       sidebarFooter={<SidebarAccount name={user.name} caption={caption} onSignOut={onSignOut} />}
       topbarActions={
         <>

@@ -61,7 +61,7 @@ function renderAt(path: string, session: SessionUser | null) {
           },
           {
             element: <RequirePlatformAdmin />,
-            children: [{ path: paths.platform.organizations, element: <p>platform page</p> }],
+            children: [{ path: paths.platform.overview, element: <p>platform page</p> }],
           },
         ],
       },
@@ -95,7 +95,7 @@ describe('route guards', () => {
     expect(await screen.findByText('mentor page')).toBeInTheDocument()
   })
 
-  it.each([paths.auth.signIn, paths.platform.organizations, paths.admin.overview])(
+  it.each([paths.auth.signIn, paths.platform.overview, paths.admin.overview])(
     'opens the platform pages for a platform admin at %s',
     async (path) => {
       renderAt(path, platformAdmin)
@@ -105,7 +105,7 @@ describe('route guards', () => {
 
   it('keeps everyone else out of the platform pages', async () => {
     organizationContext.set('org-masar')
-    renderAt(paths.platform.organizations, mentorAndAdmin)
+    renderAt(paths.platform.overview, mentorAndAdmin)
     expect(await screen.findByText('admin page')).toBeInTheDocument()
   })
 
