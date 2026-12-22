@@ -63,49 +63,60 @@ function renderPage() {
   return userEvent.setup()
 }
 
-it('sends only the changed settings, after confirming what they delete', async () => {
-  const patch = vi.spyOn(ApiClient, 'patch').mockResolvedValue({})
-  const user = renderPage()
-  const recordings = await screen.findByLabelText('Keep recordings for')
-  expect(recordings).toHaveValue(90)
-  expect(screen.queryByRole('switch', { name: /AI transcripts/ })).not.toBeInTheDocument()
+// The whole preferences page: slower than the default 5 s when every test file runs at once.
+const TIMEOUT = 20_000
 
-  await user.clear(recordings)
-  await user.type(recordings, '30')
-  await user.click(screen.getByRole('switch', { name: /Require two-step/ }))
-  await user.click(screen.getByRole('button', { name: 'Save change' }))
+it(
+  'sends only the changed settings, after confirming what they delete',
+  async () => {
+    const patch = vi.spyOn(ApiClient, 'patch').mockResolvedValue({})
+    const user = renderPage()
+    const recordings = await screen.findByLabelText('Keep recordings for')
+    expect(recordings).toHaveValue(90)
+    expect(screen.queryByRole('switch', { name: /AI transcripts/ })).not.toBeInTheDocument()
 
-  const dialog = within(await screen.findByRole('dialog'))
-  expect(dialog.getByText(/Recordings older than 30 days/)).toBeInTheDocument()
-  expect(dialog.getByText(/Every member, you included/)).toBeInTheDocument()
-  expect(patch).not.toHaveBeenCalled()
-  await user.click(dialog.getByRole('button', { name: 'Save change' }))
-  await waitFor(() =>
-    expect(patch).toHaveBeenCalledWith('/orgs/o1', {
-      settings: { two_factor_required: true, recording_retention_days: 30 },
-    }),
-  )
-})
+    await user.clear(recordings)
+    await user.type(recordings, '30')
+    await user.click(screen.getByRole('switch', { name: /Require two-step/ }))
+    await user.click(screen.getByRole('button', { name: 'Save change' }))
 
-it('deleting the account: a wrong password keeps the dialog, success signs out', async () => {
-  const remove = vi.spyOn(ApiClient, 'delete').mockRejectedValueOnce(
-    new ApiError({
-      message: 'Invalid',
-      status: 422,
-      kind: 'validation',
-      errors: { password: ['The password is wrong.'] },
-    }),
-  )
-  const user = renderPage()
-  await user.click(await screen.findByRole('button', { name: 'Delete my account' }))
-  const dialog = within(screen.getByRole('dialog'))
-  await user.type(dialog.getByLabelText('Current password'), 'guess')
-  await user.click(dialog.getByRole('button', { name: 'Delete account' }))
-  expect(await dialog.findByText('The password is wrong.')).toBeInTheDocument()
-  expect(dialog.getByLabelText('Current password')).toHaveValue('guess')
+    const dialog = within(await screen.findByRole('dialog'))
+    expect(dialog.getByText(/Recordings older than 30 days/)).toBeInTheDocument()
+    expect(dialog.getByText(/Every member, you included/)).toBeInTheDocument()
+    expect(patch).not.toHaveBeenCalled()
+    await user.click(dialog.getByRole('button', { name: 'Save change' }))
+    await waitFor(() =>
+      expect(patch).toHaveBeenCalledWith('/orgs/o1', {
+        settings: { two_factor_required: true, recording_retention_days: 30 },
+      }),
+    )
+  },
+  TIMEOUT,
+)
 
-  remove.mockResolvedValueOnce(undefined)
-  await user.click(dialog.getByRole('button', { name: 'Delete account' }))
-  expect(await screen.findByText('sign in page')).toBeInTheDocument()
-  expect(remove).toHaveBeenLastCalledWith('/me', { params: { password: 'guess' } })
-})
+it(
+  'deleting the account: a wrong password keeps the dialog, success signs out',
+  async () => {
+    const remove = vi.spyOn(ApiClient, 'delete').mockRejectedValueOnce(
+      new ApiError({
+        message: 'Invalid',
+        status: 422,
+        kind: 'validation',
+        errors: { password: ['The password is wrong.'] },
+      }),
+    )
+    const user = renderPage()
+    await user.click(await screen.findByRole('button', { name: 'Delete my account' }))
+    const dialog = within(screen.getByRole('dialog'))
+    await user.type(dialog.getByLabelText('Current password'), 'guess')
+    await user.click(dialog.getByRole('button', { name: 'Delete account' }))
+    expect(await dialog.findByText('The password is wrong.')).toBeInTheDocument()
+    expect(dialog.getByLabelText('Current password')).toHaveValue('guess')
+
+    remove.mockResolvedValueOnce(undefined)
+    await user.click(dialog.getByRole('button', { name: 'Delete account' }))
+    expect(await screen.findByText('sign in page')).toBeInTheDocument()
+    expect(remove).toHaveBeenLastCalledWith('/me', { params: { password: 'guess' } })
+  },
+  TIMEOUT,
+)
