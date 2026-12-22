@@ -8,8 +8,8 @@ import {
   type PlatformOrganization,
 } from '../api/platform.api'
 
-/** The backend has no live event for new requests, so the waiting list is checked regularly. */
-const PENDING_REFRESH_MS = 60_000
+/** The backend has no live event for platform admins, so what waits is checked regularly. */
+export const WAITING_REFRESH_MS = 60_000
 
 /** Organizations with one status. */
 export function useOrganizations(status: OrganizationStatus) {
@@ -17,7 +17,7 @@ export function useOrganizations(status: OrganizationStatus) {
   return useQuery({
     queryKey: platformKeys.byStatus(status),
     queryFn: () => platformApi.organizations(status),
-    refetchInterval: pending && PENDING_REFRESH_MS,
+    refetchInterval: pending && WAITING_REFRESH_MS,
     refetchOnWindowFocus: pending && 'always',
   })
 }

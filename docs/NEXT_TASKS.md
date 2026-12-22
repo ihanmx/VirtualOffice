@@ -291,6 +291,8 @@ Not part of the current work. Start only when the owner asks.
 - Task 9: who else mentors and students may write to (for example the admins).
 - Task 5: the full list of `events` types in an attendance record (only `joined` and `left` seen).
 - Task 12: text for the home page's closing banner ("Open your office before…").
+- Notifications: the full list of types, and notifications for platform admins (their bell lists what
+  waits for an answer, and remembers what was read in that browser only).
 - Privacy page: the footer links to it and there is no text for it.
 - For the tasks on hold: allowed avatar values, furniture kinds and themes.
 

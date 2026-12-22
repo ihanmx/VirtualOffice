@@ -2,7 +2,7 @@ import { Popover } from 'radix-ui'
 import { type ReactNode, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { cn } from '@/shared/utils/cn'
-import { buttonVariants } from '../../atoms'
+import { buttonVariants, Skeleton } from '../../atoms'
 import { NotificationButton } from '../../molecules'
 
 export interface NotificationItem {
@@ -24,8 +24,8 @@ export interface NotificationsPopoverProps {
   onMarkAllRead: () => void
   /** Under the list, e.g. "Turn on desktop alerts". */
   footer?: ReactNode
-  /** While the list is loading or failed. */
-  status?: ReactNode
+  loading?: boolean
+  failed?: boolean
 }
 
 /** The bell and its panel: latest notifications, newest first; click one to open what it's about. */
@@ -35,10 +35,30 @@ export function NotificationsPopover({
   onOpen,
   onMarkAllRead,
   footer,
-  status,
+  loading = false,
+  failed = false,
 }: NotificationsPopoverProps) {
   const { t } = useTranslation()
   const [open, setOpen] = useState(false)
+
+  const status = loading ? (
+    <div role="status" aria-busy="true" className="flex flex-col gap-4 p-4">
+      <span className="sr-only">{t('notifications.loading')}</span>
+      {[0, 1, 2].map((i) => (
+        <div key={i} className="flex gap-3">
+          <Skeleton className="size-8 shrink-0 rounded-full" />
+          <div className="flex flex-1 flex-col gap-2">
+            <Skeleton className="h-4 w-3/4" />
+            <Skeleton className="h-3 w-1/3" />
+          </div>
+        </div>
+      ))}
+    </div>
+  ) : failed ? (
+    <p role="alert" className="px-4 py-10 text-center text-body-2 text-fg-slate">
+      {t('notifications.loadFailed')}
+    </p>
+  ) : undefined
 
   return (
     <Popover.Root open={open} onOpenChange={setOpen}>

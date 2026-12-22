@@ -1874,6 +1874,13 @@
         "title": "{{guest}} is waiting to come in",
         "body": "{{room}} · {{link}}"
       },
+      "company_waiting": {
+        "title": "{{name}} is waiting for review",
+        "body": "New company registration"
+      },
+      "website_message": {
+        "title": "Website message from {{name}}"
+      },
       "message": {
         "title": "New message from {{from}}",
         "body": "{{preview}}"

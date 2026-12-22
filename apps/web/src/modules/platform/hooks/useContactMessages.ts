@@ -1,6 +1,7 @@
 import { useMutation, useMutationState, useQueryClient } from '@tanstack/react-query'
 import i18n from 'i18next'
 import { usePagedList } from '@/shared/hooks/usePagedList'
+import { WAITING_REFRESH_MS } from './useOrganizations'
 import { messagesApi, type MessageStatus } from '../api/messages.api'
 import { platformKeys } from '../api/platform.api'
 
@@ -8,7 +9,13 @@ const SET_HANDLED = ['platform', 'messages', 'set-handled'] as const
 
 /** Website messages that wait for an answer, or that were handled. */
 export function useContactMessages(status: MessageStatus) {
-  return usePagedList([...platformKeys.messages, status], (page) => messagesApi.page(status, page))
+  return usePagedList(
+    [...platformKeys.messages, status],
+    (page) => messagesApi.page(status, page),
+    {
+      refetchInterval: status === 'open' ? WAITING_REFRESH_MS : undefined,
+    },
+  )
 }
 
 /** How many messages wait for an answer (shares the Messages page's request). */

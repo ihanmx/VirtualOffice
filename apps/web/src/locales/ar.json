@@ -1935,6 +1935,13 @@
         "title": "تم إغلاق مراجعة حضور {{student}}",
         "body": "{{local_date}}"
       },
+      "company_waiting": {
+        "title": "{{name}} بانتظار المراجعة",
+        "body": "تسجيل شركة جديدة"
+      },
+      "website_message": {
+        "title": "رسالة من الموقع من {{name}}"
+      },
       "guest_waiting": {
         "title": "{{guest}} ينتظر الدخول",
         "body": "{{room}} · {{link}}"

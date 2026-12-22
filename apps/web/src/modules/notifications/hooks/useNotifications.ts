@@ -3,7 +3,6 @@ import { useTranslation } from 'react-i18next'
 import { useSession } from '@/modules/auth'
 import { useRealtimeNotification } from '@/shared/hooks/useRealtime'
 import { notificationKeys, notificationsApi } from '../api/notifications.api'
-import { broadcastNotificationSchema } from '../schema/notification.schema'
 import type { AppNotification } from '../types/notification.types'
 import { notificationText } from '../utils/notificationText'
 
@@ -17,8 +16,8 @@ function showDesktopAlert(title: string, body?: string) {
 }
 
 /**
- * The signed-in user's notifications: loaded from the API, new ones pushed live on the user's
- * private channel (Laravel broadcast notifications), read state saved on the server.
+ * The signed-in user's notifications: loaded from the API, new ones announced live on the
+ * user's private channel (Laravel broadcast notifications), read state saved on the server.
  */
 export function useNotifications() {
   const { t } = useTranslation()
@@ -34,21 +33,16 @@ export function useNotifications() {
   useRealtimeNotification<unknown>(user?.id ?? null, {
     // Catch up on anything sent while the channel was connecting.
     onSubscribed: () => void queryClient.invalidateQueries({ queryKey: notificationKeys.all }),
-    onEvent: (payload) => {
-      const parsed = broadcastNotificationSchema.safeParse(payload)
-      if (!parsed.success) return
-      const { id, type: _type, subject_id, ...data } = parsed.data
-      const notification: AppNotification = {
-        id,
-        subjectId: typeof subject_id === 'string' ? subject_id : undefined,
-        data: data as AppNotification['data'],
-        read_at: null,
-        created_at: new Date().toISOString(),
-      }
-      queryClient.setQueryData<AppNotification[]>(notificationKeys.all, (list = []) =>
-        list.some((n) => n.id === id) ? list : [notification, ...list],
-      )
-      const { title, body } = notificationText(t, notification.data)
+    // The live event has another shape than the API: it only says that something new is there.
+    onEvent: async () => {
+      const known = queryClient.getQueryData<AppNotification[]>(notificationKeys.all)
+      // A load already on its way may be older than the event.
+      await queryClient.cancelQueries({ queryKey: notificationKeys.all })
+      await queryClient.invalidateQueries({ queryKey: notificationKeys.all })
+      const list = queryClient.getQueryData<AppNotification[]>(notificationKeys.all)
+      const fresh = known && list?.find((n) => !n.read_at && !known.some(({ id }) => id === n.id))
+      if (!fresh) return
+      const { title, body } = notificationText(t, fresh.data)
       showDesktopAlert(title, body)
     },
   })
