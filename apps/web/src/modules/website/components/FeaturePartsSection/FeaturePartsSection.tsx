@@ -29,8 +29,8 @@ function PartCard({
   children: ReactNode
 }) {
   return (
-    <article className="flex flex-col rounded-24 border border-line-soft bg-surface p-6">
-      <header className="flex items-center gap-6">
+    <article className="flex flex-col rounded-24 border border-line-soft bg-surface p-5 sm:p-6">
+      <header className="flex items-center gap-4 sm:gap-6">
         <span className={cn('flex size-10 items-center justify-center rounded-8', iconClass)}>
           <Icon aria-hidden="true" className="size-5" />
         </span>
@@ -80,11 +80,11 @@ export function FeaturePartsSection() {
   const access = useTranslatedList<AccessRow>('features.parts.links.items')
 
   return (
-    <section className="bg-surface py-20 lg:py-24">
+    <section className="bg-surface py-14 sm:py-20 lg:py-24">
       <div className="web-container">
         <SectionHeading title={t('features.parts.title')} subtitle={t('features.parts.subtitle')} />
 
-        <div className="mt-12 grid gap-6 lg:grid-cols-3">
+        <div className="mt-10 grid gap-4 sm:mt-12 sm:gap-6 lg:grid-cols-3">
           <div className="lg:col-span-2 lg:row-span-2">
             <VirtualOfficeCard />
           </div>

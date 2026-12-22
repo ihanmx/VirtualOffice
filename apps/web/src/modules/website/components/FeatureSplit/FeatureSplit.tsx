@@ -38,13 +38,15 @@ export function FeatureSplit({
   className,
 }: FeatureSplitProps) {
   return (
-    <section className={cn('bg-surface py-20 lg:py-24', className)}>
-      <div className="web-container grid items-center gap-12 lg:grid-cols-2 lg:gap-18">
-        <div className={cn('min-w-0', reverse && 'lg:order-2')}>
-          <h2 className="max-w-135 text-h5 font-bold text-fg-default sm:text-h4">{title}</h2>
-          <p className="mt-4 max-w-135 text-body-1 text-fg-slate">{subtitle}</p>
+    <section className={cn('bg-surface py-14 sm:py-20 lg:py-24', className)}>
+      <div className="web-container grid items-center gap-8 sm:gap-12 lg:grid-cols-2 lg:gap-18">
+        <div className={cn('min-w-0 max-lg:text-center', reverse && 'lg:order-2')}>
+          <h2 className="max-w-135 text-h5 font-bold text-fg-default max-lg:mx-auto sm:text-h4">
+            {title}
+          </h2>
+          <p className="mt-4 max-w-135 text-body-1 text-fg-slate max-lg:mx-auto">{subtitle}</p>
           {points && (
-            <ul className="mt-5 flex max-w-112 flex-col gap-3">
+            <ul className="mt-5 flex max-w-112 flex-col gap-3 text-start max-lg:mx-auto">
               {points.map((point) => (
                 <li key={point} className="flex gap-3 text-body-2 text-fg-default">
                   <span className="mt-0.5 flex size-4.5 shrink-0 items-center justify-center rounded-4 bg-info text-white">
@@ -55,13 +57,13 @@ export function FeatureSplit({
               ))}
             </ul>
           )}
-          {action && <div className="mt-5">{action}</div>}
+          {action && <div className="mt-6 max-sm:grid sm:mt-5">{action}</div>}
         </div>
 
-        <div className={cn('min-w-0 rounded-24 p-5 sm:p-12', panels[panel])}>
+        <div className={cn('min-w-0 rounded-24 p-3 sm:p-12 lg:p-6 xl:p-12', panels[panel])}>
           <div
             className={cn(
-              'rounded-16 border border-line-soft bg-surface p-5 shadow-lg',
+              'rounded-16 border border-line-soft bg-surface p-3 shadow-lg sm:p-5',
               cardClassName,
             )}
           >

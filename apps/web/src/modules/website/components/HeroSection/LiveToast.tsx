@@ -13,7 +13,7 @@ export function LiveToast({ title, body, tone, className }: LiveToastProps) {
   return (
     <div
       className={cn(
-        'absolute flex items-center gap-3 rounded-12 bg-surface px-4 py-3 shadow-lg',
+        'absolute flex items-center gap-2 rounded-12 bg-surface px-3 py-2 shadow-lg sm:gap-3 sm:px-4 sm:py-3',
         className,
       )}
     >

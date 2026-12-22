@@ -67,26 +67,26 @@ export function PlanCards({ billing = 'monthly' }: { billing?: Billing }) {
           <li
             key={plan.name}
             className={cn(
-              'flex min-h-135 flex-col rounded-24 p-7',
+              'flex flex-col rounded-24 p-6 sm:p-7 lg:min-h-135',
               featured ? 'bg-brand-night shadow-xl' : 'border border-line-soft bg-surface',
             )}
           >
-            <div className="h-7">
+            <div className={cn('h-7', !featured && 'max-lg:hidden')}>
               {featured && (
                 <span className="inline-block rounded-full bg-action-primary px-3 py-1 text-body-3 text-white">
                   {t('home.pricing.popular')}
                 </span>
               )}
             </div>
-            <h3 className={cn('mt-3 text-body-1', onDark)}>{plan.name}</h3>
+            <h3 className={cn('text-body-1 lg:mt-3', featured && 'mt-3', onDark)}>{plan.name}</h3>
             <p className={cn('mt-3 text-body-3', muted)}>{plan.description}</p>
-            <p className="mt-10 flex items-baseline gap-2.5">
+            <p className="mt-6 flex items-baseline gap-2.5 lg:mt-10">
               <span className={cn('text-h2 font-semibold', onDark)}>
                 {billing === 'yearly' ? plan.yearlyPrice : plan.price}
               </span>
               <span className={cn('text-body-3', muted)}>{t('home.pricing.perSeat')}</span>
             </p>
-            <ul className="mt-8 flex flex-col gap-3">
+            <ul className="mt-6 flex flex-col gap-3 lg:mt-8">
               {plan.features.map((feature) => (
                 <li key={feature} className={cn('flex items-center gap-2.5 text-body-2', onDark)}>
                   <Check
@@ -102,7 +102,7 @@ export function PlanCards({ billing = 'monthly' }: { billing?: Billing }) {
               className={buttonVariants({
                 variant: featured ? 'gradient' : 'neutral',
                 fullWidth: true,
-                className: cn('mt-auto', !featured && 'border-line-strong text-fg-slate'),
+                className: cn('mt-8 lg:mt-auto', !featured && 'border-line-strong text-fg-slate'),
               })}
             >
               {plan.cta}

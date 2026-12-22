@@ -34,15 +34,15 @@ export function ValuesSection() {
   const values = useTranslatedList<Value>('about.values.items')
 
   return (
-    <section className="bg-background py-20 lg:py-24">
+    <section className="bg-background py-14 sm:py-20 lg:py-24">
       <div className="web-container">
         <SectionHeading title={t('about.values.title')} />
         <Tabs.Root
           defaultValue="0"
           orientation="vertical"
-          className="mt-12 grid items-start gap-8 lg:grid-cols-[514px_1fr]"
+          className="mt-10 grid items-start gap-6 sm:mt-12 sm:gap-8 lg:grid-cols-2 xl:grid-cols-[514px_1fr]"
         >
-          <Tabs.List aria-label={t('about.values.title')} className="flex flex-col gap-6">
+          <Tabs.List aria-label={t('about.values.title')} className="flex flex-col gap-3 sm:gap-6">
             {values.map((value, index) => {
               const { icon: Icon, tile } = ICONS[index] ?? ICONS[0]!
               return (

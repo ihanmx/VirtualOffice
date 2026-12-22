@@ -70,7 +70,7 @@ export function ContactPage() {
       title={t('contact.title')}
       subtitle={t('contact.subtitle')}
     >
-      <div className="mt-8 grid w-full items-start gap-6 text-start lg:grid-cols-[737px_1fr]">
+      <div className="mt-8 grid w-full items-start gap-6 text-start lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] xl:grid-cols-[737px_1fr]">
         <form
           onSubmit={onSubmit}
           noValidate
@@ -164,7 +164,7 @@ export function ContactPage() {
           </Button>
         </form>
 
-        <ul className="flex flex-col gap-6">
+        <ul className="flex flex-col gap-3 sm:gap-6">
           {CHANNELS.map(({ key, icon: Icon }) => (
             <li key={key} className="flex items-center gap-2 rounded-24 bg-surface p-4">
               <span className="flex size-12 shrink-0 items-center justify-center rounded-8 bg-background-primary text-brand-to">

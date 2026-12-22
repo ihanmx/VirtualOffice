@@ -61,19 +61,19 @@ export function HelpPage() {
             placeholder={t('help.searchPlaceholder')}
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            className="h-18 rounded-24 ps-12 text-body-1 placeholder:text-fg-muted"
+            className="h-14 rounded-24 ps-12 text-body-1 placeholder:text-fg-muted sm:h-18"
           />
         </div>
 
-        <ul className="mt-8 grid w-full gap-6 text-start sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-8 grid w-full gap-4 text-start sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
           {topics.map((topic, index) => {
             const { icon: Icon, tile } = TOPICS[index] ?? TOPICS[0]!
             return (
-              <li key={topic.title} className="rounded-24 bg-surface px-4 pt-10 pb-10">
+              <li key={topic.title} className="rounded-24 bg-surface p-5 sm:px-4 sm:py-10">
                 <span className={cn('flex size-12 items-center justify-center rounded-8', tile)}>
                   <Icon aria-hidden="true" className="size-5" />
                 </span>
-                <h2 className="mt-8 text-h6 font-bold text-fg-default">{topic.title}</h2>
+                <h2 className="mt-4 text-h6 font-bold text-fg-default sm:mt-8">{topic.title}</h2>
                 <p className="mt-3 text-body-2 text-fg-slate">{topic.body}</p>
                 <p className="mt-3 text-body-2 text-brand-to">{topic.articles}</p>
               </li>
@@ -82,14 +82,14 @@ export function HelpPage() {
         </ul>
       </PageIntro>
 
-      <section className="bg-surface py-20 lg:py-24">
+      <section className="bg-surface py-14 sm:py-20 lg:py-24">
         <div className="web-container">
           <SectionHeading title={t('help.mostRead.title')} />
-          <ul className="mt-8 flex flex-col gap-6">
+          <ul className="mt-8 flex flex-col gap-3 sm:gap-6">
             {visible.map((article) => (
               <li
                 key={article}
-                className="flex items-center gap-2 rounded-24 bg-background px-6 py-6 sm:px-20"
+                className="flex items-center gap-2 rounded-24 bg-background px-5 py-5 sm:px-12 sm:py-6 xl:px-20"
               >
                 <BookText aria-hidden="true" className="size-5 shrink-0 text-fg-muted" />
                 <span className="flex-1 text-body-1 text-fg-default">{article}</span>
@@ -103,12 +103,15 @@ export function HelpPage() {
             )}
           </ul>
 
-          <div className="mt-6 flex flex-wrap items-center justify-between gap-6 rounded-24 bg-background px-6 py-8 sm:px-20">
-            <div>
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-6 rounded-24 bg-background px-6 py-8 max-sm:text-center sm:px-12 xl:px-20">
+            <div className="max-sm:w-full">
               <h2 className="text-h6 font-bold text-fg-default">{t('help.support.title')}</h2>
               <p className="mt-4 text-body-2 text-fg-muted">{t('help.support.body')}</p>
             </div>
-            <Link to={paths.web.contact} className={buttonVariants({ className: 'px-4' })}>
+            <Link
+              to={paths.web.contact}
+              className={buttonVariants({ className: 'px-4 max-sm:w-full' })}
+            >
               {t('help.support.cta')}
             </Link>
           </div>

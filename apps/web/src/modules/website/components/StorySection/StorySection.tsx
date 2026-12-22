@@ -8,7 +8,7 @@ export function StorySection() {
   const paragraphs = useTranslatedList('about.story.paragraphs')
 
   return (
-    <section className="bg-surface py-20 lg:py-24">
+    <section className="bg-surface py-14 sm:py-20 lg:py-24">
       <div className="web-container grid items-center gap-12 lg:grid-cols-2 lg:gap-14">
         <div>
           <h2 className="text-h5 font-bold text-fg-default sm:text-h4">{t('about.story.title')}</h2>

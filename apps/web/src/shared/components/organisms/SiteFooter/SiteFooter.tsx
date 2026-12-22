@@ -37,8 +37,8 @@ export function SiteFooter() {
 
   return (
     <footer className="bg-surface">
-      <div className="web-container grid gap-10 pt-10 pb-16 sm:grid-cols-2 lg:grid-cols-[1fr_auto_auto_auto] lg:gap-x-64">
-        <div>
+      <div className="web-container grid grid-cols-2 gap-x-6 gap-y-8 pt-10 pb-12 sm:gap-10 sm:pb-16 lg:grid-cols-[1fr_auto_auto_auto] lg:gap-x-16 xl:gap-x-32 min-[90rem]:gap-x-64">
+        <div className="max-sm:col-span-2">
           <Link to={paths.home} className="ps-2.5">
             <Logo size="sm" />
           </Link>
@@ -47,10 +47,13 @@ export function SiteFooter() {
         {COLUMNS.map((column) => (
           <nav key={column.title} aria-label={t(column.title)}>
             <h2 className="text-body-1 text-fg-default">{t(column.title)}</h2>
-            <ul className="mt-2 flex flex-col gap-2">
+            <ul className="mt-2 flex flex-col gap-1 sm:gap-2">
               {column.links.map((link) => (
                 <li key={link.key}>
-                  <Link to={link.to} className="text-body-3 text-fg-slate hover:text-fg-default">
+                  <Link
+                    to={link.to}
+                    className="text-body-3 text-fg-slate hover:text-fg-default max-sm:inline-block max-sm:py-1.5"
+                  >
                     {t(link.key)}
                   </Link>
                 </li>

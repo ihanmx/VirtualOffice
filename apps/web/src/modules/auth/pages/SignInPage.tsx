@@ -82,7 +82,9 @@ export function SignInPage() {
         {t('auth.signIn.register')}
       </Link>
 
-      <p className="mt-8 px-13.75 text-body-3 text-fg-muted">{t('auth.signIn.studentsNote')}</p>
+      <p className="mt-8 text-body-3 text-fg-muted max-sm:text-center sm:px-13.75">
+        {t('auth.signIn.studentsNote')}
+      </p>
     </section>
   )
 }

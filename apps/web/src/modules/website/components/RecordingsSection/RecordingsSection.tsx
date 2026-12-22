@@ -37,7 +37,7 @@ export function RecordingsSection() {
             return (
               <li
                 key={item.title}
-                className="flex items-center gap-3 rounded-12 border border-line-soft bg-background p-3"
+                className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 gap-y-2 rounded-12 border border-line-soft bg-background p-3 sm:flex"
               >
                 <span className="flex size-10 shrink-0 items-center justify-center rounded-8 bg-info-subtle text-fg-secondary">
                   <Video aria-hidden="true" className="size-5" />
@@ -54,7 +54,12 @@ export function RecordingsSection() {
                     </div>
                   )}
                 </div>
-                <StatusBadge tone={state.tone}>{t(`home.recordings.${state.label}`)}</StatusBadge>
+                <StatusBadge
+                  tone={state.tone}
+                  className="max-sm:col-start-2 max-sm:justify-self-start max-sm:bg-transparent max-sm:px-0"
+                >
+                  {t(`home.recordings.${state.label}`)}
+                </StatusBadge>
               </li>
             )
           })}

@@ -48,15 +48,18 @@ export function SecurityPage() {
         title={t('security.title')}
         subtitle={t('security.subtitle')}
       >
-        <ul className="mt-8 grid w-full gap-6 text-start sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-8 grid w-full gap-4 text-start sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
           {pillars.map((pillar, index) => {
             const { icon: Icon, tile } = PILLARS[index] ?? PILLARS[0]!
             return (
-              <li key={pillar.title} className="rounded-24 bg-surface px-4 pt-11 pb-12">
+              <li
+                key={pillar.title}
+                className="rounded-24 bg-surface p-5 sm:px-4 sm:pt-11 sm:pb-12"
+              >
                 <span className={cn('flex size-12 items-center justify-center rounded-8', tile)}>
                   <Icon aria-hidden="true" className="size-5" />
                 </span>
-                <h2 className="mt-8 text-h6 font-bold text-fg-default">{pillar.title}</h2>
+                <h2 className="mt-4 text-h6 font-bold text-fg-default sm:mt-8">{pillar.title}</h2>
                 <p className="mt-3 text-body-2 text-fg-slate">{pillar.body}</p>
               </li>
             )
@@ -64,12 +67,15 @@ export function SecurityPage() {
         </ul>
       </PageIntro>
 
-      <section className="bg-surface py-20 lg:py-24">
+      <section className="bg-surface py-14 sm:py-20 lg:py-24">
         <div className="web-container">
           <SectionHeading title={t('security.protect.title')} />
           <div className="mt-8 grid gap-6 lg:grid-cols-2">
             {columns.map((items, column) => (
-              <ul key={column} className="flex flex-col gap-14 rounded-24 bg-background p-6 py-14">
+              <ul
+                key={column}
+                className="flex flex-col gap-6 rounded-24 bg-background p-6 sm:gap-14 sm:py-14"
+              >
                 {items.map((item) => (
                   <li key={item} className="flex items-center gap-4 text-body-1 text-fg-default">
                     <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-brand-gradient text-white">
@@ -82,8 +88,8 @@ export function SecurityPage() {
             ))}
           </div>
 
-          <div className="mt-6 flex flex-wrap items-center justify-between gap-6 rounded-24 bg-background px-6 py-8 sm:px-20">
-            <div>
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-6 rounded-24 bg-background px-6 py-8 max-sm:text-center sm:px-12 xl:px-20">
+            <div className="max-sm:w-full">
               <h2 className="text-h6 font-bold text-fg-default">{t('security.report.title')}</h2>
               <p className="mt-4 text-body-2 text-fg-muted">
                 {t('security.report.body', { email: SECURITY_EMAIL })}
@@ -93,7 +99,7 @@ export function SecurityPage() {
               href={`mailto:${SECURITY_EMAIL}`}
               className={buttonVariants({
                 variant: 'neutral',
-                className: 'border-line-strong px-4 text-fg-slate',
+                className: 'border-line-strong px-4 text-fg-slate max-sm:w-full',
               })}
             >
               {t('security.report.cta')}

@@ -13,7 +13,7 @@ export function RolesSection() {
   const roles = useTranslatedList<Role>('home.roles.items')
 
   return (
-    <section className="bg-brand-night py-20 lg:py-24">
+    <section className="bg-brand-night py-14 sm:py-20 lg:py-24">
       <div className="web-container">
         <SectionHeading
           tone="dark"
@@ -22,7 +22,7 @@ export function RolesSection() {
         />
         <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {roles.map((role) => (
-            <li key={role.title} className="min-h-50 rounded-16 bg-night-card p-5">
+            <li key={role.title} className="rounded-16 bg-night-card p-5 sm:min-h-50">
               <h3 className="text-body-1 font-semibold text-fg-inverse">{role.title}</h3>
               <p className="mt-3 text-body-3 text-fg-inverse">{role.body}</p>
             </li>

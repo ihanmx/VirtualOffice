@@ -23,7 +23,7 @@ export function AuthLayout({ children }: AuthLayoutProps) {
       />
 
       <main className="flex min-h-dvh flex-col px-6 py-8 sm:px-12 lg:px-20 lg:py-12 xl:ps-23">
-        <Logo className="mb-10 lg:hidden" />
+        <Logo className="mb-8 sm:mb-10 lg:hidden" />
         <div className="flex w-full max-w-157 flex-1 flex-col justify-center max-lg:mx-auto">
           {children}
         </div>

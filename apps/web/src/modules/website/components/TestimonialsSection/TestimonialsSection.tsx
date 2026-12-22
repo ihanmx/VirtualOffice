@@ -20,13 +20,13 @@ export function TestimonialsSection() {
   const items = useTranslatedList<Testimonial>('home.testimonials.items')
 
   return (
-    <section className="overflow-hidden bg-background py-20 lg:py-24">
+    <section className="overflow-hidden bg-background py-14 sm:py-20 lg:py-24">
       <div className="web-container">
         <SectionHeading
           title={t('home.testimonials.title')}
           subtitle={t('home.testimonials.subtitle')}
         />
-        <div className="relative mt-14">
+        <div className="relative mt-10 lg:mt-14">
           {/* Zigzag line (docs/ui/01-web/VectorZ.png): runs under card 1, over card 2, under card 3. */}
           <img
             src={zigzag}
@@ -38,7 +38,7 @@ export function TestimonialsSection() {
           <ul className="relative grid gap-6 lg:grid-cols-[418fr_404fr_409fr]">
             {items.map((item, index) => (
               <li key={item.name}>
-                <figure className="flex h-full flex-col rounded-24 bg-surface p-6 pt-16">
+                <figure className="flex h-full flex-col rounded-24 bg-surface p-6 pt-8 lg:pt-16">
                   <span
                     aria-hidden="true"
                     className="h-6 font-brand text-title-2 leading-none font-extrabold text-fg-primary"
