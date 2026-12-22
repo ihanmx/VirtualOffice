@@ -1,5 +1,5 @@
 import { QueryClientProvider } from '@tanstack/react-query'
-import { render, screen, waitFor } from '@testing-library/react'
+import { render, screen, waitFor, within } from '@testing-library/react'
 import type { ReactNode } from 'react'
 import { MemoryRouter } from 'react-router'
 import { afterEach, expect, it, vi } from 'vitest'
@@ -7,6 +7,7 @@ import { createQueryClient } from '@/app/providers/queryClient'
 import '@/config/i18n'
 import { ApiClient, ApiError } from '@/services/api'
 import { CareersPage } from './CareersPage'
+import { PricingPage } from './PricingPage'
 import { SecurityPage } from './SecurityPage'
 import { TermsPage } from './TermsPage'
 
@@ -60,6 +61,28 @@ it('shows the edited text, and never opens an unknown link from it', async () =>
   expect(screen.getByRole('link', { name: 'Tell us' })).toHaveAttribute(
     'href',
     'mailto:security@cirvo.app',
+  )
+})
+
+it('compares the plans of the backend, with the prices of the cards', async () => {
+  vi.spyOn(ApiClient, 'getPaginated').mockResolvedValue({
+    items: ['Basic', 'Plus'].map((name, index) => ({
+      key: name,
+      name,
+      blurb: '',
+      highlights: [],
+      cta: { to: '/register', label: `Get ${name}` },
+      price_per_seat: { month: 500 * (index + 1), year: 6000 },
+    })),
+    meta: { currency: 'USD' },
+  } as never)
+  renderPage(<PricingPage />, {})
+  expect(await screen.findByRole('columnheader', { name: /Basic\s*\$5 / })).toBeInTheDocument()
+  expect(screen.getByRole('columnheader', { name: /Plus\s*\$10 / })).toBeInTheDocument()
+  expect(screen.queryByText('Academy')).not.toBeInTheDocument()
+  // Only as many columns as plans.
+  expect(within(screen.getByRole('row', { name: /^Members / })).getAllByRole('cell')).toHaveLength(
+    2,
   )
 })
 

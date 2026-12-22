@@ -252,7 +252,7 @@ Do this right after task 1, because it uses `useSiteContent`.
 - **Editable in the super admin but not shown:** each page's `title`, `customers.label` (home) and
   `office.speaking` (features): the design has no place for them.
 - **Shown but not in the backend:** the closing banner of the home page and the two small notices over its
-  picture. Plan names and prices in the pricing comparison table are still built in; the plan cards are not.
+  picture.
 
 ### On hold
 

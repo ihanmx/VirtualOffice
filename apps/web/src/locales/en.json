@@ -555,23 +555,23 @@
       },
       {
         "title": "Phone sign-in",
-        "body": "12+ character passwords and one-time SMS reset codes that expire in 5 minutes."
+        "body": "Passwords of 8+ characters and one-time SMS reset codes that expire in 10 minutes."
       },
       {
         "title": "Retention policies",
-        "body": "Choose how long data stays; it is deleted automatically and logged."
+        "body": "Choose how long recordings stay; they are deleted automatically and logged."
       }
     ],
     "protect": {
       "title": "How we protect data",
       "left": [
-        "Encryption in transit (TLS 1.2+) and at rest",
+        "Encryption in transit (TLS 1.2+)",
         "Passwords stored with a strong hash, never as text",
-        "Sessions revoked on every device when a password changes"
+        "Sessions revoked on every device when a password is reset"
       ],
       "right": [
         "One sign-in error for a wrong number or wrong password",
-        "Attempt limits per number and per device",
+        "Attempt limits per number and per network",
         "Any staff access to customer data is logged"
       ]
     },
