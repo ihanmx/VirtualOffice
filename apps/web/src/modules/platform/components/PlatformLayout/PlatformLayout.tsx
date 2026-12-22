@@ -10,6 +10,7 @@ import { useOpenMessageCount } from '../../hooks/useContactMessages'
 import { useNewRequestAlerts } from '../../hooks/useNewRequestAlerts'
 import { useOrganizations } from '../../hooks/useOrganizations'
 import { platformNavigation } from '../../utils/platform.navigation'
+import { PlatformNotifications } from '../PlatformNotifications'
 
 /** Platform admin shell: the shared DashboardLayout, with what waits for an answer. */
 export function PlatformLayout() {
@@ -32,6 +33,7 @@ export function PlatformLayout() {
       topbarActions={
         <>
           <ThemeToggle />
+          <PlatformNotifications />
           <AccountMenu
             name={user.name}
             caption={caption}
