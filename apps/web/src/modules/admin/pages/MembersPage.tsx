@@ -9,11 +9,17 @@ import {
   ConfirmDialog,
   PageHeader,
   PageSkeleton,
+  ReasonDialog,
   SegmentedControl,
 } from '@/shared/components/molecules'
 import { InviteMembersDialog, type InviteRequest } from '../components/InviteMembersDialog'
 import { MembersTable } from '../components/MembersTable'
-import { useMemberActions, useMembers, useTeamFilterOptions } from '../hooks/useMembers'
+import {
+  useMemberActions,
+  useMembers,
+  useTeamFilterOptions,
+  type MembershipStatus,
+} from '../hooks/useMembers'
 import type { Member, MemberFilter, OrgMemberRole, TeamFilter } from '../types/admin.types'
 
 const FILTERS: MemberFilter[] = ['all', 'mentors', 'students', 'invited']
@@ -26,14 +32,18 @@ const matchesFilter = (member: Member, filter: MemberFilter) =>
 
 /** Members — source: docs/ui/02-admin-dashboard/Members(-1).png. Data: GET /orgs/{org}/members. */
 export function MembersPage() {
-  const { organization } = useSession()
+  const { organization, membership } = useSession()
   const { t } = useTranslation()
   const { members, isLoading: membersLoading } = useMembers()
   const teamOptions = useTeamFilterOptions()
-  const { changeRole, revokeSessions, invite, pendingIds } = useMemberActions()
+  const { changeRole, setStatus, revokeSessions, invite, pendingIds } = useMemberActions()
   const [filter, setFilter] = useState<MemberFilter>('all')
   const [team, setTeam] = useState<TeamFilter>('all')
   const [revoking, setRevoking] = useState<Member | null>(null)
+  const [statusChange, setStatusChange] = useState<{
+    member: Member
+    status: MembershipStatus
+  } | null>(null)
   // `?search=` comes from the top-bar search (a picked person); `?invite=1` from the organization
   // menu (Invite members) opens the invite dialog. Each changes only its own parameter.
   const [searchParams, setSearchParams] = useSearchParams()
@@ -68,6 +78,15 @@ export function MembersPage() {
     [mutateRole],
   )
   const onRevoke = useCallback((member: Member) => setRevoking(member), [])
+
+  const { reset: resetStatus } = setStatus
+  const onStatusChange = useCallback(
+    (member: Member, status: MembershipStatus) => {
+      resetStatus()
+      setStatusChange({ member, status })
+    },
+    [resetStatus],
+  )
 
   const onInvite = (request: InviteRequest) => invite.mutate(request)
 
@@ -125,6 +144,8 @@ export function MembersPage() {
           members={visible}
           onRoleChange={onRoleChange}
           onRevoke={onRevoke}
+          onStatusChange={onStatusChange}
+          selfId={membership?.membershipId}
           pendingIds={pendingIds}
         />
       </section>
@@ -135,6 +156,27 @@ export function MembersPage() {
         organization={organization?.name ?? ''}
         onInvite={onInvite}
       />
+      {statusChange && (
+        <ReasonDialog
+          id="member-status-reason"
+          tone={statusChange.status === 'active' ? 'default' : 'danger'}
+          title={t(`admin.members.statusDialog.${statusChange.status}.title`, {
+            name: statusChange.member.name,
+          })}
+          description={t(`admin.members.statusDialog.${statusChange.status}.description`)}
+          confirmLabel={t(`admin.members.statusDialog.${statusChange.status}.confirm`)}
+          reasonLabel={t('admin.members.statusDialog.reason')}
+          pending={setStatus.isPending}
+          error={setStatus.error?.message}
+          onClose={() => setStatusChange(null)}
+          onConfirm={(reason) =>
+            setStatus.mutate(
+              { id: statusChange.member.id, status: statusChange.status, reason },
+              { onSuccess: () => setStatusChange(null) },
+            )
+          }
+        />
+      )}
       <ConfirmDialog
         open={revoking !== null}
         onOpenChange={(open) => !open && setRevoking(null)}

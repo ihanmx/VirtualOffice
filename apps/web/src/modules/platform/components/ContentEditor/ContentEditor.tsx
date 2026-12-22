@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { Button, IconButton, Input, Textarea } from '@/shared/components/atoms'
 import { FormField } from '@/shared/components/molecules'
 import type { SiteContent, SiteValue } from '../../api/site.api'
-import { humanize } from '../../utils/labels'
+import { humanize } from '@/shared/utils/labels'
 import { blankLike, type SitePath } from '../../utils/siteContent'
 
 /** Longer texts get a text area. */

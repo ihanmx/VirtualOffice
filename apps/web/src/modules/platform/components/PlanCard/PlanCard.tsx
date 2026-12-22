@@ -2,6 +2,7 @@ import { Check, Pencil } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { IconButton } from '@/shared/components/atoms'
 import {
+  DetailRow,
   PendingCard,
   StatusBadge,
   SwitchRow,
@@ -9,9 +10,8 @@ import {
 } from '@/shared/components/molecules'
 import { formatMoney } from '@/shared/utils/money'
 import { PLAN_LIMITS, type PlatformPlan } from '../../api/plans.api'
-import { humanize } from '../../utils/labels'
+import { humanize } from '@/shared/utils/labels'
 import { planName } from '../../utils/plans'
-import { DetailRow } from '../Detail'
 
 export interface PlanCardProps {
   plan: PlatformPlan

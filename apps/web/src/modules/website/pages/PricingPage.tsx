@@ -1,13 +1,13 @@
 import { useState } from 'react'
-import { useTranslation } from 'react-i18next'
 import { SegmentedControl } from '@/shared/components/molecules'
+import { useSiteText } from '../hooks/useSiteText'
 import { CompareTable } from '../components/CompareTable'
 import { PageIntro } from '../components/PageIntro'
 import { PlanCards, type Billing } from '../components/PlanCards'
 
 /** Pricing page — source: docs/ui/01-web/Pricing.png. Only the intro text slides up. */
 export function PricingPage() {
-  const { t } = useTranslation()
+  const { t } = useSiteText('pricing')
   const [billing, setBilling] = useState<Billing>('monthly')
 
   return (

@@ -1,9 +1,8 @@
 import { ShieldCheck, Star, UserLock, type LucideIcon } from 'lucide-react'
 import { Tabs } from 'radix-ui'
-import { useTranslation } from 'react-i18next'
 import { ProgressBar } from '@/shared/components/atoms'
-import { useTranslatedList } from '@/shared/hooks/useTranslatedList'
 import { cn } from '@/shared/utils/cn'
+import { useSiteText } from '../../hooks/useSiteText'
 import { SectionHeading } from '../SectionHeading'
 
 interface Value {
@@ -12,6 +11,8 @@ interface Value {
   headline: string
   headlineMuted: string
   product: string
+  /** Only in the backend's text; the built-in ones are `COLUMNS`. */
+  meters?: { label: string; value: number }[]
 }
 
 /** Icon + tile colours per value (same order as the locale items). */
@@ -21,7 +22,7 @@ const ICONS: { icon: LucideIcon; tile: string }[] = [
   { icon: Star, tile: 'bg-background-primary text-brand-to' },
 ]
 
-/** Report columns shown for "Honest numbers" (% filled + colour). */
+/** Report columns shown for the first value, "Honest numbers" (% filled + colour). */
 const COLUMNS = [
   { key: 'connected', value: 65, color: 'bg-brand-to' },
   { key: 'idle', value: 20, color: 'bg-line-strong' },
@@ -30,8 +31,14 @@ const COLUMNS = [
 
 /** About → "What we believe": Radix Tabs — pick a value, read how it shows in the product. */
 export function ValuesSection() {
-  const { t } = useTranslation()
-  const values = useTranslatedList<Value>('about.values.items')
+  const { t, list } = useSiteText('about')
+  const values = list<Value>('about.values.items')
+  const builtInMeters = COLUMNS.map(({ key, value }) => ({
+    label: t(`about.values.columns.${key}`),
+    value,
+  }))
+  const metersOf = (value: Value, index: number) =>
+    value.meters ?? (index === 0 ? builtInMeters : [])
 
   return (
     <section className="bg-background py-14 sm:py-20 lg:py-24">
@@ -89,17 +96,15 @@ export function ValuesSection() {
                   </p>
                   <p className="mt-3 text-body-3 text-fg-inverse">{value.product}</p>
                 </div>
-                {index === 0 && (
+                {metersOf(value, index).length > 0 && (
                   <ul className="flex flex-col gap-3">
-                    {COLUMNS.map((column) => (
-                      <li key={column.key}>
-                        <span className="text-body-4 text-fg-inverse">
-                          {t(`about.values.columns.${column.key}`)}
-                        </span>
+                    {metersOf(value, index).map((meter, row) => (
+                      <li key={meter.label}>
+                        <span className="text-body-4 text-fg-inverse">{meter.label}</span>
                         <ProgressBar
-                          value={column.value}
-                          fillClassName={column.color}
-                          label={t(`about.values.columns.${column.key}`)}
+                          value={meter.value}
+                          fillClassName={COLUMNS[row % COLUMNS.length]!.color}
+                          label={meter.label}
                           className="mt-1.5 h-1"
                         />
                       </li>

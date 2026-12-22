@@ -102,6 +102,8 @@ export interface InviteMembersRequest {
 
 const MEMBER_CHANGE = ['members', 'change'] as const
 
+export type MembershipStatus = 'active' | 'suspended' | 'deactivated'
+
 export function useMemberActions() {
   const queryClient = useQueryClient()
   const refresh = () => queryClient.invalidateQueries({ queryKey: membersKeys.all })
@@ -111,6 +113,27 @@ export function useMemberActions() {
     mutationFn: ({ id, role }: { id: string; role: OrgRole }) => membersApi.update(id, { role }),
     onSettled: refresh,
     meta: { pending: false, success: 'feedback.members.roleChanged' },
+  })
+
+  /** Suspend, deactivate or reactivate; the dialog shows the error. */
+  const setStatus = useMutation({
+    mutationKey: MEMBER_CHANGE,
+    mutationFn: ({
+      id,
+      status,
+      reason,
+    }: {
+      id: string
+      status: MembershipStatus
+      reason: string
+    }) => membersApi.update(id, { status, reason: reason || undefined }),
+    onSettled: refresh,
+    meta: {
+      pending: false,
+      error: false,
+      success: (_data, change) =>
+        i18n.t(`feedback.members.status.${(change as { status: MembershipStatus }).status}`),
+    },
   })
 
   const revokeSessions = useMutation({
@@ -147,5 +170,5 @@ export function useMemberActions() {
     },
   })
 
-  return { changeRole, revokeSessions, invite, pendingIds }
+  return { changeRole, setStatus, revokeSessions, invite, pendingIds }
 }

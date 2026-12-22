@@ -1,6 +1,5 @@
-import { useTranslation } from 'react-i18next'
-import { useTranslatedList } from '@/shared/hooks/useTranslatedList'
 import { cn } from '@/shared/utils/cn'
+import { useSiteText } from '../../hooks/useSiteText'
 import { SectionHeading } from '../SectionHeading'
 
 interface Member {
@@ -16,8 +15,8 @@ const STATUS_DOTS = ['bg-success', 'bg-error', 'bg-success', 'bg-warning']
 
 /** About → "The team": gradient avatar header with a presence chip, then name, role and bio. */
 export function TeamSection() {
-  const { t } = useTranslation()
-  const members = useTranslatedList<Member>('about.team.items')
+  const { t, list } = useSiteText('about')
+  const members = list<Member>('about.team.items')
 
   return (
     <section className="bg-surface py-14 sm:py-20 lg:py-24">
@@ -34,7 +33,7 @@ export function TeamSection() {
                 <span className="absolute start-4 bottom-3 flex items-center gap-1.5 rounded-full bg-brand-night px-3 py-1 text-body-4 text-fg-inverse">
                   <span
                     aria-hidden="true"
-                    className={cn('size-1.5 rounded-full', STATUS_DOTS[index])}
+                    className={cn('size-1.5 rounded-full', STATUS_DOTS[index % STATUS_DOTS.length])}
                   />
                   {member.status}
                 </span>

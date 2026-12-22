@@ -1,11 +1,10 @@
 import { Globe, Link2, LockKeyhole, UserRound } from 'lucide-react'
-import { useTranslation } from 'react-i18next'
-import { Link } from 'react-router'
 import { paths } from '@/app/router/paths'
 import { buttonVariants } from '@/shared/components/atoms'
 import { StatusBadge } from '@/shared/components/molecules'
-import { useTranslatedList } from '@/shared/hooks/useTranslatedList'
+import { useSiteText } from '../../hooks/useSiteText'
 import { FeatureSplit } from '../FeatureSplit'
+import { SiteLink } from '../SiteLink'
 
 interface AccessLink {
   title: string
@@ -17,8 +16,8 @@ const ICONS = [Link2, Globe, UserRound, LockKeyhole]
 
 /** "Links that open the right door" — static list of access link types (UI only). */
 export function LinksSection() {
-  const { t } = useTranslation()
-  const items = useTranslatedList<AccessLink>('home.links.items')
+  const { t, list, link } = useSiteText('home')
+  const items = list<AccessLink>('home.links.items')
 
   return (
     <FeatureSplit
@@ -27,15 +26,15 @@ export function LinksSection() {
       subtitle={t('home.links.subtitle')}
       panel="violet"
       action={
-        <Link
-          to={paths.web.security}
+        <SiteLink
+          to={link('home.links.ctaTo', paths.web.security)}
           className={buttonVariants({
             variant: 'neutral',
             className: 'border-line-strong px-4 text-fg-slate',
           })}
         >
           {t('home.links.cta')}
-        </Link>
+        </SiteLink>
       }
       visual={
         <ul className="flex flex-col gap-2.5">

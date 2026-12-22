@@ -1,5 +1,4 @@
-import { useTranslation } from 'react-i18next'
-import { useTranslatedList } from '@/shared/hooks/useTranslatedList'
+import { useSiteText } from '../../hooks/useSiteText'
 import { SectionHeading } from '../SectionHeading'
 
 interface Role {
@@ -9,8 +8,8 @@ interface Role {
 
 /** "Everyone sees what their role allows" — navy section with the 5 roles. */
 export function RolesSection() {
-  const { t } = useTranslation()
-  const roles = useTranslatedList<Role>('home.roles.items')
+  const { t, list } = useSiteText('home')
+  const roles = list<Role>('home.roles.items')
 
   return (
     <section className="bg-brand-night py-14 sm:py-20 lg:py-24">

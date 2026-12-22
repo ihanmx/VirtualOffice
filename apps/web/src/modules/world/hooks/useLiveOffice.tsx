@@ -4,9 +4,11 @@ import { useSearchParams } from 'react-router'
 import { env } from '@/config/env'
 import { useSession } from '@/modules/auth'
 import type { OfficeSnapshot } from '@/shared/types/office'
-import { worldApi } from '../api/world.api'
+import { worldApi, type Workspace } from '../api/world.api'
 import { LazyOfficeWorld, type OfficeWorldHandle } from '../components/OfficeWorld'
+import { RoomNotice } from '../components/RoomNotice'
 import type { WorldSnapshot } from '../types/world.types'
+import { ROOM_PARAM } from '../utils/officeAddress'
 import { audienceOf } from '../utils/proximity'
 import { roomAt } from '../utils/worldMap'
 import { WorldClient } from '../utils/WorldClient'
@@ -18,6 +20,7 @@ const IDLE: WorldSnapshot = {
   selfId: null,
   self: null,
   selfRoom: null,
+  roomProblem: null,
 }
 const idle = () => IDLE
 
@@ -41,7 +44,8 @@ export function useLiveOffice(
   const organizationId = guest ? undefined : session.organization?.id
 
   // The organization's offices (workspaces): the one in `?office=`, else the first. Switching
-  // changes the address, so a refresh or a shared link opens the same office.
+  // changes the address, so a refresh or a shared link opens the same office. Joining a session
+  // (`?room=`) opens the office that has its room.
   const workspaces = useQuery({
     queryKey: ['workspaces', organizationId],
     queryFn: () => worldApi.workspaces(),
@@ -50,12 +54,17 @@ export function useLiveOffice(
   })
   const [searchParams, setSearchParams] = useSearchParams()
   const chosen = searchParams.get('office')
+  const wantedRoom = guest ? null : searchParams.get(ROOM_PARAM)
   const list = workspaces.data ?? []
-  const workspaceId = guest?.workspaceId ?? (list.find((item) => item.id === chosen) ?? list[0])?.id
+  const roomIn = (item: Workspace) => item.rooms?.find((room) => room.id === wantedRoom)
+  const workspaceId =
+    guest?.workspaceId ??
+    (list.find(roomIn) ?? list.find((item) => item.id === chosen) ?? list[0])?.id
   const chooseOffice = (id: string) =>
     setSearchParams(
       (params) => {
         params.set('office', id)
+        params.delete(ROOM_PARAM)
         return params
       },
       { replace: true },
@@ -82,6 +91,10 @@ export function useLiveOffice(
     void client.connect()
     return () => client.disconnect()
   }, [client])
+
+  useEffect(() => {
+    if (client && wantedRoom) client.goToRoom(wantedRoom)
+  }, [client, wantedRoom])
 
   const snapshot = useSyncExternalStore(
     client?.subscribe ?? noSubscription,
@@ -127,6 +140,13 @@ export function useLiveOffice(
     audience,
     room,
     status: snapshot.status,
+    /** Joining a session could not take you to its room. */
+    notice: snapshot.roomProblem ? (
+      <RoomNotice
+        problem={snapshot.roomProblem}
+        room={snapshot.map?.rooms.find((item) => item.id === wantedRoom)?.name}
+      />
+    ) : undefined,
     scene:
       map && client ? (
         <LazyOfficeWorld ref={handle} client={client} snapshot={snapshot} />

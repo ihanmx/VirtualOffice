@@ -11,6 +11,10 @@ export const orgPreferences: PreferencesForm = {
   latenessAlerts: false,
   recordingConsent: true,
   dailySummary: true,
+  twoFactorRequired: false,
+  recordingRetention: 90,
+  attendanceRetention: 365,
+  aiTranscripts: false,
 }
 
 /** Daily email summary: send time (HH:mm, org time zone) and recipient count. */

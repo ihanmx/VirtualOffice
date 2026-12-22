@@ -4,12 +4,18 @@ import { useTranslation } from 'react-i18next'
 import { useParams } from 'react-router'
 import { paths } from '@/app/router/paths'
 import { Button, TextLink } from '@/shared/components/atoms'
-import { Alert, AsyncContent, PageHeader, Panel, UsagePanel } from '@/shared/components/molecules'
+import {
+  Alert,
+  AsyncContent,
+  Detail,
+  PageHeader,
+  Panel,
+  UsagePanel,
+} from '@/shared/components/molecules'
 import { SupportAccessRequests } from '@/shared/components/organisms'
 import { formatDate } from '@/shared/utils/dates'
 import { toUsageMeters } from '@/shared/utils/usage'
 import type { OrganizationDetail } from '../api/platform.api'
-import { Detail } from '../components/Detail'
 import { OrganizationActions } from '../components/OrganizationActions'
 import { OrganizationStatusBadge } from '../components/OrganizationStatusBadge'
 import { PhoneLink } from '../components/PhoneLink'
@@ -17,7 +23,7 @@ import { RequestAccessDialog } from '../components/RequestAccessDialog'
 import { ReviewDialog } from '../components/ReviewDialog'
 import { useOrganization, type ReviewDecision } from '../hooks/useOrganizations'
 import { useSupportAccess, useSupportAccessActions } from '../hooks/useSupportAccess'
-import { humanize } from '../utils/labels'
+import { humanize } from '@/shared/utils/labels'
 
 function OrganizationPanels({ organization }: { organization: OrganizationDetail }) {
   const { t, i18n } = useTranslation()

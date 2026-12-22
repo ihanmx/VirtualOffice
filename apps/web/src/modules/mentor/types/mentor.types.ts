@@ -12,8 +12,6 @@ export interface MentorSession extends DaySession {
   /** "YYYY-MM-DD". */
   date: string
   turnout: SessionTurnout
-  /** Recording saved to Drive (past sessions). */
-  hasRecording?: boolean
 }
 
 export interface NextSession {
@@ -21,6 +19,7 @@ export interface NextSession {
   start: string
   end: string
   place: string
+  roomId?: string
   startsInMin: number
   expected: number
   graceMin: number

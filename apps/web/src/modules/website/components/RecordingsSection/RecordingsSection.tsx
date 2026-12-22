@@ -1,12 +1,13 @@
 import { Video } from 'lucide-react'
-import { useTranslation } from 'react-i18next'
 import { StatusBadge, type StatusTone } from '@/shared/components/molecules'
-import { useTranslatedList } from '@/shared/hooks/useTranslatedList'
+import { useSiteText } from '../../hooks/useSiteText'
 import { FeatureSplit } from '../FeatureSplit'
 
 interface Recording {
   title: string
   meta: string
+  /** Only in the backend's text. */
+  status?: string
 }
 
 /** Status + upload progress (%) of each example row, in the same order as the locale items. */
@@ -18,9 +19,9 @@ const STATES: { tone: StatusTone; label: string; progress?: number }[] = [
 
 /** "Recordings land in your Google Drive" — static upload queue example (UI only). */
 export function RecordingsSection() {
-  const { t } = useTranslation()
-  const points = useTranslatedList('home.recordings.points')
-  const items = useTranslatedList<Recording>('home.recordings.items')
+  const { t, list } = useSiteText('home')
+  const points = list('home.recordings.points')
+  const items = list<Recording>('home.recordings.items')
 
   return (
     <FeatureSplit
@@ -58,7 +59,7 @@ export function RecordingsSection() {
                   tone={state.tone}
                   className="max-sm:col-start-2 max-sm:justify-self-start max-sm:bg-transparent max-sm:px-0"
                 >
-                  {t(`home.recordings.${state.label}`)}
+                  {item.status ?? t(`home.recordings.${state.label}`)}
                 </StatusBadge>
               </li>
             )

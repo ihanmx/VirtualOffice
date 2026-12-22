@@ -58,6 +58,7 @@ export function useMentorHome(weekRecordings = 0) {
             start: upcoming.start,
             end: upcoming.end,
             place: upcoming.place,
+            roomId: upcoming.roomId,
             startsInMin: Math.max(
               0,
               Math.round((new Date(raw.starts_at).getTime() - now) / 60_000),

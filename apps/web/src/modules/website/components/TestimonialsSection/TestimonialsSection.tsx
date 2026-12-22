@@ -1,7 +1,6 @@
-import { useTranslation } from 'react-i18next'
 import zigzag from '@/assets/website/testimonials-zigzag.png'
-import { useTranslatedList } from '@/shared/hooks/useTranslatedList'
 import { cn } from '@/shared/utils/cn'
+import { useSiteText } from '../../hooks/useSiteText'
 import { SectionHeading } from '../SectionHeading'
 
 interface Testimonial {
@@ -16,8 +15,8 @@ const AVATARS = ['bg-brand-from', 'bg-info', 'bg-warning']
 
 /** "What teams that moved to Cirvo say" — 3 quote cards over the gradient zigzag line. */
 export function TestimonialsSection() {
-  const { t } = useTranslation()
-  const items = useTranslatedList<Testimonial>('home.testimonials.items')
+  const { t, list } = useSiteText('home')
+  const items = list<Testimonial>('home.testimonials.items')
 
   return (
     <section className="overflow-hidden bg-background py-14 sm:py-20 lg:py-24">
@@ -51,7 +50,7 @@ export function TestimonialsSection() {
                       aria-hidden="true"
                       className={cn(
                         'flex size-10 shrink-0 items-center justify-center rounded-full text-body-3 font-semibold text-white',
-                        AVATARS[index],
+                        AVATARS[index % AVATARS.length],
                       )}
                     >
                       {item.initials}

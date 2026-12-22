@@ -33,8 +33,18 @@ export interface ContactRow extends Person {
 }
 
 export interface ReviewItem extends Person {
+  /** The review request. */
+  id: string
+  /** The record to correct. */
+  attendanceId: string
   status: AttendanceStatus
+  /** Why it was asked. */
   detail: string
+  /** Who asked, when it is not the member themself. */
+  requestedBy: string
+  /** The session: schedule name and day (YYYY-MM-DD). */
+  session: string
+  date: string
 }
 
 export interface LiveMember extends Person {

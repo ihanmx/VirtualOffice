@@ -10,6 +10,8 @@ export interface DaySession {
   start: string
   end: string
   place: string
+  /** The session's office room, when it has one. */
+  roomId?: string
   color: SessionColor
   state: SessionState
 }

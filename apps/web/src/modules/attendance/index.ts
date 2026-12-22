@@ -3,6 +3,8 @@
  * the office, the attendance lists and admin corrections. Statuses, lateness and connected time
  * are computed by the server (SRS §5); this module only sends signals and shows results.
  */
+export { AttendanceRecordDialog } from './components/AttendanceRecordDialog'
+export { MyRecentSessions } from './components/MyRecentSessions'
 export { TrackerStatusBadge } from './components/TrackerStatusBadge'
 export { useAttendanceList } from './hooks/useAttendanceList'
 export { useAttendanceTracker } from './hooks/useAttendanceTracker'
@@ -13,7 +15,7 @@ export {
   useCorrectionRequests,
   useRequestReview,
 } from './hooks/useAttendanceReports'
-export { useCorrectAttendance } from './hooks/useCorrectAttendance'
+export { useCorrectAttendance, useDismissRequest } from './hooks/useCorrectAttendance'
 export { useMyAttendance } from './hooks/useMyAttendance'
 export { attendanceApi } from './api/attendance.api'
 export { toAppStatus } from './schema/attendance.schema'

@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { paths } from '@/app/router/paths'
 import { buttonVariants } from '@/shared/components/atoms'
-import { Panel } from '@/shared/components/molecules'
+import { DriveLink, Panel } from '@/shared/components/molecules'
 import type { Recording } from '@/shared/types/recordings'
 import { cn } from '@/shared/utils/cn'
 import { formatMinutes } from '@/shared/utils/duration'
@@ -51,17 +51,7 @@ export function NewRecordingsPanel({ recordings }: { recordings: Recording[] }) 
                 <p className="text-body-2 text-fg-slate">{formatMinutes(recording.durationMin)}</p>
               </div>
               {recording.driveUrl && (
-                <a
-                  href={recording.driveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={cn(
-                    buttonVariants({ variant: 'neutral', size: 'md' }),
-                    'border-line-strong px-4 text-fg-slate',
-                  )}
-                >
-                  {t('student.home.watch')}
-                </a>
+                <DriveLink href={recording.driveUrl}>{t('student.home.watch')}</DriveLink>
               )}
             </li>
           ))}

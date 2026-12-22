@@ -4,7 +4,7 @@ import { useSearchParams } from 'react-router'
 import { useSession } from '@/modules/auth'
 import { avatarToneFor } from '@/shared/components/atoms/Avatar/avatar.utils'
 import type { ChatMessage, Conversation } from '@/shared/types/chat'
-import { chatApi, chatKeys, type MessageDto } from '../api/chat.api'
+import { chatApi, chatKeys, type ConversationDto, type MessageDto } from '../api/chat.api'
 
 /** No realtime chat channel in the backend: the open conversation is refreshed this often. */
 const REFRESH_MS = 5_000
@@ -41,6 +41,26 @@ export function usePendingMessages(mutationKey: readonly unknown[]): ChatMessage
   )
 }
 
+/** Open (or create) the direct conversation with one person, then show it with `open`. */
+export function useStartConversation(open: (conversationId: string) => void) {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: (person: { id: string; name: string }) => chatApi.direct(person.id),
+    onSuccess: async ({ id }, { name }) => {
+      await queryClient.invalidateQueries({ queryKey: chatKeys.conversations })
+      // The list may leave out a conversation without messages: show it anyway.
+      queryClient.setQueryData<ConversationDto[]>(chatKeys.conversations, (old = []) =>
+        old.some((item) => item.id === id)
+          ? old
+          : [...old, { id, kind: 'direct', name, unread_count: 0 }],
+      )
+      open(id)
+    },
+    // The chosen person's row spins and the dialog shows any error.
+    meta: { pending: false, success: false, error: false },
+  })
+}
+
 /** The organization chat for the signed-in member: conversations, the open one's messages, send. */
 export function useChat() {
   const { organization, membership } = useSession()
@@ -69,6 +89,7 @@ export function useChat() {
   const activeId =
     (picked?.link === linked ? picked?.id : undefined) ?? linked ?? conversations[0]?.id ?? ''
   const setActiveId = (id: string) => setPicked({ id, link: linked })
+  const start = useStartConversation(setActiveId)
 
   const messagesQuery = useQuery({
     queryKey: chatKeys.messages(activeId),
@@ -94,6 +115,7 @@ export function useChat() {
     conversations,
     activeId,
     setActiveId,
+    start,
     messages,
     send: (body: string) => sendMutation.mutate(body),
     error: sendMutation.error,

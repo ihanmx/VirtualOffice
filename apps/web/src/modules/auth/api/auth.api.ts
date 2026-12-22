@@ -14,6 +14,7 @@ export const authEndpoints = {
   sessions: '/auth/sessions',
   signOut: '/auth/logout',
   me: '/me',
+  exportMe: '/me/export',
   register: '/auth/register',
   passwordCode: '/auth/password/code',
   passwordReset: '/auth/password/reset',
@@ -95,6 +96,17 @@ export const authApi = {
       two_factor_enabled: body.enabled,
       password: body.password,
     })
+  },
+
+  /** Everything stored about you, as it comes (no `data` envelope). */
+  exportData(): Promise<Record<string, unknown>> {
+    return ApiClient.get(authEndpoints.exportMe, { schema: z.record(z.string(), z.unknown()) })
+  },
+
+  /** Delete the account for good. The API takes the password only in the address. */
+  async deleteAccount(password: string): Promise<void> {
+    await ApiClient.delete(authEndpoints.me, { params: { password } })
+    sessionStrategy.clear()
   },
 
   /** Forgets the local session even when the server call fails (e.g. it already expired). */

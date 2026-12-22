@@ -1,11 +1,10 @@
-import { useTranslation } from 'react-i18next'
-import { useTranslatedList } from '@/shared/hooks/useTranslatedList'
 import { OfficeScene } from '@/shared/components/organisms'
+import { useSiteText } from '../../hooks/useSiteText'
 
 /** About → "Our story": text + the live office illustration (slides up on first render). */
 export function StorySection() {
-  const { t } = useTranslation()
-  const paragraphs = useTranslatedList('about.story.paragraphs')
+  const { t, list } = useSiteText('about')
+  const paragraphs = list('about.story.paragraphs')
 
   return (
     <section className="bg-surface py-14 sm:py-20 lg:py-24">

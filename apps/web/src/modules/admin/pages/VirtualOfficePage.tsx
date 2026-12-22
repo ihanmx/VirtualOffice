@@ -30,6 +30,7 @@ export function VirtualOfficePage() {
     <VirtualOfficeView
       office={live ? { ...world.office, call: call.call } : world.office}
       callControls={recording.withRecordControl(call.controls)}
+      notice={world.notice}
       scene={world.scene}
       onResetView={world.resetView}
       onZoom={world.zoomBy}

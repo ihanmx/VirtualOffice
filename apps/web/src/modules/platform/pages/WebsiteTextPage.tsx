@@ -14,7 +14,7 @@ import { formatDateTime } from '@/shared/utils/dates'
 import { SITE_LOCALES, type SiteContent, type SiteLocale, type SitePage } from '../api/site.api'
 import { ContentEditor } from '../components/ContentEditor'
 import { useSitePage, useSitePages } from '../hooks/useSitePage'
-import { humanize } from '../utils/labels'
+import { humanize } from '@/shared/utils/labels'
 import { setAt } from '../utils/siteContent'
 
 interface EditorProps {

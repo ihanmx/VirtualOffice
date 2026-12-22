@@ -74,6 +74,7 @@ export function useMentorSessions(week: SessionsWeek): {
         start: clock.format(start),
         end: clock.format(end),
         place: session.room?.name ?? '',
+        roomId: session.room?.id,
         color: 'purple',
         state,
         turnout,

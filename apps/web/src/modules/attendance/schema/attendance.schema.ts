@@ -63,6 +63,31 @@ export const attendanceDtoSchema = z.object({
   corrected: z.boolean().default(false),
 })
 
+/** `GET /orgs/{org}/attendance/{id}`: one record with its connection events and corrections. */
+export const attendanceRecordSchema = z.object({
+  id: z.string(),
+  scheduled_session: z.object({ starts_at: z.string(), ends_at: z.string() }),
+  status: z.enum(API_ATTENDANCE_STATUSES),
+  counted_late_seconds: seconds,
+  connected_seconds: seconds,
+  /** Null while the result can still change. */
+  finalized_at: z.string().nullish(),
+  corrections: z
+    .array(
+      z.object({
+        id: z.string(),
+        status: z.enum(API_ATTENDANCE_STATUSES),
+        reason: z.string().nullish(),
+        before: z.object({ status: z.enum(API_ATTENDANCE_STATUSES).nullish() }).nullish(),
+        corrected_by: z.object({ name: z.string().nullish() }).nullish(),
+        created_at: z.string(),
+      }),
+    )
+    .default([]),
+  /** Documented as a string; the API sends a list (checked 2026-12-23: "joined" and "left"). */
+  events: z.array(z.object({ type: z.string(), occurred_at: z.string() })).default([]),
+})
+
 /** Outcome counts and times (dashboard totals / days, summary rows). */
 export const attendanceStatsSchema = z.object({
   expected: z.number(),

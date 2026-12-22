@@ -8,20 +8,22 @@ import {
   type LucideIcon,
 } from 'lucide-react'
 import type { ReactNode } from 'react'
-import { useTranslation } from 'react-i18next'
 import { StatusBadge } from '@/shared/components/molecules'
-import { useTranslatedList } from '@/shared/hooks/useTranslatedList'
 import { cn } from '@/shared/utils/cn'
+import { useSiteText } from '../../hooks/useSiteText'
 import { SectionHeading } from '../SectionHeading'
 import { VirtualOfficeCard } from '../VirtualOfficeCard'
 
 function PartCard({
+  id,
   icon: Icon,
   iconClass,
   title,
   subtitle,
   children,
 }: {
+  /** For links to this part (`/features#…`). */
+  id?: string
   icon: LucideIcon
   iconClass: string
   title: string
@@ -29,7 +31,10 @@ function PartCard({
   children: ReactNode
 }) {
   return (
-    <article className="flex flex-col rounded-24 border border-line-soft bg-surface p-5 sm:p-6">
+    <article
+      id={id}
+      className="flex scroll-mt-24 flex-col rounded-24 border border-line-soft bg-surface p-5 sm:p-6"
+    >
       <header className="flex items-center gap-4 sm:gap-6">
         <span className={cn('flex size-10 items-center justify-center rounded-8', iconClass)}>
           <Icon aria-hidden="true" className="size-5" />
@@ -62,6 +67,11 @@ const SCHEDULE = [
   null,
 ]
 
+interface Upload {
+  title: string
+  status: string
+}
+
 interface AccessRow {
   label: string
   meta: string
@@ -74,10 +84,14 @@ const ACCESS_ICONS = [
 
 /** Features → "Six parts that work together" bento grid. Static demo data (UI only). */
 export function FeaturePartsSection() {
-  const { t } = useTranslation()
-  const timeline = useTranslatedList<TimelineEvent>('features.parts.attendance.events')
-  const days = useTranslatedList('features.parts.schedules.days')
-  const access = useTranslatedList<AccessRow>('features.parts.links.items')
+  const { t, list } = useSiteText('features')
+  const timeline = list<TimelineEvent>('features.parts.attendance.events')
+  const uploads = list<Upload>('features.parts.recordings.uploads', [
+    { title: t('features.parts.recordings.first'), status: t('home.recordings.uploaded') },
+    { title: t('features.parts.recordings.second'), status: t('home.recordings.uploading') },
+  ])
+  const days = list('features.parts.schedules.days')
+  const access = list<AccessRow>('features.parts.links.items')
 
   return (
     <section className="bg-surface py-14 sm:py-20 lg:py-24">
@@ -102,7 +116,7 @@ export function FeaturePartsSection() {
                     aria-hidden="true"
                     className={cn(
                       'absolute -start-3.75 top-3 size-1.5 rounded-full',
-                      TIMELINE_DOTS[index],
+                      TIMELINE_DOTS[index % TIMELINE_DOTS.length],
                     )}
                   />
                   <span className="text-body-3 text-fg-default">{event.label}</span>
@@ -122,8 +136,12 @@ export function FeaturePartsSection() {
             subtitle={t('features.parts.reports.subtitle')}
           >
             <p className="flex items-center gap-4">
-              <span className="text-h4 font-bold text-fg-default">93%</span>
-              <span className="text-body-2 text-fg-success">▲ 15%</span>
+              <span className="text-h4 font-bold text-fg-default">
+                {t('features.parts.reports.metric', { defaultValue: '93%' })}
+              </span>
+              <span className="text-body-2 text-fg-success">
+                {t('features.parts.reports.trend', { defaultValue: '▲ 15%' })}
+              </span>
             </p>
             <p className="mt-2 text-body-2 text-fg-slate">{t('features.parts.reports.caption')}</p>
             <div aria-hidden="true" className="mt-6 flex h-36 items-end gap-4">
@@ -173,18 +191,12 @@ export function FeaturePartsSection() {
             subtitle={t('features.parts.recordings.subtitle')}
           >
             <ul className="mt-6 flex flex-col gap-4">
-              <li className="flex items-center justify-between gap-3">
-                <span className="text-body-2 text-fg-default">
-                  {t('features.parts.recordings.first')}
-                </span>
-                <StatusBadge tone="success">{t('home.recordings.uploaded')}</StatusBadge>
-              </li>
-              <li className="flex items-center justify-between gap-3">
-                <span className="text-body-2 text-fg-default">
-                  {t('features.parts.recordings.second')}
-                </span>
-                <StatusBadge tone="info">{t('home.recordings.uploading')}</StatusBadge>
-              </li>
+              {uploads.map((upload, index) => (
+                <li key={upload.title} className="flex items-center justify-between gap-3">
+                  <span className="text-body-2 text-fg-default">{upload.title}</span>
+                  <StatusBadge tone={index === 0 ? 'success' : 'info'}>{upload.status}</StatusBadge>
+                </li>
+              ))}
             </ul>
             <div className="mt-6 h-1 overflow-hidden rounded-full bg-line-subtle">
               <div className="h-full w-[46%] rounded-full bg-brand-gradient" />
@@ -192,6 +204,7 @@ export function FeaturePartsSection() {
           </PartCard>
 
           <PartCard
+            id="access-links"
             icon={Link2}
             iconClass="bg-info-subtle text-info"
             title={t('features.parts.links.title')}

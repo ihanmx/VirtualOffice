@@ -8,12 +8,12 @@ import {
   UserLock,
   type LucideIcon,
 } from 'lucide-react'
-import { useTranslation } from 'react-i18next'
 import { buttonVariants } from '@/shared/components/atoms'
-import { useTranslatedList } from '@/shared/hooks/useTranslatedList'
 import { cn } from '@/shared/utils/cn'
+import { useSiteText } from '../hooks/useSiteText'
 import { PageIntro } from '../components/PageIntro'
 import { SectionHeading } from '../components/SectionHeading'
+import { SiteLink } from '../components/SiteLink'
 
 interface Pillar {
   title: string
@@ -34,12 +34,12 @@ const SECURITY_EMAIL = 'security@cirvo.app'
 
 /** Security page — source: docs/ui/01-web/Secuirty.png. Only the intro text slides up. */
 export function SecurityPage() {
-  const { t } = useTranslation()
-  const pillars = useTranslatedList<Pillar>('security.pillars')
-  const columns = [
-    useTranslatedList('security.protect.left'),
-    useTranslatedList('security.protect.right'),
-  ]
+  const { t, list, link } = useSiteText('security')
+  const pillars = list<Pillar>('security.pillars')
+  const columns = list<string[]>('security.protect.columns', [
+    list('security.protect.left'),
+    list('security.protect.right'),
+  ])
 
   return (
     <>
@@ -50,7 +50,7 @@ export function SecurityPage() {
       >
         <ul className="mt-8 grid w-full gap-4 text-start sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
           {pillars.map((pillar, index) => {
-            const { icon: Icon, tile } = PILLARS[index] ?? PILLARS[0]!
+            const { icon: Icon, tile } = PILLARS[index % PILLARS.length]!
             return (
               <li
                 key={pillar.title}
@@ -95,15 +95,15 @@ export function SecurityPage() {
                 {t('security.report.body', { email: SECURITY_EMAIL })}
               </p>
             </div>
-            <a
-              href={`mailto:${SECURITY_EMAIL}`}
+            <SiteLink
+              to={link('security.report.to', `mailto:${SECURITY_EMAIL}`)}
               className={buttonVariants({
                 variant: 'neutral',
                 className: 'border-line-strong px-4 text-fg-slate max-sm:w-full',
               })}
             >
               {t('security.report.cta')}
-            </a>
+            </SiteLink>
           </div>
         </div>
       </section>

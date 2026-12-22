@@ -4,6 +4,7 @@ import { Link, useNavigate } from 'react-router'
 import { paths } from '@/app/router/paths'
 import { useSession } from '@/modules/auth'
 import { useRecordingList } from '@/modules/recordings'
+import { officeAddress } from '@/modules/world'
 import { Button, buttonVariants } from '@/shared/components/atoms'
 import { PageHeader, PageSkeleton, StatCard } from '@/shared/components/molecules'
 import { NextSessionCard, TodaySessionsPanel } from '@/shared/components/organisms'
@@ -53,8 +54,9 @@ export function MentorHomePage() {
               <Button
                 size="md"
                 className="px-4"
-                // TODO(realtime): join the session's room once the office world is live.
-                onClick={() => void navigate(paths.mentor.office)}
+                onClick={() =>
+                  void navigate(officeAddress(paths.mentor.office, nextSession.roomId))
+                }
               >
                 {t('mentor.home.join')}
               </Button>

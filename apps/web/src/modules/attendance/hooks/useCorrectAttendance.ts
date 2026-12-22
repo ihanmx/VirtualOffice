@@ -12,3 +12,14 @@ export function useCorrectAttendance() {
     meta: { success: 'feedback.attendance.corrected' },
   })
 }
+
+/** Close a review request without changing the record; the dialog shows the error. */
+export function useDismissRequest() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: ({ id, reason }: { id: string; reason: string }) =>
+      attendanceApi.dismissRequest(id, reason || undefined),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: attendanceKeys.requests }),
+    meta: { pending: false, error: false, success: 'feedback.attendance.requestDismissed' },
+  })
+}

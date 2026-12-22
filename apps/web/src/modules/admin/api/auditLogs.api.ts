@@ -1,12 +1,21 @@
-import { ApiClient, organizationContext } from '@/services/api'
+import { ApiClient, organizationContext, type Paginated } from '@/services/api'
+import type { AuditFilters } from '@/shared/hooks/useAuditEntries'
 import { auditLogDtoSchema, type AuditLogDto } from '@/shared/schema/auditLog.schema'
 
-/** The organization's audit trail, newest first (docs/api/backend/07-API-REFERENCE.md). */
+export interface OrganizationAuditFilters extends AuditFilters {
+  /** User id (not membership id) of who did it. */
+  actor_user_id?: string
+  /** First and last day, `YYYY-MM-DD`. */
+  from?: string
+  to?: string
+}
+
+/** The organization's audit trail, newest first (docs/backend/07-API-REFERENCE.md). */
 export const auditLogsApi = {
-  /** The latest page (50 entries). */
-  latest(): Promise<AuditLogDto[]> {
+  page(filters: OrganizationAuditFilters, page: number): Promise<Paginated<AuditLogDto>> {
     return ApiClient.getPaginated(organizationContext.path('/audit-logs'), {
+      params: { ...filters, page },
       schema: auditLogDtoSchema,
-    }).then((page) => page.items)
+    })
   },
 }

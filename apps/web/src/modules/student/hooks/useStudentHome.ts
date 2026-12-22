@@ -53,6 +53,7 @@ export function useStudentHome() {
           start: clock(next.starts_at, next.timezone),
           end: clock(next.ends_at, next.timezone),
           place: next.room?.name ?? '',
+          roomId: next.room?.id,
           mentor,
           startsInMin: Math.max(0, Math.round((new Date(next.starts_at).getTime() - now) / 60_000)),
           graceMin: next.policy?.grace_minutes ?? 0,

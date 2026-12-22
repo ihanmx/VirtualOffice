@@ -587,54 +587,12 @@
     "subtitle": "Search the guides or pick a topic below.",
     "searchLabel": "Search the guides",
     "searchPlaceholder": "How do I change the grace period?",
-    "topics": [
-      {
-        "title": "Getting started",
-        "body": "Create your organization and invite your team",
-        "articles": "8 articles"
-      },
-      {
-        "title": "Virtual office",
-        "body": "Rooms, audio, video and screen sharing",
-        "articles": "12 articles"
-      },
-      {
-        "title": "Attendance & lateness",
-        "body": "Statuses, grace period and corrections",
-        "articles": "10 articles"
-      },
-      {
-        "title": "Reports",
-        "body": "Reading reports and exporting",
-        "articles": "6 articles"
-      },
-      {
-        "title": "Recordings & Drive",
-        "body": "Connecting and fixing uploads",
-        "articles": "7 articles"
-      },
-      {
-        "title": "Account & billing",
-        "body": "Plans, payment and seats",
-        "articles": "9 articles"
-      }
-    ],
-    "mostRead": {
-      "title": "Most read",
-      "empty": "No guides match your search.",
-      "items": [
-        "How is counted lateness calculated?",
-        "Why does a student show “Pending review”?",
-        "Connecting Google Drive and picking a folder",
-        "Creating a guest link for an outside speaker",
-        "A student forgot their password"
-      ]
-    },
     "support": {
       "title": "Still need help?",
       "body": "Support replies during business hours.",
       "cta": "Contact support"
-    }
+    },
+    "loadFailed": "We couldn't load the guides."
   },
   "contact": {
     "badge": "Contact",
@@ -703,7 +661,10 @@
     "retry": "Try again",
     "confirm": "Confirm",
     "loadMore": "Load more",
-    "charactersLeft": "{{count}} characters left"
+    "charactersLeft": "{{count}} characters left",
+    "timesIn": "Times are in {{zone}}",
+    "searchPeople": "Search by name or phone",
+    "noPersonMatches": "No one matches your search."
   },
   "dashboard": {
     "navLabel": "Dashboard navigation",
@@ -771,8 +732,6 @@
       "name": "Team name",
       "namePlaceholder": "e.g. Frontend cohort",
       "membersLabel": "Members",
-      "searchMembers": "Search by name or phone",
-      "noMatches": "No one matches your search.",
       "noPeople": "No members yet. Invite people from the Members page first.",
       "picked_one": "{{count}} person selected",
       "picked_other": "{{count}} people selected",
@@ -825,7 +784,10 @@
       },
       "review": {
         "title": "Needs your review",
-        "openAll": "Open all"
+        "openAll": "Open all",
+        "empty": "Nothing to review.",
+        "requestedBy": "Asked by {{name}}",
+        "loadFailed": "We couldn't load the review requests."
       },
       "live": {
         "title": "Live in the office now",
@@ -850,7 +812,14 @@
         "title": "Adjust attendance — {{name}}",
         "description": "Every correction needs a reason and is recorded in the audit log."
       },
-      "noRecord": "There is no attendance record for this session yet, so it cannot be corrected."
+      "noRecord": "There is no attendance record for this session yet, so it cannot be corrected.",
+      "dismiss": "Dismiss",
+      "correct": "Correct",
+      "dismissDialog": {
+        "title": "Dismiss {{name}}’s request?",
+        "description": "The attendance record stays as it is.",
+        "reason": "Reason (optional)"
+      }
     },
     "schedules": {
       "subtitle": "Recurring weekly sessions in {{timezone}}. Changes apply forward; past reports keep their original policy.",
@@ -1001,7 +970,8 @@
         "role": "Role",
         "team": "The team",
         "presence": "Presence",
-        "membership": "Membership"
+        "membership": "Membership",
+        "actions": "Actions"
       },
       "membership": {
         "active": "Active",
@@ -1029,6 +999,27 @@
           "phonesInvalid": "Write each number with its country code, e.g. +20 10 5555 0101",
           "team": "Choose a team",
           "role": "Choose a role"
+        }
+      },
+      "suspend": "Suspend",
+      "deactivate": "Deactivate",
+      "reactivate": "Reactivate",
+      "statusDialog": {
+        "reason": "Reason (optional)",
+        "suspended": {
+          "title": "Suspend {{name}}?",
+          "description": "They lose access to this organization until you reactivate them. Their attendance history stays.",
+          "confirm": "Suspend"
+        },
+        "deactivated": {
+          "title": "Deactivate {{name}}?",
+          "description": "They are removed from the organization and lose access. Their attendance history stays.",
+          "confirm": "Deactivate"
+        },
+        "active": {
+          "title": "Reactivate {{name}}?",
+          "description": "They get access to the organization again.",
+          "confirm": "Reactivate"
         }
       }
     },
@@ -1202,7 +1193,17 @@
       },
       "generic": "{{actor}}: {{action}}",
       "loading": "Loading the audit log…",
-      "loadFailed": "We couldn’t load the audit log."
+      "loadFailed": "We couldn’t load the audit log.",
+      "filter": "Action",
+      "all": "All actions",
+      "empty": "Nothing was recorded yet.",
+      "noMatches": "No entries match these filters.",
+      "person": "Who did it",
+      "everyone": "Everyone",
+      "from": "From",
+      "to": "To",
+      "anyDate": "Any date",
+      "clear": "Clear filters"
     },
     "billing": {
       "subtitle": "You’re on the {{name}} plan.",
@@ -1287,7 +1288,13 @@
     "messages": "Messages",
     "placeholder": "Write a message",
     "send": "Send",
-    "sending": "Sending…"
+    "sending": "Sending…",
+    "newMessage": "New message",
+    "newMessageHint": "Choose who to write to.",
+    "searchName": "Search by name",
+    "noPeople": "There is no one you can write to yet.",
+    "loadingPeople": "Loading people…",
+    "opening": "Opening the conversation…"
   },
   "attendance": {
     "status": {
@@ -1333,6 +1340,22 @@
       "waiting": "Counted in another tab",
       "notScheduled": "No session to count now",
       "offline": "Offline — reconnecting"
+    },
+    "record": {
+      "open": "Details",
+      "title": "Attendance record",
+      "connected": "Confirmed connected time",
+      "timeline": "Timeline",
+      "events": {
+        "joined": "Joined",
+        "left": "Left",
+        "other": "Other connection event"
+      },
+      "correctedFrom": "Corrected from {{from}} to {{to}}",
+      "correctedTo": "Corrected to {{to}}",
+      "empty": "No joins or corrections were recorded.",
+      "loading": "Loading the attendance record…",
+      "loadFailed": "We couldn’t load this attendance record."
     }
   },
   "csv": {
@@ -1404,7 +1427,6 @@
       "joined_other": "{{count}} students joined",
       "expected": "{{count}} expected",
       "join": "Join",
-      "recording": "Recording",
       "details": "Details"
     },
     "attendance": {
@@ -1650,7 +1672,9 @@
       "timeZone": "Choose a time zone.",
       "gracePeriod": "Enter whole minutes from 0 to 60.",
       "heartbeat": "Enter whole seconds from 10 to 300.",
-      "minAttendance": "Enter a whole percentage from 1 to 100."
+      "minAttendance": "Enter a whole percentage from 1 to 100.",
+      "recordingRetention": "Enter whole days, 1 or more.",
+      "attendanceRetention": "Enter whole days, 30 or more."
     },
     "loading": "Loading preferences…",
     "loadFailed": "We couldn’t load the preferences.",
@@ -1666,6 +1690,39 @@
       "turnOff": "Turn off two-step verification?",
       "confirmPassword": "Enter your current password to confirm.",
       "password": "Current password"
+    },
+    "organizationData": "Data and sign-in rules",
+    "days": "days",
+    "recordingRetention": "Keep recordings for",
+    "recordingRetentionHint": "Older recordings are deleted. A shorter period deletes more of them.",
+    "attendanceRetention": "Keep attendance data for",
+    "attendanceRetentionHint": "At least 30 days. Older attendance data is deleted. A shorter period deletes more of it.",
+    "twoFactorRequired": "Require two-step verification",
+    "twoFactorRequiredHint": "Every member needs an SMS code to sign in and can’t turn it off",
+    "aiTranscripts": "AI transcripts",
+    "aiTranscriptsHint": "Turn what is said in recordings into text",
+    "confirmSave": {
+      "title": "Save these changes?",
+      "recordingRetention_one": "Recordings older than {{count}} day will be deleted. This can’t be undone.",
+      "recordingRetention_other": "Recordings older than {{count}} days will be deleted. This can’t be undone.",
+      "attendanceRetention_one": "Attendance data older than {{count}} day will be deleted. This can’t be undone.",
+      "attendanceRetention_other": "Attendance data older than {{count}} days will be deleted. This can’t be undone.",
+      "twoFactorRequired": "Every member, you included, will need an SMS code each time they sign in."
+    },
+    "data": {
+      "title": "Your data",
+      "download": "Download my data",
+      "downloadHint": "Your profile, memberships, attendance, messages and actions in one JSON file.",
+      "downloadAction": "Download",
+      "delete": "Delete my account",
+      "deleteHint": "Removes your name, phone, password and memberships for good.",
+      "passwordRequired": "Enter your current password.",
+      "lastAdmin": "You are the only admin of an organization. Hand over your organization first: make another member an admin, then try again.",
+      "dialog": {
+        "title": "Delete your account?",
+        "description": "This can’t be undone. Your personal details are removed and you leave every organization. Organizations keep their attendance and audit records under “Deleted user”.",
+        "confirm": "Delete account"
+      }
     }
   },
   "student": {
@@ -1738,7 +1795,23 @@
     "noneToday": "No sessions today.",
     "nextTitle": "{{title}}, {{time}}",
     "nextIn_one": "Your next session, in {{count}} min",
-    "nextIn_other": "Your next session, in {{count}} min"
+    "nextIn_other": "Your next session, in {{count}} min",
+    "details": {
+      "title": "Session details",
+      "time": "Time",
+      "room": "Room",
+      "noRoom": "No room set",
+      "status": "Status",
+      "states": {
+        "scheduled": "Scheduled",
+        "ended": "Done",
+        "excused": "Excused",
+        "cancelled": "Cancelled"
+      },
+      "noRecordings": "No recordings of this session.",
+      "loading": "Loading the session…",
+      "loadFailed": "We couldn’t load this session."
+    }
   },
   "export": {
     "button": "Export",
@@ -1813,6 +1886,11 @@
       "connecting": "Connecting to the office…",
       "offline": "Office world offline — retrying",
       "replaced": "Office open in another tab"
+    },
+    "room": {
+      "missing": "This session’s room is no longer in the office. You are in the office, so you can walk to another room.",
+      "locked": "{{room}} is locked for you. You are in the office; ask your mentor or an admin to let you in.",
+      "unreachable": "We couldn’t take you to {{room}}. You are in the office, so you can walk there yourself."
     }
   },
   "link": {
@@ -2048,11 +2126,6 @@
         "handled": "No handled messages yet."
       }
     },
-    "audit": {
-      "filter": "Action",
-      "all": "All actions",
-      "empty": "Nothing was recorded yet."
-    },
     "settings": {
       "subtitle": "For the whole platform.",
       "loading": "Loading settings…",
@@ -2228,7 +2301,12 @@
       "signedOut": "Member signed out of every device",
       "inviting": "Sending invitations…",
       "invited_one": "Invitation sent",
-      "invited_other": "{{count}} invitations sent"
+      "invited_other": "{{count}} invitations sent",
+      "status": {
+        "suspended": "Member suspended",
+        "deactivated": "Member deactivated",
+        "active": "Member reactivated"
+      }
     },
     "reports": {
       "recipientRemoved": "Recipient removed"
@@ -2242,7 +2320,8 @@
     },
     "attendance": {
       "corrected": "Attendance corrected",
-      "reviewRequested": "Review request sent"
+      "reviewRequested": "Review request sent",
+      "requestDismissed": "Request dismissed"
     },
     "auth": {
       "codeSent": "A new code was sent"
@@ -2250,7 +2329,9 @@
     "account": {
       "signedOut": "Signed out",
       "twoStepOn": "Two-step verification turned on",
-      "twoStepOff": "Two-step verification turned off"
+      "twoStepOff": "Two-step verification turned off",
+      "dataDownloaded": "Your data was downloaded",
+      "deleted": "Your account was deleted"
     },
     "preferences": {
       "saved": "Preferences saved",
@@ -2342,7 +2423,7 @@
       "students": "Number of students",
       "select": "Select",
       "moreThan200": "More than 200",
-      "terms": "I agree to the Terms and Privacy policy",
+      "terms": "I agree to the <terms>Terms</terms> and Privacy policy",
       "submit": "Send request",
       "sentTitle": "Request sent",
       "sentBody": "We’ll review your company. You can sign in as soon as it’s approved."
@@ -2422,5 +2503,8 @@
     },
     "duration_one": "For {{count}} hour after approval",
     "duration_other": "For {{count}} hours after approval"
+  },
+  "site": {
+    "loadFailed": "We couldn't load this page."
   }
 }

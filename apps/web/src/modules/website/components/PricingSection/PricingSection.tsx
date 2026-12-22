@@ -1,10 +1,10 @@
-import { useTranslation } from 'react-i18next'
+import { useSiteText } from '../../hooks/useSiteText'
 import { PlanCards } from '../PlanCards'
 import { SectionHeading } from '../SectionHeading'
 
 /** Home → "Priced per seat" — the 3 plan cards with monthly prices. */
 export function PricingSection() {
-  const { t } = useTranslation()
+  const { t } = useSiteText('home')
 
   return (
     <section className="bg-background py-14 sm:py-20 lg:py-24">

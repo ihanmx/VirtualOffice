@@ -57,13 +57,12 @@ export const chatApi = {
     )
   },
   /** Open (or create) the direct conversation with another member. */
-  direct(membershipId: string): Promise<ConversationDto> {
+  direct(membershipId: string): Promise<{ id: string }> {
     return ApiClient.post(
       org('/conversations'),
       { membership_id: membershipId },
-      {
-        schema: conversationSchema,
-      },
+      // The documentation leaves the answer's fields out; only the id is needed.
+      { schema: z.object({ id: z.string() }).loose() },
     )
   },
 }

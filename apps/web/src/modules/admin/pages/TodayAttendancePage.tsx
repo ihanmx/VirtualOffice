@@ -1,10 +1,21 @@
 import { format } from 'date-fns'
 import { useCallback, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useAttendanceList, useCorrectAttendance } from '@/modules/attendance'
+import {
+  AttendanceRecordDialog,
+  useAttendanceList,
+  useCorrectAttendance,
+  useDismissRequest,
+} from '@/modules/attendance'
 import { useSession } from '@/modules/auth'
 import { Select } from '@/shared/components/atoms'
-import { Alert, AsyncContent, DatePicker, PageHeader } from '@/shared/components/molecules'
+import {
+  Alert,
+  AsyncContent,
+  DatePicker,
+  PageHeader,
+  ReasonDialog,
+} from '@/shared/components/molecules'
 import {
   AttendanceCorrectionDialog,
   AttendanceTable,
@@ -20,7 +31,14 @@ import {
 import type { ExportDocument } from '@/shared/utils/export'
 import { formatLongDate } from '@/shared/utils/greeting'
 import { AttendanceSummary } from '../components/AttendanceSummary'
-import type { AttendanceRecord, MemberRole, TeamFilter, TeamKey } from '../types/admin.types'
+import { ReviewQueue } from '../components/ReviewQueue'
+import type {
+  AttendanceRecord,
+  MemberRole,
+  ReviewItem,
+  TeamFilter,
+  TeamKey,
+} from '../types/admin.types'
 import { useTeamFilterOptions, useTeamLabel, useTeamOf } from '../hooks/useMembers'
 import { ROLES } from '../utils/admin.constants'
 
@@ -41,6 +59,7 @@ export function TodayAttendancePage() {
   const [role, setRole] = useState<MemberRole | typeof ALL>(ALL)
   const [status, setStatus] = useState<AttendanceStatus | typeof ALL>(ALL)
   const [adjusting, setAdjusting] = useState<AttendanceRecord | null>(null)
+  const [opened, setOpened] = useState<AttendanceRecord | null>(null)
   const day = format(date, 'yyyy-MM-dd')
   const filters = useMemo(() => ({ from: day, to: day }), [day])
   const list = useAttendanceList<TeamKey>(filters, useTeamOf())
@@ -48,6 +67,9 @@ export function TodayAttendancePage() {
   const nameOfTeam = useTeamLabel()
   const records = list.data ?? NO_RECORDS
   const correction = useCorrectAttendance()
+  const dismissal = useDismissRequest()
+  const [correcting, setCorrecting] = useState<ReviewItem | null>(null)
+  const [dismissing, setDismissing] = useState<ReviewItem | null>(null)
 
   const visible = useMemo(
     () =>
@@ -118,6 +140,15 @@ export function TodayAttendancePage() {
 
       <AttendanceSummary counts={counts} />
 
+      <ReviewQueue
+        onCorrect={setCorrecting}
+        onDismiss={(item) => {
+          dismissal.reset()
+          setDismissing(item)
+        }}
+        pendingId={correction.isPending ? correction.variables.id : undefined}
+      />
+
       <section className="rounded-24 border border-line-strong bg-surface p-4 sm:p-5">
         <div className="mb-4 flex flex-wrap gap-2">
           <div className="w-44">
@@ -180,9 +211,50 @@ export function TodayAttendancePage() {
             teamLabel={teamLabel}
             detailed
             action={adjust}
+            onDetails={setOpened}
           />
         </AsyncContent>
       </section>
+
+      {opened?.attendanceId && (
+        <AttendanceRecordDialog
+          attendanceId={opened.attendanceId}
+          title={opened.name}
+          onClose={() => setOpened(null)}
+        />
+      )}
+      {correcting && (
+        <AttendanceCorrectionDialog
+          status={correcting.status}
+          title={t('admin.attendance.adjustDialog.title', { name: correcting.name })}
+          description={t('admin.attendance.adjustDialog.description')}
+          submitLabel={t('common.save')}
+          onClose={() => setCorrecting(null)}
+          onSubmit={({ status: next, reason }) => {
+            setCorrecting(null)
+            // Correcting the record also closes its request (backend).
+            correction.mutate({ id: correcting.attendanceId, status: next, reason })
+          }}
+        />
+      )}
+      {dismissing && (
+        <ReasonDialog
+          id="dismiss-reason"
+          title={t('admin.attendance.dismissDialog.title', { name: dismissing.name })}
+          description={t('admin.attendance.dismissDialog.description')}
+          confirmLabel={t('admin.attendance.dismiss')}
+          reasonLabel={t('admin.attendance.dismissDialog.reason')}
+          pending={dismissal.isPending}
+          error={dismissal.error?.message}
+          onClose={() => setDismissing(null)}
+          onConfirm={(reason) =>
+            dismissal.mutate(
+              { id: dismissing.id, reason },
+              { onSuccess: () => setDismissing(null) },
+            )
+          }
+        />
+      )}
 
       {adjusting && (
         <AttendanceCorrectionDialog
