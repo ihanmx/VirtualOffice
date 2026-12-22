@@ -20,6 +20,7 @@ export const paths = {
     schedules: '/admin/schedules',
     reports: '/admin/reports',
     members: '/admin/members',
+    teams: '/admin/teams',
     students: '/admin/students',
     rooms: '/admin/rooms',
     recordings: '/admin/recordings',

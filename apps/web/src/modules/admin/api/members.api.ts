@@ -49,6 +49,9 @@ export const presenceDtoSchema = z.object({
     .nullish(),
 })
 
+/** One team, with its members (the list may leave them out). */
+const teamDetailSchema = teamDtoSchema.required({ members: true })
+
 export type OrgRole = z.infer<typeof orgRole>
 export type MembershipDto = z.infer<typeof membershipDtoSchema>
 export type TeamDto = z.infer<typeof teamDtoSchema>
@@ -58,6 +61,14 @@ export interface AddMemberRequest {
   name: string
   phone: string
   role: OrgRole
+}
+
+/** What to change in a team: only what is given. */
+export interface TeamChange {
+  name?: string
+  /** Membership ids. */
+  add: string[]
+  remove: string[]
 }
 
 export const membersKeys = {
@@ -93,19 +104,30 @@ export const membersApi = {
   },
 }
 
+const teamPath = (id: string) => org(`/teams/${encodeURIComponent(id)}`)
+
 export const teamsApi = {
   list(): Promise<TeamDto[]> {
     return ApiClient.getAll(org('/teams'), { schema: teamDtoSchema })
   },
-  get(id: string): Promise<TeamDto> {
-    return ApiClient.get(org(`/teams/${encodeURIComponent(id)}`), { schema: teamDtoSchema })
+  create({ name, memberIds }: { name: string; memberIds: string[] }): Promise<TeamDto> {
+    return ApiClient.post(org('/teams'), { name, member_ids: memberIds }, { schema: teamDtoSchema })
   },
-  /** Replaces the team's members. */
-  setMembers(id: string, memberIds: string[]): Promise<TeamDto> {
-    return ApiClient.put(
-      org(`/teams/${encodeURIComponent(id)}`),
-      { member_ids: memberIds },
-      { schema: teamDtoSchema },
-    )
+  /**
+   * Rename a team and/or add and remove members. The backend replaces the whole member list, so
+   * the current one is read first: people added meanwhile by someone else are kept.
+   */
+  async change(id: string, { name, add, remove }: TeamChange): Promise<TeamDto> {
+    let memberIds: string[] | undefined
+    if (add.length || remove.length) {
+      const team = await ApiClient.get(teamPath(id), { schema: teamDetailSchema })
+      const ids = new Set([...team.members.map((m) => m.id), ...add])
+      remove.forEach((memberId) => ids.delete(memberId))
+      memberIds = [...ids]
+    }
+    return ApiClient.put(teamPath(id), { name, member_ids: memberIds }, { schema: teamDtoSchema })
+  },
+  remove(id: string): Promise<void> {
+    return ApiClient.delete(teamPath(id))
   },
 }

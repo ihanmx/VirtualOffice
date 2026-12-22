@@ -728,6 +728,7 @@
       "schedules": "الجداول",
       "reports": "التقارير",
       "members": "الأعضاء",
+      "teams": "الفرق",
       "students": "الطلاب",
       "rooms": "الغرف",
       "accessLinks": "روابط الوصول",
@@ -744,7 +745,61 @@
       "frontend": "الواجهة الأمامية",
       "backend": "الواجهة الخلفية",
       "uiux": "UI/UX",
-      "none": "بدون فريق"
+      "none": "بدون فريق",
+      "subtitle": "اجمع الطلاب مع مرشديهم. يمكن تحديد جدول لفريق كامل.",
+      "new": "فريق جديد",
+      "create": "إنشاء الفريق",
+      "save": "حفظ الفريق",
+      "edit": "تعديل",
+      "editNamed": "تعديل {{name}}",
+      "editTitle": "تعديل الفريق",
+      "delete": "حذف",
+      "deleteNamed": "حذف {{name}}",
+      "dialogDescription": "يتابع المرشدون الطلاب الموجودين معهم في الفريق نفسه.",
+      "name": "اسم الفريق",
+      "namePlaceholder": "مثل: دفعة الواجهة الأمامية",
+      "membersLabel": "الأعضاء",
+      "searchMembers": "ابحث بالاسم أو الجوال",
+      "noMatches": "لا أحد يطابق بحثك.",
+      "noPeople": "لا يوجد أعضاء بعد. ادعُ أشخاصًا من صفحة الأعضاء أولًا.",
+      "picked_zero": "لم يتم اختيار أحد",
+      "picked_one": "تم اختيار شخص واحد",
+      "picked_two": "تم اختيار شخصين",
+      "picked_few": "تم اختيار {{count}} أشخاص",
+      "picked_many": "تم اختيار {{count}} شخصًا",
+      "picked_other": "تم اختيار {{count}} شخص",
+      "members_zero": "لا أعضاء",
+      "members_one": "عضو واحد",
+      "members_two": "عضوان",
+      "members_few": "{{count}} أعضاء",
+      "members_many": "{{count}} عضوًا",
+      "members_other": "{{count}} عضو",
+      "mentors_zero": "لا مرشدين",
+      "mentors_one": "مرشد واحد",
+      "mentors_two": "مرشدان",
+      "mentors_few": "{{count}} مرشدين",
+      "mentors_many": "{{count}} مرشدًا",
+      "mentors_other": "{{count}} مرشد",
+      "students_zero": "لا طلاب",
+      "students_one": "طالب واحد",
+      "students_two": "طالبان",
+      "students_few": "{{count}} طلاب",
+      "students_many": "{{count}} طالبًا",
+      "students_other": "{{count}} طالب",
+      "noMentor": "بلا مرشد بعد",
+      "empty": "لا توجد فرق بعد. أنشئ فريقًا لربط الطلاب بمرشديهم.",
+      "loading": "جارٍ تحميل الفرق…",
+      "loadFailed": "تعذّر تحميل الفرق.",
+      "errors": {
+        "name": "سمِّ الفريق",
+        "nameLong": "اجعل الاسم أقل من 120 حرفًا",
+        "nameTaken": "يوجد فريق آخر بهذا الاسم"
+      },
+      "deleteDialog": {
+        "title": "حذف {{name}}؟",
+        "description": "يبقى أعضاؤه في المؤسسة، لكن لن يرى المرشدون الطلاب من خلال هذا الفريق. لا يمكن التراجع عن ذلك.",
+        "confirm": "حذف الفريق"
+      }
     },
     "overview": {
       "teamFilter": "الفريق",
@@ -1922,16 +1977,21 @@
     "deleting": "جارٍ الحذف…",
     "failed": "حدث خطأ ما. يرجى المحاولة مرة أخرى.",
     "signingOut": "جارٍ تسجيل الخروج…",
+    "pending": {
+      "creating": "جارٍ الإنشاء…",
+      "saving": "جارٍ الحفظ…",
+      "deleting": "جارٍ الحذف…"
+    },
     "rooms": {
       "creating": "جارٍ إنشاء الغرفة…",
       "created": "تم إنشاء الغرفة «{{name}}»",
       "updated": "تم حفظ الغرفة",
-      "deleted": "تم حذف الغرفة",
-      "pending": {
-        "creating": "جارٍ الإنشاء…",
-        "saving": "جارٍ الحفظ…",
-        "deleting": "جارٍ الحذف…"
-      }
+      "deleted": "تم حذف الغرفة"
+    },
+    "teams": {
+      "created": "تم إنشاء الفريق «{{name}}»",
+      "updated": "تم حفظ الفريق",
+      "deleted": "تم حذف الفريق"
     },
     "offices": {
       "creating": "جارٍ إنشاء المكتب…",

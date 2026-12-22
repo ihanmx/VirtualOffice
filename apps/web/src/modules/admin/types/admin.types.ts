@@ -83,6 +83,19 @@ export interface MemberReport extends Person {
 export type Membership = 'active' | 'invited' | 'suspended' | 'deactivated'
 /** Role inside the organization, as the backend names it. */
 export type OrgMemberRole = 'admin' | MemberRole
+
+/** Someone who can be in a team (`id` = membership id). */
+export interface TeamMember extends ContactRow {
+  id: string
+  role: OrgMemberRole
+  teams: { id: string; name: string }[]
+}
+
+export interface Team {
+  id: string
+  name: string
+  members: TeamMember[]
+}
 export type MemberFilter = 'all' | 'mentors' | 'students' | 'invited'
 
 /** Workspace member (Members page). */

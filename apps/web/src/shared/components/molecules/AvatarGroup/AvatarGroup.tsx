@@ -18,9 +18,10 @@ export function AvatarGroup({ people, max = 4, label, className }: AvatarGroupPr
 
   return (
     <span role="img" aria-label={label} className={cn('flex items-center', className)}>
-      {shown.map((person) => (
+      {shown.map((person, index) => (
         <Avatar
-          key={person.name}
+          // Two people can have the same name.
+          key={`${person.name}-${index}`}
           name={person.name}
           tone={person.tone}
           size="sm"

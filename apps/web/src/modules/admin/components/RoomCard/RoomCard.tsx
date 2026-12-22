@@ -1,8 +1,13 @@
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { paths } from '@/app/router/paths'
-import { Button, buttonVariants, Spinner } from '@/shared/components/atoms'
-import { AvatarGroup, StatusBadge } from '@/shared/components/molecules'
+import { Button, buttonVariants } from '@/shared/components/atoms'
+import {
+  AvatarGroup,
+  PendingCard,
+  StatusBadge,
+  type PendingState,
+} from '@/shared/components/molecules'
 import { cn } from '@/shared/utils/cn'
 import type { Room } from '../../types/admin.types'
 import { ROOM_ACCESS_TONES } from '../../utils/rooms'
@@ -16,8 +21,7 @@ export interface RoomCardProps {
   onEditRules: (room: Room) => void
   /** The office the room is in: "Go to" opens that office. */
   officeId?: string
-  /** Waiting for the server: drawn see-through and pulsing, with what is happening. */
-  pending?: 'creating' | 'saving' | 'deleting'
+  pending?: PendingState
 }
 
 /** Room tile: colour header, access badge, who is inside, go / access rules. */
@@ -26,19 +30,7 @@ export function RoomCard({ room, visual, onEditRules, pending, officeId }: RoomC
   const inside = t('admin.rooms.inside', { count: room.inside.length })
 
   return (
-    <article
-      aria-busy={pending ? true : undefined}
-      className={cn(
-        'relative overflow-hidden rounded-24 border border-line-strong bg-surface',
-        pending && 'pointer-events-none animate-pulse opacity-60',
-      )}
-    >
-      {pending && (
-        <span className="absolute start-3 top-3 flex items-center gap-2 rounded-full bg-surface px-3 py-1 text-body-4 font-semibold text-fg-default shadow-sm">
-          <Spinner size="sm" />
-          {t(`feedback.rooms.pending.${pending}`)}
-        </span>
-      )}
+    <PendingCard pending={pending}>
       <img src={visual} alt="" className="h-30 w-full object-cover" />
       <div className="px-4 pt-7 pb-8">
         <h3 className="text-body-1 font-semibold text-fg-default">{room.name}</h3>
@@ -75,6 +67,6 @@ export function RoomCard({ room, visual, onEditRules, pending, officeId }: RoomC
           </Button>
         </div>
       </div>
-    </article>
+    </PendingCard>
   )
 }

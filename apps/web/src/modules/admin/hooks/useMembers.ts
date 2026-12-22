@@ -135,11 +135,7 @@ export function useMemberActions() {
       const added = await Promise.all(
         phones.map((phone) => membersApi.add({ name: phone, phone, role })),
       )
-      if (teamId) {
-        const team = await teamsApi.get(teamId)
-        const current = (team.members ?? []).map((m) => m.id)
-        await teamsApi.setMembers(teamId, [...current, ...added.map((m) => m.id)])
-      }
+      if (teamId) await teamsApi.change(teamId, { add: added.map((m) => m.id), remove: [] })
     },
     onSettled: refresh,
     meta: {
