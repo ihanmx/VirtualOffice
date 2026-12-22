@@ -7,7 +7,7 @@ import { BarChart, DetailRow, Panel, StatusBadge } from '@/shared/components/mol
 import { formatBytes } from '@/shared/utils/bytes'
 import { formatMoney } from '@/shared/utils/money'
 import type { PlatformOverview } from '../../api/overview.api'
-import { humanize } from '../../utils/labels'
+import { humanize } from '@/shared/utils/labels'
 import { OrganizationStatusBadge } from '../OrganizationStatusBadge'
 
 const Empty = ({ children }: { children: ReactNode }) => (

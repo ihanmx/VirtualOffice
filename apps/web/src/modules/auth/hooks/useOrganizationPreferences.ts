@@ -1,12 +1,17 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { z } from 'zod'
 import { ApiClient, organizationContext } from '@/services/api'
+import { authKeys } from '../api/auth.api'
+import { changedPreferences } from '../utils/preferences.mappers'
 import type { PreferencesForm } from '@/shared/schema/preferences.schema'
 import { organizationKeys, useOrganizationDetails } from './useOrganizationDetails'
 import { useSession } from './useSession'
 
 const reportSettingsSchema = z.object({ send_time: z.string() }).loose()
 const recipientSchema = z.object({ daily_summary: z.boolean().optional() }).loose()
+
+/** A saved retention period; `null` when it is not set or not sent. */
+const toDays = (value: unknown) => (value && Number.isInteger(Number(value)) ? Number(value) : null)
 
 /**
  * The Preferences page: organization settings (`GET`/`PATCH /orgs/{org}`), the daily summary
@@ -40,6 +45,8 @@ export function useOrganizationPreferences() {
   })
 
   const org = details.data
+  // Laravel sends an empty object as `[]`.
+  const settings = Array.isArray(org?.settings) ? {} : (org?.settings ?? {})
   const preferences: PreferencesForm | undefined = org && {
     timeZone: org.timezone,
     gracePeriod: 10,
@@ -50,22 +57,21 @@ export function useOrganizationPreferences() {
     latenessAlerts: org.rules.mentor_lateness_alerts ?? false,
     recordingConsent: org.rules.recording_consent_notice ?? true,
     dailySummary: (summary.data?.recipients ?? 0) > 0,
+    twoFactorRequired: org.rules.two_factor_required ?? false,
+    recordingRetention: toDays(settings.recording_retention_days),
+    attendanceRetention: toDays(settings.attendance_retention_days),
+    aiTranscripts: settings.ai_transcripts === true,
   }
 
   const save = useMutation({
     mutationFn: (values: PreferencesForm) =>
-      ApiClient.patch(organizationContext.path(), {
-        timezone: values.timeZone,
-        settings: {
-          min_attendance_percent: values.minAttendance,
-          idle_tracking: values.trackIdle,
-          breaks_allowed: values.allowBreaks,
-          mentor_lateness_alerts: values.latenessAlerts,
-          recording_consent_notice: values.recordingConsent,
-        },
-      }),
-    onSuccess: () =>
-      void queryClient.invalidateQueries({ queryKey: organizationKeys.details(organization?.id) }),
+      ApiClient.patch(organizationContext.path(), changedPreferences(preferences, values)),
+    onSuccess: (_data, values) => {
+      void queryClient.invalidateQueries({ queryKey: organizationKeys.details(organization?.id) })
+      // Your own account panel says whether two-step verification is required.
+      if (values.twoFactorRequired !== preferences?.twoFactorRequired)
+        void queryClient.invalidateQueries({ queryKey: authKeys.me })
+    },
     // The Save button spins meanwhile.
     meta: { pending: false, success: 'feedback.preferences.saved' },
   })
@@ -79,6 +85,7 @@ export function useOrganizationPreferences() {
   return {
     details,
     preferences,
+    aiTranscriptsAvailable: org?.ai_transcripts_available ?? false,
     summary: summary.data ?? { time: '08:00', recipients: 0 },
     canEdit: isAdmin,
     save,

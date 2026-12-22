@@ -11,7 +11,7 @@ Work is split into four conversations so each one stays on one model. Change mod
 | ------------ | --------------------------------------------------------------------------------------------------- | ---------- | ------------------------------------------------------------ |
 | A ✅ Done    | 1 Help page · 10 Careers and Terms pages · 2 Suspend/deactivate members · 3 Dismiss review requests | Sonnet 5.6 | Known endpoints; every piece has a pattern to copy           |
 | B ✅ Done    | 4 Session details · 5 Attendance timeline                                                           | Opus 5.6   | Two modules share one dialog; the split needs judgement      |
-| C            | 6 Delete account/export data · 7 Organization settings · 8 Audit log filters · 9 Direct messages    | Sonnet 5.6 | Contained work inside existing pages                         |
+| C ✅ Done    | 6 Delete account/export data · 7 Organization settings · 8 Audit log filters · 9 Direct messages    | Sonnet 5.6 | Contained work inside existing pages                         |
 | D            | 11 Join the session's room · 12 Website text from the backend                                       | Opus 5.6   | Touches the 2D world, and data whose shape differs from ours |
 
 Haiku 5.5 is only worth using for small wording changes. No task here needs Fable 5.2.
@@ -164,7 +164,7 @@ Do this right after task 1, because it uses `useSiteContent`.
 
 ### Conversation C (Sonnet 5.6)
 
-#### 6. Download my data and delete my account
+#### 6. Download my data and delete my account — ✅ Done (2026-12-23)
 
 - **Endpoints:** `GET /me/export` (plain JSON, **no `data` envelope**);
   `DELETE /me?password=…` (409 last admin of an organization, 422 wrong password, 429 too many tries).
@@ -178,8 +178,10 @@ Do this right after task 1, because it uses `useSiteContent`.
   address, where server logs can keep it: ask the backend to accept it in the body.
 - **Tests:** a wrong password keeps the dialog open with the error; success signs the user out.
   **Never run a real deletion**, use mocks.
+- **As built:** a **Your data** panel in every role's preferences. The password still travels in the
+  address, because that is all the API accepts.
 
-#### 7. More organization settings
+#### 7. More organization settings — ✅ Done (2026-12-23)
 
 - **Endpoint:** `PATCH {org}` for `two_factor_required`, `recording_retention_days`,
   `attendance_retention_days`, `ai_transcripts` (only when `ai_transcripts_available` is true).
@@ -190,8 +192,12 @@ Do this right after task 1, because it uses `useSiteContent`.
 - **Details:** explain that a shorter retention period deletes older data, and confirm it. Warn that
   requiring two-step sign-in affects every member.
 - **Test:** changed settings are sent with the right names and nothing else changes.
+- **As built:** a **Data and sign-in rules** panel, for admins only. Save now sends only what changed.
+  The documentation gives no limits, only the examples 1 (recordings) and 30 (attendance); the form uses
+  them as minimums and sets no maximum. The saved periods are read from `settings` in `GET {org}`, which
+  the documentation shows empty: if the API does not send them, the fields are empty.
 
-#### 8. Organization audit log: filters and older entries
+#### 8. Organization audit log: filters and older entries — ✅ Done (2026-12-23)
 
 - **Now:** only the latest 50 entries.
 - **Endpoint:** `GET {org}/audit-logs?action,actor_user_id,from,to,page`.
@@ -199,8 +205,10 @@ Do this right after task 1, because it uses `useSiteContent`.
 - **Reuse:** `modules/platform/hooks/usePlatformAuditLog.ts` and `PlatformAuditLogPage.tsx` already do
   the action filter and "load more". Move the common part to `shared/` and use it in both.
 - **Test:** choosing an action requests only that action.
+- **As built:** filters for action, person and dates. The API has no list of actions, so the filter
+  offers those in the entries loaded so far.
 
-#### 9. Start a direct message
+#### 9. Start a direct message — ✅ Done (2026-12-23)
 
 - **Endpoint:** `POST {org}/conversations {membership_id}` opens or creates the conversation.
   `chatApi.direct` exists and nothing calls it.
@@ -211,6 +219,9 @@ Do this right after task 1, because it uses `useSiteContent`.
 - **Details:** "New message" button, choose one active person (not yourself), spinner on that person,
   then the conversation opens.
 - **Test:** choosing a person opens the returned conversation.
+- **As built:** only admins may read the member list. Mentors choose from their students and students
+  from their mentors (`GET {org}/mentorship`). `MemberPicker` ticks several people, so only its search
+  and list moved to `shared/` (`PeopleList`).
 
 ### Conversation D (Opus 5.6)
 
@@ -265,19 +276,30 @@ Not part of the current work. Start only when the owner asks.
 - What an approved support access request actually opens.
 - Rejecting weak passwords such as `password`.
 - Task 6: password in the body instead of the address.
+- Task 7: the limits of both retention periods, and whether `GET {org}` sends them in `settings`.
+- Task 9: who else mentors and students may write to (for example the admins).
 - Task 5: the full list of `events` types in an attendance record (only `joined` and `left` seen).
 - For the tasks on hold: allowed avatar values, furniture kinds and themes.
 
 ## 4. Handover
 
 **State.** Teams and the super admin platform are merged into `main`. Conversation A is committed on
-`feature/help-and-members`. Conversation B is committed on `feature/session-details`, which was
-branched from `feature/help-and-members` because that was not merged yet, so merge A first.
-Typecheck, lint and format passed, and all 160 tests passed. Neither branch was pushed by Claude (the
-owner pushes). The new screens of A and B were not checked in a browser.
+`feature/help-and-members`, B on `feature/session-details` (branched from A), and C is on
+`feature/account-and-settings` (branched from B). Merge them in that order. C was **not committed** when
+this was written: the owner decides when. Typecheck, lint and format passed, and all 164 tests passed.
+The owner pushes. The new screens of A, B and C were not checked in a browser.
 
-**Start.** Run `git status` and `git fetch`. If `feature/session-details` is merged, branch from the
-updated `origin/main`; if not, branch from it.
+**Start.** Run `git status` and `git fetch`. If C is still uncommitted, stop and ask the owner. If
+`feature/account-and-settings` is merged, create `feature/join-room-and-site-text` from the updated
+`origin/main`; if not, branch from it.
+
+**Added by conversation C, reuse it**
+
+- Shared molecules: `ActionRow` (what an action does, and its button), `PeopleList` (search and choose
+  people), `PreferenceNumber` (number field of the preferences form).
+- Shared: `useAuditEntries` with `AuditLogView` (any audit log), `humanize` (`shared/utils/labels.ts`).
+- `ChatPage` (`modules/chat`): the Messages page of every role. `useLeaveSession` (`modules/auth`):
+  clears the session and goes to sign in.
 
 **Added by conversation B, reuse it**
 
@@ -316,18 +338,22 @@ before saying the backend lacks something.
 - The owner's dev server uses port 5173. Leave it running. A second one needs another port and
   `--bypass-lock`.
 - Checks, from `apps/web`: `npm run typecheck`, `npm run lint`, `npm run format:check`, `npm run test`.
+- Run the tests from a folder path with a capital drive letter (`C:\...`, PowerShell). From `c:\...` or
+  Git Bash every test file fails with "Vitest failed to find the current suite".
 - Python is not installed; use Node for scripts.
 - In Arabic text, names and dates in English need isolation marks: use `isolate`.
 
 ## 5. First message for each new conversation
 
-Choose the model from the table. The next one is conversation **C** on **Sonnet 5.6**:
+Choose the model from the table. The next one is conversation **D** on **Opus 5.6**:
 
-> Read `docs/NEXT_TASKS.md` and `docs/ARCHITECTURE.md`. Do conversation **C** (tasks 6, 7, 8 and 9, in that
+> Read `docs/NEXT_TASKS.md` and `docs/ARCHITECTURE.md`. Do conversation **D** (tasks 11 and 12, in that
 > order), following the rules in section 2 and reusing the pieces listed in section 4. Create the
-> branch `feature/account-and-settings` as section 4 describes. Check the exact fields in the Postman
-> collection before writing a schema. Never run a real account deletion and never send requests with
-> the super admin account; use mocks. Run the checks once at the end, then tell me what changed and
-> what I should see in each flow. Do not commit until I say so. When a task is finished, mark it as
-> done in `docs/NEXT_TASKS.md`. Then rewrite the message for the next model (conversation **D**, Opus 5.6)
-> in section 5 and show it to me.
+> branch `feature/join-room-and-site-text` as section 4 describes. For task 11, read how the office
+> loads and moves a person (`modules/world`) before choosing how to pass the room. For task 12, check
+> the exact fields of each page in the Postman collection and do one page at a time, keeping the
+> built-in text while loading and on failure. Never send requests with the super admin account; use
+> mocks. Run the checks once at the end, then tell me what changed and what I should see in each flow.
+> Do not commit until I say so; when I do, make one commit per task. When a task is finished, mark it as
+> done in `docs/NEXT_TASKS.md`. This is the last planned conversation: finish with a list of what is
+> still on hold or waiting for the backend.

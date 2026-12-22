@@ -12,6 +12,7 @@ export const organizationDetailsSchema = z.object({
   min_attendance_percent: z.number().default(80),
   rules: z.record(z.string(), z.boolean()).default({}),
   settings: z.union([z.record(z.string(), z.unknown()), z.array(z.unknown())]).optional(),
+  ai_transcripts_available: z.boolean().nullish(),
 })
 
 export type OrganizationDetails = z.infer<typeof organizationDetailsSchema>

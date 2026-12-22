@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '../../atoms'
-import { ConfirmDialog } from '../../molecules'
+import { ActionRow, ConfirmDialog } from '../../molecules'
 
 export interface DangerZoneCardProps {
   onDeleteOldData: () => void
@@ -22,11 +22,11 @@ export function DangerZoneCard({ onDeleteOldData, deleting }: DangerZoneCardProp
       <h2 id="danger-zone-title" className="text-body-1 font-bold text-fg-default">
         {t('preferences.dangerZone')}
       </h2>
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <p className="text-body-2 text-fg-default">{t('preferences.deleteOldData')}</p>
-          <p className="mt-1 text-body-2 text-fg-slate">{t('preferences.deleteOldDataHint')}</p>
-        </div>
+      <ActionRow
+        title={t('preferences.deleteOldData')}
+        description={t('preferences.deleteOldDataHint')}
+        className="mt-4"
+      >
         <Button
           variant="neutral"
           size="md"
@@ -36,7 +36,7 @@ export function DangerZoneCard({ onDeleteOldData, deleting }: DangerZoneCardProp
         >
           {t('preferences.deleteData')}
         </Button>
-      </div>
+      </ActionRow>
 
       <ConfirmDialog
         open={confirming}
