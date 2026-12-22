@@ -1,6 +1,20 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "rewrites": [{ "source": "/((?!assets/).*)", "destination": "/index.html" }],
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://web-production-80f2e45c.up.railway.app/api/:path*"
+    },
+    {
+      "source": "/sanctum/:path*",
+      "destination": "https://web-production-80f2e45c.up.railway.app/sanctum/:path*"
+    },
+    {
+      "source": "/broadcasting/:path*",
+      "destination": "https://web-production-80f2e45c.up.railway.app/broadcasting/:path*"
+    },
+    { "source": "/((?!assets/).*)", "destination": "/index.html" }
+  ],
   "headers": [
     {
       "source": "/(.*)",
