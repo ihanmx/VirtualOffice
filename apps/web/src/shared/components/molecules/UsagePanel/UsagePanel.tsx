@@ -1,9 +1,9 @@
 import { useTranslation } from 'react-i18next'
 import { ProgressBar } from '@/shared/components/atoms'
-import { Panel } from '@/shared/components/molecules'
-import type { UsageMeter } from '../../types/admin.types'
+import type { UsageMeter } from '@/shared/types/usage'
+import { Panel } from '../Panel'
 
-/** "Usage this month": one bar per plan limit (seats, spaces, storage, guest minutes). */
+/** "Usage this month": one bar per plan limit (seats, spaces, rooms, storage, guest minutes). */
 export function UsagePanel({ meters }: { meters: UsageMeter[] }) {
   const { t, i18n } = useTranslation()
   const number = new Intl.NumberFormat(i18n.language)

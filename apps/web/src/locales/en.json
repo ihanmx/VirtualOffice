@@ -701,7 +701,9 @@
     "minutes": "{{count}} min",
     "hours": "{{count}}h",
     "retry": "Try again",
-    "confirm": "Confirm"
+    "confirm": "Confirm",
+    "loadMore": "Load more",
+    "charactersLeft": "{{count}} characters left"
   },
   "dashboard": {
     "navLabel": "Dashboard navigation",
@@ -1210,7 +1212,8 @@
         "seats": "Seats",
         "spaces": "Spaces",
         "storage": "Recording storage",
-        "guestMinutes": "Guest minutes"
+        "guestMinutes": "Guest minutes",
+        "rooms": "Rooms"
       },
       "currentPlan": "Current plan",
       "trialName": "{{name}}, trial",
@@ -1866,7 +1869,7 @@
   "platform": {
     "title": "Platform admin",
     "organizations": "Organizations",
-    "subtitle": "Review the companies that asked to join.",
+    "subtitle": "Review requests to join, and manage every company.",
     "filter": "Status",
     "loading": "Loading organizations…",
     "loadFailed": "We couldn’t load the organizations.",
@@ -1900,15 +1903,287 @@
       "label": "Reject {{name}}",
       "title": "Reject “{{name}}”?",
       "description": "They won’t be able to sign in. You can still approve them later.",
-      "reason": "Reason",
-      "reasonHint": "{{count}} characters left",
       "reasonRequired": "Write a reason for the rejection."
+    },
+    "reason": "Reason",
+    "nav": {
+      "overview": "Overview",
+      "messages": "Messages",
+      "plans": "Plans",
+      "website": "Website text",
+      "auditLog": "Audit log",
+      "settings": "Settings",
+      "groups": {
+        "website": "Website",
+        "control": "Control"
+      }
+    },
+    "suspend": {
+      "action": "Suspend",
+      "label": "Suspend {{name}}",
+      "title": "Suspend “{{name}}”?",
+      "description": "Nobody in the company can use it until you reactivate it. Nothing is deleted.",
+      "reasonRequired": "Write a reason for the suspension."
+    },
+    "reactivate": {
+      "action": "Reactivate",
+      "label": "Reactivate {{name}}",
+      "title": "Reactivate “{{name}}”?",
+      "description": "Its members can use it again right away."
+    },
+    "create": {
+      "open": "New company",
+      "title": "Create a company",
+      "description": "It is ready to use without a review. The admin sets a password with an SMS code.",
+      "submit": "Create company",
+      "slug": "Short name",
+      "slugHint": "Optional. Small letters, numbers and dashes.",
+      "adminName": "Admin’s name",
+      "adminPhone": "Admin’s phone",
+      "errors": {
+        "slug": "Use small letters, numbers and single dashes, like nile-academy."
+      }
+    },
+    "overview": {
+      "subtitle": "Everything on the platform at a glance.",
+      "loading": "Loading the overview…",
+      "loadFailed": "We couldn’t load the overview.",
+      "tiles": {
+        "pending": "Waiting for review",
+        "active": "Active companies",
+        "suspended": "Suspended",
+        "messages": "Unanswered messages"
+      },
+      "signups": "New companies",
+      "signupsHint": "Per week, by the first day of the week",
+      "noSignups": "No new companies yet.",
+      "recent": "Joined last",
+      "seeAll": "See all",
+      "revenue": "Revenue and plans",
+      "last30Days": "Last 30 days",
+      "paidInvoices": "Paid invoices, last 30 days",
+      "openInvoices": "Unpaid invoices",
+      "subscription": "{{plan}}, {{status}}",
+      "usage": "Usage",
+      "usageOf": {
+        "users": "Users",
+        "active_members": "Active members",
+        "workspaces": "Workspaces",
+        "rooms": "Rooms",
+        "recordings": "Recordings",
+        "storage": "Recording storage"
+      },
+      "health": "System health",
+      "working": "Working",
+      "down": "Down",
+      "healthOf": {
+        "database": "Database",
+        "cache": "Cache",
+        "queue_backlog": "Background jobs waiting",
+        "failed_jobs_24h": "Failed jobs, last 24 hours",
+        "recording_uploads_failed": "Failed recording uploads",
+        "drive_connections_needing_attention": "Google Drive connections with a problem"
+      }
+    },
+    "details": {
+      "back": "All organizations",
+      "loading": "Loading the company…",
+      "loadFailed": "We couldn’t load this company.",
+      "suspendedNote": "Suspended: its members can’t use it until you reactivate it.",
+      "company": "Company",
+      "members": "Members",
+      "drive": "Google Drive",
+      "noDrive": "Not connected",
+      "admins": "Admins",
+      "noAdmins": "No admins.",
+      "plan": "Plan",
+      "noPlan": "No subscription.",
+      "trialEnds": "Trial ends",
+      "periodEnds": "Current period ends",
+      "rules": "Rules",
+      "on": "On",
+      "off": "Off"
+    },
+    "rules": {
+      "idle_tracking": "Idle tracking",
+      "breaks_allowed": "Breaks allowed",
+      "mentor_lateness_alerts": "Mentor lateness alerts",
+      "recording_consent_notice": "Recording consent notice",
+      "two_factor_required": "Two-step verification required"
+    },
+    "memberStatus": {
+      "active": "active",
+      "invited": "invited",
+      "suspended": "suspended",
+      "deactivated": "deactivated"
+    },
+    "driveStatus": {
+      "connected": "Connected",
+      "active": "Connected"
+    },
+    "subscriptionStatus": {
+      "trialing": "Trial",
+      "active": "Active",
+      "past_due": "Payment late",
+      "canceled": "Canceled",
+      "cancelled": "Canceled",
+      "expired": "Expired"
+    },
+    "messages": {
+      "subtitle": "Sent with the contact form on the website.",
+      "loading": "Loading messages…",
+      "loadFailed": "We couldn’t load the messages.",
+      "email": "Email",
+      "teamSize": "Team size",
+      "sent": "Sent",
+      "handled": "Handled",
+      "markHandled": "Mark as handled",
+      "reopen": "Reopen",
+      "status": {
+        "open": "Open",
+        "handled": "Handled"
+      },
+      "empty": {
+        "open": "No messages are waiting.",
+        "handled": "No handled messages yet."
+      }
+    },
+    "audit": {
+      "filter": "Action",
+      "all": "All actions",
+      "empty": "Nothing was recorded yet."
+    },
+    "settings": {
+      "subtitle": "For the whole platform.",
+      "loading": "Loading settings…",
+      "loadFailed": "We couldn’t load the settings.",
+      "registration": "Companies can register",
+      "registrationOpen": "New companies can ask to join from the website.",
+      "registrationClosed": "Nobody can ask to join. You can still create companies yourself.",
+      "close": {
+        "title": "Close registration?",
+        "description": "New companies can’t ask to join until you open it again. Existing companies are not affected.",
+        "action": "Close registration"
+      }
+    },
+    "site": {
+      "subtitle": "Edit the text of the website’s pages in both languages.",
+      "loading": "Loading the text…",
+      "loadFailed": "We couldn’t load the text.",
+      "empty": "No pages can be edited.",
+      "page": "Page",
+      "language": "Language",
+      "languages": {
+        "en": "English",
+        "ar": "Arabic"
+      },
+      "pages": {
+        "home": "Home",
+        "features": "Features",
+        "about": "About",
+        "pricing": "Pricing",
+        "security": "Security",
+        "help": "Help",
+        "contact": "Contact",
+        "careers": "Careers",
+        "terms": "Terms",
+        "privacy": "Privacy"
+      },
+      "edited": "Last edited {{date}}",
+      "default": "Default text, never edited",
+      "item": "Item {{number}}",
+      "addItem": "Add item",
+      "addTo": "Add item to {{name}}",
+      "removeItem": "Remove {{name}}",
+      "reset": {
+        "action": "Reset to default",
+        "title": "Reset “{{name}}” to its default text?",
+        "description": "Your edits to this page in this language are lost."
+      },
+      "leave": {
+        "title": "Leave without saving?",
+        "description": "Your changes to this text are not saved.",
+        "action": "Leave",
+        "stay": "Keep editing"
+      }
+    },
+    "plans": {
+      "subtitle": "What companies can buy, as shown on the pricing page.",
+      "loading": "Loading plans…",
+      "loadFailed": "We couldn’t load the plans.",
+      "empty": "No plans yet.",
+      "new": "New plan",
+      "create": "Create plan",
+      "edit": "Edit {{name}}",
+      "editTitle": "Edit plan",
+      "dialogDescription": "Plans are never deleted: take one off sale instead.",
+      "perSeat": "per seat per month",
+      "unlimited": "Unlimited",
+      "active": "On sale",
+      "onSale": "Shown on the pricing page.",
+      "offSale": "Hidden from the pricing page.",
+      "key": "Key",
+      "keyHint": "Small letters and numbers. Can’t change later.",
+      "keyFixed": "Can’t be changed.",
+      "price": "Price per seat per month ({{currency}})",
+      "sort": "Position",
+      "sortHint": "Smaller numbers come first.",
+      "limitsTitle": "Limits",
+      "limitsHint": "Leave empty for unlimited.",
+      "limits": {
+        "seats": "Seats",
+        "workspaces": "Workspaces",
+        "rooms": "Rooms",
+        "storage_gb": "Storage (GB)",
+        "guest_minutes": "Guest minutes"
+      },
+      "featuresTitle": "Features",
+      "features": {
+        "recordings": "Recordings",
+        "guest_links": "Guest links",
+        "retention": "Custom retention",
+        "analytics": "Advanced analytics",
+        "support": "Dedicated support"
+      },
+      "wording": "Text on the pricing page",
+      "text": {
+        "name": "Name",
+        "badge": "Badge (optional)",
+        "blurb": "Short description",
+        "highlights": "Highlights",
+        "ctaLabel": "Button text",
+        "ctaTo": "Button link"
+      },
+      "highlightsHint": "One per line.",
+      "errors": {
+        "limit": "Enter a whole number, or leave it empty.",
+        "name": "Enter a name.",
+        "ctaLabel": "Enter the button’s text.",
+        "ctaTo": "Enter the button’s link.",
+        "key": "Use small letters, numbers and single dashes.",
+        "keyTaken": "Another plan has this key.",
+        "price": "Enter a price like 8 or 8.50.",
+        "sort": "Enter a number from 0 to 1000."
+      }
     }
   },
   "feedback": {
     "platform": {
       "approve": "“{{name}}” is active. They can sign in now.",
-      "reject": "“{{name}}” was rejected"
+      "reject": "“{{name}}” was rejected",
+      "suspend": "“{{name}}” is suspended. Its members can’t use it now.",
+      "reactivate": "“{{name}}” is active again",
+      "created": "“{{name}}” was created. Its admin can set a password now.",
+      "messageHandled": "Message marked as handled",
+      "messageOpened": "Message is open again",
+      "supportRequested": "Request sent. The company’s admins can answer it now.",
+      "supportEnded": "Support access ended",
+      "registrationOpened": "Companies can register again",
+      "registrationClosed": "Registration is closed",
+      "planCreated": "Plan “{{name}}” was created",
+      "planSaved": "Plan “{{name}}” was saved",
+      "siteSaved": "Text saved",
+      "siteReset": "The default text is back"
     },
     "saving": "Saving…",
     "saved": "Saved",
@@ -1998,6 +2273,11 @@
     "guests": {
       "admitted": "Guest let in",
       "denied": "Guest turned away"
+    },
+    "supportAccess": {
+      "approve": "Support access approved",
+      "deny": "Request denied",
+      "revoke": "Support access ended"
     }
   },
   "auth": {
@@ -2078,5 +2358,69 @@
       "doneBody": "You can now sign in with your new password.",
       "backToSignIn": "back to sign in"
     }
+  },
+  "supportAccess": {
+    "title": "Support access",
+    "platformSubtitle": "Ask a company to let you look into it. Its admins decide.",
+    "organizationSubtitle": "Platform support can look into your organization only if you approve it.",
+    "loading": "Loading support access…",
+    "loadFailed": "We couldn’t load support access.",
+    "empty": {
+      "platform": "No support access requests yet.",
+      "organization": "Platform support hasn’t asked for access."
+    },
+    "requested": "Requested by {{name}}, {{date}}",
+    "approvedBy": "Approved by {{name}}, {{date}}",
+    "deniedBy": "Denied by {{name}}, {{date}}",
+    "endedBy": "Ended by {{name}}, {{date}}",
+    "runsUntil": "Runs until {{date}}",
+    "state": {
+      "pending": "Waiting",
+      "running": "Running",
+      "denied": "Denied",
+      "ended": "Ended",
+      "expired": "Expired"
+    },
+    "withdraw": {
+      "action": "Withdraw",
+      "title": "Withdraw this request?",
+      "description": "The company can no longer approve it. You can send a new one."
+    },
+    "end": {
+      "action": "End access",
+      "title": "End support access?",
+      "description": "Access stops now. To look again you need a new approval."
+    },
+    "approve": {
+      "action": "Approve",
+      "title": "Approve support access?",
+      "description_one": "Platform support can look into your organization for {{count}} hour. You can end it earlier.",
+      "description_other": "Platform support can look into your organization for {{count}} hours. You can end it earlier."
+    },
+    "deny": {
+      "action": "Deny",
+      "title": "Deny this request?",
+      "description": "Platform support won’t be able to look into your organization."
+    },
+    "revoke": {
+      "action": "End access",
+      "title": "End support access?",
+      "description": "Platform support loses access right away."
+    },
+    "request": {
+      "open": "Request access",
+      "title": "Request support access",
+      "description": "The company’s admins see your reason and decide.",
+      "submit": "Send request",
+      "organization": "Company",
+      "organizationRequired": "Choose a company.",
+      "reasonRequired": "Write why you need access.",
+      "hours": "Hours",
+      "hoursHint": "Up to {{count}} hours, starting when they approve.",
+      "fewer": "One hour less",
+      "more": "One hour more"
+    },
+    "duration_one": "For {{count}} hour after approval",
+    "duration_other": "For {{count}} hours after approval"
   }
 }

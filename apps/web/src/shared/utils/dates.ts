@@ -25,3 +25,15 @@ export function formatClock(hhmm: string, locale: string): string {
 export function formatClockRange(start: string, end: string, locale: string): string {
   return `${formatClock(start, locale)} – ${formatClock(end, locale)}`
 }
+
+/** ISO date → "22 Dec 2026" (localized). */
+export function formatDate(iso: string, locale: string): string {
+  return new Intl.DateTimeFormat(locale, { dateStyle: 'medium' }).format(new Date(iso))
+}
+
+/** ISO date → "22 Dec 2026, 6:00 PM" (localized). */
+export function formatDateTime(iso: string, locale: string): string {
+  return new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short' }).format(
+    new Date(iso),
+  )
+}

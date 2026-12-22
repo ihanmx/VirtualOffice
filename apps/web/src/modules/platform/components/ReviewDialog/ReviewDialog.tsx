@@ -1,11 +1,12 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Textarea } from '@/shared/components/atoms'
-import { ConfirmDialog, FormField } from '@/shared/components/molecules'
+import { ConfirmDialog, ReasonField } from '@/shared/components/molecules'
 import type { PlatformOrganization } from '../../api/platform.api'
-import { useReviewOrganization, type ReviewDecision } from '../../hooks/useOrganizations'
-
-const REASON_MAX = 500
+import {
+  needsReason,
+  useReviewOrganization,
+  type ReviewDecision,
+} from '../../hooks/useOrganizations'
 
 export interface ReviewDialogProps {
   decision: ReviewDecision
@@ -13,19 +14,17 @@ export interface ReviewDialogProps {
   onClose: () => void
 }
 
-/** Confirm an approval, or a rejection with its reason. Mount per review. */
+/** Confirm a decision about a company, with a reason when it goes against it. Mount per review. */
 export function ReviewDialog({ decision, organization, onClose }: ReviewDialogProps) {
   const { t } = useTranslation()
   const review = useReviewOrganization()
   const [reason, setReason] = useState('')
   const [submitted, setSubmitted] = useState(false)
-  const rejecting = decision === 'reject'
-  const reasonError =
-    submitted && rejecting && !reason.trim() ? t('platform.reject.reasonRequired') : undefined
+  const reasonMissing = needsReason(decision) && !reason.trim()
 
   const onConfirm = () => {
     setSubmitted(true)
-    if (rejecting && !reason.trim()) return
+    if (reasonMissing) return
     review.mutate({ decision, organization, reason: reason.trim() }, { onSuccess: onClose })
   }
 
@@ -36,30 +35,21 @@ export function ReviewDialog({ decision, organization, onClose }: ReviewDialogPr
       closeOnConfirm={false}
       pending={review.isPending}
       error={review.error?.message}
-      tone={rejecting ? 'danger' : 'default'}
+      tone={needsReason(decision) ? 'danger' : 'default'}
       title={t(`platform.${decision}.title`, { name: organization.name })}
       description={t(`platform.${decision}.description`)}
       confirmLabel={t(`platform.${decision}.action`)}
       onConfirm={onConfirm}
     >
-      {rejecting && (
-        <FormField
-          id="reject-reason"
-          label={t('platform.reject.reason')}
-          error={reasonError}
-          hint={t('platform.reject.reasonHint', { count: REASON_MAX - reason.length })}
-        >
-          <Textarea
-            id="reject-reason"
-            rows={4}
-            maxLength={REASON_MAX}
-            value={reason}
-            disabled={review.isPending}
-            aria-invalid={!!reasonError}
-            aria-describedby="reject-reason-message"
-            onChange={(event) => setReason(event.target.value)}
-          />
-        </FormField>
+      {needsReason(decision) && (
+        <ReasonField
+          id={`${decision}-reason`}
+          label={t('platform.reason')}
+          value={reason}
+          onChange={setReason}
+          disabled={review.isPending}
+          error={submitted && reasonMissing ? t(`platform.${decision}.reasonRequired`) : undefined}
+        />
       )}
     </ConfirmDialog>
   )

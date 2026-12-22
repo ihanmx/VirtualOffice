@@ -188,32 +188,6 @@ export interface AccessLink {
   address?: string
 }
 
-/** Backend action, e.g. "schedule.deleted" (texts: admin.audit.actions, else a generic one). */
-export type AuditAction = string
-
-/** One append-only audit entry: who changed what, when, and why. */
-export interface AuditEntry {
-  id: string
-  action: AuditAction
-  /** Values for the action's sentence (actor, target, room…). */
-  params: Record<string, string>
-  at: Date
-  reason?: string
-  /** Before → after. `labelPrefix` translates both as `${labelPrefix}.${value}`. */
-  change?: { from: string; to: string; labelPrefix?: string }
-}
-
-export type UsageKey = 'seats' | 'spaces' | 'storage' | 'guestMinutes'
-
-export interface UsageMeter {
-  key: UsageKey
-  used: number
-  /** null = unlimited. */
-  limit: number | null
-  /** Unit shown after both numbers, e.g. "GB". */
-  unit?: string
-}
-
 export interface CurrentPlan {
   name: string
   trial: boolean

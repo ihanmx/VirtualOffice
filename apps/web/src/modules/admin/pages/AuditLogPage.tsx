@@ -1,6 +1,10 @@
 import { useTranslation } from 'react-i18next'
-import { AsyncContent, PageHeader, Timeline } from '@/shared/components/molecules'
-import { AuditEntryContent } from '../components/AuditEntryContent'
+import {
+  AsyncContent,
+  AuditEntryContent,
+  PageHeader,
+  Timeline,
+} from '@/shared/components/molecules'
 import { useAuditLog } from '../hooks/useAuditLog'
 
 /** Audit log — source: docs/ui/02-admin-dashboard/Audit log.png. Append-only, read-only. */
