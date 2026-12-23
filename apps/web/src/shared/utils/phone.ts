@@ -1,8 +1,4 @@
-import {
-  isValidPhoneNumber,
-  parsePhoneNumberFromString,
-  type CountryCode,
-} from 'libphonenumber-js/min'
+import { parsePhoneNumberFromString, type CountryCode } from 'libphonenumber-js/min'
 
 export interface PhoneCountry {
   code: CountryCode
@@ -82,11 +78,6 @@ export function readPhoneInput(raw: string, country: string): { country: string;
       ? parsed.formatInternational().slice(findPhoneCountry(found.country).dialCode.length + 1)
       : found.rest,
   }
-}
-
-/** Valid full number written with its country code, e.g. "+20 10 5555 0101". */
-export function isValidInternationalPhone(value: string): boolean {
-  return value.trim().startsWith('+') && isValidPhoneNumber(value.trim())
 }
 
 /** Normalize to E.164 (e.g. +201112223334) as required by SRS §4.1. Returns null when invalid. */

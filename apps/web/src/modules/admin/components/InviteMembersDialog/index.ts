@@ -1,1 +1,1 @@
-export { InviteMembersDialog, type InviteRequest } from './InviteMembersDialog'
+export { InviteMembersDialog } from './InviteMembersDialog'

@@ -957,7 +957,7 @@
     },
     "members": {
       "subtitle": "{{count}} members across {{teams}} teams",
-      "invite": "Invite member",
+      "invite": "Add member",
       "filter": "Show",
       "filters": {
         "all": "All",
@@ -988,17 +988,21 @@
         "description": "They are signed out on every device and need to sign in again."
       },
       "inviteDialog": {
-        "title": "Invite members",
-        "description": "They’ll get an SMS invite to join {{organization}}.",
-        "phones": "Phone numbers, one per line",
-        "team": "Team",
-        "role": "Role",
-        "submit": "Send invitation",
+        "description": "They join {{organization}} with the role you choose. If they need to confirm their phone, they get an SMS.",
+        "team": "Team (optional)",
+        "submit": "Add member",
+        "submitSeveral": "Add members",
+        "mode": "How many people to add",
+        "modes": {
+          "one": "One person",
+          "several": "Several people"
+        },
+        "people": "Name and phone number, one person per line",
+        "peopleHint": "For example: Sara Nabil, +20 10 5555 0101",
+        "refused": "These people were not added:",
         "errors": {
-          "phonesRequired": "Add at least one phone number",
-          "phonesInvalid": "Write each number with its country code, e.g. +20 10 5555 0101",
-          "team": "Choose a team",
-          "role": "Choose a role"
+          "people": "Add at least one person",
+          "lines": "Check line {{lines}}: write a name, then the number with its country code"
         }
       },
       "suspend": "Suspend",
@@ -1025,7 +1029,7 @@
     },
     "students": {
       "subtitle": "Finished recordings upload to Google Drive automatically.",
-      "invite": "Invite students",
+      "invite": "Add student",
       "search": "Search students",
       "stats": {
         "total": "Total students",
@@ -2306,9 +2310,12 @@
     "members": {
       "roleChanged": "Role changed",
       "signedOut": "Member signed out of every device",
-      "inviting": "Sending invitations…",
-      "invited_one": "Invitation sent",
-      "invited_other": "{{count}} invitations sent",
+      "invited": "{{name}} was added. Their invitation is pending.",
+      "added": "{{name}} was added",
+      "addedNoTeam": "{{name}} was added, but not to the team. Add them from the Teams page.",
+      "addedMany_one": "1 member added.",
+      "addedMany_other": "{{count}} members added.",
+      "manyNoTeam": "They are not in the team yet: add them from the Teams page.",
       "status": {
         "suspended": "Member suspended",
         "deactivated": "Member deactivated",
