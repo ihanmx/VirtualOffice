@@ -12,7 +12,7 @@ import {
   ReasonDialog,
   SegmentedControl,
 } from '@/shared/components/molecules'
-import { InviteMembersDialog, type InviteRequest } from '../components/InviteMembersDialog'
+import { InviteMembersDialog } from '../components/InviteMembersDialog'
 import { MembersTable } from '../components/MembersTable'
 import {
   useMemberActions,
@@ -36,7 +36,7 @@ export function MembersPage() {
   const { t } = useTranslation()
   const { members, isLoading: membersLoading } = useMembers()
   const teamOptions = useTeamFilterOptions()
-  const { changeRole, setStatus, revokeSessions, invite, pendingIds } = useMemberActions()
+  const { changeRole, setStatus, revokeSessions, pendingIds } = useMemberActions()
   const [filter, setFilter] = useState<MemberFilter>('all')
   const [team, setTeam] = useState<TeamFilter>('all')
   const [revoking, setRevoking] = useState<Member | null>(null)
@@ -87,8 +87,6 @@ export function MembersPage() {
     },
     [resetStatus],
   )
-
-  const onInvite = (request: InviteRequest) => invite.mutate(request)
 
   if (membersLoading) return <PageSkeleton header layout="table" />
 
@@ -150,12 +148,12 @@ export function MembersPage() {
         />
       </section>
 
-      <InviteMembersDialog
-        open={inviteOpen}
-        onOpenChange={setInviteOpen}
-        organization={organization?.name ?? ''}
-        onInvite={onInvite}
-      />
+      {inviteOpen && (
+        <InviteMembersDialog
+          organization={organization?.name ?? ''}
+          onClose={() => setInviteOpen(false)}
+        />
+      )}
       {statusChange && (
         <ReasonDialog
           id="member-status-reason"

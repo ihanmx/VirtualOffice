@@ -8,6 +8,7 @@ import {
   membersApi,
   membersKeys,
   teamsApi,
+  type AddMemberRequest,
   type MembershipDto,
   type OrgRole,
   type PresenceDto,
@@ -94,11 +95,42 @@ export function useTeamLabel() {
 }
 
 export interface InviteMembersRequest {
-  phones: string[]
+  people: Omit<AddMemberRequest, 'role'>[]
   role: OrgRole
   /** Team id; empty = no team. */
   teamId: string
 }
+
+export interface RefusedPerson {
+  name: string
+  phone: string
+  /** The backend's message. */
+  reason: string
+}
+
+/** Some people of a list were refused; the others are members now. */
+export class MembersRefusedError extends Error {
+  readonly addedCount: number
+  readonly refused: RefusedPerson[]
+  readonly teamFailed: boolean
+
+  constructor(addedCount: number, refused: RefusedPerson[], teamFailed: boolean) {
+    super(refused[0]?.reason)
+    this.name = 'MembersRefusedError'
+    this.addedCount = addedCount
+    this.refused = refused
+    this.teamFailed = teamFailed
+  }
+}
+
+/** "3 members added", and that they are not in the team when that part failed. */
+export const addedText = (count: number, teamFailed: boolean) =>
+  [
+    i18n.t('feedback.members.addedMany', { count }),
+    teamFailed && i18n.t('feedback.members.manyNoTeam'),
+  ]
+    .filter(Boolean)
+    .join(' ')
 
 const MEMBER_CHANGE = ['members', 'change'] as const
 
@@ -152,21 +184,49 @@ export function useMemberActions() {
     },
   })
 
-  /** One invitation (SMS) per phone; the backend needs a name, the phone stands in for it. */
+  /**
+   * Add one or several members (the backend takes one per request), then put them in the team. The
+   * dialog shows the error: the backend's own for one person, MembersRefusedError for a list.
+   */
   const invite = useMutation({
-    mutationFn: async ({ phones, role, teamId }: InviteMembersRequest) => {
-      const added = await Promise.all(
-        phones.map((phone) => membersApi.add({ name: phone, phone, role })),
-      )
-      if (teamId) await teamsApi.change(teamId, { add: added.map((m) => m.id), remove: [] })
+    mutationFn: async ({ people, role, teamId }: InviteMembersRequest) => {
+      const added: MembershipDto[] = []
+      const refused: RefusedPerson[] = []
+      // One after the other: the last free seats go to the first people of the list.
+      for (const person of people) {
+        try {
+          added.push(await membersApi.add({ ...person, role }))
+        } catch (error) {
+          if (people.length === 1) throw error
+          refused.push({ ...person, reason: (error as Error).message })
+        }
+      }
+      // The members exist now: a team that fails must not look like refused members.
+      const teamFailed =
+        !!teamId &&
+        added.length > 0 &&
+        (await teamsApi.change(teamId, { add: added.map((m) => m.id), remove: [] }).then(
+          () => false,
+          () => true,
+        ))
+      if (refused.length) throw new MembersRefusedError(added.length, refused, teamFailed)
+      return { added, teamFailed }
     },
     onSettled: refresh,
     meta: {
-      pending: 'feedback.members.inviting',
-      success: (_data, request) =>
-        i18n.t('feedback.members.invited', {
-          count: (request as InviteMembersRequest).phones.length,
-        }),
+      pending: false,
+      error: false,
+      success: (data) => {
+        const { added, teamFailed } = data as { added: MembershipDto[]; teamFailed: boolean }
+        if (added.length > 1) return addedText(added.length, teamFailed)
+        const [member] = added
+        const result = teamFailed
+          ? 'addedNoTeam'
+          : member?.status === 'invited'
+            ? 'invited'
+            : 'added'
+        return i18n.t(`feedback.members.${result}`, { name: member?.user.name })
+      },
     },
   })
 
