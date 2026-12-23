@@ -15,7 +15,7 @@ import { InviteMembersDialog } from '../components/InviteMembersDialog'
 import { StudentDetailCard } from '../components/StudentDetailCard'
 import { StudentsTable } from '../components/StudentsTable'
 import type { TeamFilter } from '../types/admin.types'
-import { useMemberActions, useTeamFilterOptions, useTeamLabel } from '../hooks/useMembers'
+import { useTeamFilterOptions, useTeamLabel } from '../hooks/useMembers'
 import { useStudents } from '../hooks/useStudents'
 
 /** Students — source: docs/ui/02-admin-dashboard/Student.png. Data: members + attendance (4 weeks). */
@@ -27,7 +27,6 @@ export function StudentsPage() {
   const [query, setQuery] = useState('')
   const { students, stats: studentStats, isLoading: studentsLoading } = useStudents()
   const teamLabel = useTeamLabel()
-  const { invite } = useMemberActions()
   const [picked, setSelectedId] = useState<string>()
   const selectedId = picked ?? students[0]?.id
   const [inviteOpen, setInviteOpen] = useState(false)
@@ -169,13 +168,13 @@ export function StudentsPage() {
         {selected && <StudentDetailCard student={selected} minimumAttendance={minimumAttendance} />}
       </div>
 
-      <InviteMembersDialog
-        open={inviteOpen}
-        onOpenChange={setInviteOpen}
-        organization={organization?.name ?? ''}
-        role="student"
-        onInvite={(request) => invite.mutate(request)}
-      />
+      {inviteOpen && (
+        <InviteMembersDialog
+          organization={organization?.name ?? ''}
+          role="student"
+          onClose={() => setInviteOpen(false)}
+        />
+      )}
     </div>
   )
 }
